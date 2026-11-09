@@ -1,0 +1,9 @@
+# Testovací CalDAV server pre synchronizáciu kalendárov (bez overovania hesla).
+[server]
+hosts = 0.0.0.0:5232
+
+[auth]
+type = none
+
+[storage]
+filesystem_folder = /data/collections

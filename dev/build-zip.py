@@ -5,7 +5,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parent.parent
 src = root / 'rezervacie'
-version = re.search(r"define\('RZV_VERSION', '([^']+)'\)", (src / 'rezervacie.php').read_text(encoding='utf-8')).group(1)
+version = re.search(r"define\(\s*'REZERVACIE_VERSION',\s*'([^']+)'", (src / 'rezervacie.php').read_text(encoding='utf-8')).group(1)
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 out = dist / f'rezervacie-{version}.zip'

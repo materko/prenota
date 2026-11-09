@@ -18,7 +18,7 @@ global $wpdb;
 echo 'DB verzia: ', get_option('rzv_db_version'), PHP_EOL;
 echo 'Tabuľky: ', count($wpdb->get_col("SHOW TABLES LIKE '{$wpdb->prefix}rzv_%'")), PHP_EOL;
 echo 'Cron: ', wp_next_scheduled('rzv_cron') ? 'naplánovaný' : 'CHÝBA', PHP_EOL;
-$s = Rzv\Settings::all();
+$s = Rezervacie\Settings::all();
 foreach (['booking_page', 'voucher_page'] as $k) {
     echo $k, ': ', $s[$k] ? get_post($s[$k])->post_name : 'CHÝBA', PHP_EOL;
 }

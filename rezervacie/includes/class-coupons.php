@@ -1,89 +1,138 @@
 <?php
-namespace Rzv;
+/**
+ * Zľavové kódy – overenie, výpočet zľavy a evidencia použitia.
+ *
+ * @package Rezervacie
+ */
 
-defined('ABSPATH') || exit;
+namespace Rezervacie;
 
-/** Zľavové kódy – pre rezervácie, poukážky alebo oboje. */
-class Coupons
-{
-    const TYPES = ['percent' => 'Percentá', 'fixed' => 'Pevná suma'];
-    const SCOPES = ['all' => 'Rezervácie aj poukážky', 'bookings' => 'Len rezervácie', 'vouchers' => 'Len poukážky'];
+defined( 'ABSPATH' ) || exit;
 
-    public static function find(string $code): ?array
-    {
-        global $wpdb;
-        $code = self::normalize($code);
-        if ($code === '') {
-            return null;
-        }
-        $r = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . Db::t('coupons') . ' WHERE code = %s', $code), ARRAY_A);
-        return $r ?: null;
-    }
+/**
+ * Zľavové kódy – pre rezervácie, poukážky alebo oboje.
+ */
+class Coupons {
 
-    public static function normalize(string $code): string
-    {
-        return strtoupper(preg_replace('/\s+/', '', $code));
-    }
+	const TYPES  = array(
+		'percent' => 'Percentá',
+		'fixed'   => 'Pevná suma',
+	);
+	const SCOPES = array(
+		'all'      => 'Rezervácie aj poukážky',
+		'bookings' => 'Len rezervácie',
+		'vouchers' => 'Len poukážky',
+	);
 
-    /**
-     * Overí kód a vráti výšku zľavy.
-     * @param string $scope bookings|vouchers
-     * @return float|\WP_Error
-     */
-    public static function discount(array $c, string $scope, float $amount, int $service_id = 0, string $email = '')
-    {
-        global $wpdb;
-        $today = wp_date('Y-m-d');
-        if (!$c['active']) {
-            return new \WP_Error('rzv_coupon', 'Zľavový kód nie je platný.');
-        }
-        if ($c['scope'] !== 'all' && $c['scope'] !== $scope) {
-            return new \WP_Error('rzv_coupon', $scope === 'bookings' ? 'Tento kód platí len pre nákup poukážok.' : 'Tento kód platí len pre rezervácie.');
-        }
-        if (($c['valid_from'] && $today < $c['valid_from']) || ($c['valid_to'] && $today > $c['valid_to'])) {
-            return new \WP_Error('rzv_coupon', 'Platnosť zľavového kódu vypršala.');
-        }
-        if ($c['max_uses'] !== null && $c['max_uses'] !== '' && (int) $c['uses'] >= (int) $c['max_uses']) {
-            return new \WP_Error('rzv_coupon', 'Zľavový kód už bol vyčerpaný.');
-        }
-        if ((float) $c['min_amount'] > 0 && $amount < (float) $c['min_amount']) {
-            return new \WP_Error('rzv_coupon', sprintf('Zľavový kód platí od sumy %s.', Settings::money($c['min_amount'])));
-        }
-        if ($scope === 'bookings' && $service_id) {
-            $services = Db::pivot('coupon_service', 'coupon_id', (int) $c['id'], 'service_id');
-            if ($services && !in_array($service_id, $services, true)) {
-                return new \WP_Error('rzv_coupon', 'Zľavový kód neplatí pre zvolenú službu.');
-            }
-        }
-        if ($c['per_customer'] !== null && $c['per_customer'] !== '' && (int) $c['per_customer'] > 0 && $email) {
-            $used = (int) $wpdb->get_var($wpdb->prepare(
-                'SELECT COUNT(*) FROM ' . Db::t('bookings') . ' b JOIN ' . Db::t('customers') . " c ON c.id = b.customer_id
+	/**
+	 * Nájde zľavový kód podľa (normalizovaného) kódu.
+	 *
+	 * @param string $code Zadaný kód.
+	 * @return array<string,mixed>|null Riadok kupónu alebo null.
+	 */
+	public static function find( string $code ): ?array {
+		global $wpdb;
+		$code = self::normalize( $code );
+		if ( '' === $code ) {
+			return null;
+		}
+		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code = %s', Db::t( 'coupons' ), $code ), ARRAY_A );
+		return $r ?: null;
+	}
+
+	/**
+	 * Normalizuje kód: odstráni medzery a prevedie na veľké písmená.
+	 *
+	 * @param string $code Zadaný kód.
+	 * @return string Normalizovaný kód.
+	 */
+	public static function normalize( string $code ): string {
+		return strtoupper( preg_replace( '/\s+/', '', $code ) );
+	}
+
+	/**
+	 * Overí kód a vráti výšku zľavy.
+	 *
+	 * @param array<string,mixed> $c          Riadok kupónu.
+	 * @param string              $scope      Kde sa kód uplatňuje: bookings|vouchers.
+	 * @param float               $amount     Suma, z ktorej sa zľava počíta.
+	 * @param int                 $service_id ID služby (pri rezerváciách, 0 = bez kontroly).
+	 * @param string              $email      E-mail zákazníka pre limit použití na zákazníka.
+	 * @return float|\WP_Error Výška zľavy alebo chyba s dôvodom.
+	 */
+	public static function discount( array $c, string $scope, float $amount, int $service_id = 0, string $email = '' ) {
+		global $wpdb;
+		$today = wp_date( 'Y-m-d' );
+		if ( ! $c['active'] ) {
+			return new \WP_Error( 'rzv_coupon', 'Zľavový kód nie je platný.' );
+		}
+		if ( 'all' !== $c['scope'] && $c['scope'] !== $scope ) {
+			return new \WP_Error( 'rzv_coupon', 'bookings' === $scope ? 'Tento kód platí len pre nákup poukážok.' : 'Tento kód platí len pre rezervácie.' );
+		}
+		if ( ( $c['valid_from'] && $today < $c['valid_from'] ) || ( $c['valid_to'] && $today > $c['valid_to'] ) ) {
+			return new \WP_Error( 'rzv_coupon', 'Platnosť zľavového kódu vypršala.' );
+		}
+		if ( null !== $c['max_uses'] && '' !== $c['max_uses'] && (int) $c['uses'] >= (int) $c['max_uses'] ) {
+			return new \WP_Error( 'rzv_coupon', 'Zľavový kód už bol vyčerpaný.' );
+		}
+		if ( (float) $c['min_amount'] > 0 && $amount < (float) $c['min_amount'] ) {
+			return new \WP_Error( 'rzv_coupon', sprintf( 'Zľavový kód platí od sumy %s.', Settings::money( $c['min_amount'] ) ) );
+		}
+		if ( 'bookings' === $scope && $service_id ) {
+			$services = Db::pivot( 'coupon_service', 'coupon_id', (int) $c['id'], 'service_id' );
+			if ( $services && ! in_array( $service_id, $services, true ) ) {
+				return new \WP_Error( 'rzv_coupon', 'Zľavový kód neplatí pre zvolenú službu.' );
+			}
+		}
+		if ( null !== $c['per_customer'] && '' !== $c['per_customer'] && (int) $c['per_customer'] > 0 && $email ) {
+			$used  = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM %i b JOIN %i c ON c.id = b.customer_id
                  WHERE b.coupon_code = %s AND c.email = %s AND b.status <> 'cancelled'",
-                $c['code'], $email
-            ));
-            $used += (int) $wpdb->get_var($wpdb->prepare(
-                'SELECT COUNT(*) FROM ' . Db::t('vouchers') . " WHERE coupon_code = %s AND buyer_email = %s AND status <> 'cancelled'",
-                $c['code'], $email
-            ));
-            if ($used >= (int) $c['per_customer']) {
-                return new \WP_Error('rzv_coupon', 'Tento zľavový kód ste už použili.');
-            }
-        }
-        $d = $c['type'] === 'percent' ? $amount * (float) $c['value'] / 100 : (float) $c['value'];
-        return round(min($amount, max(0, $d)), 2);
-    }
+					Db::t( 'bookings' ),
+					Db::t( 'customers' ),
+					$c['code'],
+					$email
+				)
+			);
+			$used += (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM %i WHERE coupon_code = %s AND buyer_email = %s AND status <> 'cancelled'",
+					Db::t( 'vouchers' ),
+					$c['code'],
+					$email
+				)
+			);
+			if ( $used >= (int) $c['per_customer'] ) {
+				return new \WP_Error( 'rzv_coupon', 'Tento zľavový kód ste už použili.' );
+			}
+		}
+		$d = 'percent' === $c['type'] ? $amount * (float) $c['value'] / 100 : (float) $c['value'];
+		return round( min( $amount, max( 0, $d ) ), 2 );
+	}
 
-    public static function count_use(string $code, int $delta = 1): void
-    {
-        global $wpdb;
-        if ($code === '') {
-            return;
-        }
-        $wpdb->query($wpdb->prepare('UPDATE ' . Db::t('coupons') . ' SET uses = GREATEST(0, uses + %d) WHERE code = %s', $delta, $code));
-    }
+	/**
+	 * Zvýši (alebo zníži) počítadlo použití kódu, nikdy pod nulu.
+	 *
+	 * @param string $code  Kód kupónu.
+	 * @param int    $delta Zmena počtu použití (záporná pri vrátení).
+	 * @return void
+	 */
+	public static function count_use( string $code, int $delta = 1 ): void {
+		global $wpdb;
+		if ( '' === $code ) {
+			return;
+		}
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET uses = GREATEST(0, uses + %d) WHERE code = %s', Db::t( 'coupons' ), $delta, $code ) );
+	}
 
-    public static function label(array $c): string
-    {
-        return $c['type'] === 'percent' ? rtrim(rtrim(number_format((float) $c['value'], 2, ',', ''), '0'), ',') . ' %' : Settings::money($c['value']);
-    }
+	/**
+	 * Textový popis zľavy kupónu (percentá alebo suma).
+	 *
+	 * @param array<string,mixed> $c Riadok kupónu.
+	 * @return string Popis, napr. "10 %" alebo "5,00 €".
+	 */
+	public static function label( array $c ): string {
+		return 'percent' === $c['type'] ? rtrim( rtrim( number_format( (float) $c['value'], 2, ',', '' ), '0' ), ',' ) . ' %' : Settings::money( $c['value'] );
+	}
 }

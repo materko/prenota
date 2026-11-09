@@ -1,0 +1,29 @@
+{
+    "name": "salonik-akta/rezervacie",
+    "description": "Vývojové nástroje pre plugin Rezervácie (kontrola štýlu a statická analýza).",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "php": ">=8.0",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "phpstan/extension-installer": "^1.4"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "find rezervacie -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "cs": "phpcs",
+        "cbf": "phpcbf",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "check": ["@lint", "@cs", "@stan"]
+    }
+}

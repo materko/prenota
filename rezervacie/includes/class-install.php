@@ -1,100 +1,134 @@
 <?php
-namespace Rzv;
+/**
+ * Inštalácia pluginu – tabuľky, oprávnenia, stránky a cron.
+ *
+ * @package Rezervacie
+ */
 
-defined('ABSPATH') || exit;
+namespace Rezervacie;
 
-class Install
-{
-    public static function activate(): void
-    {
-        self::create_tables();
-        self::add_caps();
-        Settings::ensure_defaults();
-        self::create_booking_page();
-        self::create_voucher_page();
-        if (!wp_next_scheduled('rzv_cron')) {
-            wp_schedule_event(time() + 60, 'rzv_quarter', 'rzv_cron');
-        }
-        update_option('rzv_db_version', RZV_DB_VERSION);
-    }
+defined( 'ABSPATH' ) || exit;
 
-    public static function deactivate(): void
-    {
-        wp_clear_scheduled_hook('rzv_cron');
-    }
+/**
+ * Aktivácia, deaktivácia a upgrade databázy pluginu.
+ */
+class Install {
 
-    public static function maybe_upgrade(): void
-    {
-        if ((int) get_option('rzv_db_version') < RZV_DB_VERSION) {
-            self::create_tables();
-            self::add_caps();
-            Settings::ensure_defaults();
-            if ((int) get_option('rzv_db_version') < 2) {
-                self::create_voucher_page();
-            }
-            update_option('rzv_db_version', RZV_DB_VERSION);
-        }
-    }
+	/**
+	 * Aktivácia pluginu: vytvorí tabuľky, oprávnenia, predvolené nastavenia, stránky a naplánuje cron.
+	 */
+	public static function activate(): void {
+		self::create_tables();
+		self::add_caps();
+		Settings::ensure_defaults();
+		self::create_booking_page();
+		self::create_voucher_page();
+		if ( ! wp_next_scheduled( 'rzv_cron' ) ) {
+			wp_schedule_event( time() + 60, 'rzv_quarter', 'rzv_cron' );
+		}
+		update_option( 'rzv_db_version', REZERVACIE_DB_VERSION );
+	}
 
-    public static function add_caps(): void
-    {
-        foreach (['administrator', 'editor'] as $role_name) {
-            $role = get_role($role_name);
-            if ($role) {
-                $role->add_cap('rzv_manage');
-            }
-        }
-        if (!get_role('rzv_worker')) {
-            add_role('rzv_worker', 'Pracovník (rezervácie)', ['read' => true, 'rzv_worker' => true]);
-        }
-    }
+	/**
+	 * Deaktivácia pluginu: zruší naplánovaný cron.
+	 */
+	public static function deactivate(): void {
+		wp_clear_scheduled_hook( 'rzv_cron' );
+	}
 
-    private static function create_voucher_page(): void
-    {
-        $id = (int) Settings::get('voucher_page');
-        if ($id && get_post($id)) {
-            return;
-        }
-        $id = wp_insert_post([
-            'post_title'   => 'Darčekové poukážky',
-            'post_name'    => 'poukazky',
-            'post_status'  => 'publish',
-            'post_type'    => 'page',
-            'post_content' => '<!-- wp:shortcode -->[rezervacie_poukazky]<!-- /wp:shortcode -->',
-        ]);
-        if ($id && !is_wp_error($id)) {
-            Settings::set('voucher_page', $id);
-        }
-    }
+	/**
+	 * Ak je uložená verzia DB staršia než aktuálna, dorobí tabuľky, oprávnenia a chýbajúce stránky.
+	 */
+	public static function maybe_upgrade(): void {
+		if ( (int) get_option( 'rzv_db_version' ) < REZERVACIE_DB_VERSION ) {
+			self::create_tables();
+			self::add_caps();
+			Settings::ensure_defaults();
+			if ( (int) get_option( 'rzv_db_version' ) < 2 ) {
+				self::create_voucher_page();
+			}
+			update_option( 'rzv_db_version', REZERVACIE_DB_VERSION );
+		}
+	}
 
-    private static function create_booking_page(): void
-    {
-        $id = (int) Settings::get('booking_page');
-        if ($id && get_post($id)) {
-            return;
-        }
-        $id = wp_insert_post([
-            'post_title'   => 'Rezervácia',
-            'post_name'    => 'rezervacia',
-            'post_status'  => 'publish',
-            'post_type'    => 'page',
-            'post_content' => '<!-- wp:shortcode -->[rezervacie]<!-- /wp:shortcode -->',
-        ]);
-        if ($id && !is_wp_error($id)) {
-            Settings::set('booking_page', $id);
-        }
-    }
+	/**
+	 * Pridá oprávnenie rzv_manage administrátorom a editorom a vytvorí rolu pracovníka.
+	 */
+	public static function add_caps(): void {
+		foreach ( array( 'administrator', 'editor' ) as $role_name ) {
+			$role = get_role( $role_name );
+			if ( $role ) {
+				$role->add_cap( 'rzv_manage' );
+			}
+		}
+		if ( ! get_role( 'rzv_worker' ) ) {
+			add_role(
+				'rzv_worker',
+				'Pracovník (rezervácie)',
+				array(
+					'read'       => true,
+					'rzv_worker' => true,
+				)
+			);
+		}
+	}
 
-    public static function create_tables(): void
-    {
-        global $wpdb;
-        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        $c = $wpdb->get_charset_collate();
-        $p = $wpdb->prefix . 'rzv_';
+	/**
+	 * Vytvorí stránku s predajom poukážok, ak ešte neexistuje, a uloží jej ID do nastavení.
+	 */
+	private static function create_voucher_page(): void {
+		$id = (int) Settings::get( 'voucher_page' );
+		if ( $id && get_post( $id ) ) {
+			return;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_title'   => 'Darčekové poukážky',
+				'post_name'    => 'poukazky',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:shortcode -->[rezervacie_poukazky]<!-- /wp:shortcode -->',
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			Settings::set( 'voucher_page', $id );
+		}
+	}
 
-        $sql = [];
+	/**
+	 * Vytvorí stránku s rezervačným formulárom, ak ešte neexistuje, a uloží jej ID do nastavení.
+	 */
+	private static function create_booking_page(): void {
+		$id = (int) Settings::get( 'booking_page' );
+		if ( $id && get_post( $id ) ) {
+			return;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_title'   => 'Rezervácia',
+				'post_name'    => 'rezervacia',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:shortcode -->[rezervacie]<!-- /wp:shortcode -->',
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			Settings::set( 'booking_page', $id );
+		}
+	}
 
-        $sql[] = "CREATE TABLE {$p}categories (
+	/**
+	 * Vytvorí alebo aktualizuje všetky tabuľky pluginu cez dbDelta.
+	 */
+	public static function create_tables(): void {
+		global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		$c = $wpdb->get_charset_collate();
+		$p = $wpdb->prefix . 'rzv_';
+
+		$sql = array();
+
+		$sql[] = "CREATE TABLE {$p}categories (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             name VARCHAR(190) NOT NULL,
             description TEXT NULL,
@@ -103,7 +137,7 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}services (
+		$sql[] = "CREATE TABLE {$p}services (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             category_id BIGINT UNSIGNED NULL,
             kind VARCHAR(10) NOT NULL DEFAULT 'service',
@@ -124,7 +158,7 @@ class Install
             KEY category_id (category_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}workers (
+		$sql[] = "CREATE TABLE {$p}workers (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             user_id BIGINT UNSIGNED NULL,
             name VARCHAR(190) NOT NULL,
@@ -141,13 +175,13 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}service_worker (
+		$sql[] = "CREATE TABLE {$p}service_worker (
             service_id BIGINT UNSIGNED NOT NULL,
             worker_id BIGINT UNSIGNED NOT NULL,
             PRIMARY KEY  (service_id,worker_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}resources (
+		$sql[] = "CREATE TABLE {$p}resources (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             name VARCHAR(190) NOT NULL,
             quantity INT NOT NULL DEFAULT 1,
@@ -155,13 +189,13 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}service_resource (
+		$sql[] = "CREATE TABLE {$p}service_resource (
             service_id BIGINT UNSIGNED NOT NULL,
             resource_id BIGINT UNSIGNED NOT NULL,
             PRIMARY KEY  (service_id,resource_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}addons (
+		$sql[] = "CREATE TABLE {$p}addons (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             name VARCHAR(190) NOT NULL,
             description TEXT NULL,
@@ -172,13 +206,13 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}service_addon (
+		$sql[] = "CREATE TABLE {$p}service_addon (
             service_id BIGINT UNSIGNED NOT NULL,
             addon_id BIGINT UNSIGNED NOT NULL,
             PRIMARY KEY  (service_id,addon_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}fields (
+		$sql[] = "CREATE TABLE {$p}fields (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             label VARCHAR(255) NOT NULL,
             type VARCHAR(20) NOT NULL DEFAULT 'text',
@@ -190,13 +224,13 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}service_field (
+		$sql[] = "CREATE TABLE {$p}service_field (
             service_id BIGINT UNSIGNED NOT NULL,
             field_id BIGINT UNSIGNED NOT NULL,
             PRIMARY KEY  (service_id,field_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}blocked (
+		$sql[] = "CREATE TABLE {$p}blocked (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             worker_id BIGINT UNSIGNED NULL,
             resource_id BIGINT UNSIGNED NULL,
@@ -205,11 +239,14 @@ class Install
             repeat_weekly TINYINT(1) NOT NULL DEFAULT 0,
             repeat_until DATE NULL,
             note VARCHAR(255) NULL,
+            calendar_id BIGINT UNSIGNED NULL,
+            remote_id VARCHAR(64) NULL,
             PRIMARY KEY  (id),
-            KEY start_at (start_at)
+            KEY start_at (start_at),
+            KEY calendar_id (calendar_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}customers (
+		$sql[] = "CREATE TABLE {$p}customers (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             user_id BIGINT UNSIGNED NULL,
             first_name VARCHAR(100) NOT NULL DEFAULT '',
@@ -226,7 +263,7 @@ class Install
             KEY phone (phone)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}bookings (
+		$sql[] = "CREATE TABLE {$p}bookings (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             token VARCHAR(64) NOT NULL,
             customer_id BIGINT UNSIGNED NOT NULL,
@@ -261,7 +298,7 @@ class Install
             KEY status (status)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}waitlist (
+		$sql[] = "CREATE TABLE {$p}waitlist (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             customer_id BIGINT UNSIGNED NOT NULL,
             service_id BIGINT UNSIGNED NOT NULL,
@@ -276,8 +313,8 @@ class Install
             KEY date (date)
         ) $c;";
 
-        // ---- F2: zľavové kódy, poukážky, platby ----
-        $sql[] = "CREATE TABLE {$p}coupons (
+		// ---- F2: zľavové kódy, poukážky, platby ----
+		$sql[] = "CREATE TABLE {$p}coupons (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             code VARCHAR(50) NOT NULL,
             note VARCHAR(255) NULL,
@@ -296,13 +333,13 @@ class Install
             UNIQUE KEY code (code)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}coupon_service (
+		$sql[] = "CREATE TABLE {$p}coupon_service (
             coupon_id BIGINT UNSIGNED NOT NULL,
             service_id BIGINT UNSIGNED NOT NULL,
             PRIMARY KEY  (coupon_id,service_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}voucher_types (
+		$sql[] = "CREATE TABLE {$p}voucher_types (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             name VARCHAR(190) NOT NULL,
             description TEXT NULL,
@@ -320,7 +357,7 @@ class Install
             PRIMARY KEY  (id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}vouchers (
+		$sql[] = "CREATE TABLE {$p}vouchers (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             code VARCHAR(30) NOT NULL,
             token VARCHAR(64) NOT NULL,
@@ -350,7 +387,7 @@ class Install
             UNIQUE KEY token (token)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}voucher_uses (
+		$sql[] = "CREATE TABLE {$p}voucher_uses (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             voucher_id BIGINT UNSIGNED NOT NULL,
             booking_id BIGINT UNSIGNED NULL,
@@ -363,7 +400,7 @@ class Install
             KEY booking_id (booking_id)
         ) $c;";
 
-        $sql[] = "CREATE TABLE {$p}payments (
+		$sql[] = "CREATE TABLE {$p}payments (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             booking_id BIGINT UNSIGNED NULL,
             voucher_id BIGINT UNSIGNED NULL,
@@ -381,8 +418,8 @@ class Install
             KEY provider_ref (provider_ref(64))
         ) $c;";
 
-        // ---- F3: hodnotenia ----
-        $sql[] = "CREATE TABLE {$p}ratings (
+		// ---- F3: hodnotenia ----
+		$sql[] = "CREATE TABLE {$p}ratings (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             booking_id BIGINT UNSIGNED NOT NULL,
             customer_id BIGINT UNSIGNED NOT NULL,
@@ -399,8 +436,40 @@ class Install
             KEY status (status)
         ) $c;";
 
-        foreach ($sql as $q) {
-            dbDelta($q);
-        }
-    }
+		// ---- F4: synchronizácia kalendárov ----
+		$sql[] = "CREATE TABLE {$p}calendars (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            name VARCHAR(190) NOT NULL DEFAULT '',
+            provider VARCHAR(20) NOT NULL,
+            worker_id BIGINT UNSIGNED NULL,
+            do_push TINYINT(1) NOT NULL DEFAULT 1,
+            do_pull TINYINT(1) NOT NULL DEFAULT 1,
+            pull_changes TINYINT(1) NOT NULL DEFAULT 1,
+            details TINYINT(1) NOT NULL DEFAULT 1,
+            active TINYINT(1) NOT NULL DEFAULT 1,
+            config LONGTEXT NULL,
+            last_sync DATETIME NULL,
+            last_error TEXT NULL,
+            PRIMARY KEY  (id)
+        ) $c;";
+
+		$sql[] = "CREATE TABLE {$p}calendar_events (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            calendar_id BIGINT UNSIGNED NOT NULL,
+            booking_id BIGINT UNSIGNED NOT NULL,
+            remote_id VARCHAR(255) NULL,
+            start_at DATETIME NULL,
+            end_at DATETIME NULL,
+            dirty TINYINT(1) NOT NULL DEFAULT 1,
+            attempts INT NOT NULL DEFAULT 0,
+            PRIMARY KEY  (id),
+            UNIQUE KEY calendar_booking (calendar_id,booking_id),
+            KEY booking_id (booking_id),
+            KEY dirty (dirty)
+        ) $c;";
+
+		foreach ( $sql as $q ) {
+			dbDelta( $q );
+		}
+	}
 }

@@ -56,6 +56,17 @@ services:
     ports:
       - "8025:8025"
 
+  # Testovací CalDAV server (dev/tests/f4-sync.php), http://localhost:5232
+  radicale:
+    image: tomsquest/docker-radicale:3.5.4.0
+    restart: unless-stopped
+    ports:
+      - "5232:5232"
+    volumes:
+      - ./dev/radicale/config:/config/config:ro
+      - radicale:/data
+
 volumes:
   db:
   wp:
+  radicale:

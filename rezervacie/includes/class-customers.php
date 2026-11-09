@@ -1,110 +1,149 @@
 <?php
-namespace Rzv;
+/**
+ * Zákazníci – validácia vstupu, vyhľadanie, uloženie a štatistiky.
+ *
+ * @package Rezervacie
+ */
 
-defined('ABSPATH') || exit;
+namespace Rezervacie;
 
-class Customers
-{
-    /** Overí údaje zákazníka. Admin môže zadať existujúce customer_id. */
-    public static function validate(array $d, bool $admin)
-    {
-        if ($admin && !empty($d['customer_id'])) {
-            $c = Db::row('customers', (int) $d['customer_id']);
-            return $c ?: new \WP_Error('rzv_input', 'Zákazník neexistuje.');
-        }
-        $c = [
-            'first_name' => sanitize_text_field($d['first_name'] ?? ''),
-            'last_name'  => sanitize_text_field($d['last_name'] ?? ''),
-            'email'      => sanitize_email($d['email'] ?? ''),
-            'phone'      => self::phone($d['phone'] ?? ''),
-            'marketing'  => !empty($d['marketing']) ? 1 : 0,
-        ];
-        if ($c['first_name'] === '' || ($c['last_name'] === '' && !$admin)) {
-            return new \WP_Error('rzv_input', 'Zadajte meno a priezvisko.');
-        }
-        if (!$admin) {
-            if (!is_email($c['email'])) {
-                return new \WP_Error('rzv_input', 'Zadajte platný e-mail.');
-            }
-            if (Settings::get('require_phone') && strlen(preg_replace('/\D/', '', $c['phone'])) < 9) {
-                return new \WP_Error('rzv_input', 'Zadajte platné telefónne číslo.');
-            }
-        }
-        $existing = self::find($c['email'], $c['phone']);
-        if ($existing) {
-            $c['id'] = (int) $existing['id'];
-            $c['blocked'] = (int) $existing['blocked'];
-        }
-        return $c;
-    }
+defined( 'ABSPATH' ) || exit;
 
-    public static function find(string $email, string $phone): ?array
-    {
-        global $wpdb;
-        $t = Db::t('customers');
-        if ($email) {
-            $r = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE email = %s ORDER BY id LIMIT 1", $email), ARRAY_A);
-            if ($r) {
-                return $r;
-            }
-        }
-        if ($phone && !$email) {
-            $r = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE phone = %s ORDER BY id LIMIT 1", $phone), ARRAY_A);
-            if ($r) {
-                return $r;
-            }
-        }
-        return null;
-    }
+/**
+ * Správa zákazníkov rezervačného systému.
+ */
+class Customers {
 
-    /** Vloží alebo aktualizuje zákazníka, vráti ID. */
-    public static function upsert(array $c): int
-    {
-        global $wpdb;
-        $t = Db::t('customers');
-        $data = array_intersect_key($c, array_flip(['first_name', 'last_name', 'email', 'phone']));
-        if (!empty($c['id'])) {
-            $data = array_filter($data, fn($v) => $v !== '');
-            if (!empty($c['marketing'])) {
-                $data['marketing'] = 1;
-            }
-            if ($data) {
-                $wpdb->update($t, $data, ['id' => (int) $c['id']]);
-            }
-            return (int) $c['id'];
-        }
-        $data['marketing'] = (int) ($c['marketing'] ?? 0);
-        $data['created_at'] = Db::now();
-        if (is_user_logged_in() && !current_user_can('rzv_manage')) {
-            $data['user_id'] = get_current_user_id();
-        }
-        $wpdb->insert($t, $data);
-        return (int) $wpdb->insert_id;
-    }
+	/**
+	 * Overí údaje zákazníka. Admin môže zadať existujúce customer_id.
+	 *
+	 * @param array<string,mixed> $d     Vstupné údaje (first_name, last_name, email, phone, marketing, customer_id).
+	 * @param bool                $admin Či ide o administrátora (mäkšie požiadavky).
+	 * @return array<string,mixed>|\WP_Error Vyčistené údaje zákazníka (s `id` ak už existuje) alebo chyba.
+	 */
+	public static function validate( array $d, bool $admin ) {
+		if ( $admin && ! empty( $d['customer_id'] ) ) {
+			$c = Db::row( 'customers', (int) $d['customer_id'] );
+			return $c ?: new \WP_Error( 'rzv_input', 'Zákazník neexistuje.' );
+		}
+		$c = array(
+			'first_name' => sanitize_text_field( $d['first_name'] ?? '' ),
+			'last_name'  => sanitize_text_field( $d['last_name'] ?? '' ),
+			'email'      => sanitize_email( $d['email'] ?? '' ),
+			'phone'      => self::phone( $d['phone'] ?? '' ),
+			'marketing'  => ! empty( $d['marketing'] ) ? 1 : 0,
+		);
+		if ( '' === $c['first_name'] || ( '' === $c['last_name'] && ! $admin ) ) {
+			return new \WP_Error( 'rzv_input', 'Zadajte meno a priezvisko.' );
+		}
+		if ( ! $admin ) {
+			if ( ! is_email( $c['email'] ) ) {
+				return new \WP_Error( 'rzv_input', 'Zadajte platný e-mail.' );
+			}
+			if ( Settings::get( 'require_phone' ) && strlen( preg_replace( '/\D/', '', $c['phone'] ) ) < 9 ) {
+				return new \WP_Error( 'rzv_input', 'Zadajte platné telefónne číslo.' );
+			}
+		}
+		$existing = self::find( $c['email'], $c['phone'] );
+		if ( $existing ) {
+			$c['id']      = (int) $existing['id'];
+			$c['blocked'] = (int) $existing['blocked'];
+		}
+		return $c;
+	}
 
-    public static function phone(string $p): string
-    {
-        $p = preg_replace('/[^\d+]/', '', $p);
-        if (str_starts_with($p, '00')) {
-            $p = '+' . substr($p, 2);
-        } elseif (str_starts_with($p, '0') && strlen($p) === 10) {
-            $p = '+421' . substr($p, 1);
-        }
-        return $p;
-    }
+	/**
+	 * Nájde zákazníka podľa e-mailu, a ak e-mail chýba, podľa telefónu.
+	 *
+	 * @param string $email E-mail zákazníka.
+	 * @param string $phone Telefónne číslo zákazníka.
+	 * @return array<string,mixed>|null Riadok zákazníka alebo null.
+	 */
+	public static function find( string $email, string $phone ): ?array {
+		global $wpdb;
+		$t = Db::t( 'customers' );
+		if ( $email ) {
+			$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s ORDER BY id LIMIT 1', $t, $email ), ARRAY_A );
+			if ( $r ) {
+				return $r;
+			}
+		}
+		if ( $phone && ! $email ) {
+			$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE phone = %s ORDER BY id LIMIT 1', $t, $phone ), ARRAY_A );
+			if ( $r ) {
+				return $r;
+			}
+		}
+		return null;
+	}
 
-    public static function stats(int $id): array
-    {
-        global $wpdb;
-        $t = Db::t('bookings');
-        return $wpdb->get_row($wpdb->prepare(
-            "SELECT COUNT(*) AS total,
+	/**
+	 * Vloží alebo aktualizuje zákazníka, vráti ID.
+	 *
+	 * @param array<string,mixed> $c Údaje zákazníka (výstup validate()).
+	 * @return int ID zákazníka.
+	 */
+	public static function upsert( array $c ): int {
+		global $wpdb;
+		$t    = Db::t( 'customers' );
+		$data = array_intersect_key( $c, array_flip( array( 'first_name', 'last_name', 'email', 'phone' ) ) );
+		if ( ! empty( $c['id'] ) ) {
+			$data = array_filter( $data, fn( $v ) => '' !== $v );
+			if ( ! empty( $c['marketing'] ) ) {
+				$data['marketing'] = 1;
+			}
+			if ( $data ) {
+				$wpdb->update( $t, $data, array( 'id' => (int) $c['id'] ) );
+			}
+			return (int) $c['id'];
+		}
+		$data['marketing']  = (int) ( $c['marketing'] ?? 0 );
+		$data['created_at'] = Db::now();
+		if ( is_user_logged_in() && ! current_user_can( 'rzv_manage' ) ) {
+			$data['user_id'] = get_current_user_id();
+		}
+		$wpdb->insert( $t, $data );
+		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Normalizuje telefónne číslo na medzinárodný formát (slovenské 0xxx → +421xxx).
+	 *
+	 * @param string $p Zadané telefónne číslo.
+	 * @return string Normalizované číslo.
+	 */
+	public static function phone( string $p ): string {
+		$p = preg_replace( '/[^\d+]/', '', $p );
+		if ( str_starts_with( $p, '00' ) ) {
+			$p = '+' . substr( $p, 2 );
+		} elseif ( str_starts_with( $p, '0' ) && 10 === strlen( $p ) ) {
+			$p = '+421' . substr( $p, 1 );
+		}
+		return $p;
+	}
+
+	/**
+	 * Štatistiky zákazníka: počet rezervácií podľa stavu, tržby a posledná návšteva.
+	 *
+	 * @param int $id ID zákazníka.
+	 * @return array<string,mixed> Riadok so súčtami (total, completed, no_show, cancelled, revenue, last_visit).
+	 */
+	public static function stats( int $id ): array {
+		global $wpdb;
+		$t = Db::t( 'bookings' );
+		return $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(*) AS total,
                 SUM(status = 'completed') AS completed,
                 SUM(status = 'no_show') AS no_show,
                 SUM(status = 'cancelled') AS cancelled,
                 SUM(CASE WHEN status IN ('completed','confirmed') THEN price - discount ELSE 0 END) AS revenue,
                 MAX(start_at) AS last_visit
-             FROM $t WHERE customer_id = %d", $id
-        ), ARRAY_A) ?: [];
-    }
+             FROM %i WHERE customer_id = %d",
+				$t,
+				$id
+			),
+			ARRAY_A
+		) ?: array();
+	}
 }

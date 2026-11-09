@@ -22,6 +22,24 @@ Požiadavky: WordPress 6.2+, PHP 8.0+, MySQL/MariaDB. Pre spoľahlivé pripomien
 | `[rezervacie_poukazky]` | Predaj darčekových poukážok a permanentiek. |
 | `[rezervacie_hodnotenia]` | Zverejnené hodnotenia s priemerom. Voliteľne `limit`, `min`, `worker`, `service`. |
 
+## Synchronizácia kalendárov
+
+Administrácia → Rezervácie → **Synchronizácia kalendárov**. Každé pripojenie patrí jednému pracovníkovi alebo celej prevádzke.
+
+| Typ | Rezervácie → kalendár | Udalosti → blokovaný čas | Presun/zmazanie v kalendári → rezervácia |
+|---|---|---|---|
+| Kalendár Google (Gmail, Workspace) – OAuth | áno | áno | áno |
+| CalDAV (Nextcloud, iCloud, Fastmail, SOGo/mailcow, Radicale…) | áno | áno | áno |
+| Odber cudzej adresy `.ics` (Outlook, čokoľvek) | – | áno | – |
+| Odber rezervácií `.ics` (tajná adresa pre každého pracovníka) | áno, len na čítanie | – | – |
+
+- Zápis rezervácie beží na pozadí (spravidla do minúty), preberanie zmien každých 15 minút alebo tlačidlom „Synchronizovať teraz“.
+- Cudzie udalosti (okrem označených ako „voľný čas“) sa ukladajú ako blokované časy; opakované udalosti sa rozvinú.
+- Presun udalosti rezervácie v kalendári presunie rezerváciu, zmazanie ju zruší (zákazník dostane e-mail). Dá sa vypnúť – kalendár je potom len zrkadlo a zmenené udalosti sa vrátia späť.
+- Poistky: chyba spojenia nikdy nič neruší, zmazanie udalosti sa overuje priamym dotazom a pri podozrivo veľkom počte zmazaní sa preberanie zastaví s chybou.
+- Heslá a tokeny sú v databáze zašifrované kľúčom odvodeným zo solí vo `wp-config.php`.
+- Google: v Google Cloud Console vytvorte OAuth klienta (webová aplikácia), zapnite Google Calendar API a pridajte presmerovaciu adresu zobrazenú na stránke synchronizácie.
+
 ## Vývoj a testy
 
 Lokálne prostredie (Docker vo WSL): WordPress na http://localhost:8080 (admin/admin), e-maily v Mailpite na http://localhost:8025.
@@ -32,14 +50,27 @@ docker compose run --rm cli sh /dev-scripts/setup.sh                       # in�
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f2-vouchers.php
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f2-online.php
 docker compose run --rm cli sh -c "wp db query < /dev-scripts/tests/f3-reset.sql && wp eval-file /dev-scripts/tests/f3.php"
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f4-sync.php     # kalendáre: CalDAV proti Radicale (:5232), Google simulovaný
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f4-admin.php
 ```
+
+Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
+
+```bash
+sh dev/php.sh composer install      # raz
+sh dev/php.sh composer check        # lint + phpcs + phpstan
+sh dev/php.sh vendor/bin/phpcbf     # automatická oprava formátovania
+```
+
+Pravidlá sú v `phpcs.xml.dist` a `phpstan.neon.dist`. Zámerné výnimky: priame dotazy na vlastné tabuľky (`WordPress.DB.DirectDatabaseQuery`) a skrátený ternárny operátor.
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
 
 ## Štruktúra
 
-- `rezervacie/rezervacie.php` – hlavný súbor, verzie (`RZV_VERSION`, `RZV_DB_VERSION`)
+- `rezervacie/rezervacie.php` – hlavný súbor, verzie (`REZERVACIE_VERSION`, `REZERVACIE_DB_VERSION`)
 - `rezervacie/includes/` – jadro: `Slots` (voľné termíny), `Booking`, `Pricing`, `Payments`, `Stripe`, `PayBySquare`, `Vouchers`, `Coupons`, `Loyalty`, `Ratings`, `Mailer`, `Rest` (REST `rzv/v1`)
+- `rezervacie/includes/sync/` – kalendáre: `Manager` (fronta, preberanie zmien), `Google`, `Caldav`, `Icsurl`, `Ical` (parser/generátor), `Feed` (odber), `Secrets`
 - `rezervacie/includes/admin/` – administrácia (kalendár, zoznamy, nastavenia, štatistiky)
 - `rezervacie/assets/` – formulár na webe (`widget.js`), admin (`admin.js`), `vendor/qrcode.js` (MIT)
 - `dev/` – Docker, inštalačný skript, testy

@@ -3,10 +3,10 @@
  * Test F2 – poukážky: zaplatenie, uplatnenie pri rezervácii, storno s vrátením, permanentka.
  * Spustenie: docker compose run --rm cli wp eval-file /dev-scripts/tests/f2-vouchers.php
  */
-use Rzv\Booking;
-use Rzv\Payments;
-use Rzv\Vouchers;
-use Rzv\Db;
+use Rezervacie\Booking;
+use Rezervacie\Payments;
+use Rezervacie\Vouchers;
+use Rezervacie\Db;
 
 $ok = function ($cond, $msg) {
     echo ($cond ? '  OK   ' : '  FAIL ') . $msg . PHP_EOL;
@@ -26,7 +26,7 @@ $person = ['first_name' => 'Test', 'last_name' => 'Poukazka', 'email' => 'pouk@e
 // 2) rezervácia s poukážkou: služba 1 (45) + doplnok (10) = 55, poukážka 50 → doplatok 5
 $b = Booking::create($person + ['service_id' => 1, 'worker_id' => 0, 'date' => '2026-11-16', 'time' => '13:00', 'addons' => [1], 'codes' => [$v['code']]]);
 $ok(!is_wp_error($b), 'rezervácia s poukážkou vytvorená' . (is_wp_error($b) ? ': ' . $b->get_error_message() : ''));
-$ok((float) $b['voucher_amount'] === 50.0 && \Rzv\Pricing::total($b) === 5.0, "čerpanie {$b['voucher_amount']}, doplatok " . \Rzv\Pricing::total($b));
+$ok((float) $b['voucher_amount'] === 50.0 && \Rezervacie\Pricing::total($b) === 5.0, "čerpanie {$b['voucher_amount']}, doplatok " . \Rezervacie\Pricing::total($b));
 $v = Vouchers::get((int) $v['id']);
 $ok($v['status'] === 'used' && (float) $v['balance'] === 0.0, "poukážka po čerpaní: {$v['status']}, zostatok {$v['balance']}");
 
@@ -55,19 +55,19 @@ $wrong = Booking::create($person + ['service_id' => 1, 'worker_id' => 0, 'date' 
 $ok(is_wp_error($wrong), 'permanentka na inú službu odmietnutá: ' . (is_wp_error($wrong) ? $wrong->get_error_message() : 'NIE'));
 $b3 = Booking::create($person + ['service_id' => 2, 'worker_id' => 0, 'date' => '2026-11-17', 'time' => '09:00', 'addons' => [1], 'codes' => [$pass['code']]]);
 $pass = Vouchers::get((int) $pass['id']);
-$ok(!is_wp_error($b3) && (int) $pass['entries_left'] === 4 && \Rzv\Pricing::total($b3) === 10.0, 'permanentka čerpaná: zostáva ' . $pass['entries_left'] . ', doplatok za doplnok ' . (is_wp_error($b3) ? '?' : \Rzv\Pricing::total($b3)));
+$ok(!is_wp_error($b3) && (int) $pass['entries_left'] === 4 && \Rezervacie\Pricing::total($b3) === 10.0, 'permanentka čerpaná: zostáva ' . $pass['entries_left'] . ', doplatok za doplnok ' . (is_wp_error($b3) ? '?' : \Rezervacie\Pricing::total($b3)));
 
 // 6) zaplatenie zostatku v hotovosti adminom
 $pid = Payments::create(['booking_id' => (int) $b3['id'], 'method' => 'cash', 'amount' => 10, 'status' => 'paid']);
 $b3 = Booking::get((int) $b3['id']);
-$ok((float) $b3['paid'] === 10.0 && \Rzv\Pricing::due($b3) === 0.0, "zaplatené {$b3['paid']}, zostáva " . \Rzv\Pricing::due($b3));
+$ok((float) $b3['paid'] === 10.0 && \Rezervacie\Pricing::due($b3) === 0.0, "zaplatené {$b3['paid']}, zostáva " . \Rezervacie\Pricing::due($b3));
 
 // 7) Stripe podpis webhooku
 $secret = 'whsec_test123';
 $payload = '{"type":"x"}';
 $t = time();
 $sig = 't=' . $t . ',v1=' . hash_hmac('sha256', $t . '.' . $payload, $secret);
-$ok(\Rzv\Stripe::verify_signature($payload, $sig, $secret), 'Stripe podpis platný');
-$ok(!\Rzv\Stripe::verify_signature($payload . ' ', $sig, $secret), 'Stripe podpis – zmenený obsah odmietnutý');
+$ok(\Rezervacie\Stripe::verify_signature($payload, $sig, $secret), 'Stripe podpis platný');
+$ok(!\Rezervacie\Stripe::verify_signature($payload . ' ', $sig, $secret), 'Stripe podpis – zmenený obsah odmietnutý');
 $old = 't=' . ($t - 1000) . ',v1=' . hash_hmac('sha256', ($t - 1000) . '.' . $payload, $secret);
-$ok(!\Rzv\Stripe::verify_signature($payload, $old, $secret), 'Stripe podpis – starý timestamp odmietnutý');
+$ok(!\Rezervacie\Stripe::verify_signature($payload, $old, $secret), 'Stripe podpis – starý timestamp odmietnutý');

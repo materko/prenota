@@ -3,13 +3,13 @@
  * Test F3 – prenájmy, vernostný program, hodnotenia, automatické dokončenie.
  * Spustenie: docker compose run --rm cli wp eval-file /dev-scripts/tests/f3.php
  */
-use Rzv\Booking;
-use Rzv\Db;
-use Rzv\Loyalty;
-use Rzv\Pricing;
-use Rzv\Ratings;
-use Rzv\Settings;
-use Rzv\Slots;
+use Rezervacie\Booking;
+use Rezervacie\Db;
+use Rezervacie\Loyalty;
+use Rezervacie\Pricing;
+use Rezervacie\Ratings;
+use Rezervacie\Settings;
+use Rezervacie\Slots;
 
 $ok = function ($cond, $msg) {
     echo ($cond ? '  OK   ' : '  FAIL ') . $msg . PHP_EOL;
@@ -49,7 +49,7 @@ try {
     $s2 = Slots::make(2, [], 1);
     $s2->load('2026-11-20', '2026-11-20');
     $ok(isset($s2->day('2026-11-20')['10:00']), 'pracovník má počas prenájmu voľno na inú službu');
-    $ok(strpos(\Rzv\Mailer::detail($b), 'Pracovník') === false, 'e-mail prenájmu bez riadku Pracovník');
+    $ok(strpos(\Rezervacie\Mailer::detail($b), 'Pracovník') === false, 'e-mail prenájmu bez riadku Pracovník');
 
     /* ---------- automatické dokončenie + hodnotenia ---------- */
     echo "Hodnotenia\n";
@@ -107,7 +107,7 @@ try {
     Settings::set('loyalty_combine', 0);
     $nb = Booking::create($lp + ['service_id' => 1, 'worker_id' => 0, 'date' => '2026-11-23', 'time' => '09:00', 'terms' => 1]);
     $ok(!is_wp_error($nb) && $nb['loyalty_level'] === 'Silver' && (float) $nb['discount'] === 4.5, 'rezervácia uložila vernostnú zľavu');
-    $ok(strpos(\Rzv\Mailer::detail($nb), 'vernostná Silver') !== false, 'e-mail uvádza vernostnú zľavu');
+    $ok(strpos(\Rezervacie\Mailer::detail($nb), 'vernostná Silver') !== false, 'e-mail uvádza vernostnú zľavu');
 } finally {
     Settings::save($orig);
     $wpdb->update(Db::t('coupons'), ['per_customer' => 1], ['code' => 'LETO20']);

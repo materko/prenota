@@ -3,11 +3,11 @@
  * Test F2 – online platby (bez skutočného Stripe): stav "čaká na platbu", expirácia, uvoľnenie termínu.
  * Spustenie: docker compose run --rm cli wp eval-file /dev-scripts/tests/f2-online.php
  */
-use Rzv\Booking;
-use Rzv\Db;
-use Rzv\Payments;
-use Rzv\Settings;
-use Rzv\Slots;
+use Rezervacie\Booking;
+use Rezervacie\Db;
+use Rezervacie\Payments;
+use Rezervacie\Settings;
+use Rezervacie\Slots;
 
 $ok = function ($cond, $msg) {
     echo ($cond ? '  OK   ' : '  FAIL ') . $msg . PHP_EOL;
@@ -37,7 +37,7 @@ try {
 
     // Stripe s neplatným kľúčom → chyba, nie pád
     $ins = Payments::for_booking_due($b);
-    $url = \Rzv\Stripe::checkout(Payments::get((int) $ins['payment_id']));
+    $url = \Rezervacie\Stripe::checkout(Payments::get((int) $ins['payment_id']));
     $ok(is_wp_error($url), 'Stripe s neplatným kľúčom vráti chybu: ' . (is_wp_error($url) ? $url->get_error_message() : $url));
 
     // expirácia → uvoľnenie
@@ -55,7 +55,7 @@ try {
     Payments::mark_paid((int) $ins['payment_id'], 'stripe', 'pi_test_123');
     Payments::mark_paid((int) $ins['payment_id'], 'stripe', 'pi_test_123'); // duplicitný webhook
     $b = Booking::get((int) $b['id']);
-    $ok($b['status'] === 'confirmed' && (float) $b['paid'] === 10.0 && !$b['expires_at'], "po zaplatení: {$b['status']}, zaplatené {$b['paid']}, zostáva " . \Rzv\Pricing::due($b));
+    $ok($b['status'] === 'confirmed' && (float) $b['paid'] === 10.0 && !$b['expires_at'], "po zaplatení: {$b['status']}, zaplatené {$b['paid']}, zostáva " . \Rezervacie\Pricing::due($b));
     sleep(1);
     $mails = json_decode(wp_remote_retrieve_body(wp_remote_get('http://mailpit:8025/api/v1/search?query=to:online@example.test')), true);
     $ok(($mails['messages_count'] ?? 0) === 1, 'po zaplatení presne 1 e-mail zákazníkovi (' . ($mails['messages_count'] ?? 0) . ')');
