@@ -48,9 +48,9 @@ class Manager {
 	 */
 	public static function providers(): array {
 		return array(
-			'google' => 'Kalendár Google (Gmail)',
-			'caldav' => 'CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)',
-			'ics'    => 'Odber adresy .ics (len čítanie)',
+			'google' => __( 'Google Calendar (Gmail)', 'rezervacie' ),
+			'caldav' => __( 'CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)', 'rezervacie' ),
+			'ics'    => __( 'ICS subscription feed (read-only)', 'rezervacie' ),
 		);
 	}
 
@@ -191,7 +191,7 @@ class Manager {
 			case 'ics':
 				return new Icsurl( $calendar );
 		}
-		throw new \RuntimeException( 'Neznámy typ kalendára.' );
+		throw new \RuntimeException( __( 'Unknown calendar type.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 	}
 
 	/**
@@ -364,7 +364,7 @@ class Manager {
 				'start_at'      => Db::fmt( $e['start'] ),
 				'end_at'        => Db::fmt( $e['end'] ),
 				'repeat_weekly' => 0,
-				'note'          => mb_substr( $cal['name'] . ': ' . ( '' !== $e['summary'] ? $e['summary'] : 'Obsadené' ), 0, 250 ),
+				'note'          => mb_substr( $cal['name'] . ': ' . ( '' !== $e['summary'] ? $e['summary'] : __( 'Busy', 'rezervacie' ) ), 0, 250 ),
 				'calendar_id'   => $cid,
 				'remote_id'     => $key,
 			);
@@ -397,7 +397,16 @@ class Manager {
 			}
 		}
 		if ( count( $deleted ) > 5 && count( $deleted ) * 2 > $in_window ) {
-			throw new \RuntimeException( esc_html( sprintf( 'V kalendári chýba podozrivo veľa udalostí rezervácií (%d z %d) – zmeny sa nepreberú. Skontrolujte kalendár.', count( $deleted ), $in_window ) ) );
+			throw new \RuntimeException(
+				esc_html(
+					sprintf(
+						/* translators: %1$d: number of missing booking events, %2$d: number of booking events checked. */
+						__( 'Suspiciously many booking events are missing from the calendar (%1$d of %2$d) – changes were not pulled. Check the calendar.', 'rezervacie' ),
+						count( $deleted ),
+						$in_window
+					)
+				)
+			);
 		}
 		foreach ( $deleted as $m ) {
 			$stats['cancelled'] += self::remote_deleted( $cal, $m ) ? 1 : 0;
@@ -433,15 +442,22 @@ class Manager {
 	public static function sync( array $cal ): string {
 		if ( ! $cal['do_pull'] && ! ( $cal['do_push'] && $cal['pull_changes'] ) ) {
 			self::status( (int) $cal['id'], '', true );
-			return 'Kalendár sa len zapisuje – nie je čo preberať.';
+			return __( 'This calendar is write-only – nothing to pull.', 'rezervacie' );
 		}
 		try {
 			$s = self::pull( $cal );
 			self::status( (int) $cal['id'], '', true );
-			return sprintf( 'Hotovo: blokované časy %d, presunuté rezervácie %d, zrušené rezervácie %d.', $s['blocks'], $s['moved'], $s['cancelled'] );
+			return sprintf(
+				/* translators: %1$d: number of blocked times, %2$d: number of moved bookings, %3$d: number of cancelled bookings. */
+				__( 'Done: %1$d blocked times, %2$d moved bookings, %3$d cancelled bookings.', 'rezervacie' ),
+				$s['blocks'],
+				$s['moved'],
+				$s['cancelled']
+			);
 		} catch ( \RuntimeException $e ) {
 			self::status( (int) $cal['id'], $e->getMessage(), false );
-			return 'Chyba: ' . $e->getMessage();
+			/* translators: %s: error message. */
+			return sprintf( __( 'Error: %s', 'rezervacie' ), $e->getMessage() );
 		}
 	}
 
@@ -478,25 +494,33 @@ class Manager {
 		$lines   = array();
 		if ( $details ) {
 			$summary .= ' – ' . $b['customer_name'];
-			$lines[]  = 'Zákazník: ' . $b['customer_name'];
+			/* translators: %s: customer name. */
+			$lines[] = sprintf( __( 'Customer: %s', 'rezervacie' ), $b['customer_name'] );
 			if ( $b['phone'] ) {
-				$lines[] = 'Telefón: ' . $b['phone'];
+				/* translators: %s: customer phone number. */
+				$lines[] = sprintf( __( 'Phone: %s', 'rezervacie' ), $b['phone'] );
 			}
 			if ( $b['email'] ) {
-				$lines[] = 'E-mail: ' . $b['email'];
+				/* translators: %s: customer email address. */
+				$lines[] = sprintf( __( 'Email: %s', 'rezervacie' ), $b['email'] );
 			}
 			if ( $b['addons_list'] ) {
-				$lines[] = 'Doplnky: ' . implode( ', ', array_column( $b['addons_list'], 'name' ) );
+				/* translators: %s: comma-separated list of add-on names. */
+				$lines[] = sprintf( __( 'Add-ons: %s', 'rezervacie' ), implode( ', ', array_column( $b['addons_list'], 'name' ) ) );
 			}
 			if ( $b['note'] ) {
-				$lines[] = 'Poznámka: ' . $b['note'];
+				/* translators: %s: booking note. */
+				$lines[] = sprintf( __( 'Note: %s', 'rezervacie' ), $b['note'] );
 			}
 		}
 		if ( $b['worker_name'] ) {
-			$lines[] = 'Pracovník: ' . $b['worker_name'];
+			/* translators: %s: staff member name. */
+			$lines[] = sprintf( __( 'Staff member: %s', 'rezervacie' ), $b['worker_name'] );
 		}
-		$lines[] = 'Stav: ' . $b['status_label'];
-		$lines[] = 'Rezervácia č. ' . $b['id'] . ' – ' . Settings::get( 'business_name', get_bloginfo( 'name' ) );
+		/* translators: %s: booking status label. */
+		$lines[] = sprintf( __( 'Status: %s', 'rezervacie' ), $b['status_label'] );
+		/* translators: %1$d: booking ID, %2$s: business name. */
+		$lines[] = sprintf( __( 'Booking #%1$d – %2$s', 'rezervacie' ), $b['id'], Settings::get( 'business_name', get_bloginfo( 'name' ) ) );
 		return array(
 			'uid'         => 'rzv-' . $b['id'] . '-' . self::site_tag(),
 			'start'       => Db::ts( $b['start_at'] ),
@@ -578,7 +602,16 @@ class Manager {
 					)
 				);
 				if ( is_wp_error( $res ) ) {
-					throw new \RuntimeException( esc_html( 'Presun rezervácie č. ' . $b['id'] . ' zlyhal: ' . $res->get_error_message() ) );
+					throw new \RuntimeException(
+						esc_html(
+							sprintf(
+								/* translators: %1$d: booking ID, %2$s: error message. */
+								__( 'Moving booking #%1$d failed: %2$s', 'rezervacie' ),
+								$b['id'],
+								$res->get_error_message()
+							)
+						)
+					);
 				}
 			} else {
 				$wpdb->update(

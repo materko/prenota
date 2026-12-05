@@ -1,0 +1,397 @@
+[
+ {
+  "msgid": "Staff member (bookings)",
+  "sk": "Pracovník (rezervácie)"
+ },
+ {
+  "msgid": "VIP",
+  "sk": "VIP"
+ },
+ {
+  "msgid": "Regular or important customer.",
+  "sk": "Stály alebo významný zákazník."
+ },
+ {
+  "msgid": "Forgetful",
+  "sk": "Zábudlivý"
+ },
+ {
+  "msgid": "Forgets appointments - worth a reminder call.",
+  "sk": "Zabúda na termíny – oplatí sa pripomenúť telefonicky."
+ },
+ {
+  "msgid": "Allergy",
+  "sk": "Alergia"
+ },
+ {
+  "msgid": "Watch for allergies / contraindications - see note.",
+  "sk": "Pozor na alergie / kontraindikácie – pozri poznámku."
+ },
+ {
+  "msgid": "Gift vouchers",
+  "sk": "Darčekové poukážky"
+ },
+ {
+  "msgid": "Booking",
+  "sk": "Rezervácia"
+ },
+ {
+  "msgid": "Every 15 minutes",
+  "sk": "Každých 15 minút"
+ },
+ {
+  "msgid": "Service is not available.",
+  "sk": "Služba nie je dostupná."
+ },
+ {
+  "msgid": "Invalid request.",
+  "sk": "Neplatná požiadavka."
+ },
+ {
+  "msgid": "Error.",
+  "sk": "Chyba."
+ },
+ {
+  "msgid": "You must accept the terms.",
+  "sk": "Je potrebný súhlas s podmienkami."
+ },
+ {
+  "msgid": "Booking does not exist.",
+  "sk": "Rezervácia neexistuje."
+ },
+ {
+  "msgid": "Discount %1$s: -%2$s",
+  "sk": "Zľava %1$s: −%2$s"
+ },
+ {
+  "msgid": "loyalty %s",
+  "sk": "vernostná %s"
+ },
+ {
+  "msgid": "Voucher: -%s",
+  "sk": "Poukážka: −%s"
+ },
+ {
+  "msgid": "Invalid range.",
+  "sk": "Neplatný rozsah."
+ },
+ {
+  "msgid": "Does not exist.",
+  "sk": "Neexistuje."
+ },
+ {
+  "msgid": "This service is not assigned to you.",
+  "sk": "Túto službu nemáte priradenú."
+ },
+ {
+  "msgid": "Invalid time.",
+  "sk": "Neplatný čas."
+ },
+ {
+  "msgid": "Too many attempts. Please try again later.",
+  "sk": "Príliš veľa pokusov. Skúste to prosím neskôr."
+ },
+ {
+  "msgid": "l, n/j/Y",
+  "msgctxt": "date format",
+  "sk": "l j. n. Y"
+ },
+ {
+  "msgid": "n/j/Y H:i",
+  "msgctxt": "date format",
+  "sk": "j. n. Y H:i"
+ },
+ {
+  "msgid": "Online payment is not available.",
+  "sk": "Online platba nie je dostupná."
+ },
+ {
+  "msgid": "Payment does not exist.",
+  "sk": "Platba neexistuje."
+ },
+ {
+  "msgid": "QR payment",
+  "sk": "QR platba"
+ },
+ {
+  "msgid": "This payment is already settled. Thank you.",
+  "sk": "Táto platba je už uhradená. Ďakujeme."
+ },
+ {
+  "msgid": "This payment is no longer valid.",
+  "sk": "Táto platba už nie je aktuálna."
+ },
+ {
+  "msgid": "Scan the QR code in your banking app.",
+  "sk": "Naskenujte QR kód v aplikácii svojej banky."
+ },
+ {
+  "msgid": "Amount",
+  "sk": "Suma"
+ },
+ {
+  "msgid": "Reference",
+  "sk": "VS"
+ },
+ {
+  "msgid": "Beneficiary",
+  "sk": "Príjemca"
+ },
+ {
+  "msgid": "Booking %d",
+  "msgctxt": "payment note",
+  "sk": "Rezervacia %d"
+ },
+ {
+  "msgid": "Voucher %d",
+  "msgctxt": "payment note",
+  "sk": "Poukazka %d"
+ },
+ {
+  "msgid": "Booking %1$d %2$s",
+  "msgctxt": "payment note",
+  "sk": "Rezervacia %1$d %2$s"
+ },
+ {
+  "msgid": "Voucher %s",
+  "msgctxt": "payment note",
+  "sk": "Poukazka %s"
+ },
+ {
+  "msgid": "Enter an amount.",
+  "sk": "Zadajte sumu."
+ },
+ {
+  "msgid": "Discount code is not valid.",
+  "sk": "Zľavový kód nie je platný."
+ },
+ {
+  "msgid": "This code is valid only for buying vouchers.",
+  "sk": "Tento kód platí len pre nákup poukážok."
+ },
+ {
+  "msgid": "This code is valid only for bookings.",
+  "sk": "Tento kód platí len pre rezervácie."
+ },
+ {
+  "msgid": "The discount code has expired.",
+  "sk": "Platnosť zľavového kódu vypršala."
+ },
+ {
+  "msgid": "The discount code has already been used up.",
+  "sk": "Zľavový kód už bol vyčerpaný."
+ },
+ {
+  "msgid": "The discount code is valid from an amount of %s.",
+  "sk": "Zľavový kód platí od sumy %s."
+ },
+ {
+  "msgid": "The discount code is not valid for the selected service.",
+  "sk": "Zľavový kód neplatí pre zvolenú službu."
+ },
+ {
+  "msgid": "You have already used this discount code.",
+  "sk": "Tento zľavový kód ste už použili."
+ },
+ {
+  "msgid": "Unfortunately, online booking is not possible with this answer. Please contact us.",
+  "sk": "Pri tejto odpovedi žiaľ nie je online rezervácia možná. Kontaktujte nás prosím."
+ },
+ {
+  "msgid": "Confirmation required: %s",
+  "sk": "Je potrebné potvrdiť: %s"
+ },
+ {
+  "msgid": "Please fill in: %s",
+  "sk": "Vyplňte prosím: %s"
+ },
+ {
+  "msgid": "Customer does not exist.",
+  "sk": "Zákazník neexistuje."
+ },
+ {
+  "msgid": "Enter your first and last name.",
+  "sk": "Zadajte meno a priezvisko."
+ },
+ {
+  "msgid": "Enter a valid email address.",
+  "sk": "Zadajte platný e-mail."
+ },
+ {
+  "msgid": "Enter a valid phone number.",
+  "sk": "Zadajte platné telefónne číslo."
+ },
+ {
+  "msgid": "Invalid service.",
+  "sk": "Neplatná služba."
+ },
+ {
+  "msgid": "Only one discount code can be used.",
+  "sk": "Použiť sa dá len jeden zľavový kód."
+ },
+ {
+  "msgid": "Discount %s",
+  "sk": "Zľava %s"
+ },
+ {
+  "msgid": "Only one voucher can be used.",
+  "sk": "Použiť sa dá len jedna poukážka."
+ },
+ {
+  "msgid": "Code %s does not exist.",
+  "sk": "Kód %s neexistuje."
+ },
+ {
+  "msgid": "Loyalty discount %1$s %2$s %%",
+  "sk": "Vernostná zľava %1$s %2$s %%"
+ },
+ {
+  "msgid": "Voucher %s",
+  "sk": "Poukážka %s"
+ },
+ {
+  "msgid": "Booking #%d",
+  "sk": "Rezervácia #%d"
+ },
+ {
+  "msgid": "Payment has already been processed.",
+  "sk": "Platba už bola spracovaná."
+ },
+ {
+  "msgid": "Payment",
+  "sk": "Platba"
+ },
+ {
+  "msgid": "Booking is no longer valid.",
+  "sk": "Rezervácia už nie je platná."
+ },
+ {
+  "msgid": "Voucher is no longer available for payment.",
+  "sk": "Poukážka už nie je na zaplatenie."
+ },
+ {
+  "msgid": "Invalid signature.",
+  "sk": "Neplatný podpis."
+ },
+ {
+  "msgid": "Invalid data.",
+  "sk": "Neplatné dáta."
+ },
+ {
+  "msgid": "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved.",
+  "sk": "Služby medzitým zmenil niekto iný (alebo iné okno, alebo synchronizácia s cenníkom). Načítajte stránku znova – vaše zmeny sa neuložili."
+ },
+ {
+  "msgid": "Service",
+  "sk": "Služba"
+ },
+ {
+  "msgid": "New subcategory",
+  "sk": "Nová podkategória"
+ },
+ {
+  "msgid": "New category",
+  "sk": "Nová kategória"
+ },
+ {
+  "msgid": "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link.",
+  "sk": "„%s“ sa už z cenníka nepreberá (v cenníku ostáva). Vrátiť sa dá v Prepojení s cenníkom."
+ },
+ {
+  "msgid": "\"%1$s\" was not deleted, only deactivated (%2$s).",
+  "sk": "„%1$s“ sa nezmazala, len deaktivovala (%2$s)."
+ },
+ {
+  "msgid": "has bookings",
+  "sk": "má rezervácie"
+ },
+ {
+  "msgid": "is from the price list",
+  "sk": "je z cenníka"
+ },
+ {
+  "msgid": "Changes to %d rows were written to the price list.",
+  "sk": "Do cenníka sa zapísali zmeny %d riadkov."
+ },
+ {
+  "msgid": "The waitlist is not enabled.",
+  "sk": "Čakacia listina nie je zapnutá."
+ },
+ {
+  "msgid": "Invalid service or date.",
+  "sk": "Neplatná služba alebo dátum."
+ },
+ {
+  "msgid": "New waitlist entry - %1$s %2$s",
+  "sk": "Nový náhradník – %1$s %2$s"
+ },
+ {
+  "msgid": "The Listino plugin is not active.",
+  "sk": "Plugin Listino nie je aktívny."
+ },
+ {
+  "msgid": "A sync is already in progress.",
+  "sk": "Synchronizácia už prebieha."
+ },
+ {
+  "msgid": "Duration added from the booking system",
+  "sk": "Trvanie doplnené z rezervačného systému"
+ },
+ {
+  "msgid": "Change from the booking system",
+  "sk": "Zmena z rezervačného systému"
+ },
+ {
+  "msgid": "This service cannot be added to the price list - its category is not linked to the price list.",
+  "sk": "Službu sa nedá pridať do cenníka – jej kategória nie je prepojená s cenníkom."
+ },
+ {
+  "msgid": "The price list did not accept the row.",
+  "sk": "Cenník riadok neprijal."
+ },
+ {
+  "msgid": "You do not have permission for this action.",
+  "sk": "Na túto akciu nemáte oprávnenie."
+ },
+ {
+  "msgid": "everything (%d)",
+  "sk": "všetko (%d)"
+ },
+ {
+  "msgid": "only selected (%d)",
+  "sk": "len vybrané (%d)"
+ },
+ {
+  "msgid": "everything except selected (%d)",
+  "sk": "všetko okrem vybraných (%d)"
+ },
+ {
+  "msgid": "manual (%d)",
+  "sk": "ručne (%d)"
+ },
+ {
+  "msgid": "%d visit",
+  "msgid_plural": "%d visits",
+  "sk": [
+   "%d návšteva",
+   "%d návštevy",
+   "%d návštev"
+  ]
+ },
+ {
+  "msgid": "Loyalty level %1$s - %2$s%% discount (%3$s).",
+  "sk": "Vernostná úroveň %1$s – zľava %2$s %% (%3$s)."
+ },
+ {
+  "msgid": "So far you have %s.",
+  "sk": "Zatiaľ máte %s."
+ },
+ {
+  "msgid": "You need %2$s more to reach level %1$s.",
+  "sk": "Do úrovne %1$s chýba %2$s."
+ },
+ {
+  "msgid": "Pay by card online: %s",
+  "sk": "Zaplatiť kartou online: %s"
+ }
+]

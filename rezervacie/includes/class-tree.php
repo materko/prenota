@@ -106,10 +106,10 @@ class Tree {
 	public static function save( array $tree ) {
 		global $wpdb;
 		if ( ! isset( $tree['categories'] ) || ! is_array( $tree['categories'] ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatné dáta.' );
+			return new \WP_Error( 'rzv_input', __( 'Invalid data.', 'rezervacie' ) );
 		}
 		if ( (int) ( $tree['rev'] ?? 0 ) !== (int) get_option( 'rzv_tree_rev', 1 ) ) {
-			return new \WP_Error( 'rzv_conflict', 'Služby medzitým zmenil niekto iný (alebo iné okno, alebo synchronizácia s cenníkom). Načítajte stránku znova – vaše zmeny sa neuložili.' );
+			return new \WP_Error( 'rzv_conflict', __( 'Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved.', 'rezervacie' ) );
 		}
 		$tc      = Db::t( 'categories' );
 		$ts      = Db::t( 'services' );
@@ -140,7 +140,7 @@ class Tree {
 					$data['buffer_after'] = max( 0, min( 720, (int) $it['buffer'] ) ); // Rezerva po službe – len v rezerváciách, do cenníka nejde.
 				}
 				$core = array(
-					'name'     => '' !== $name ? $name : 'Služba',
+					'name'     => '' !== $name ? $name : __( 'Service', 'rezervacie' ),
 					'duration' => max( 0, min( 1440, (int) ( $it['duration'] ?? 0 ) ) ),
 					'price'    => round( max( 0, (float) str_replace( ',', '.', (string) ( $it['price'] ?? 0 ) ) ), 2 ),
 				);
@@ -172,7 +172,7 @@ class Tree {
 		$save_cat = function ( array $c, int $parent_id, int $pos ) use ( $wpdb, $tc, $exist_c, &$seen_c ): int {
 			$name = mb_substr( sanitize_text_field( (string) ( $c['name'] ?? '' ) ), 0, 190 );
 			$data = array(
-				'name'      => '' !== $name ? $name : ( $parent_id ? 'Nová podkategória' : 'Nová kategória' ),
+				'name'      => '' !== $name ? $name : ( $parent_id ? __( 'New subcategory', 'rezervacie' ) : __( 'New category', 'rezervacie' ) ),
 				'parent_id' => $parent_id ?: null,
 				'priority'  => 1000 - $pos,
 				'visible'   => isset( $c['visible'] ) && ! $c['visible'] ? 0 : 1,
@@ -203,8 +203,9 @@ class Tree {
 		foreach ( array_diff( array_keys( $old ), $seen_s ) as $sid ) {
 			$has = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE service_id = %d', Db::t( 'bookings' ), $sid ) );
 			if ( ! $has && $old[ $sid ]['cennik_id'] && Cennik::enabled() ) {
-				$skip[]  = (int) $old[ $sid ]['cennik_id'];
-				$notes[] = sprintf( '„%s“ sa už z cenníka nepreberá (v cenníku ostáva). Vrátiť sa dá v Prepojení s cenníkom.', $old[ $sid ]['name'] );
+				$skip[] = (int) $old[ $sid ]['cennik_id'];
+				/* translators: %s: service name. */
+				$notes[] = sprintf( __( '"%s" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link.', 'rezervacie' ), $old[ $sid ]['name'] );
 			}
 			if ( $has || ( $old[ $sid ]['cennik_id'] && ! Cennik::enabled() ) ) {
 				$wpdb->update(
@@ -215,7 +216,8 @@ class Tree {
 					),
 					array( 'id' => $sid )
 				);
-				$notes[] = sprintf( '„%s“ sa nezmazala, len deaktivovala (%s).', $old[ $sid ]['name'], $has ? 'má rezervácie' : 'je z cenníka' );
+				/* translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted. */
+				$notes[] = sprintf( __( '"%1$s" was not deleted, only deactivated (%2$s).', 'rezervacie' ), $old[ $sid ]['name'], $has ? __( 'has bookings', 'rezervacie' ) : __( 'is from the price list', 'rezervacie' ) );
 			} else {
 				$wpdb->delete( $ts, array( 'id' => $sid ) );
 				foreach ( array( 'service_worker', 'service_addon', 'service_resource', 'service_field' ) as $pt ) {
@@ -232,7 +234,8 @@ class Tree {
 		}
 		$pushed = Cennik::push_many( $changed );
 		if ( $pushed ) {
-			$notes[] = sprintf( 'Do cenníka sa zapísali zmeny %d riadkov.', $pushed );
+			/* translators: %d: number of rows. */
+			$notes[] = sprintf( __( 'Changes to %d rows were written to the price list.', 'rezervacie' ), $pushed );
 		}
 		Skills::rebuild();
 		self::bump();

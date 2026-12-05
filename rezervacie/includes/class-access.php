@@ -49,7 +49,7 @@ class Access {
 		}
 		if ( ! isset( self::$cache[ $uid ] ) ) {
 			global $wpdb;
-			$id                   = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d AND active = 1 ORDER BY id LIMIT 1', Db::t( 'workers' ), $uid ) );
+			$id                  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d AND active = 1 ORDER BY id LIMIT 1', Db::t( 'workers' ), $uid ) );
 			self::$cache[ $uid ] = $id > 0 ? $id : -1;
 		}
 		return self::$cache[ $uid ];
@@ -73,7 +73,7 @@ class Access {
 	 * Chyba pre zakázaný prístup.
 	 */
 	public static function denied(): \WP_Error {
-		return new \WP_Error( 'rzv_forbidden', 'Na túto akciu nemáte oprávnenie.', array( 'status' => 403 ) );
+		return new \WP_Error( 'rzv_forbidden', __( 'You do not have permission for this action.', 'rezervacie' ), array( 'status' => 403 ) );
 	}
 
 	/**

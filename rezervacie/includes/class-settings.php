@@ -81,18 +81,30 @@ class Settings {
 			'reminder2'                 => 0,     // Druhá pripomienka krátko pred termínom.
 			'reminder2_hours'           => 2,
 			'email_footer'              => '',
-			'tpl_pending_subject'       => 'Rezervácia prijatá – čaká na potvrdenie',
-			'tpl_pending_body'          => "Dobrý deň {meno},\n\nďakujeme za rezerváciu. Vaša požiadavka čaká na potvrdenie.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
-			'tpl_confirmed_subject'     => 'Rezervácia potvrdená – {sluzba} {datum} {cas}',
-			'tpl_confirmed_body'        => "Dobrý deň {meno},\n\nvaša rezervácia je potvrdená.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
-			'tpl_cancelled_subject'     => 'Rezervácia zrušená – {sluzba} {datum} {cas}',
-			'tpl_cancelled_body'        => "Dobrý deň {meno},\n\nvaša rezervácia bola zrušená.\n\n{detail}\n\n{prevadzka}",
-			'tpl_changed_subject'       => 'Zmena rezervácie – {sluzba} {datum} {cas}',
-			'tpl_changed_body'          => "Dobrý deň {meno},\n\nvaša rezervácia bola zmenená.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
-			'tpl_reminder_subject'      => 'Pripomienka: {sluzba} {datum} o {cas}',
-			'tpl_reminder_body'         => "Dobrý deň {meno},\n\npripomíname vašu rezerváciu.\n\n{detail}\n\nAk nemôžete prísť, zrušte ju prosím: {odkaz}\n\n{prevadzka}",
-			'tpl_waitlist_subject'      => 'Uvoľnil sa termín – {sluzba} {datum}',
-			'tpl_waitlist_body'         => "Dobrý deň {meno},\n\nuvoľnil sa termín, o ktorý ste mali záujem ({sluzba}, {datum}).\nRezervujte si ho čo najskôr: {rezervacia}\n\n{prevadzka}",
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_pending_subject'       => __( 'Booking received – awaiting confirmation', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_pending_body'          => __( "Hello {meno},\n\nthank you for your booking. Your request is awaiting confirmation.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_confirmed_subject'     => __( 'Booking confirmed – {sluzba} {datum} {cas}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_confirmed_body'        => __( "Hello {meno},\n\nyour booking is confirmed.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_cancelled_subject'     => __( 'Booking cancelled – {sluzba} {datum} {cas}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_cancelled_body'        => __( "Hello {meno},\n\nyour booking has been cancelled.\n\n{detail}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_changed_subject'       => __( 'Booking changed – {sluzba} {datum} {cas}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_changed_body'          => __( "Hello {meno},\n\nyour booking has been changed.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_reminder_subject'      => __( 'Reminder: {sluzba} {datum} at {cas}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_reminder_body'         => __( "Hello {meno},\n\nthis is a reminder of your booking.\n\n{detail}\n\nIf you cannot make it, please cancel: {odkaz}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_waitlist_subject'      => __( 'A time slot opened up – {sluzba} {datum}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_waitlist_body'         => __( "Hello {meno},\n\na time slot you were interested in has opened up ({sluzba}, {datum}).\nBook it as soon as possible: {rezervacia}\n\n{prevadzka}", 'rezervacie' ),
 			// Platby.
 			'qr_enabled'                => 0,
 			'iban'                      => '',
@@ -104,17 +116,22 @@ class Settings {
 			'stripe_webhook_secret'     => '',
 			'payment_mode'              => 'deposit', // Deposit = len zálohy pri službách, full = vždy celá suma, optional = dobrovoľne.
 			'payment_timeout'           => 30,    // Minút na zaplatenie, potom sa termín uvoľní.
-			'tpl_payment_text'          => "Platba prevodom:\nIBAN: {iban}\nSuma: {suma}\nVariabilný symbol: {vs}\nQR platba: {qr_odkaz}",
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_payment_text'          => __( "Payment by bank transfer:\nIBAN: {iban}\nAmount: {suma}\nVariable symbol: {vs}\nQR payment: {qr_odkaz}", 'rezervacie' ),
 			// Poukážky.
 			'voucher_page'              => 0,
 			'voucher_prefix'            => 'DAR',
-			'voucher_intro'             => 'Darujte zážitok – poukážku pošleme e-mailom hneď po zaplatení.',
-			'voucher_terms'             => 'Poukážku je možné uplatniť pri online rezervácii zadaním kódu alebo na prevádzke.',
+			'voucher_intro'             => __( 'Give the gift of an experience – we will e-mail the voucher as soon as it is paid.', 'rezervacie' ),
+			'voucher_terms'             => __( 'The voucher can be redeemed during online booking by entering the code, or in person at the business.', 'rezervacie' ),
 			'voucher_pay_days'          => 7,     // Nezaplatené objednávky po X dňoch zrušiť.
-			'tpl_voucher_order_subject' => 'Objednávka poukážky {kod}',
-			'tpl_voucher_order_body'    => "Dobrý deň {meno},\n\nďakujeme za objednávku poukážky „{poukazka}“ ({cena}).\nPo pripísaní platby vám ju pošleme e-mailom.\n\n{platba}\n\n{prevadzka}",
-			'tpl_voucher_subject'       => 'Vaša darčeková poukážka {kod}',
-			'tpl_voucher_body'          => "Dobrý deň {meno},\n\nposielame vašu poukážku „{poukazka}“.\nKód: {kod}\nPlatnosť do: {platnost}\n\nPoukážku si môžete vytlačiť alebo preposlať: {odkaz}\n\n{prevadzka}",
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_voucher_order_subject' => __( 'Voucher order {kod}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_voucher_order_body'    => __( "Hello {meno},\n\nthank you for ordering the voucher \"{poukazka}\" ({cena}).\nWe will e-mail it to you once the payment is received.\n\n{platba}\n\n{prevadzka}", 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_voucher_subject'       => __( 'Your gift voucher {kod}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_voucher_body'          => __( "Hello {meno},\n\nhere is your voucher \"{poukazka}\".\nCode: {kod}\nValid until: {platnost}\n\nYou can print or forward the voucher: {odkaz}\n\n{prevadzka}", 'rezervacie' ),
 			// Hodnotenia.
 			'ratings_enabled'           => 0,
 			'ratings_delay_hours'       => 2,     // Koľko hodín po skončení poslať žiadosť.
@@ -123,8 +140,10 @@ class Settings {
 			'ratings_external_name'     => 'Google',
 			'ratings_threshold'         => 4,     // Od koľkých hviezdičiek je hodnotenie pozitívne.
 			'ratings_autopublish'       => 1,     // Pozitívne hodnotenia zverejniť hneď.
-			'tpl_rating_subject'        => 'Ako ste boli spokojní? – {sluzba}',
-			'tpl_rating_body'           => "Dobrý deň {meno},\n\nďakujeme za návštevu. Budeme radi, ak nám dáte vedieť, ako ste boli spokojní – zaberie to pár sekúnd:\n{hodnotenie}\n\n{prevadzka}",
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_rating_subject'        => __( 'How satisfied were you? – {sluzba}', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
+			'tpl_rating_body'           => __( "Hello {meno},\n\nthank you for your visit. We would appreciate it if you could let us know how satisfied you were – it only takes a few seconds:\n{hodnotenie}\n\n{prevadzka}", 'rezervacie' ),
 			// Vernostný program.
 			'loyalty_enabled'           => 0,
 			'loyalty_basis'             => 'visits', // Visits = počet návštev, spend = útrata v €.
@@ -172,8 +191,82 @@ class Settings {
 	 */
 	public static function ensure_defaults(): void {
 		$cur    = get_option( self::OPTION, array() );
-		$merged = array_replace( self::defaults(), is_array( $cur ) ? $cur : array() );
-		update_option( self::OPTION, $merged, false );
+		$merged = array_replace( array_diff_key( self::defaults(), array_flip( self::text_keys() ) ), is_array( $cur ) ? $cur : array() );
+		update_option( self::OPTION, self::strip_default_texts( $merged ), false );
+		self::$cache = null;
+	}
+
+	/**
+	 * Kľúče nastavení s textom pre zákazníka (šablóny e-mailov, dokumenty, texty poukážok).
+	 *
+	 * Nezmenený text sa neukladá. Plugin ho preloží do jazyka webu alebo zákazníka.
+	 * Text, ktorý správca zmení, sa uloží a ostane v jeho znení.
+	 *
+	 * @return string[]
+	 */
+	public static function text_keys(): array {
+		$keys = array( 'voucher_intro', 'voucher_terms', 'terms_text', 'privacy_text', 'marketing_label', 'marketing_detail' );
+		foreach ( array_keys( self::defaults() ) as $k ) {
+			if ( 0 === strpos( $k, 'tpl_' ) ) {
+				$keys[] = $k;
+			}
+		}
+		return $keys;
+	}
+
+	/**
+	 * Odstráni texty, ktoré sa rovnajú predvolenému textu v niektorom jazyku pluginu.
+	 *
+	 * Staršie verzie ukladali všetky predvolené texty po slovensky. Po odstránení ich plugin prekladá.
+	 *
+	 * @param array<string,mixed> $all Nastavenia na uloženie.
+	 * @return array<string,mixed>
+	 */
+	public static function strip_default_texts( array $all ): array {
+		$keys = array_values( array_intersect( self::text_keys(), array_keys( $all ) ) );
+		if ( ! $keys ) {
+			return $all;
+		}
+		// Predvolené texty v každom jazyku pluginu. Preklady sa načítajú priamo zo súborov .mo,
+		// lebo switch_to_locale() potrebuje aj preklad jadra WordPressu v danom jazyku.
+		global $l10n;
+		$orig               = $l10n['rezervacie'] ?? null;
+		$known              = array( self::defaults() );
+		$l10n['rezervacie'] = new \NOOP_Translations(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- dočasne, obnoví sa nižšie.
+		$known[]            = self::defaults();
+		foreach ( glob( REZERVACIE_DIR . 'languages/rezervacie-*.mo' ) ?: array() as $file ) {
+			$mo = new \MO();
+			if ( $mo->import_from_file( $file ) ) {
+				$l10n['rezervacie'] = $mo; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- dočasne, obnoví sa nižšie.
+				$known[]            = self::defaults();
+			}
+		}
+		if ( null === $orig ) {
+			unset( $l10n['rezervacie'] );
+		} else {
+			$l10n['rezervacie'] = $orig; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- obnova pôvodných prekladov.
+		}
+		foreach ( $keys as $k ) {
+			$v = str_replace( "\r\n", "\n", trim( (string) $all[ $k ] ) );
+			if ( '' === $v ) {
+				unset( $all[ $k ] );
+				continue;
+			}
+			foreach ( $known as $d ) {
+				if ( isset( $d[ $k ] ) && trim( (string) $d[ $k ] ) === $v ) {
+					unset( $all[ $k ] );
+					break;
+				}
+			}
+		}
+		self::$cache = null;
+		return $all;
+	}
+
+	/**
+	 * Zabudne zlúčené nastavenia (po zmene jazyka sa predvolené texty prekladajú znova).
+	 */
+	public static function flush(): void {
 		self::$cache = null;
 	}
 
@@ -222,7 +315,7 @@ class Settings {
 	 * @return void
 	 */
 	public static function save( array $all ): void {
-		update_option( self::OPTION, $all, false );
+		update_option( self::OPTION, self::strip_default_texts( $all ), false );
 		self::$cache = null;
 	}
 

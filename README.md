@@ -52,6 +52,8 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f2-online.php
 docker compose run --rm cli sh -c "wp db query < /dev-scripts/tests/f3-reset.sql && wp eval-file /dev-scripts/tests/f3.php"
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f4-sync.php     # kalendáre: CalDAV proti Radicale (:5232), Google simulovaný
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f4-admin.php
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f6-worker.php   # prístup pracovníka
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f7-i18n.php     # jazyky sk, cs, en
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
@@ -63,6 +65,8 @@ sh dev/php.sh vendor/bin/phpcbf     # automatická oprava formátovania
 ```
 
 Pravidlá sú v `phpcs.xml.dist` a `phpstan.neon.dist`. Zámerné výnimky: priame dotazy na vlastné tabuľky (`WordPress.DB.DirectDatabaseQuery`) a skrátený ternárny operátor.
+
+Preklady (slovenčina, čeština; angličtina je v kóde): `sh dev/i18n/build.sh` zostaví `rezervacie/languages/`. Postup a pravidlá sú v `dev/i18n/README.md`.
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
 

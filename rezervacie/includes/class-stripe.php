@@ -20,6 +20,14 @@ class Stripe {
 	const API = 'https://api.stripe.com/v1/';
 
 	/**
+	 * Jazyk stránky Stripe Checkout podľa jazyka zákazníka (Stripe pozná kód jazyka, napr. sk, cs, en, de).
+	 */
+	private static function locale(): string {
+		$lang = strtolower( substr( I18n::current(), 0, 2 ) );
+		return in_array( $lang, array( 'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'et', 'fi', 'fr', 'hr', 'hu', 'it', 'lt', 'lv', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sv', 'uk' ), true ) ? $lang : 'auto';
+	}
+
+	/**
 	 * Zistí, či je v nastaveniach platný tajný kľúč Stripe.
 	 *
 	 * @return bool True, ak kľúč vyzerá ako sk_/rk_ test alebo live.
@@ -77,25 +85,26 @@ class Stripe {
 	 */
 	public static function checkout( array $p ) {
 		if ( 'pending' !== $p['status'] ) {
-			return new \WP_Error( 'rzv_pay', 'Platba už bola spracovaná.' );
+			return new \WP_Error( 'rzv_pay', __( 'Payment has already been processed.', 'rezervacie' ) );
 		}
-		$name  = 'Platba';
+		$name  = __( 'Payment', 'rezervacie' );
 		$email = '';
 		$back  = Settings::booking_url();
 		if ( $p['booking_id'] ) {
 			$b = Booking::get( (int) $p['booking_id'] );
 			if ( ! $b || in_array( $b['status'], array( 'cancelled', 'no_show' ), true ) ) {
-				return new \WP_Error( 'rzv_pay', 'Rezervácia už nie je platná.' );
+				return new \WP_Error( 'rzv_pay', __( 'Booking is no longer valid.', 'rezervacie' ) );
 			}
-			$name  = $b['service_name'] . ' – ' . wp_date( 'j. n. Y H:i', Db::ts( $b['start_at'] ), Db::tz() );
+			$name  = $b['service_name'] . ' – ' . wp_date( _x( 'n/j/Y H:i', 'date format', 'rezervacie' ), Db::ts( $b['start_at'] ), Db::tz() );
 			$email = $b['email'];
 			$back  = Booking::manage_url( $b );
 		} elseif ( $p['voucher_id'] ) {
 			$v = Vouchers::get( (int) $p['voucher_id'] );
 			if ( ! $v || 'unpaid' !== $v['status'] ) {
-				return new \WP_Error( 'rzv_pay', 'Poukážka už nie je na zaplatenie.' );
+				return new \WP_Error( 'rzv_pay', __( 'Voucher is no longer available for payment.', 'rezervacie' ) );
 			}
-			$name  = 'Poukážka ' . $v['name'];
+			/* translators: %s: voucher name. */
+			$name  = sprintf( __( 'Voucher %s', 'rezervacie' ), $v['name'] );
 			$email = (string) $v['buyer_email'];
 			$back  = Vouchers::url( $v );
 		}
@@ -111,7 +120,7 @@ class Stripe {
 			'client_reference_id'                        => 'rzv-' . $p['id'],
 			'metadata[rzv_payment]'                      => (string) $p['id'],
 			'payment_intent_data[metadata][rzv_payment]' => (string) $p['id'],
-			'locale'                                     => 'sk',
+			'locale'                                     => self::locale(),
 		);
 		if ( is_email( $email ) ) {
 			$body['customer_email'] = $email;
@@ -164,7 +173,7 @@ class Stripe {
 		$payload = $r->get_body();
 		$sig     = (string) $r->get_header( 'stripe-signature' );
 		if ( ! self::verify_signature( $payload, $sig, (string) Settings::get( 'stripe_webhook_secret' ) ) ) {
-			return new \WP_Error( 'rzv_sig', 'Neplatný podpis.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_sig', __( 'Invalid signature.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$e    = json_decode( $payload, true );
 		$type = $e['type'] ?? '';

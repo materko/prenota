@@ -28,11 +28,11 @@ class Stats {
 		$tz      = Db::tz();
 		$today   = new \DateTimeImmutable( 'today', $tz );
 		$presets = array(
-			'month'      => array( 'Tento mesiac', $today->modify( 'first day of this month' ), $today->modify( 'last day of this month' ) ),
-			'last_month' => array( 'Minulý mesiac', $today->modify( 'first day of last month' ), $today->modify( 'last day of last month' ) ),
-			'30'         => array( 'Posledných 30 dní', $today->modify( '-29 days' ), $today ),
-			'next30'     => array( 'Nasledujúcich 30 dní', $today, $today->modify( '+29 days' ) ),
-			'year'       => array( 'Tento rok', $today->setDate( (int) $today->format( 'Y' ), 1, 1 ), $today->setDate( (int) $today->format( 'Y' ), 12, 31 ) ),
+			'month'      => array( __( 'This month', 'rezervacie' ), $today->modify( 'first day of this month' ), $today->modify( 'last day of this month' ) ),
+			'last_month' => array( __( 'Last month', 'rezervacie' ), $today->modify( 'first day of last month' ), $today->modify( 'last day of last month' ) ),
+			'30'         => array( __( 'Last 30 days', 'rezervacie' ), $today->modify( '-29 days' ), $today ),
+			'next30'     => array( __( 'Next 30 days', 'rezervacie' ), $today, $today->modify( '+29 days' ) ),
+			'year'       => array( __( 'This year', 'rezervacie' ), $today->setDate( (int) $today->format( 'Y' ), 1, 1 ), $today->setDate( (int) $today->format( 'Y' ), 12, 31 ) ),
 		);
 		// Filtre štatistík sú len čítanie (GET), nič sa nemení.
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- čisto čítajúce filtre obdobia, nemenia dáta.
@@ -211,14 +211,21 @@ class Stats {
 			ARRAY_A
 		) ?: array();
 
-		echo '<div class="wrap rzv-admin rzv-stats"><h1>Štatistiky</h1>';
+		echo '<div class="wrap rzv-admin rzv-stats"><h1>' . esc_html__( 'Statistics', 'rezervacie' ) . '</h1>';
 		echo '<form method="get" class="rzv-filters"><input type="hidden" name="page" value="rzv-stats">';
 		foreach ( $presets as $k => [$label] ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- čisto čítajúci filter obdobia.
 			$custom_range = ! empty( $_GET['from'] );
 			printf( '<a class="button%s" href="%s">%s</a> ', $k === $preset && ! $custom_range ? ' button-primary' : '', esc_url( admin_url( 'admin.php?page=rzv-stats&preset=' . $k ) ), esc_html( $label ) );
 		}
-		printf( ' <label>Od <input type="date" name="from" value="%s"></label> <label>Do <input type="date" name="to" value="%s"></label> <button class="button">Zobraziť</button></form>', esc_attr( $from ), esc_attr( $to ) );
+		printf(
+			' <label>%s <input type="date" name="from" value="%s"></label> <label>%s <input type="date" name="to" value="%s"></label> <button class="button">%s</button></form>',
+			esc_html__( 'From', 'rezervacie' ),
+			esc_attr( $from ),
+			esc_html__( 'To', 'rezervacie' ),
+			esc_attr( $to ),
+			esc_html__( 'Show', 'rezervacie' )
+		);
 
 		// Karta KPI: všetky časti sa escapujú tu, volajúci posielajú čistý text.
 		$card = function ( string $label, string $value, string $sub = '' ): void {
@@ -226,16 +233,23 @@ class Stats {
 		};
 		$m    = fn( $v ): string => Settings::money( $v );
 		echo '<div class="rzv-kpis">';
-		$card( 'Rezervácie', (string) (int) $kpi['n'], $total . ' vrátane zrušených' );
-		$card( 'Tržba (po zľavách)', $m( $kpi['rev'] ), 'priemer ' . Settings::money( $kpi['n'] ? $kpi['rev'] / $kpi['n'] : 0 ) );
-		$card( 'Prijaté platby', $m( $paid ), 'online, prevodom a na mieste' );
-		$card( 'Zákazníci', (string) (int) $kpi['cust'], $new_cust . ' nových, ' . $returning . ' vracajúcich sa' );
-		$card( 'Zrušené', number_format_i18n( $cancel_rate, 1 ) . ' %', ( $by_status['cancelled'] ?? 0 ) . ' rezervácií' );
-		$card( 'Neprišli', number_format_i18n( $noshow_rate, 1 ) . ' %', ( $by_status['no_show'] ?? 0 ) . ' rezervácií' );
-		$card( 'Online', ( $kpi['n'] ? round( 100 * $kpi['web'] / $kpi['n'] ) : 0 ) . ' %', 'rezervácií cez web' );
-		$card( 'Poukážky', $m( $vouchers['s'] ), (int) $vouchers['n'] . ' predaných' );
-		$card( 'Zľavové kódy', (string) $coupons, 'použité v rezerváciách' );
-		$card( 'Hodnotenie', $rating['n'] ? number_format_i18n( (float) $rating['a'], 1 ) . ' ★' : '—', (int) $rating['n'] . ' hodnotení' );
+		/* translators: %d: total number of bookings, including cancelled */
+		$card( __( 'Bookings', 'rezervacie' ), (string) (int) $kpi['n'], sprintf( __( '%d including cancelled', 'rezervacie' ), $total ) );
+		/* translators: %s: average revenue per booking, formatted as money */
+		$card( __( 'Revenue (after discounts)', 'rezervacie' ), $m( $kpi['rev'] ), sprintf( __( 'average %s', 'rezervacie' ), Settings::money( $kpi['n'] ? $kpi['rev'] / $kpi['n'] : 0 ) ) );
+		$card( __( 'Payments received', 'rezervacie' ), $m( $paid ), __( 'online, by transfer and on site', 'rezervacie' ) );
+		/* translators: 1: number of new customers, 2: number of returning customers */
+		$card( __( 'Customers', 'rezervacie' ), (string) (int) $kpi['cust'], sprintf( __( '%1$d new, %2$d returning', 'rezervacie' ), $new_cust, $returning ) );
+		/* translators: %d: number of cancelled bookings */
+		$card( __( 'Cancelled', 'rezervacie' ), number_format_i18n( $cancel_rate, 1 ) . ' %', sprintf( _n( '%d booking', '%d bookings', $by_status['cancelled'] ?? 0, 'rezervacie' ), $by_status['cancelled'] ?? 0 ) );
+		/* translators: %d: number of no-show bookings */
+		$card( __( 'No-shows', 'rezervacie' ), number_format_i18n( $noshow_rate, 1 ) . ' %', sprintf( _n( '%d booking', '%d bookings', $by_status['no_show'] ?? 0, 'rezervacie' ), $by_status['no_show'] ?? 0 ) );
+		$card( __( 'Online', 'rezervacie' ), ( $kpi['n'] ? round( 100 * $kpi['web'] / $kpi['n'] ) : 0 ) . ' %', __( 'bookings via the web', 'rezervacie' ) );
+		/* translators: %d: number of vouchers sold */
+		$card( __( 'Vouchers', 'rezervacie' ), $m( $vouchers['s'] ), sprintf( __( '%d sold', 'rezervacie' ), (int) $vouchers['n'] ) );
+		$card( __( 'Discount codes', 'rezervacie' ), (string) $coupons, __( 'used in bookings', 'rezervacie' ) );
+		/* translators: %d: number of ratings */
+		$card( __( 'Rating', 'rezervacie' ), $rating['n'] ? number_format_i18n( (float) $rating['a'], 1 ) . ' ★' : '—', sprintf( _n( '%d rating', '%d ratings', (int) $rating['n'], 'rezervacie' ), (int) $rating['n'] ) );
 		echo '</div>';
 
 		// Rezervácie po dňoch.
@@ -253,15 +267,21 @@ class Stats {
 			++$count;
 		}
 		$max = max( 1, ...array_values( array_map( fn( $x ) => (int) $x['n'], $days ?: array( array( 'n' => 1 ) ) ) ) );
-		echo '<h2>Rezervácie po dňoch</h2><div class="rzv-bars" role="img" aria-label="Počet rezervácií po dňoch">';
+		echo '<h2>' . esc_html__( 'Bookings by day', 'rezervacie' ) . '</h2><div class="rzv-bars" role="img" aria-label="' . esc_attr__( 'Number of bookings by day', 'rezervacie' ) . '">';
 		foreach ( $days as $k => $x ) {
 			$ts = Db::ts( $k . ' 12:00:00' );
 			printf(
-				'<div class="rzv-bar%s" title="%s: %d rez., %s"><i style="height:%d%%"></i><span>%s</span></div>',
+				'<div class="rzv-bar%s" title="%s"><i style="height:%d%%"></i><span>%s</span></div>',
 				in_array( (int) wp_date( 'N', $ts, Db::tz() ), array( 6, 7 ), true ) ? ' is-weekend' : '',
-				esc_attr( wp_date( 'D j. n.', $ts, Db::tz() ) ),
-				(int) $x['n'],
-				esc_attr( Settings::money( $x['rev'] ) ),
+				esc_attr(
+					sprintf(
+						/* translators: 1: date, 2: number of bookings, 3: revenue formatted as money */
+						__( '%1$s: %2$d bookings, %3$s', 'rezervacie' ),
+						wp_date( 'D ' . _x( 'n/j', 'short date format', 'rezervacie' ), $ts, Db::tz() ),
+						(int) $x['n'],
+						Settings::money( $x['rev'] )
+					)
+				),
 				(int) round( 100 * (int) $x['n'] / $max ),
 				$count <= 45 ? esc_html( wp_date( 'j.', $ts, Db::tz() ) ) : ''
 			);
@@ -269,7 +289,7 @@ class Stats {
 		echo '</div>';
 
 		echo '<div class="rzv-stats-grid"><div>';
-		echo '<h2>Pracovníci</h2><table class="widefat striped"><thead><tr><th>Pracovník</th><th>Rezervácie</th><th>Tržba</th><th>Vyťaženosť</th><th>Hodnotenie</th></tr></thead><tbody>';
+		echo '<h2>' . esc_html__( 'Staff', 'rezervacie' ) . '</h2><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Staff member', 'rezervacie' ) . '</th><th>' . esc_html__( 'Bookings', 'rezervacie' ) . '</th><th>' . esc_html__( 'Revenue', 'rezervacie' ) . '</th><th>' . esc_html__( 'Utilization', 'rezervacie' ) . '</th><th>' . esc_html__( 'Rating', 'rezervacie' ) . '</th></tr></thead><tbody>';
 		foreach ( $workers as $w ) {
 			printf(
 				'<tr><td>%s</td><td>%d</td><td>%s</td><td><div class="rzv-meter"><i style="width:%d%%"></i></div> %d %% <small class="rzv-muted">(%s h / %s h)</small></td><td>%s</td></tr>',
@@ -284,12 +304,12 @@ class Stats {
 			);
 		}
 		echo '</tbody></table>';
-		echo '<h2>Služby a prenájmy</h2><table class="widefat striped"><thead><tr><th>Služba</th><th>Počet</th><th>Tržba</th><th>Priemer</th></tr></thead><tbody>';
+		echo '<h2>' . esc_html__( 'Services and rentals', 'rezervacie' ) . '</h2><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Service', 'rezervacie' ) . '</th><th>' . esc_html__( 'Count', 'rezervacie' ) . '</th><th>' . esc_html__( 'Revenue', 'rezervacie' ) . '</th><th>' . esc_html__( 'Average', 'rezervacie' ) . '</th></tr></thead><tbody>';
 		if ( ! $services ) {
 			echo '<tr><td colspan="4">—</td></tr>';
 		}
 		foreach ( $services as $s ) {
-			printf( '<tr><td>%s%s</td><td>%d</td><td>%s</td><td>%s</td></tr>', esc_html( $s['name'] ), 'rental' === $s['kind'] ? ' <small class="rzv-muted">(prenájom)</small>' : '', (int) $s['n'], esc_html( $m( $s['rev'] ) ), esc_html( $m( $s['avg'] ) ) );
+			printf( '<tr><td>%s%s</td><td>%d</td><td>%s</td><td>%s</td></tr>', esc_html( $s['name'] ), 'rental' === $s['kind'] ? ' <small class="rzv-muted">(' . esc_html__( 'rental', 'rezervacie' ) . ')</small>' : '', (int) $s['n'], esc_html( $m( $s['rev'] ) ), esc_html( $m( $s['avg'] ) ) );
 		}
 		echo '</tbody></table></div><div>';
 
@@ -299,26 +319,49 @@ class Stats {
 			$hmax = max( $hmax, ...array_values( $row ) );
 		}
 		$hours = range( 7, 20 );
-		echo '<h2>Kedy si zákazníci rezervujú</h2><table class="rzv-heat"><thead><tr><th></th>';
+		echo '<h2>' . esc_html__( 'When customers book', 'rezervacie' ) . '</h2><table class="rzv-heat"><thead><tr><th></th>';
 		foreach ( $hours as $hh ) {
 			echo '<th>' . (int) $hh . '</th>';
 		}
 		echo '</tr></thead><tbody>';
-		foreach ( array( 'Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne' ) as $wd => $label ) {
+		foreach (
+			array(
+				_x( 'Mon', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Tue', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Wed', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Thu', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Fri', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Sat', 'weekday abbreviation', 'rezervacie' ),
+				_x( 'Sun', 'weekday abbreviation', 'rezervacie' ),
+			) as $wd => $label
+		) {
 			echo '<tr><th>' . esc_html( $label ) . '</th>';
 			foreach ( $hours as $hh ) {
 				$n = $heat[ $wd ][ $hh ] ?? 0;
-				printf( '<td style="--a:%.2f" title="%s %d:00 – %d rez.">%s</td>', (float) ( $n / $hmax ), esc_attr( $label ), (int) $hh, (int) $n, esc_html( $n > 0 ? (string) $n : '' ) );
+				printf(
+					'<td style="--a:%.2f" title="%s">%s</td>',
+					(float) ( $n / $hmax ),
+					esc_attr(
+						sprintf(
+							/* translators: 1: weekday abbreviation, 2: hour, 3: number of bookings */
+							__( '%1$s %2$d:00 – %3$d bookings', 'rezervacie' ),
+							$label,
+							(int) $hh,
+							(int) $n
+						)
+					),
+					esc_html( $n > 0 ? (string) $n : '' )
+				);
 			}
 			echo '</tr>';
 		}
 		echo '</tbody></table>';
-		echo '<h2>Stav rezervácií</h2><table class="widefat striped"><tbody>';
-		foreach ( Booking::STATUSES as $k => $l ) {
+		echo '<h2>' . esc_html__( 'Booking status', 'rezervacie' ) . '</h2><table class="widefat striped"><tbody>';
+		foreach ( Booking::statuses() as $k => $l ) {
 			printf( '<tr><td><span class="rzv-badge rzv-badge--%s">%s</span></td><td>%d</td></tr>', esc_attr( $k ), esc_html( $l ), (int) ( $by_status[ $k ] ?? 0 ) );
 		}
 		echo '</tbody></table>';
-		echo '<h2>Najlepší zákazníci</h2><table class="widefat striped"><tbody>';
+		echo '<h2>' . esc_html__( 'Top customers', 'rezervacie' ) . '</h2><table class="widefat striped"><tbody>';
 		if ( ! $top_customers ) {
 			echo '<tr><td>—</td></tr>';
 		}

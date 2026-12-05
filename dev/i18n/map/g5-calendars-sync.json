@@ -1,0 +1,438 @@
+[
+ {
+  "msgid": "Calendar sync",
+  "sk": "Synchronizácia kalendárov"
+ },
+ {
+  "msgid": "Calendar",
+  "sk": "Kalendár"
+ },
+ {
+  "msgid": "New booking",
+  "sk": "Nová rezervácia"
+ },
+ {
+  "msgid": "Click an empty slot to create a booking or blocked time; click a booking to edit it.",
+  "sk": "Kliknutím do voľného miesta vytvoríte rezerváciu alebo blokáciu, kliknutím na rezerváciu ju upravíte."
+ },
+ {
+  "msgid": "Unknown calendar type.",
+  "sk": "Neznámy typ kalendára."
+ },
+ {
+  "msgid": "Enter a valid address (https://…).",
+  "sk": "Zadajte platnú adresu (https://…)."
+ },
+ {
+  "msgid": "The account has more than one calendar – choose one and save again.",
+  "sk": "Na účte je viac kalendárov – vyberte jeden a uložte znova."
+ },
+ {
+  "msgid": "No calendar was found on the account.",
+  "sk": "Na účte sa nenašiel žiadny kalendár."
+ },
+ {
+  "msgid": "%s The connection is saved as disabled.",
+  "sk": "%s Pripojenie je uložené ako vypnuté."
+ },
+ {
+  "msgid": "Saved. %s",
+  "sk": "Uložené. %s"
+ },
+ {
+  "msgid": "The connection is deleted. Events already written to the external calendar remain there.",
+  "sk": "Pripojenie je zmazané. Udalosti už zapísané v externom kalendári tam zostali."
+ },
+ {
+  "msgid": "The connection does not exist.",
+  "sk": "Pripojenie neexistuje."
+ },
+ {
+  "msgid": "Google app credentials are saved.",
+  "sk": "Údaje aplikácie Google sú uložené."
+ },
+ {
+  "msgid": "First save the Google app's Client ID and Client Secret.",
+  "sk": "Najprv uložte Client ID a Client Secret aplikácie Google."
+ },
+ {
+  "msgid": "You do not have permission.",
+  "sk": "Nemáte oprávnenie."
+ },
+ {
+  "msgid": "The Google sign-in expired or is invalid – try again.",
+  "sk": "Prihlásenie cez Google vypršalo alebo je neplatné – skúste to znova."
+ },
+ {
+  "msgid": "Google did not grant access (%s).",
+  "sk": "Google prístup neudelil (%s)."
+ },
+ {
+  "msgid": "Google did not grant access.",
+  "sk": "Google prístup neudelil."
+ },
+ {
+  "msgid": "Google Calendar",
+  "sk": "Kalendár Google"
+ },
+ {
+  "msgid": "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection.",
+  "sk": "Účet Google je pripojený. Vyberte kalendár, nastavte smer synchronizácie a pripojenie zapnite."
+ },
+ {
+  "msgid": "Bookings are written to connected calendars, and their events block available time slots. Sync runs every 15 minutes; a booking is usually written within a minute.",
+  "sk": "Rezervácie sa zapisujú do pripojených kalendárov a udalosti z nich blokujú voľné termíny. Synchronizácia beží každých 15 minút, zápis rezervácie spravidla do minúty."
+ },
+ {
+  "msgid": "Add CalDAV calendar",
+  "sk": "Pridať CalDAV kalendár"
+ },
+ {
+  "msgid": "Add .ics subscription feed",
+  "sk": "Pridať odber .ics"
+ },
+ {
+  "msgid": "Connect Google Calendar (Gmail)",
+  "sk": "Pripojiť Kalendár Google (Gmail)"
+ },
+ {
+  "msgid": "Name",
+  "sk": "Názov"
+ },
+ {
+  "msgid": "Type",
+  "sk": "Typ"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Direction",
+  "sk": "Smer"
+ },
+ {
+  "msgid": "Last sync",
+  "sk": "Posledná synchronizácia"
+ },
+ {
+  "msgid": "No calendar connected yet.",
+  "sk": "Zatiaľ nie je pripojený žiadny kalendár."
+ },
+ {
+  "msgid": "bookings → calendar",
+  "sk": "rezervácie → kalendár"
+ },
+ {
+  "msgid": "events → blocked time",
+  "sk": "udalosti → blokovaný čas"
+ },
+ {
+  "msgid": "move/delete → booking",
+  "sk": "presun/zmazanie → rezervácia"
+ },
+ {
+  "msgid": "disabled",
+  "sk": "vypnuté"
+ },
+ {
+  "msgid": "Everyone (entire business)",
+  "sk": "Všetci (celá prevádzka)"
+ },
+ {
+  "msgid": "Sync now",
+  "sk": "Synchronizovať teraz"
+ },
+ {
+  "msgid": "Delete",
+  "sk": "Zmazať"
+ },
+ {
+  "msgid": "Delete this connection?",
+  "sk": "Naozaj zmazať pripojenie?"
+ },
+ {
+  "msgid": "Edit: %s",
+  "sk": "Upraviť: %s"
+ },
+ {
+  "msgid": "New connection: %s",
+  "sk": "Nové pripojenie: %s"
+ },
+ {
+  "msgid": "– select a calendar –",
+  "sk": "– vyberte kalendár –"
+ },
+ {
+  "msgid": "Calendars found",
+  "sk": "Nájdené kalendáre"
+ },
+ {
+  "msgid": "Address",
+  "sk": "Adresa"
+ },
+ {
+  "msgid": "Address of the calendar, the account, or just the server – calendars are found automatically. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s.",
+  "sk": "Adresa kalendára, účtu alebo len servera – kalendáre sa vyhľadajú automaticky. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
+ },
+ {
+  "msgid": "User",
+  "sk": "Používateľ"
+ },
+ {
+  "msgid": "Password",
+  "sk": "Heslo"
+ },
+ {
+  "msgid": "Password is saved – fill in only to change it.",
+  "sk": "Heslo je uložené – vyplňte len pri zmene."
+ },
+ {
+  "msgid": "We recommend an app password, not your main account password.",
+  "sk": "Odporúčame heslo aplikácie, nie hlavné heslo účtu."
+ },
+ {
+  "msgid": ".ics address",
+  "sk": "Adresa .ics"
+ },
+ {
+  "msgid": "Secret calendar address in iCal format (Outlook: Share calendar → ICS, Google: Secret address in iCal format).",
+  "sk": "Tajná adresa kalendára vo formáte iCal (Outlook: Zdieľať kalendár → ICS, Google: Tajná adresa vo formáte iCal)."
+ },
+ {
+  "msgid": "Only this staff member's bookings go into the calendar, and events from the calendar only block their time slots.",
+  "sk": "Do kalendára idú len rezervácie tohto pracovníka a udalosti z kalendára blokujú len jeho termíny."
+ },
+ {
+  "msgid": "Write bookings to the calendar",
+  "sk": "Zapisovať rezervácie do kalendára"
+ },
+ {
+  "msgid": "Apply a moved or deleted booking event in the calendar to the booking (the customer gets an email)",
+  "sk": "Presun alebo zmazanie udalosti rezervácie v kalendári preniesť na rezerváciu (zákazník dostane e-mail)"
+ },
+ {
+  "msgid": "Include the customer's name and contact details in the event",
+  "sk": "V udalosti uvádzať meno a kontakt zákazníka"
+ },
+ {
+  "msgid": "Events from the calendar block available time slots",
+  "sk": "Udalosti z kalendára blokujú voľné termíny"
+ },
+ {
+  "msgid": "Connection is enabled",
+  "sk": "Pripojenie je zapnuté"
+ },
+ {
+  "msgid": "Sync",
+  "sk": "Synchronizácia"
+ },
+ {
+  "msgid": "Save and verify connection",
+  "sk": "Uložiť a overiť pripojenie"
+ },
+ {
+  "msgid": "← Back to list",
+  "sk": "← Späť na zoznam"
+ },
+ {
+  "msgid": "For Google Calendar, create an OAuth client of type \"Web application\" in %1$sGoogle Cloud Console%2$s, enable the Google Calendar API, and add this address to the allowed redirect URIs:",
+  "sk": "Pre Kalendár Google vytvorte v %1$sGoogle Cloud Console%2$s OAuth klienta typu „Webová aplikácia“, zapnite Google Calendar API a medzi povolené presmerovacie adresy pridajte:"
+ },
+ {
+  "msgid": "Google App",
+  "sk": "Aplikácia Google"
+ },
+ {
+  "msgid": "Saved – fill in only to change it.",
+  "sk": "Uložené – vyplňte len pri zmene."
+ },
+ {
+  "msgid": "Save app credentials",
+  "sk": "Uložiť údaje aplikácie"
+ },
+ {
+  "msgid": "Booking subscription (.ics)",
+  "sk": "Odber rezervácií (.ics)"
+ },
+ {
+  "msgid": "Add these secret addresses to any calendar as a subscription (Outlook, Apple, Google, Thunderbird). The calendar fetches bookings itself, usually with a delay of a few hours; changes made there are not sent back.",
+  "sk": "Tieto tajné adresy pridajte do ľubovoľného kalendára ako odber (Outlook, Apple, Google, Thunderbird). Kalendár si rezervácie načítava sám, zvyčajne s oneskorením niekoľkých hodín; zmeny v ňom sa späť neprenášajú."
+ },
+ {
+  "msgid": "All bookings",
+  "sk": "Všetky rezervácie"
+ },
+ {
+  "msgid": "Reading the calendar",
+  "sk": "Čítanie kalendára"
+ },
+ {
+  "msgid": "Writing the event",
+  "sk": "Zápis udalosti"
+ },
+ {
+  "msgid": "Deleting the event",
+  "sk": "Zmazanie udalosti"
+ },
+ {
+  "msgid": "Checking the event",
+  "sk": "Overenie udalosti"
+ },
+ {
+  "msgid": "Login failed",
+  "sk": "Prihlásenie zlyhalo"
+ },
+ {
+  "msgid": "Server did not respond as CalDAV",
+  "sk": "Server neodpovedá ako CalDAV"
+ },
+ {
+  "msgid": "The server did not provide a user account – enter the calendar address directly.",
+  "sk": "Server neuviedol účet používateľa – zadajte priamo adresu kalendára."
+ },
+ {
+  "msgid": "Reading the account",
+  "sk": "Čítanie účtu"
+ },
+ {
+  "msgid": "The server did not provide a calendar folder – enter the calendar address directly.",
+  "sk": "Server neuviedol priečinok kalendárov – zadajte priamo adresu kalendára."
+ },
+ {
+  "msgid": "Reading the calendar list",
+  "sk": "Čítanie zoznamu kalendárov"
+ },
+ {
+  "msgid": "The calendar address is missing.",
+  "sk": "Chýba adresa kalendára."
+ },
+ {
+  "msgid": "The server returned an invalid response (XML).",
+  "sk": "Server vrátil neplatnú odpoveď (XML)."
+ },
+ {
+  "msgid": "Google did not return a refresh token. Remove the app's access in your Google account, then connect it again.",
+  "sk": "Google nevrátil obnovovací token. Odoberte aplikácii prístup v účte Google a pripojte ju znova."
+ },
+ {
+  "msgid": "Editing the event",
+  "sk": "Úprava udalosti"
+ },
+ {
+  "msgid": "Creating the event",
+  "sk": "Vytvorenie udalosti"
+ },
+ {
+  "msgid": "Google did not return an event ID.",
+  "sk": "Google nevrátil ID udalosti."
+ },
+ {
+  "msgid": "Google Calendar is not connected – connect the account again.",
+  "sk": "Kalendár Google nie je pripojený – pripojte účet znova."
+ },
+ {
+  "msgid": "Connection to Google failed: %s",
+  "sk": "Spojenie s Google zlyhalo: %s"
+ },
+ {
+  "msgid": "Google refused the login: %s",
+  "sk": "Google odmietol prihlásenie: %s"
+ },
+ {
+  "msgid": "unknown error",
+  "sk": "neznáma chyba"
+ },
+ {
+  "msgid": "The subscription feed address is missing.",
+  "sk": "Chýba adresa odberu."
+ },
+ {
+  "msgid": "Reading the subscription feed",
+  "sk": "Čítanie odberu"
+ },
+ {
+  "msgid": "The address does not return a calendar in iCalendar format.",
+  "sk": "Adresa nevracia kalendár vo formáte iCalendar."
+ },
+ {
+  "msgid": "Connection failed: %s",
+  "sk": "Spojenie zlyhalo: %s"
+ },
+ {
+  "msgid": "%1$s: HTTP %2$d %3$s",
+  "sk": "%1$s: HTTP %2$d %3$s"
+ },
+ {
+  "msgid": "Google Calendar (Gmail)",
+  "sk": "Kalendár Google (Gmail)"
+ },
+ {
+  "msgid": "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)",
+  "sk": "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)"
+ },
+ {
+  "msgid": "ICS subscription feed (read-only)",
+  "sk": "Odber adresy .ics (len čítanie)"
+ },
+ {
+  "msgid": "This calendar is write-only – nothing to pull.",
+  "sk": "Kalendár sa len zapisuje – nie je čo preberať."
+ },
+ {
+  "msgid": "Done: %1$d blocked times, %2$d moved bookings, %3$d cancelled bookings.",
+  "sk": "Hotovo: blokované časy %1$d, presunuté rezervácie %2$d, zrušené rezervácie %3$d."
+ },
+ {
+  "msgid": "Error: %s",
+  "sk": "Chyba: %s"
+ },
+ {
+  "msgid": "Busy",
+  "sk": "Obsadené"
+ },
+ {
+  "msgid": "Suspiciously many booking events are missing from the calendar (%1$d of %2$d) – changes were not pulled. Check the calendar.",
+  "sk": "V kalendári chýba podozrivo veľa udalostí rezervácií (%1$d z %2$d) – zmeny sa nepreberú. Skontrolujte kalendár."
+ },
+ {
+  "msgid": "Customer: %s",
+  "sk": "Zákazník: %s"
+ },
+ {
+  "msgid": "Phone: %s",
+  "sk": "Telefón: %s"
+ },
+ {
+  "msgid": "Email: %s",
+  "sk": "E-mail: %s"
+ },
+ {
+  "msgid": "Add-ons: %s",
+  "sk": "Doplnky: %s"
+ },
+ {
+  "msgid": "Note: %s",
+  "sk": "Poznámka: %s"
+ },
+ {
+  "msgid": "Staff member: %s",
+  "sk": "Pracovník: %s"
+ },
+ {
+  "msgid": "Status: %s",
+  "sk": "Stav: %s"
+ },
+ {
+  "msgid": "Booking #%1$d – %2$s",
+  "sk": "Rezervácia č. %1$d – %2$s"
+ },
+ {
+  "msgid": "Moving booking #%1$d failed: %2$s",
+  "sk": "Presun rezervácie č. %1$d zlyhal: %2$s"
+ },
+ {
+  "msgid": "%s – bookings",
+  "sk": "%s – rezervácie"
+ }
+]

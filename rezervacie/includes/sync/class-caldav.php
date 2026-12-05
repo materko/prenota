@@ -34,7 +34,7 @@ class Caldav extends Provider {
 			. '</c:comp-filter></c:comp-filter></c:filter></c:calendar-query>';
 		$res  = $this->dav( 'REPORT', $this->collection(), $body, 1 );
 		if ( 207 !== $res['code'] ) {
-			$this->fail( 'Čítanie kalendára', $res );
+			$this->fail( __( 'Reading the calendar', 'rezervacie' ), $res );
 		}
 		$xp  = self::xpath( $res['body'] );
 		$out = array();
@@ -73,7 +73,7 @@ class Caldav extends Provider {
 			)
 		);
 		if ( ! in_array( $res['code'], array( 200, 201, 204 ), true ) ) {
-			$this->fail( 'Zápis udalosti', $res );
+			$this->fail( __( 'Writing the event', 'rezervacie' ), $res );
 		}
 		return self::path( $url );
 	}
@@ -87,7 +87,7 @@ class Caldav extends Provider {
 	public function delete( string $remote_id ): void {
 		$res = $this->request( 'DELETE', $this->absolute( $remote_id ), array( 'headers' => $this->headers() ) );
 		if ( ! in_array( $res['code'], array( 200, 204, 404, 410 ), true ) ) {
-			$this->fail( 'Zmazanie udalosti', $res );
+			$this->fail( __( 'Deleting the event', 'rezervacie' ), $res );
 		}
 	}
 
@@ -104,7 +104,7 @@ class Caldav extends Provider {
 			return false;
 		}
 		if ( 200 !== $res['code'] ) {
-			$this->fail( 'Overenie udalosti', $res );
+			$this->fail( __( 'Checking the event', 'rezervacie' ), $res );
 		}
 		return true;
 	}
@@ -129,7 +129,7 @@ class Caldav extends Provider {
 			$res   = $this->propfind( $start, $props, 0 );
 		}
 		if ( 207 !== $res['code'] ) {
-			$this->fail( in_array( $res['code'], array( 401, 403 ), true ) ? 'Prihlásenie zlyhalo' : 'Server neodpovedá ako CalDAV', $res );
+			$this->fail( in_array( $res['code'], array( 401, 403 ), true ) ? __( 'Login failed', 'rezervacie' ) : __( 'Server did not respond as CalDAV', 'rezervacie' ), $res );
 		}
 		$xp = self::xpath( $res['body'] );
 		if ( self::nodes( $xp, '//d:resourcetype/c:calendar' )->length ) {
@@ -145,21 +145,21 @@ class Caldav extends Provider {
 		if ( '' === $home ) {
 			$principal = self::text( $xp, '//d:current-user-principal/d:href' );
 			if ( '' === $principal ) {
-				throw new \RuntimeException( 'Server neuviedol účet používateľa – zadajte priamo adresu kalendára.' );
+				throw new \RuntimeException( __( 'The server did not provide a user account – enter the calendar address directly.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 			}
 			$res = $this->propfind( $this->absolute( $principal, $start ), $props, 0 );
 			if ( 207 !== $res['code'] ) {
-				$this->fail( 'Čítanie účtu', $res );
+				$this->fail( __( 'Reading the account', 'rezervacie' ), $res );
 			}
 			$home = self::text( self::xpath( $res['body'] ), '//c:calendar-home-set/d:href' );
 		}
 		if ( '' === $home ) {
-			throw new \RuntimeException( 'Server neuviedol priečinok kalendárov – zadajte priamo adresu kalendára.' );
+			throw new \RuntimeException( __( 'The server did not provide a calendar folder – enter the calendar address directly.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 
 		$res = $this->propfind( $this->absolute( $home, $start ), $props, 1 );
 		if ( 207 !== $res['code'] ) {
-			$this->fail( 'Čítanie zoznamu kalendárov', $res );
+			$this->fail( __( 'Reading the calendar list', 'rezervacie' ), $res );
 		}
 		$xp  = self::xpath( $res['body'] );
 		$out = array();
@@ -194,7 +194,7 @@ class Caldav extends Provider {
 	private function collection(): string {
 		$url = (string) ( $this->config['url'] ?? '' );
 		if ( '' === $url ) {
-			throw new \RuntimeException( 'Chýba adresa kalendára.' );
+			throw new \RuntimeException( __( 'The calendar address is missing.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		return trailingslashit( $url );
 	}
@@ -290,7 +290,7 @@ class Caldav extends Provider {
 	private static function xpath( string $xml ): \DOMXPath {
 		$doc = new \DOMDocument();
 		if ( '' === $xml || ! $doc->loadXML( $xml, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING ) ) {
-			throw new \RuntimeException( 'Server vrátil neplatnú odpoveď (XML).' );
+			throw new \RuntimeException( __( 'The server returned an invalid response (XML).', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		$xp = new \DOMXPath( $doc );
 		$xp->registerNamespace( 'd', self::NS_DAV );

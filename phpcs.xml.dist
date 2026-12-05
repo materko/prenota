@@ -4,6 +4,7 @@
 
     <file>rezervacie</file>
     <exclude-pattern>*/assets/vendor/*</exclude-pattern>
+    <exclude-pattern>*/languages/*</exclude-pattern>
 
     <arg name="extensions" value="php"/>
     <arg name="basepath" value="."/>
@@ -40,6 +41,7 @@
         <properties>
             <property name="custom_capabilities" type="array">
                 <element value="rzv_manage"/>
+                <element value="rzv_worker"/>
             </property>
         </properties>
     </rule>

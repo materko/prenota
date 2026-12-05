@@ -1,0 +1,5943 @@
+# Czech translation of Prenota (text domain rezervacie).
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-05T14:55:33+00:00\n"
+"Project-Id-Version: Prenota 0.5.11\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
+"X-Domain: rezervacie\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Language: cs_CZ\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. Plugin Name of the plugin
+#: rezervacie.php:3
+msgid "Prenota"
+msgstr "Prenota"
+
+#. Description of the plugin
+#: rezervacie.php:4
+msgid "Online booking system – services, staff, rentals, booking form, calendar, e-mails, cancellations, waitlist, discount codes, vouchers and passes, QR and online payments, reviews, loyalty program, statistics, calendar sync (Google, CalDAV, .ics)."
+msgstr "Online rezervační systém – služby, pracovníci, pronájmy, online formulář, kalendář, e-maily, storno, čekací listina, slevové kódy, poukazy a permanentky, QR a online platby, hodnocení, věrnostní program, statistiky, synchronizace s kalendáři (Google, CalDAV, .ics)."
+
+#. Author of the plugin
+#: rezervacie.php:8
+msgid "Parmigiana"
+msgstr "Parmigiana"
+
+#: includes/admin/class-admin.php:77
+#: includes/admin/class-admin.php:263
+#: includes/admin/class-admin.php:501
+#: includes/admin/class-admin.php:519
+#: includes/class-cennik.php:30
+msgid "Services"
+msgstr "Služby"
+
+#: includes/admin/class-admin.php:78
+#: includes/admin/class-catalog.php:647
+#: includes/class-vouchers.php:352
+msgid "service"
+msgstr "služba"
+
+#. translators: %s: link to the Services & categories page
+#: includes/admin/class-admin.php:84
+#, php-format
+msgid "Quick entry and ordering: %s. This is where you configure the details of a single service."
+msgstr "Rychlé zadávání a pořadí: %s. Tady jsou podrobná nastavení jedné služby."
+
+#: includes/admin/class-admin.php:85
+#: includes/admin/class-admin.php:255
+msgid "Services & categories"
+msgstr "Služby a kategorie"
+
+#. translators: %s: currency code
+#: includes/admin/class-admin.php:92
+#: includes/admin/class-admin.php:109
+#: includes/admin/class-admin.php:259
+#: includes/admin/class-admin.php:268
+#: includes/admin/class-admin.php:311
+#: includes/admin/class-admin.php:425
+#: includes/admin/class-admin.php:439
+#: includes/admin/class-admin.php:499
+#: includes/admin/class-admin.php:507
+#: includes/admin/class-admin.php:711
+#: includes/admin/class-admin.php:841
+#: includes/admin/class-calendars.php:278
+#: includes/admin/class-calendars.php:337
+#: includes/admin/class-catalog.php:269
+#: includes/admin/class-catalog.php:619
+#: includes/admin/class-commerce.php:207
+#: includes/admin/class-commerce.php:222
+#: includes/admin/class-commerce.php:378
+#: includes/admin/class-extras.php:56
+#: includes/admin/class-extras.php:66
+#: includes/admin/class-settingspage.php:781
+#: assets/catalog.js:295
+msgid "Name"
+msgstr "Název"
+
+#: includes/admin/class-admin.php:93
+#: includes/admin/class-admin.php:114
+#: includes/admin/class-catalog.php:253
+#: includes/admin/class-catalog.php:617
+#: includes/admin/class-extras.php:71
+#: includes/class-frontend.php:221
+msgid "Category"
+msgstr "Kategorie"
+
+#: includes/admin/class-admin.php:94
+#: includes/admin/class-admin.php:127
+#: includes/admin/class-admin.php:426
+#: includes/admin/class-extras.php:57
+#: includes/admin/class-extras.php:84
+#: includes/class-frontend.php:233
+msgid "Duration"
+msgstr "Trvání"
+
+#: includes/admin/class-admin.php:94
+msgid "missing"
+msgstr "chybí"
+
+#: includes/admin/class-admin.php:95
+#: includes/admin/class-admin.php:156
+#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:466
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-catalog.php:624
+#: includes/admin/class-commerce.php:210
+#: includes/admin/class-commerce.php:346
+#: includes/admin/class-extras.php:58
+#: includes/admin/class-extras.php:111
+#: includes/class-frontend.php:330
+#: includes/class-mailer.php:32
+#: assets/admin.js:212
+#: assets/admin.js:263
+#: assets/catalog.js:82
+msgid "Price"
+msgstr "Cena"
+
+#: includes/admin/class-admin.php:95
+#: includes/class-frontend.php:232
+msgid "from"
+msgstr "od"
+
+#: includes/admin/class-admin.php:96
+#: includes/admin/class-admin.php:175
+#: includes/admin/class-catalog.php:627
+msgid "Capacity"
+msgstr "Kapacita"
+
+#: includes/admin/class-admin.php:97
+#: includes/admin/class-admin.php:183
+#: includes/admin/class-admin.php:306
+#: includes/admin/class-admin.php:919
+#: includes/admin/class-stats.php:292
+#: includes/class-health.php:195
+msgid "Staff"
+msgstr "Pracovníci"
+
+#: includes/admin/class-admin.php:97
+#: includes/admin/class-extras.php:59
+msgid "none – cannot be booked"
+msgstr "žádný – nelze rezervovat"
+
+#: includes/admin/class-admin.php:98
+#: includes/admin/class-catalog.php:632
+#: includes/admin/class-extras.php:60
+msgid "Auto-confirm"
+msgstr "Autom. potvrzení"
+
+#: includes/admin/class-admin.php:99
+#: includes/admin/class-admin.php:240
+#: includes/admin/class-admin.php:316
+#: includes/admin/class-admin.php:404
+#: includes/admin/class-admin.php:429
+#: includes/admin/class-admin.php:485
+#: includes/admin/class-admin.php:502
+#: includes/admin/class-admin.php:526
+#: includes/admin/class-admin.php:548
+#: includes/admin/class-admin.php:616
+#: includes/admin/class-catalog.php:634
+#: includes/admin/class-commerce.php:89
+#: includes/admin/class-commerce.php:162
+#: includes/admin/class-commerce.php:217
+#: includes/admin/class-commerce.php:299
+#: includes/admin/class-extras.php:61
+#: includes/admin/class-extras.php:170
+#: includes/class-vouchers.php:40
+#: assets/catalog.js:295
+msgid "Active"
+msgstr "Aktivní"
+
+#: includes/admin/class-admin.php:121
+#: includes/admin/class-admin.php:281
+#: includes/admin/class-admin.php:444
+#: includes/admin/class-catalog.php:620
+#: includes/admin/class-commerce.php:227
+#: includes/admin/class-extras.php:78
+msgid "Description"
+msgstr "Popis"
+
+#: includes/admin/class-admin.php:136
+msgid "Buffer before"
+msgstr "Přestávka před"
+
+#: includes/admin/class-admin.php:142
+msgid "Preparation time – the staff member cannot have another booking during this time."
+msgstr "Příprava – v tomto čase nemůže mít pracovník jinou rezervaci."
+
+#: includes/admin/class-admin.php:146
+msgid "Buffer after"
+msgstr "Přestávka po"
+
+#: includes/admin/class-admin.php:152
+msgid "Cleaning / disinfection after the service."
+msgstr "Úklid / dezinfekce po službě."
+
+#: includes/admin/class-admin.php:162
+msgid "\"From\" price"
+msgstr "Cena „od“"
+
+#: includes/admin/class-admin.php:164
+msgid "Show as \"from …\" (final price determined on site)"
+msgstr "Zobrazovat jako „od …“ (konečná cena se určí na místě)"
+
+#: includes/admin/class-admin.php:168
+msgid "Deposit required"
+msgstr "Požadovaná platba předem"
+
+#: includes/admin/class-admin.php:171
+msgid "Deposit for online bookings (uses the payments module)."
+msgstr "Záloha při online rezervaci (využije modul plateb)."
+
+#: includes/admin/class-admin.php:179
+msgid "How many customers at once (group lessons, courses). 1 = individual service."
+msgstr "Kolik zákazníků najednou (skupinové lekce, kurzy). 1 = individuální služba."
+
+#: includes/admin/class-admin.php:187
+msgid "Applies to staff members with manually selected services. Others are assigned services based on the \"What they do\" rule on their profile."
+msgstr "Platí pro pracovníky s ručním výběrem služeb. Ostatním se služby přidělují podle pravidla „Co dělá“ v kartě pracovníka."
+
+#: includes/admin/class-admin.php:191
+#: includes/admin/class-admin.php:418
+#: includes/admin/class-admin.php:918
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-catalog.php:629
+#: includes/admin/class-extras.php:131
+#: includes/class-frontend.php:236
+msgid "Add-ons"
+msgstr "Doplňkové služby"
+
+#: includes/admin/class-admin.php:195
+msgid "Add-ons scoped to \"all services\" are offered even without being checked."
+msgstr "Doplňky s rozsahem „u všech služeb“ se nabídnou i bez zaškrtnutí."
+
+#: includes/admin/class-admin.php:199
+#: includes/admin/class-catalog.php:630
+msgid "Rooms / equipment"
+msgstr "Místnosti / přístroje"
+
+#: includes/admin/class-admin.php:203
+msgid "The service occupies one unit of each selected resource."
+msgstr "Služba obsadí jednu jednotku každého zvoleného zdroje."
+
+#: includes/admin/class-admin.php:207
+#: includes/admin/class-admin.php:535
+#: includes/admin/class-admin.php:922
+#: includes/admin/class-extras.php:139
+msgid "Form questions"
+msgstr "Otázky ve formuláři"
+
+#: includes/admin/class-admin.php:211
+msgid "Questions scoped to \"all services\" are always shown."
+msgstr "Otázky s rozsahem „u všech služeb“ se zobrazí vždy."
+
+#: includes/admin/class-admin.php:215
+msgid "Automatic confirmation"
+msgstr "Automatické potvrzení"
+
+#: includes/admin/class-admin.php:218
+msgid "The booking is confirmed immediately (otherwise it awaits approval)"
+msgstr "Rezervace se potvrdí hned (jinak čeká na schválení)"
+
+#: includes/admin/class-admin.php:222
+#: includes/admin/class-admin.php:380
+#: includes/admin/class-extras.php:153
+msgid "Calendar color"
+msgstr "Barva v kalendáři"
+
+#: includes/admin/class-admin.php:227
+msgid "Priority (order)"
+msgstr "Priorita (pořadí)"
+
+#: includes/admin/class-admin.php:230
+msgid "Higher number = higher in the list."
+msgstr "Vyšší číslo = výš v seznamu."
+
+#: includes/admin/class-admin.php:234
+#: includes/admin/class-admin.php:293
+#: includes/admin/class-admin.php:398
+msgid "Show in online form"
+msgstr "Zobrazit v online formuláři"
+
+#: includes/admin/class-admin.php:249
+msgid "Categories"
+msgstr "Kategorie"
+
+#: includes/admin/class-admin.php:250
+msgid "category"
+msgstr "kategorie"
+
+#. translators: %s: link to the Services & categories page
+#: includes/admin/class-admin.php:254
+#, php-format
+msgid "Order and quick edits: %s."
+msgstr "Pořadí a rychlé úpravy: %s."
+
+#: includes/admin/class-admin.php:259
+msgid "Linked to the price list"
+msgstr "Propojené s ceníkem"
+
+#: includes/admin/class-admin.php:259
+#: includes/admin/class-catalog.php:127
+#: includes/admin/class-catalog.php:666
+#: assets/catalog.js:76
+#: assets/catalog.js:106
+#: assets/catalog.js:122
+#: assets/catalog.js:273
+msgid "price list"
+msgstr "ceník"
+
+#: includes/admin/class-admin.php:260
+msgid "Parent"
+msgstr "Nadřazená"
+
+#: includes/admin/class-admin.php:261
+#: includes/admin/class-admin.php:287
+#: includes/admin/class-admin.php:391
+#: includes/admin/class-admin.php:479
+#: includes/admin/class-admin.php:610
+#: includes/admin/class-admin.php:862
+#: includes/admin/class-commerce.php:287
+#: includes/admin/class-extras.php:158
+msgid "Priority"
+msgstr "Priorita"
+
+#: includes/admin/class-admin.php:262
+msgid "Show in form"
+msgstr "Zobrazit ve formuláři"
+
+#: includes/admin/class-admin.php:273
+msgid "Parent category"
+msgstr "Nadřazená kategorie"
+
+#: includes/admin/class-admin.php:277
+msgid "Empty = main category. Filled in = subcategory (shown in the form as a group heading for services)."
+msgstr "Prázdné = hlavní kategorie. Vyplněné = podkategorie (ve formuláři se zobrazí jako nadpis skupiny služeb)."
+
+#: includes/admin/class-admin.php:307
+msgid "staff member"
+msgstr "pracovník"
+
+#: includes/admin/class-admin.php:312
+#: includes/admin/class-admin.php:326
+#: includes/admin/class-admin.php:712
+#: includes/admin/class-admin.php:740
+#: includes/admin/class-admin.php:1048
+#: includes/admin/class-admin.php:1054
+#: includes/class-frontend.php:244
+#: assets/admin.js:108
+msgid "Email"
+msgstr "E-mail"
+
+#: includes/admin/class-admin.php:313
+#: includes/admin/class-admin.php:331
+#: includes/admin/class-admin.php:713
+#: includes/admin/class-admin.php:745
+#: includes/admin/class-admin.php:1048
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-commerce.php:449
+#: includes/admin/class-settingspage.php:60
+#: includes/class-frontend.php:245
+#: assets/admin.js:107
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/admin/class-admin.php:314
+#: includes/admin/class-admin.php:355
+msgid "What they do"
+msgstr "Co dělá"
+
+#: includes/admin/class-admin.php:315
+#: includes/admin/class-admin.php:375
+msgid "Working hours"
+msgstr "Pracovní doba"
+
+#: includes/admin/class-admin.php:315
+#: includes/admin/class-catalog.php:666
+msgid "custom"
+msgstr "vlastní"
+
+#: includes/admin/class-admin.php:315
+msgid "business"
+msgstr "provozovny"
+
+#: includes/admin/class-admin.php:321
+msgid "Full name"
+msgstr "Jméno a příjmení"
+
+#: includes/admin/class-admin.php:336
+msgid "Description (shown to customers)"
+msgstr "Popis (zobrazí se zákazníkům)"
+
+#: includes/admin/class-admin.php:342
+msgid "Photo"
+msgstr "Fotka"
+
+#: includes/admin/class-admin.php:347
+msgid "WordPress user"
+msgstr "WP uživatel"
+
+#: includes/admin/class-admin.php:351
+msgid "A user with the \"Staff member (bookings)\" role sees only their own calendar and bookings after logging in."
+msgstr "Uživatel s rolí „Pracovník (rezervace)“ uvidí po přihlášení jen svůj kalendář a své rezervace."
+
+#: includes/admin/class-admin.php:359
+msgid "\"Only selected\" = whitelist, \"Everything except\" = blacklist. A checked category also applies to services added to it later (e.g. from the price list)."
+msgstr "„Jen vybrané“ = whitelist, „všechno kromě“ = blacklist. Zaškrtnutá kategorie platí i pro služby, které do ní přibudou později (např. z ceníku)."
+
+#: includes/admin/class-admin.php:368
+msgid "Services (manual selection)"
+msgstr "Služby (ruční výběr)"
+
+#: includes/admin/class-admin.php:385
+msgid "Email on new booking"
+msgstr "E-mail při nové rezervaci"
+
+#: includes/admin/class-admin.php:394
+msgid "When \"anyone\" is selected, the booking goes to the staff member with higher priority."
+msgstr "Při volbě \"kdokoli\" dostane rezervaci pracovník s vyšší prioritou."
+
+#: includes/admin/class-admin.php:419
+msgid "add-on"
+msgstr "doplňková služba"
+
+#: includes/admin/class-admin.php:421
+msgid "Customers add add-ons to the main service or rental (they extend the duration and increase the price). They can apply to all services, all rentals, or only selected ones."
+msgstr "Doplňky si zákazník přidá k hlavní službě nebo pronájmu (prodlouží trvání a zvýší cenu). Mohou platit pro všechny služby, všechny pronájmy, nebo jen pro vybrané."
+
+#: includes/admin/class-admin.php:428
+#: includes/admin/class-admin.php:450
+msgid "Offered"
+msgstr "Nabízí se"
+
+#: includes/admin/class-admin.php:428
+msgid "— nowhere —"
+msgstr "— nikde —"
+
+#: includes/admin/class-admin.php:457
+msgid "Extension"
+msgstr "Prodloužení"
+
+#: includes/admin/class-admin.php:472
+#: includes/admin/class-admin.php:603
+msgid "Selected services and rentals"
+msgstr "Vybrané služby a pronájmy"
+
+#: includes/admin/class-admin.php:494
+msgid "Rooms, equipment and rental items"
+msgstr "Místnosti, přístroje a předměty pronájmu"
+
+#: includes/admin/class-admin.php:495
+msgid "room / equipment / item"
+msgstr "místnost / přístroj / předmět"
+
+#: includes/admin/class-admin.php:497
+msgid "Service blocking: if two services use the same piece of equipment (e.g. 1 laser), they cannot be booked at the same time, even with different staff members."
+msgstr "Blokace služeb: pokud dvě služby používají stejný přístroj (např. 1 laser), nelze je rezervovat najednou, ani když je dělají různí pracovníci."
+
+#: includes/admin/class-admin.php:500
+#: includes/admin/class-admin.php:512
+msgid "Quantity"
+msgstr "Počet kusů"
+
+#: includes/admin/class-admin.php:536
+msgid "question"
+msgstr "otázka"
+
+#: includes/admin/class-admin.php:538
+msgid "Questions the customer fills in when booking a service or rental: open-ended (text, number, date), choice-based (list, radio, checkbox, yes/no), and verification questions – confirmation via checkbox, or a choice question with a required answer (a different answer stops the booking and shows the customer your message)."
+msgstr "Otázky, které zákazník vyplní při rezervaci služby nebo pronájmu: otevřené (text, číslo, datum), výběrové (seznam, přepínač, zaškrtávací, ano/ne) a ověřovací – potvrzení zaškrtnutím, nebo výběrová otázka s požadovanou odpovědí (při jiné odpovědi se rezervace nedokončí a zákazník uvidí vaši zprávu)."
+
+#: includes/admin/class-admin.php:544
+#: includes/admin/class-admin.php:553
+#: includes/admin/class-catalog.php:252
+msgid "Question"
+msgstr "Otázka"
+
+#: includes/admin/class-admin.php:545
+#: includes/admin/class-admin.php:558
+#: includes/admin/class-calendars.php:278
+#: includes/admin/class-catalog.php:616
+msgid "Type"
+msgstr "Typ"
+
+#: includes/admin/class-admin.php:545
+msgid "verification"
+msgstr "ověřovací"
+
+#: includes/admin/class-admin.php:546
+#: includes/admin/class-admin.php:576
+msgid "Required"
+msgstr "Povinná"
+
+#: includes/admin/class-admin.php:547
+#: includes/admin/class-admin.php:596
+msgid "Shown"
+msgstr "Zobrazí se"
+
+#: includes/admin/class-admin.php:564
+msgid "Options"
+msgstr "Možnosti"
+
+#: includes/admin/class-admin.php:567
+msgid "For choice-based questions – one option per line."
+msgstr "U výběrových otázek – jedna možnost na řádek."
+
+#: includes/admin/class-admin.php:571
+msgid "Explanation"
+msgstr "Vysvětlivka"
+
+#: includes/admin/class-admin.php:572
+msgid "Small text below the question (optional)."
+msgstr "Malý text pod otázkou (nepovinné)."
+
+#: includes/admin/class-admin.php:578
+msgid "The \"Checkbox confirmation\" type is always required."
+msgstr "Typ „Potvrzení zaškrtnutím“ je povinný vždy."
+
+#: includes/admin/class-admin.php:582
+msgid "Required answer (verification)"
+msgstr "Požadovaná odpověď (ověření)"
+
+#. translators: %s: example answer formatted as code, illustrating the required-answer format
+#: includes/admin/class-admin.php:585
+#, php-format
+msgid "Optional, for choice / radio / yes-no types. Enter exactly one of the options (e.g. %s). A different answer stops the online booking."
+msgstr "Nepovinné, pro typy výběr / přepínač / ano-ne. Napište přesně jednu z možností (např. %s). Při jiné odpovědi se online rezervace nedokončí."
+
+#: includes/admin/class-admin.php:586
+#: includes/class-frontend.php:302
+msgid "No"
+msgstr "Ne"
+
+#: includes/admin/class-admin.php:591
+msgid "Message for incorrect answer"
+msgstr "Zpráva při nesprávné odpovědi"
+
+#: includes/admin/class-admin.php:592
+msgid "For example: \"We don't perform this treatment during pregnancy. Please call us and we'll suggest another option.\""
+msgstr "Např. „Během těhotenství ošetření neprovádíme. Zavolejte nám, poradíme jiný zákrok.“"
+
+#: includes/admin/class-admin.php:625
+#: includes/admin/class-admin.php:920
+msgid "Blocked times"
+msgstr "Blokované časy"
+
+#: includes/admin/class-admin.php:626
+msgid "blocked time"
+msgstr "blokovaný čas"
+
+#: includes/admin/class-admin.php:629
+msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day."
+msgstr "Dovolené, svátky, obědy, školení. Bez pracovníka = blokuje celou provozovnu. Týdenní opakování zopakuje časový úsek každý týden ve stejný den."
+
+#: includes/admin/class-admin.php:631
+#: includes/admin/class-admin.php:666
+#: includes/admin/class-bookings.php:82
+#: includes/admin/class-stats.php:223
+msgid "From"
+msgstr "Od"
+
+#: includes/admin/class-admin.php:632
+#: includes/admin/class-admin.php:672
+#: includes/admin/class-bookings.php:83
+#: includes/admin/class-stats.php:225
+msgid "To"
+msgstr "Do"
+
+#: includes/admin/class-admin.php:633
+#: includes/admin/class-admin.php:650
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-bookings.php:221
+#: includes/admin/class-calendars.php:279
+#: includes/admin/class-calendars.php:394
+#: includes/admin/class-catalog.php:251
+#: includes/admin/class-stats.php:292
+#: includes/class-frontend.php:234
+#: includes/class-mailer.php:28
+#: assets/admin.js:210
+msgid "Staff member"
+msgstr "Pracovník"
+
+#: includes/admin/class-admin.php:633
+#: assets/admin.js:519
+msgid "Whole business"
+msgstr "Celá provozovna"
+
+#: includes/admin/class-admin.php:634
+msgid "Room/equipment"
+msgstr "Místnost/přístroj"
+
+#: includes/admin/class-admin.php:636
+msgid "Repeat"
+msgstr "Opakování"
+
+#: includes/admin/class-admin.php:638
+msgid "every week"
+msgstr "každý týden"
+
+#. translators: %s: date when the weekly repeat ends
+#: includes/admin/class-admin.php:640
+#, php-format
+msgid "until %s"
+msgstr "do %s"
+
+#: includes/admin/class-admin.php:645
+#: includes/admin/class-admin.php:688
+#: includes/admin/class-admin.php:834
+#: includes/admin/class-admin.php:857
+#: includes/admin/class-admin.php:1054
+#: includes/class-frontend.php:246
+#: assets/admin.js:525
+msgid "Note"
+msgstr "Poznámka"
+
+#: includes/admin/class-admin.php:654
+msgid "Empty = whole business."
+msgstr "Prázdné = celá provozovna."
+
+#: includes/admin/class-admin.php:658
+msgid "Room / equipment"
+msgstr "Místnost / přístroj"
+
+#: includes/admin/class-admin.php:662
+msgid "E.g. equipment servicing – blocks only the services that use it."
+msgstr "Např. servis přístroje – zablokuje jen služby, které ho používají."
+
+#: includes/admin/class-admin.php:678
+msgid "Repeat every week"
+msgstr "Opakovat každý týden"
+
+#: includes/admin/class-admin.php:683
+msgid "Repeat until"
+msgstr "Opakovat do"
+
+#: includes/admin/class-admin.php:693
+msgid "The end must be after the start."
+msgstr "Konec musí být po začátku."
+
+#. translators: 1: number of new customers, 2: number of returning customers
+#: includes/admin/class-admin.php:705
+#: includes/admin/class-admin.php:836
+#: includes/admin/class-admin.php:914
+#: includes/admin/class-stats.php:242
+msgid "Customers"
+msgstr "Zákazníci"
+
+#: includes/admin/class-admin.php:706
+msgid "customer"
+msgstr "zákazník"
+
+#: includes/admin/class-admin.php:709
+#: includes/admin/class-bookings.php:69
+msgid "Export CSV"
+msgstr "Export CSV"
+
+#: includes/admin/class-admin.php:711
+msgid "blocked"
+msgstr "blokovaný"
+
+#: includes/admin/class-admin.php:714
+#: includes/admin/class-admin.php:750
+#: includes/admin/class-admin.php:1048
+msgid "Tags"
+msgstr "Štítky"
+
+#. translators: %d: total number of bookings, including cancelled
+#: includes/admin/class-admin.php:716
+#: includes/admin/class-admin.php:908
+#: includes/admin/class-admin.php:910
+#: includes/admin/class-bookings.php:57
+#: includes/admin/class-settingspage.php:82
+#: includes/admin/class-stats.php:237
+#: includes/admin/class-stats.php:292
+msgid "Bookings"
+msgstr "Rezervace"
+
+#. translators: %d: number of no-shows
+#: includes/admin/class-admin.php:721
+#, php-format
+msgid "%d× no-show"
+msgstr "%d× nedostavil se"
+
+#: includes/admin/class-admin.php:725
+#: includes/admin/class-admin.php:1048
+msgid "Marketing"
+msgstr "Marketing"
+
+#: includes/admin/class-admin.php:727
+msgid "History"
+msgstr "Historie"
+
+#: includes/admin/class-admin.php:731
+#: includes/admin/class-admin.php:1048
+#: includes/class-frontend.php:242
+msgid "First name"
+msgstr "Jméno"
+
+#: includes/admin/class-admin.php:736
+#: includes/admin/class-admin.php:1048
+#: includes/class-frontend.php:243
+#: assets/admin.js:106
+msgid "Last name"
+msgstr "Příjmení"
+
+#. translators: %s: link to the Customer tags page
+#: includes/admin/class-admin.php:756
+#, php-format
+msgid "Manage the list of tags on %s."
+msgstr "Seznam štítků upravíte v %s."
+
+#: includes/admin/class-admin.php:757
+msgid "Bookings → Customer tags"
+msgstr "Rezervace → Štítky zákazníků"
+
+#: includes/admin/class-admin.php:762
+#: includes/admin/class-commerce.php:100
+#: assets/admin.js:218
+msgid "Internal note"
+msgstr "Interní poznámka"
+
+#: includes/admin/class-admin.php:768
+#: includes/admin/class-settingspage.php:274
+msgid "Marketing consent"
+msgstr "Souhlas s marketingem"
+
+#: includes/admin/class-admin.php:773
+msgid "Block online bookings"
+msgstr "Blokovat online rezervace"
+
+#. translators: 1: total bookings 2: completed count 3: no-show count 4: cancelled count 5: revenue amount 6: last visit date
+#: includes/admin/class-admin.php:785
+#, php-format
+msgid "<p><strong>Bookings:</strong> %1$d · completed %2$d · no-show %3$d · cancelled %4$d · revenue %5$s · last visit %6$s</p>"
+msgstr "<p><strong>Rezervace:</strong> %1$d · realizováno %2$d · nedostavil se %3$d · zrušeno %4$d · tržba %5$s · poslední %6$s</p>"
+
+#. translators: %s: loyalty program description
+#: includes/admin/class-admin.php:795
+#, php-format
+msgid "<p><strong>Loyalty program:</strong> %s</p>"
+msgstr "<p><strong>Věrnostní program:</strong> %s</p>"
+
+#: includes/admin/class-admin.php:811
+#: includes/admin/class-admin.php:915
+msgid "Customer tags"
+msgstr "Štítky zákazníků"
+
+#: includes/admin/class-admin.php:812
+msgid "tag"
+msgstr "štítek"
+
+#: includes/admin/class-admin.php:814
+msgid "Assign tags on the customer's profile (VIP, forgetful, allergy…). They appear in the calendar and when booking; a tag with an alert is highlighted."
+msgstr "Štítky si přiřadíte v kartě zákazníka (VIP, zapomnětlivý, alergie…). Zobrazují se v kalendáři a při rezervaci; štítek s upozorněním je zvýrazněný."
+
+#: includes/admin/class-admin.php:822
+msgid "Tag"
+msgstr "Štítek"
+
+#: includes/admin/class-admin.php:835
+#: includes/admin/class-admin.php:851
+msgid "Alert"
+msgstr "Upozornění"
+
+#: includes/admin/class-admin.php:846
+#: includes/admin/class-commerce.php:282
+msgid "Color"
+msgstr "Barva"
+
+#: includes/admin/class-admin.php:853
+msgid "Highlight when booking (warning tag)"
+msgstr "Zvýraznit při rezervaci (výstražný štítek)"
+
+#: includes/admin/class-admin.php:858
+msgid "What the tag means – shown on hover."
+msgstr "Co štítek znamená – zobrazí se po přejetí myší."
+
+#: includes/admin/class-admin.php:903
+msgid "My calendar"
+msgstr "Můj kalendář"
+
+#: includes/admin/class-admin.php:909
+#: includes/admin/class-calendar.php:22
+#: includes/admin/class-calendars.php:379
+#: includes/admin/class-calendars.php:382
+msgid "Calendar"
+msgstr "Kalendář"
+
+#: includes/admin/class-admin.php:910
+#: includes/admin/class-calendars.php:454
+msgid "All bookings"
+msgstr "Seznam rezervací"
+
+#: includes/admin/class-admin.php:916
+msgid "Services – details"
+msgstr "Služby – podrobnosti"
+
+#: includes/admin/class-admin.php:917
+msgid "Categories – details"
+msgstr "Kategorie – podrobnosti"
+
+#: includes/admin/class-admin.php:921
+msgid "Rooms, equipment, items"
+msgstr "Místnosti, přístroje, předměty"
+
+#: includes/admin/class-admin.php:923
+#: includes/admin/class-extras.php:49
+#: includes/class-cennik.php:32
+#: assets/admin.js:344
+msgid "Rentals"
+msgstr "Pronájmy"
+
+#: includes/admin/class-admin.php:924
+#: includes/admin/class-commerce.php:61
+#: includes/admin/class-stats.php:250
+msgid "Discount codes"
+msgstr "Slevové kódy"
+
+#: includes/admin/class-admin.php:925
+msgid "Vouchers – offering"
+msgstr "Poukazy – nabídka"
+
+#: includes/admin/class-admin.php:926
+#: includes/admin/class-commerce.php:323
+msgid "Sold vouchers"
+msgstr "Prodané poukazy"
+
+#: includes/admin/class-admin.php:932
+msgid "Waitlist"
+msgstr "Čekací listina"
+
+#: includes/admin/class-admin.php:933
+#: includes/admin/class-commerce.php:551
+#: includes/admin/class-commerce.php:657
+#: includes/admin/class-settingspage.php:316
+#: assets/admin.js:215
+msgid "Payments"
+msgstr "Platby"
+
+#: includes/admin/class-admin.php:934
+#: includes/admin/class-settingspage.php:447
+msgid "Ratings"
+msgstr "Hodnocení"
+
+#: includes/admin/class-admin.php:936
+#: includes/admin/class-stats.php:214
+msgid "Statistics"
+msgstr "Statistiky"
+
+#: includes/admin/class-admin.php:939
+msgid "Settings"
+msgstr "Nastavení"
+
+#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1039
+#: includes/admin/class-catalog.php:446
+#: includes/admin/class-catalog.php:480
+#: includes/admin/class-catalog.php:492
+#: includes/admin/class-catalog.php:509
+#: includes/admin/class-catalog.php:568
+#: includes/admin/class-catalog.php:683
+#: includes/admin/class-commerce.php:584
+#: includes/admin/class-commerce.php:612
+#: includes/admin/class-crud.php:173
+#: includes/admin/class-settingspage.php:648
+msgid "Insufficient permissions."
+msgstr "Nedostatečná oprávnění."
+
+#: includes/admin/class-admin.php:1048
+#: includes/admin/class-admin.php:1054
+msgid "ID"
+msgstr "ID"
+
+#: includes/admin/class-admin.php:1048
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-commerce.php:675
+msgid "Created"
+msgstr "Vytvořeno"
+
+#: includes/admin/class-admin.php:1050
+#: includes/admin/class-catalog.php:656
+#: includes/admin/class-catalog.php:663
+#: includes/admin/class-catalog.php:664
+#: includes/admin/class-catalog.php:665
+msgid "yes"
+msgstr "ano"
+
+#: includes/admin/class-admin.php:1050
+#: includes/admin/class-catalog.php:656
+#: includes/admin/class-catalog.php:663
+#: includes/admin/class-catalog.php:664
+#: includes/admin/class-catalog.php:665
+msgid "no"
+msgstr "ne"
+
+#: includes/admin/class-admin.php:1054
+msgid "Start"
+msgstr "Začátek"
+
+#: includes/admin/class-admin.php:1054
+msgid "End"
+msgstr "Konec"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-bookings.php:221
+#: includes/admin/class-catalog.php:249
+#: includes/admin/class-commerce.php:246
+#: includes/admin/class-commerce.php:388
+#: includes/admin/class-stats.php:307
+#: includes/class-frontend.php:223
+#: includes/class-frontend.php:229
+#: includes/class-tree.php:143
+#: assets/admin.js:208
+msgid "Service"
+msgstr "Služba"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-bookings.php:221
+#: includes/admin/class-extras.php:307
+#: assets/admin.js:207
+msgid "Customer"
+msgstr "Zákazník"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-bookings.php:100
+#: includes/admin/class-bookings.php:221
+#: includes/admin/class-commerce.php:348
+#: includes/admin/class-commerce.php:433
+#: includes/admin/class-commerce.php:675
+#: includes/admin/class-extras.php:307
+#: includes/class-frontend.php:334
+#: assets/admin.js:216
+msgid "Status"
+msgstr "Stav"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-commerce.php:68
+#: assets/admin.js:264
+msgid "Discount"
+msgstr "Sleva"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-commerce.php:354
+#: includes/admin/class-commerce.php:667
+#: includes/class-frontend.php:331
+#: includes/class-payments.php:41
+#: assets/admin.js:266
+msgid "Paid"
+msgstr "Zaplaceno"
+
+#: includes/admin/class-admin.php:1054
+#: assets/admin.js:220
+msgid "Answers"
+msgstr "Odpovědi"
+
+#: includes/admin/class-admin.php:1054
+#: includes/admin/class-catalog.php:635
+msgid "Source"
+msgstr "Zdroj"
+
+#: includes/admin/class-bookings.php:57
+#: includes/admin/class-calendar.php:22
+#: includes/class-frontend.php:267
+#: includes/class-mailer.php:96
+#: includes/class-mailer.php:188
+#: includes/class-ratings.php:255
+#: assets/admin.js:79
+#: assets/admin.js:503
+msgid "New booking"
+msgstr "Nová rezervace"
+
+#. translators: %s: customer name
+#. translators: %s: customer name.
+#: includes/admin/class-bookings.php:79
+#: includes/class-mailer.php:99
+#: includes/sync/class-manager.php:498
+#, php-format
+msgid "Customer: %s"
+msgstr "Zákazník: %s"
+
+#: includes/admin/class-bookings.php:84
+msgid "All statuses"
+msgstr "Všechny stavy"
+
+#: includes/admin/class-bookings.php:88
+#: assets/admin.js:362
+msgid "All staff members"
+msgstr "Všichni pracovníci"
+
+#: includes/admin/class-bookings.php:92
+msgid "All services"
+msgstr "Všechny služby"
+
+#: includes/admin/class-bookings.php:97
+msgid "Name, email, phone"
+msgstr "Jméno, e-mail, telefon"
+
+#: includes/admin/class-bookings.php:98
+msgid "Filter"
+msgstr "Filtrovat"
+
+#: includes/admin/class-bookings.php:98
+msgid "Clear filter"
+msgstr "Zrušit filtr"
+
+#: includes/admin/class-bookings.php:100
+msgid "Date & time"
+msgstr "Termín"
+
+#: includes/admin/class-bookings.php:100
+#: includes/class-frontend.php:307
+#: includes/class-stripe.php:90
+msgid "Payment"
+msgstr "Platba"
+
+#: includes/admin/class-bookings.php:102
+msgid "No bookings for the selected filter."
+msgstr "Žádné rezervace pro zvolený filtr."
+
+#: includes/admin/class-bookings.php:108
+msgid "Confirm"
+msgstr "Potvrdit"
+
+#: includes/admin/class-bookings.php:112
+msgid "Showed up"
+msgstr "Dostavil se"
+
+#: includes/admin/class-bookings.php:113
+#: includes/class-booking.php:28
+msgid "No-show"
+msgstr "Nedostavil se"
+
+#: includes/admin/class-bookings.php:116
+#: includes/admin/class-crud.php:261
+msgid "Edit"
+msgstr "Upravit"
+
+#. translators: %s: voucher amount
+#: includes/admin/class-bookings.php:134
+#, php-format
+msgid "voucher −%s"
+msgstr "poukaz −%s"
+
+#. translators: %d: number of items
+#: includes/admin/class-bookings.php:147
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d položka"
+msgstr[1] "%d položky"
+msgstr[2] "%d položek"
+
+#: includes/admin/class-bookings.php:174
+msgid "paid"
+msgstr "zaplaceno"
+
+#. translators: %s: remaining amount due
+#: includes/admin/class-bookings.php:178
+#, php-format
+msgid "due %s"
+msgstr "zbývá %s"
+
+#: includes/admin/class-bookings.php:180
+msgid "on site"
+msgstr "na místě"
+
+#: includes/admin/class-bookings.php:206
+msgid "Waiting"
+msgstr "Čeká"
+
+#: includes/admin/class-bookings.php:207
+msgid "Notified"
+msgstr "Upozorněn"
+
+#: includes/admin/class-bookings.php:208
+msgctxt "waitlist status"
+msgid "Expired"
+msgstr "Vypršelo"
+
+#: includes/admin/class-bookings.php:209
+msgid "Booked"
+msgstr "Zarezervoval"
+
+#: includes/admin/class-bookings.php:211
+#: includes/admin/class-settingspage.php:125
+msgid "Waitlist (substitutes)"
+msgstr "Čekací listina (náhradníci)"
+
+#. translators: %s: link to the Settings page
+#: includes/admin/class-bookings.php:216
+#, php-format
+msgid "The waitlist is turned off. Turn it on in %s."
+msgstr "Čekací listina je vypnutá. Zapnete ji v %s."
+
+#: includes/admin/class-bookings.php:217
+#: includes/admin/class-extras.php:275
+msgctxt "settings link"
+msgid "Settings"
+msgstr "Nastaveních"
+
+#: includes/admin/class-bookings.php:221
+#: assets/admin.js:374
+msgid "Day"
+msgstr "Den"
+
+#: includes/admin/class-bookings.php:221
+msgid "Contact"
+msgstr "Kontakt"
+
+#: includes/admin/class-bookings.php:221
+msgid "Signed up"
+msgstr "Přihlášen"
+
+#: includes/admin/class-bookings.php:223
+msgid "No one is waiting."
+msgstr "Nikdo nečeká."
+
+#: includes/admin/class-bookings.php:230
+msgid "anyone"
+msgstr "kdokoli"
+
+#: includes/admin/class-bookings.php:237
+#: includes/admin/class-calendars.php:308
+#: includes/admin/class-crud.php:262
+#: includes/admin/class-extras.php:326
+msgid "Delete"
+msgstr "Smazat"
+
+#: includes/admin/class-calendar.php:25
+msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
+msgstr "Kliknutím na volné místo vytvoříte rezervaci nebo blokaci, kliknutím na rezervaci ji upravíte."
+
+#: includes/admin/class-calendars.php:43
+#: includes/admin/class-calendars.php:54
+msgid "Calendar sync"
+msgstr "Synchronizace kalendářů"
+
+#: includes/admin/class-calendars.php:88
+#: includes/sync/class-manager.php:194
+msgid "Unknown calendar type."
+msgstr "Neznámý typ kalendáře."
+
+#: includes/admin/class-calendars.php:99
+msgid "Enter a valid address (https://…)."
+msgstr "Zadejte platnou adresu (https://…)."
+
+#: includes/admin/class-calendars.php:135
+msgid "The account has more than one calendar – choose one and save again."
+msgstr "Na účtu je víc kalendářů – vyberte jeden a uložte znovu."
+
+#: includes/admin/class-calendars.php:137
+msgid "No calendar was found on the account."
+msgstr "Na účtu se nenašel žádný kalendář."
+
+#. translators: %s: error message.
+#: includes/admin/class-calendars.php:150
+#, php-format
+msgid "%s The connection is saved as disabled."
+msgstr "%s Připojení je uloženo jako vypnuté."
+
+#. translators: %s: result of the immediate sync, or empty string.
+#: includes/admin/class-calendars.php:154
+#, php-format
+msgid "Saved. %s"
+msgstr "Uloženo. %s"
+
+#: includes/admin/class-calendars.php:165
+msgid "The connection is deleted. Events already written to the external calendar remain there."
+msgstr "Připojení je smazané. Události už zapsané v externím kalendáři tam zůstaly."
+
+#: includes/admin/class-calendars.php:177
+msgid "The connection does not exist."
+msgstr "Připojení neexistuje."
+
+#: includes/admin/class-calendars.php:200
+msgid "Google app credentials are saved."
+msgstr "Údaje aplikace Google jsou uloženy."
+
+#: includes/admin/class-calendars.php:210
+msgid "First save the Google app's Client ID and Client Secret."
+msgstr "Nejprve uložte Client ID a Client Secret aplikace Google."
+
+#: includes/admin/class-calendars.php:224
+#: includes/admin/class-calendars.php:509
+msgid "You do not have permission."
+msgstr "Nemáte oprávnění."
+
+#: includes/admin/class-calendars.php:235
+msgid "The Google sign-in expired or is invalid – try again."
+msgstr "Přihlášení přes Google vypršelo nebo je neplatné – zkuste to znovu."
+
+#: includes/admin/class-calendars.php:242
+#, php-format
+msgid "Google did not grant access (%s)."
+msgstr "Google přístup neudělil (%s)."
+
+#: includes/admin/class-calendars.php:243
+msgid "Google did not grant access."
+msgstr "Google přístup neudělil."
+
+#: includes/admin/class-calendars.php:254
+msgid "Google Calendar"
+msgstr "Kalendář Google"
+
+#: includes/admin/class-calendars.php:265
+msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
+msgstr "Účet Google je připojený. Vyberte kalendář, nastavte směr synchronizace a připojení zapněte."
+
+#: includes/admin/class-calendars.php:274
+msgid "Bookings are written to connected calendars, and their events block available time slots. Sync runs every 15 minutes; a booking is usually written within a minute."
+msgstr "Rezervace se zapisují do připojených kalendářů a události z nich blokují volné termíny. Synchronizace běží každých 15 minut, zápis rezervace obvykle do minuty."
+
+#: includes/admin/class-calendars.php:275
+msgid "Add CalDAV calendar"
+msgstr "Přidat CalDAV kalendář"
+
+#: includes/admin/class-calendars.php:276
+msgid "Add .ics subscription feed"
+msgstr "Přidat odběr .ics"
+
+#: includes/admin/class-calendars.php:277
+msgid "Connect Google Calendar (Gmail)"
+msgstr "Připojit Kalendář Google (Gmail)"
+
+#: includes/admin/class-calendars.php:279
+#: includes/admin/class-catalog.php:329
+msgid "Direction"
+msgstr "Směr"
+
+#: includes/admin/class-calendars.php:280
+msgid "Last sync"
+msgstr "Poslední synchronizace"
+
+#: includes/admin/class-calendars.php:283
+msgid "No calendar connected yet."
+msgstr "Zatím není připojený žádný kalendář."
+
+#: includes/admin/class-calendars.php:288
+msgid "bookings → calendar"
+msgstr "rezervace → kalendář"
+
+#: includes/admin/class-calendars.php:291
+msgid "events → blocked time"
+msgstr "události → blokovaný čas"
+
+#: includes/admin/class-calendars.php:294
+msgid "move/delete → booking"
+msgstr "přesun/smazání → rezervace"
+
+#: includes/admin/class-calendars.php:297
+msgid "disabled"
+msgstr "vypnuté"
+
+#: includes/admin/class-calendars.php:299
+#: includes/admin/class-calendars.php:389
+msgid "Everyone (entire business)"
+msgstr "Všichni (celá provozovna)"
+
+#: includes/admin/class-calendars.php:306
+#: includes/admin/class-catalog.php:395
+msgid "Sync now"
+msgstr "Synchronizovat teď"
+
+#: includes/admin/class-calendars.php:308
+msgid "Delete this connection?"
+msgstr "Opravdu smazat připojení?"
+
+#. translators: %s: record type, e.g. Staff member
+#: includes/admin/class-calendars.php:327
+#: includes/admin/class-crud.php:292
+#, php-format
+msgid "Edit: %s"
+msgstr "Upravit: %s"
+
+#: includes/admin/class-calendars.php:329
+#, php-format
+msgid "New connection: %s"
+msgstr "Nové připojení: %s"
+
+#: includes/admin/class-calendars.php:342
+msgid "– select a calendar –"
+msgstr "– vyberte kalendář –"
+
+#: includes/admin/class-calendars.php:346
+msgid "Calendars found"
+msgstr "Nalezené kalendáře"
+
+#: includes/admin/class-calendars.php:349
+#: includes/admin/class-settingspage.php:56
+msgid "Address"
+msgstr "Adresa"
+
+#. translators: %1$s: Nextcloud server address example, %2$s: iCloud server address example, %3$s: Fastmail server address example.
+#: includes/admin/class-calendars.php:354
+#, php-format
+msgid "Address of the calendar, the account, or just the server – calendars are found automatically. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
+msgstr "Adresa kalendáře, účtu nebo jen serveru – kalendáře se vyhledají automaticky. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
+
+#: includes/admin/class-calendars.php:361
+msgid "User"
+msgstr "Uživatel"
+
+#: includes/admin/class-calendars.php:363
+msgid "Password"
+msgstr "Heslo"
+
+#: includes/admin/class-calendars.php:365
+msgid "Password is saved – fill in only to change it."
+msgstr "Heslo je uložené – vyplňte jen při změně."
+
+#: includes/admin/class-calendars.php:365
+msgid "We recommend an app password, not your main account password."
+msgstr "Doporučujeme heslo aplikace, ne hlavní heslo účtu."
+
+#: includes/admin/class-calendars.php:369
+msgid ".ics address"
+msgstr "Adresa .ics"
+
+#: includes/admin/class-calendars.php:371
+msgid "Secret calendar address in iCal format (Outlook: Share calendar → ICS, Google: Secret address in iCal format)."
+msgstr "Tajná adresa kalendáře ve formátu iCal (Outlook: Sdílet kalendář → ICS, Google: Tajná adresa ve formátu iCal)."
+
+#: includes/admin/class-calendars.php:395
+msgid "Only this staff member's bookings go into the calendar, and events from the calendar only block their time slots."
+msgstr "Do kalendáře jdou jen rezervace tohoto pracovníka a události z kalendáře blokují jen jeho termíny."
+
+#: includes/admin/class-calendars.php:399
+msgid "Write bookings to the calendar"
+msgstr "Zapisovat rezervace do kalendáře"
+
+#: includes/admin/class-calendars.php:400
+msgid "Apply a moved or deleted booking event in the calendar to the booking (the customer gets an email)"
+msgstr "Přesun nebo smazání události rezervace v kalendáři přenést na rezervaci (zákazník dostane e-mail)"
+
+#: includes/admin/class-calendars.php:401
+msgid "Include the customer's name and contact details in the event"
+msgstr "V události uvádět jméno a kontakt zákazníka"
+
+#: includes/admin/class-calendars.php:403
+msgid "Events from the calendar block available time slots"
+msgstr "Události z kalendáře blokují volné termíny"
+
+#: includes/admin/class-calendars.php:404
+msgid "Connection is enabled"
+msgstr "Připojení je zapnuté"
+
+#: includes/admin/class-calendars.php:405
+msgid "Sync"
+msgstr "Synchronizace"
+
+#: includes/admin/class-calendars.php:407
+msgid "Save and verify connection"
+msgstr "Uložit a ověřit připojení"
+
+#: includes/admin/class-calendars.php:408
+msgid "← Back to list"
+msgstr "← Zpět na seznam"
+
+#. translators: %1$s: opening link tag to Google Cloud Console, %2$s: closing link tag.
+#: includes/admin/class-calendars.php:418
+#, php-format
+msgid "For Google Calendar, create an OAuth client of type \"Web application\" in %1$sGoogle Cloud Console%2$s, enable the Google Calendar API, and add this address to the allowed redirect URIs:"
+msgstr "Pro Google Kalendář vytvořte v %1$sGoogle Cloud Console%2$s OAuth klienta typu „Webová aplikace“, zapněte Google Calendar API a mezi povolené přesměrovací adresy přidejte:"
+
+#: includes/admin/class-calendars.php:422
+msgid "Google App"
+msgstr "Aplikace Google"
+
+#: includes/admin/class-calendars.php:440
+msgid "Saved – fill in only to change it."
+msgstr "Uloženo – vyplňte jen při změně."
+
+#: includes/admin/class-calendars.php:443
+msgid "Save app credentials"
+msgstr "Uložit údaje aplikace"
+
+#: includes/admin/class-calendars.php:451
+msgid "Booking subscription (.ics)"
+msgstr "Odběr rezervací (.ics)"
+
+#: includes/admin/class-calendars.php:452
+msgid "Add these secret addresses to any calendar as a subscription (Outlook, Apple, Google, Thunderbird). The calendar fetches bookings itself, usually with a delay of a few hours; changes made there are not sent back."
+msgstr "Tyto tajné adresy přidejte do libovolného kalendáře jako odběr (Outlook, Apple, Google, Thunderbird). Kalendář si rezervace načítá sám, obvykle se zpožděním několika hodin; změny v něm se zpět nepřenášejí."
+
+#: includes/admin/class-catalog.php:48
+#: includes/admin/class-catalog.php:313
+#: assets/catalog.js:268
+msgid "Services and categories"
+msgstr "Služby a kategorie"
+
+#: includes/admin/class-catalog.php:54
+#: includes/admin/class-catalog.php:257
+#: includes/admin/class-catalog.php:396
+msgid "Check – what is missing"
+msgstr "Kontrola – co chybí"
+
+#: includes/admin/class-catalog.php:54
+#: includes/admin/class-catalog.php:323
+msgid "Check"
+msgstr "Kontrola"
+
+#: includes/admin/class-catalog.php:55
+#: includes/admin/class-catalog.php:304
+msgid "Price list connection"
+msgstr "Propojení s ceníkem"
+
+#: includes/admin/class-catalog.php:57
+#: includes/admin/class-catalog.php:534
+msgid "Import and export"
+msgstr "Import a export"
+
+#. translators: %d: price list row number
+#: includes/admin/class-catalog.php:126
+#, php-format
+msgid "Linked to price list, row %d"
+msgstr "Propojeno s ceníkem, řádek č. %d"
+
+#: includes/admin/class-catalog.php:143
+msgid "A change to the name, price, or duration also writes to the price list on the site."
+msgstr "Změna názvu, ceny nebo trvání se zapíše i do ceníku na webu."
+
+#: includes/admin/class-catalog.php:144
+msgid "The name and price come from the price list. Change them there. Add the duration here while it is missing from the price list."
+msgstr "Název a cena se přebírají z ceníku. Změňte je tam. Trvání doplníte tu, dokud v ceníku chybí."
+
+#: includes/admin/class-catalog.php:144
+msgid "The connection to the price list is off."
+msgstr "Propojení s ceníkem je vypnuté."
+
+#. translators: %d: price list row number
+#: includes/admin/class-catalog.php:146
+#, php-format
+msgid "row %d"
+msgstr "řádek č. %d"
+
+#. translators: 1: row note (e.g. "row 12"), 2: price shown in the price list
+#: includes/admin/class-catalog.php:149
+#, php-format
+msgid "%1$s, price in price list: \"%2$s\""
+msgstr "%1$s, cena v ceníku: „%2$s“"
+
+#: includes/admin/class-catalog.php:151
+msgid "Unlink from the price list? The record stays as its own and stops updating."
+msgstr "Odpojit od ceníku? Záznam zůstane jako vlastní a přestane se aktualizovat."
+
+#. translators: %s: price shown in the price list
+#: includes/admin/class-catalog.php:152
+#: assets/catalog.js:76
+msgid "Linked to price list"
+msgstr "Propojeno s ceníkem"
+
+#: includes/admin/class-catalog.php:153
+msgid "Unlink"
+msgstr "Odpojit"
+
+#: includes/admin/class-catalog.php:203
+msgid "(inactive)"
+msgstr "(neaktivní)"
+
+#: includes/admin/class-catalog.php:218
+msgid "– whole category"
+msgstr "– celá kategorie"
+
+#: includes/admin/class-catalog.php:227
+#: assets/catalog.js:259
+msgid "No category"
+msgstr "Bez kategorie"
+
+#: includes/admin/class-catalog.php:238
+msgid "Loading services…"
+msgstr "Načítám služby…"
+
+#: includes/admin/class-catalog.php:238
+msgid "Editing services needs JavaScript."
+msgstr "K úpravě služeb je potřeba JavaScript."
+
+#: includes/admin/class-catalog.php:250
+msgid "Add-on"
+msgstr "Doplněk"
+
+#. translators: 1: number of rows, 2: list of names, 3: ellipsis if the list is truncated.
+#: includes/admin/class-catalog.php:254
+#: includes/class-health.php:145
+#: includes/class-health.php:148
+#: includes/class-health.php:159
+#: assets/catalog.js:292
+msgid "Price list"
+msgstr "Ceník"
+
+#: includes/admin/class-catalog.php:255
+msgid "Setting"
+msgstr "Nastavení"
+
+#: includes/admin/class-catalog.php:258
+msgid "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here."
+msgstr "Systém průběžně kontroluje služby, pronájmy, doplňky, otázky, pracovníky a propojení s ceníkem. Chybějící trvání nebo cenu doplníte přímo tu."
+
+#: includes/admin/class-catalog.php:260
+msgid "Everything is fine. Nothing is missing."
+msgstr "Vše je v pořádku. Nic nechybí."
+
+#: includes/admin/class-catalog.php:269
+msgid "What"
+msgstr "Co"
+
+#: includes/admin/class-catalog.php:269
+msgid "Problem"
+msgstr "Problém"
+
+#: includes/admin/class-catalog.php:269
+msgid "Fix"
+msgstr "Doplnit"
+
+#: includes/admin/class-catalog.php:280
+#: includes/admin/class-crud.php:320
+#: includes/admin/class-extras.php:328
+#: includes/admin/class-settingspage.php:827
+msgid "Save"
+msgstr "Uložit"
+
+#: includes/admin/class-catalog.php:283
+msgid "Add to price list"
+msgstr "Přidat do ceníku"
+
+#: includes/admin/class-catalog.php:283
+msgid "Open"
+msgstr "Otevřít"
+
+#. translators: %s: link to the Services and categories page
+#: includes/admin/class-catalog.php:313
+#, php-format
+msgid "The Listino plugin is not active on this site. Add services and categories manually in %s."
+msgstr "Plugin Listino není na tomto webu aktivní. Služby a kategorie zadejte ručně v %s."
+
+#: includes/admin/class-catalog.php:320
+msgid "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later."
+msgstr "Listino (BS Ceník) je starší verze. Nemá sloupec „Trvání“ ani zpětný zápis. Aktualizujte ho na verzi 2.3 nebo novější."
+
+#. translators: %s: link to the Check page
+#: includes/admin/class-catalog.php:323
+#, php-format
+msgid "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them."
+msgstr "Kategorie, služby, ceny a trvání lze přebírat z ceníku na webu. %s ukáže, co chybí: trvání, cena jako číslo nebo pracovník. Doplníte to tu. Vlastní služby mimo ceník můžete přidávat dál. Synchronizace se jich nedotkne."
+
+#: includes/admin/class-catalog.php:328
+msgid "Take from price list"
+msgstr "Přebírat z ceníku"
+
+#: includes/admin/class-catalog.php:328
+msgid "Enabled"
+msgstr "Zapnuto"
+
+#: includes/admin/class-catalog.php:331
+msgid "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended."
+msgstr "Oboustranně. Změna názvu, ceny nebo trvání v rezervacích se zapíše i do ceníku. Doporučeno."
+
+#: includes/admin/class-catalog.php:332
+msgid "From price list to bookings only. You cannot change the name and price of linked services here."
+msgstr "Jen z ceníku do rezervací. Název a cenu propojených služeb tu nelze měnit."
+
+#: includes/admin/class-catalog.php:339
+msgid "New rows"
+msgstr "Nové řádky"
+
+#: includes/admin/class-catalog.php:341
+msgid "Take new price list rows as services right away"
+msgstr "Nové řádky ceníku hned přebírat jako služby"
+
+#: includes/admin/class-catalog.php:342
+msgid "While they have no duration or staff member, customers do not see them. Check flags them."
+msgstr "Dokud nemají trvání nebo pracovníka, zákazník je nevidí. Kontrola na ně upozorní."
+
+#: includes/admin/class-catalog.php:346
+msgid "What to take from the price list"
+msgstr "Co se má přebírat z ceníku"
+
+#: includes/admin/class-catalog.php:346
+msgid "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher."
+msgstr "Režim určíte pro celou skupinu. Řádek vynecháte odškrtnutím v seznamu „řádky“. V ceníku zůstane, v rezervacích se nezobrazí, například dárkový poukaz."
+
+#: includes/admin/class-catalog.php:347
+msgid "Price list category / subcategory"
+msgstr "Kategorie / podkategorie ceníku"
+
+#: includes/admin/class-catalog.php:347
+msgid "Rows"
+msgstr "Řádků"
+
+#: includes/admin/class-catalog.php:347
+msgid "Take as"
+msgstr "Přebírat jako"
+
+#: includes/admin/class-catalog.php:356
+msgid "rows"
+msgstr "řádky"
+
+#. translators: %d: number of skipped rows
+#: includes/admin/class-catalog.php:359
+#, php-format
+msgid ", skipped: %d"
+msgstr ", vynecháno: %d"
+
+#. translators: %s: category sync mode name
+#: includes/admin/class-catalog.php:365
+#, php-format
+msgid "as category (%s)"
+msgstr "jako kategorie (%s)"
+
+#: includes/admin/class-catalog.php:373
+msgid "Save and sync"
+msgstr "Uložit a synchronizovat"
+
+#. translators: 1: date and time of the last sync, 2: new services, 3: new add-ons, 4: new categories, 5: updated records, 6: records written to the price list
+#: includes/admin/class-catalog.php:383
+#, php-format
+msgid "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d."
+msgstr "Poslední synchronizace: %1$s. Nové služby: %2$d. Nové doplňky: %3$d. Nové kategorie: %4$d. Aktualizováno: %5$d. Zapsáno do ceníku: %6$d."
+
+#: includes/admin/class-catalog.php:396
+msgid "Open price list"
+msgstr "Otevřít ceník"
+
+#. translators: 1: new services, 2: new add-ons, 3: updated records, 4: removed records, 5: errors found, 6: warnings found
+#: includes/admin/class-catalog.php:429
+#, php-format
+msgid "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings."
+msgstr "Synchronizováno. Nové služby: %1$d. Nové doplňky: %2$d. Aktualizováno: %3$d. Odstraněno: %4$d. Kontrola našla %5$d chyb a %6$d upozornění."
+
+#: includes/admin/class-catalog.php:468
+msgid "Saved. Taking from the price list is off. Existing services stay. They no longer update."
+msgstr "Uloženo. Přebírání z ceníku je vypnuté. Existující služby zůstaly. Už se neaktualizují."
+
+#: includes/admin/class-catalog.php:528
+msgid "Import complete."
+msgstr "Import hotový."
+
+#: includes/admin/class-catalog.php:529
+msgid "You did not select a file."
+msgstr "Nevybrali jste soubor."
+
+#: includes/admin/class-catalog.php:530
+msgid "The file is not a booking catalog export."
+msgstr "Soubor není export katalogu rezervací."
+
+#: includes/admin/class-catalog.php:538
+msgid "Export categories, services, and settings"
+msgstr "Export kategorií, služeb a nastavení"
+
+#: includes/admin/class-catalog.php:539
+msgid "Full export (JSON)"
+msgstr "Úplný export (JSON)"
+
+#: includes/admin/class-catalog.php:539
+msgid "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site."
+msgstr "kategorie, služby, pronájmy, doplňky, otázky, místnosti a přístroje, se všemi vazbami (kdo co dělá a které doplňky a otázky patří ke které službě). Slouží jako záloha nebo k přenosu na jiný web."
+
+#: includes/admin/class-catalog.php:540
+msgid "Download JSON"
+msgstr "Stáhnout JSON"
+
+#: includes/admin/class-catalog.php:541
+msgid "Service table (CSV for Excel)"
+msgstr "Tabulka služeb (CSV pro Excel)"
+
+#: includes/admin/class-catalog.php:541
+msgid "an overview: category, name, duration, price, staff members, add-ons, status."
+msgstr "přehled: kategorie, název, trvání, cena, pracovníci, doplňky, stav."
+
+#: includes/admin/class-catalog.php:542
+msgid "Download CSV"
+msgstr "Stáhnout CSV"
+
+#: includes/admin/class-catalog.php:544
+msgid "Import (JSON)"
+msgstr "Import (JSON)"
+
+#: includes/admin/class-catalog.php:544
+msgid "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change."
+msgstr "Importuje úplný export. Záznamy se stejným ID přepíše. Nové přidá. Nic nesmaže. Rezervace a zákazníci se nemění."
+
+#: includes/admin/class-catalog.php:545
+msgid "Import the catalog? This overwrites records with the same ID."
+msgstr "Importovat katalog? Záznamy se stejným ID přepíše."
+
+#: includes/admin/class-catalog.php:548
+msgid "Import"
+msgstr "Importovat"
+
+#: includes/admin/class-catalog.php:549
+msgid "Customers, export CSV"
+msgstr "Zákazníci, export CSV"
+
+#: includes/admin/class-catalog.php:550
+msgid "Booking list, export"
+msgstr "Seznam rezervací, export"
+
+#. translators: 1: customers export link, 2: bookings export link
+#: includes/admin/class-catalog.php:552
+#, php-format
+msgid "Customers: %1$s. Bookings: %2$s."
+msgstr "Zákazníci: %1$s. Rezervace: %2$s."
+
+#: includes/admin/class-catalog.php:554
+msgid "Price list, tools"
+msgstr "Ceník, nástroje"
+
+#. translators: %s: price list tools link
+#: includes/admin/class-catalog.php:556
+#, php-format
+msgid "Price list: %s."
+msgstr "Ceník: %s."
+
+#: includes/admin/class-catalog.php:558
+msgid "Other exports"
+msgstr "Další exporty"
+
+#: includes/admin/class-catalog.php:618
+msgid "Subcategory"
+msgstr "Podkategorie"
+
+#: includes/admin/class-catalog.php:621
+#: assets/catalog.js:295
+msgid "Duration (min)"
+msgstr "Trvání (min)"
+
+#: includes/admin/class-catalog.php:622
+msgid "Before (min)"
+msgstr "Před (min)"
+
+#: includes/admin/class-catalog.php:623
+msgid "After (min)"
+msgstr "Po (min)"
+
+#: includes/admin/class-catalog.php:625
+msgid "Price from"
+msgstr "Cena od"
+
+#: includes/admin/class-catalog.php:626
+#: includes/admin/class-extras.php:117
+msgid "Deposit"
+msgstr "Záloha"
+
+#: includes/admin/class-catalog.php:628
+msgid "Staff members"
+msgstr "Pracovníci"
+
+#: includes/admin/class-catalog.php:631
+msgid "Questions"
+msgstr "Otázky"
+
+#: includes/admin/class-catalog.php:633
+msgid "In form"
+msgstr "Ve formuláři"
+
+#: includes/admin/class-catalog.php:636
+msgid "Price list row"
+msgstr "Řádek ceníku"
+
+#: includes/admin/class-catalog.php:647
+#: includes/admin/class-extras.php:50
+#: includes/admin/class-stats.php:312
+#: assets/catalog.js:77
+msgid "rental"
+msgstr "pronájem"
+
+#: includes/admin/class-commerce.php:62
+msgid "discount code"
+msgstr "slevový kód"
+
+#: includes/admin/class-commerce.php:65
+msgid "Codes that customers enter when booking or buying a voucher."
+msgstr "Kódy, které zákazníci zadají při rezervaci nebo nákupu poukazu."
+
+#: includes/admin/class-commerce.php:67
+#: includes/admin/class-commerce.php:94
+#: includes/admin/class-commerce.php:338
+#: includes/admin/class-commerce.php:373
+msgid "Code"
+msgstr "Kód"
+
+#: includes/admin/class-commerce.php:69
+#: includes/admin/class-commerce.php:116
+msgid "Applies to"
+msgstr "Platí pro"
+
+#: includes/admin/class-commerce.php:70
+#: includes/admin/class-commerce.php:212
+#: includes/admin/class-commerce.php:269
+#: includes/class-frontend.php:323
+msgid "Validity"
+msgstr "Platnost"
+
+#: includes/admin/class-commerce.php:71
+msgid "Uses"
+msgstr "Použití"
+
+#: includes/admin/class-commerce.php:73
+msgid "Limits"
+msgstr "Omezení"
+
+#. translators: %d: number of uses allowed per customer
+#: includes/admin/class-commerce.php:80
+#, php-format
+msgid "%d× per customer"
+msgstr "%d× na zákazníka"
+
+#. translators: %s: minimum amount, formatted as money
+#: includes/admin/class-commerce.php:82
+#, php-format
+msgid "from %s"
+msgstr "od %s"
+
+#: includes/admin/class-commerce.php:83
+msgid "selected services"
+msgstr "vybrané služby"
+
+#: includes/admin/class-commerce.php:96
+msgid "E.g. SUMMER20. Not case-sensitive."
+msgstr "Např. LÉTO20. Velká/malá písmena se nerozlišují."
+
+#: includes/admin/class-commerce.php:104
+msgid "Discount type"
+msgstr "Typ slevy"
+
+#: includes/admin/class-commerce.php:110
+#: includes/admin/class-commerce.php:339
+#: includes/admin/class-commerce.php:395
+msgid "Value"
+msgstr "Hodnota"
+
+#: includes/admin/class-commerce.php:112
+msgid "Percentage or amount in EUR."
+msgstr "Procenta nebo částka v €."
+
+#: includes/admin/class-commerce.php:122
+msgid "Only for services"
+msgstr "Jen pro služby"
+
+#: includes/admin/class-commerce.php:126
+msgid "Nothing selected = all services."
+msgstr "Nic nevybráno = všechny služby."
+
+#: includes/admin/class-commerce.php:130
+msgid "Valid from"
+msgstr "Platí od"
+
+#: includes/admin/class-commerce.php:135
+#: includes/admin/class-commerce.php:347
+#: includes/admin/class-commerce.php:428
+msgid "Valid to"
+msgstr "Platí do"
+
+#: includes/admin/class-commerce.php:140
+msgid "Max. number of uses"
+msgstr "Max. počet použití"
+
+#: includes/admin/class-commerce.php:144
+msgid "Empty = unlimited."
+msgstr "Prázdné = neomezeně."
+
+#: includes/admin/class-commerce.php:148
+msgid "Max. per customer"
+msgstr "Max. na zákazníka"
+
+#: includes/admin/class-commerce.php:152
+msgid "By email address. Empty = unlimited."
+msgstr "Podle e-mailu. Prázdné = neomezeně."
+
+#: includes/admin/class-commerce.php:156
+msgid "Minimum amount"
+msgstr "Minimální částka"
+
+#: includes/admin/class-commerce.php:171
+#: includes/admin/class-commerce.php:507
+msgid "Enter a code."
+msgstr "Zadejte kód."
+
+#: includes/admin/class-commerce.php:176
+#: includes/admin/class-commerce.php:512
+msgid "Code already exists."
+msgstr "Kód už existuje."
+
+#: includes/admin/class-commerce.php:180
+msgid "Percentage discount can be at most 100%."
+msgstr "Procentuální sleva může být nejvýše 100 %."
+
+#: includes/admin/class-commerce.php:194
+msgid "Vouchers and passes – offer"
+msgstr "Poukazy a permanentky – nabídka"
+
+#: includes/admin/class-commerce.php:195
+#: includes/admin/class-commerce.php:324
+msgid "voucher"
+msgstr "poukaz"
+
+#. translators: %s: shortcode markup, e.g. [rezervacie_poukazky]
+#: includes/admin/class-commerce.php:199
+#, php-format
+msgid "What you are selling. Sales page: shortcode %s."
+msgstr "Co prodáváte. Prodejní stránka: shortcode %s."
+
+#: includes/admin/class-commerce.php:204
+#: includes/admin/class-settingspage.php:393
+msgid "Sales page"
+msgstr "Prodejní stránka"
+
+#: includes/admin/class-commerce.php:208
+#: includes/admin/class-commerce.php:233
+#: includes/admin/class-commerce.php:382
+msgid "Kind"
+msgstr "Druh"
+
+#: includes/admin/class-commerce.php:209
+msgid "Content"
+msgstr "Obsah"
+
+#. translators: %d: number of days
+#: includes/admin/class-commerce.php:214
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d den"
+msgstr[1] "%d dny"
+msgstr[2] "%d dní"
+
+#: includes/admin/class-commerce.php:216
+msgid "Online sales"
+msgstr "Online prodej"
+
+#: includes/admin/class-commerce.php:239
+msgid "Voucher value"
+msgstr "Hodnota poukazu"
+
+#: includes/admin/class-commerce.php:242
+msgid "For a value voucher – the amount the customer redeems."
+msgstr "U hodnotového poukazu – částka, kterou zákazník čerpá."
+
+#: includes/admin/class-commerce.php:250
+msgid "For a service voucher and a pass."
+msgstr "U poukazu na službu a permanentky."
+
+#: includes/admin/class-commerce.php:254
+msgid "Number of entries"
+msgstr "Počet vstupů"
+
+#: includes/admin/class-commerce.php:258
+msgid "Pass only."
+msgstr "Jen permanentka."
+
+#: includes/admin/class-commerce.php:262
+#: includes/admin/class-commerce.php:422
+msgid "Sale price"
+msgstr "Prodejní cena"
+
+#: includes/admin/class-commerce.php:265
+msgid "E.g. a pass with 10 entries for a price of 9."
+msgstr "Např. permanentka 10 vstupů za cenu 9."
+
+#: includes/admin/class-commerce.php:273
+msgid "days from payment"
+msgstr "dní od zaplacení"
+
+#: includes/admin/class-commerce.php:277
+msgid "Image"
+msgstr "Obrázek"
+
+#: includes/admin/class-commerce.php:293
+msgid "Sell online"
+msgstr "Prodávat online"
+
+#: includes/admin/class-commerce.php:306
+#: includes/admin/class-commerce.php:515
+msgid "Select a service."
+msgstr "Vyberte službu."
+
+#: includes/admin/class-commerce.php:309
+msgid "Enter the voucher value."
+msgstr "Zadejte hodnotu poukazu."
+
+#. translators: %d: number of days before an unpaid order is cancelled
+#: includes/admin/class-commerce.php:329
+#, php-format
+msgid "Add one to issue a voucher manually (e.g. a sale at the business). Unpaid online orders are cancelled after %d day."
+msgid_plural "Add one to issue a voucher manually (e.g. a sale at the business). Unpaid online orders are cancelled after %d days."
+msgstr[0] "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dni."
+msgstr[1] "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dnech."
+msgstr[2] "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dnech."
+
+#: includes/admin/class-commerce.php:340
+#: includes/class-vouchers.php:480
+#: assets/admin.js:266
+msgid "Remaining"
+msgstr "Zbývá"
+
+#: includes/admin/class-commerce.php:342
+#: includes/admin/class-commerce.php:440
+msgid "Buyer"
+msgstr "Kupující"
+
+#. translators: %s: recipient name
+#: includes/admin/class-commerce.php:344
+#, php-format
+msgid "for: %s"
+msgstr "pro: %s"
+
+#: includes/admin/class-commerce.php:354
+msgid "Mark as paid and send to the customer?"
+msgstr "Označit jako zaplacený a odeslat zákazníkovi?"
+
+#: includes/admin/class-commerce.php:357
+msgid "Send email"
+msgstr "Odeslat e-mail"
+
+#: includes/admin/class-commerce.php:359
+msgid "View"
+msgstr "Zobrazit"
+
+#: includes/admin/class-commerce.php:365
+msgid "From the offer"
+msgstr "Z nabídky"
+
+#: includes/admin/class-commerce.php:369
+msgid "For a new voucher, fills in the kind, value, service and validity."
+msgstr "U nového poukazu doplní druh, hodnotu, službu a platnost."
+
+#: includes/admin/class-commerce.php:374
+msgid "Empty = generated automatically."
+msgstr "Prázdné = vygeneruje se."
+
+#: includes/admin/class-commerce.php:401
+msgid "Balance"
+msgstr "Zůstatek"
+
+#: includes/admin/class-commerce.php:404
+msgid "Value voucher."
+msgstr "Hodnotový poukaz."
+
+#: includes/admin/class-commerce.php:408
+msgid "Total entries"
+msgstr "Vstupů celkem"
+
+#: includes/admin/class-commerce.php:415
+msgid "Entries remaining"
+msgstr "Zbývá vstupů"
+
+#: includes/admin/class-commerce.php:444
+msgid "Buyer email"
+msgstr "E-mail kupujícího"
+
+#: includes/admin/class-commerce.php:454
+msgid "For whom"
+msgstr "Pro koho"
+
+#: includes/admin/class-commerce.php:458
+msgid "Dedication"
+msgstr "Věnování"
+
+#: includes/admin/class-commerce.php:504
+#: includes/class-vouchers.php:451
+msgid "Gift voucher"
+msgstr "Dárkový poukaz"
+
+#: includes/admin/class-commerce.php:537
+msgid "Usage"
+msgstr "Čerpání"
+
+#: includes/admin/class-commerce.php:539
+msgid "Not used yet."
+msgstr "Zatím nečerpaný."
+
+#: includes/admin/class-commerce.php:546
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d vstup"
+msgstr[1] "%d vstupy"
+msgstr[2] "%d vstupů"
+
+#. translators: %s: payment reference number
+#: includes/admin/class-commerce.php:556
+#, php-format
+msgid "(ref. %s)"
+msgstr "(VS %s)"
+
+#. translators: %s: total amount received this month, formatted as money
+#: includes/admin/class-commerce.php:660
+#, php-format
+msgid "Received this month: %s"
+msgstr "Přijato tento měsíc: %s"
+
+#: includes/admin/class-commerce.php:665
+#: includes/admin/class-extras.php:301
+msgid "All"
+msgstr "Všechny"
+
+#: includes/admin/class-commerce.php:666
+msgid "Pending"
+msgstr "Čekající"
+
+#: includes/admin/class-commerce.php:668
+#: includes/class-payments.php:42
+msgctxt "payment status"
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#: includes/admin/class-commerce.php:675
+msgid "For"
+msgstr "Za co"
+
+#: includes/admin/class-commerce.php:675
+#: includes/class-frontend.php:336
+#: includes/class-restpayments.php:226
+msgid "Amount"
+msgstr "Částka"
+
+#: includes/admin/class-commerce.php:675
+msgid "Ref."
+msgstr "VS"
+
+#: includes/admin/class-commerce.php:675
+msgid "Method"
+msgstr "Způsob"
+
+#: includes/admin/class-commerce.php:675
+msgid "Paid on"
+msgstr "Zaplaceno"
+
+#: includes/admin/class-commerce.php:677
+msgid "No payments."
+msgstr "Žádné platby."
+
+#. translators: %d: booking ID
+#. translators: %d: booking ID.
+#: includes/admin/class-commerce.php:683
+#: includes/class-pricing.php:156
+#: assets/admin.js:79
+#, js-format,php-format
+msgid "Booking #%d"
+msgstr "Rezervace #%d"
+
+#. translators: %s: voucher code
+#. translators: %s: voucher name.
+#: includes/admin/class-commerce.php:690
+#: includes/class-pricing.php:115
+#: includes/class-stripe.php:107
+#, php-format
+msgid "Voucher %s"
+msgstr "Poukaz %s"
+
+#: includes/admin/class-commerce.php:695
+msgid "Mark payment as received?"
+msgstr "Označit platbu jako přijatou?"
+
+#: includes/admin/class-commerce.php:695
+#: assets/admin.js:278
+msgid "Received"
+msgstr "Přijatá"
+
+#: includes/admin/class-crud.php:191
+#: assets/catalog.js:241
+msgid "Saved."
+msgstr "Uloženo."
+
+#: includes/admin/class-crud.php:193
+msgid "Deleted."
+msgstr "Smazáno."
+
+#: includes/admin/class-crud.php:229
+msgid "Add"
+msgstr "Přidat"
+
+#: includes/admin/class-crud.php:241
+msgid "Search…"
+msgstr "Hledat…"
+
+#: includes/admin/class-crud.php:241
+msgid "Search"
+msgstr "Hledat"
+
+#: includes/admin/class-crud.php:249
+msgid "Nothing yet."
+msgstr "Zatím nic."
+
+#: includes/admin/class-crud.php:262
+msgid "Delete this?"
+msgstr "Opravdu smazat?"
+
+#: includes/admin/class-crud.php:288
+msgid "Record not found."
+msgstr "Záznam neexistuje."
+
+#: includes/admin/class-crud.php:292
+#, php-format
+msgid "Add: %s"
+msgstr "Přidat: %s"
+
+#: includes/admin/class-crud.php:295
+msgid "Back to list"
+msgstr "Zpět na seznam"
+
+#: includes/admin/class-crud.php:320
+msgid "Save and continue"
+msgstr "Uložit a pokračovat"
+
+#: includes/admin/class-crud.php:352
+#: includes/admin/class-settingspage.php:752
+#: includes/class-frontend.php:301
+msgid "Yes"
+msgstr "Ano"
+
+#: includes/admin/class-crud.php:357
+msgid "— none selected —"
+msgstr "— nevybráno —"
+
+#: includes/admin/class-crud.php:367
+msgid "Nothing to select yet."
+msgstr "Zatím nic k výběru."
+
+#: includes/admin/class-crud.php:387
+msgid "Select"
+msgstr "Vybrat"
+
+#: includes/admin/class-crud.php:404
+msgid "Monday"
+msgstr "Pondělí"
+
+#: includes/admin/class-crud.php:405
+msgid "Tuesday"
+msgstr "Úterý"
+
+#: includes/admin/class-crud.php:406
+msgid "Wednesday"
+msgstr "Středa"
+
+#: includes/admin/class-crud.php:407
+msgid "Thursday"
+msgstr "Čtvrtek"
+
+#: includes/admin/class-crud.php:408
+msgid "Friday"
+msgstr "Pátek"
+
+#: includes/admin/class-crud.php:409
+msgid "Saturday"
+msgstr "Sobota"
+
+#: includes/admin/class-crud.php:410
+msgid "Sunday"
+msgstr "Neděle"
+
+#: includes/admin/class-crud.php:427
+msgid "Custom hours (otherwise the business hours apply)"
+msgstr "Vlastní pracovní doba (jinak platí pracovní doba provozovny)"
+
+#: includes/admin/class-crud.php:442
+msgid "open"
+msgstr "otevřeno"
+
+#: includes/admin/class-crud.php:448
+msgid "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM."
+msgstr "Více intervalů oddělte čárkou (např. polední pauza). Formát HH:MM-HH:MM."
+
+#: includes/admin/class-extras.php:54
+msgid "Rental of a room or an item without a staff member. How many rentals can run at once is set by the number of units of the item (Rooms, equipment and items). Available during the business hours."
+msgstr "Pronájem místnosti nebo předmětu bez pracovníka. Kolik pronájmů může probíhat najednou, určuje počet kusů předmětu (Místnosti, přístroje a předměty). Dostupný je v pracovní době provozovny."
+
+#: includes/admin/class-extras.php:59
+msgid "Items"
+msgstr "Předměty"
+
+#: includes/admin/class-extras.php:93
+msgid "Setup before"
+msgstr "Příprava před"
+
+#: includes/admin/class-extras.php:102
+msgid "Cleanup after"
+msgstr "Úklid po"
+
+#: includes/admin/class-extras.php:123
+msgid "Rental items"
+msgstr "Předměty pronájmu"
+
+#: includes/admin/class-extras.php:127
+msgid "Required. E.g. \"Lounge\" with a unit count of 1 = one rental at a time."
+msgstr "Povinné. Např. „Salonek“ s počtem kusů 1 = jeden pronájem najednou."
+
+#: includes/admin/class-extras.php:135
+msgid "Add-ons with scope \"for all rentals\" are offered even when not checked."
+msgstr "Doplňky s rozsahem „u všech pronájmů“ se nabídnou i bez zaškrtnutí."
+
+#: includes/admin/class-extras.php:143
+msgid "Questions with scope \"for all rentals\" are always shown."
+msgstr "Otázky s rozsahem „u všech pronájmů“ se zobrazí vždy."
+
+#: includes/admin/class-extras.php:147
+msgid "Auto-confirmation"
+msgstr "Automatické potvrzení"
+
+#: includes/admin/class-extras.php:164
+msgid "Show in the online form"
+msgstr "Zobrazit v online formuláři"
+
+#: includes/admin/class-extras.php:177
+msgid "Select at least one rental item (add it first in Rooms, equipment and items)."
+msgstr "Vyberte alespoň jeden předmět pronájmu (nejprve ho přidejte v Místnosti, přístroje a předměty)."
+
+#: includes/admin/class-extras.php:269
+msgid "Reviews"
+msgstr "Hodnocení"
+
+#. translators: %s: link to the Settings page
+#: includes/admin/class-extras.php:274
+#, php-format
+msgid "Collecting reviews is turned off. Turn it on in %s."
+msgstr "Sběr hodnocení je vypnutý. Zapnete ho v %s."
+
+#: includes/admin/class-extras.php:280
+msgid "Reply saved."
+msgstr "Odpověď uložena."
+
+#: includes/admin/class-extras.php:283
+#: includes/admin/class-stats.php:307
+msgid "Average"
+msgstr "Průměr"
+
+#. translators: %d: number of reviews
+#: includes/admin/class-extras.php:285
+#: includes/admin/class-extras.php:289
+#: includes/class-ratings.php:326
+#, php-format
+msgid "%d review"
+msgid_plural "%d reviews"
+msgstr[0] "%d hodnocení"
+msgstr[1] "%d hodnocení"
+msgstr[2] "%d hodnocení"
+
+#. translators: 1: shortcode, 2: example attributes
+#: includes/admin/class-extras.php:294
+#, php-format
+msgid "Add it to the website with the shortcode %1$s (optionally %2$s)."
+msgstr "Na web je vložíte shortcodem %1$s (volitelně %2$s)."
+
+#: includes/admin/class-extras.php:307
+msgid "Review"
+msgstr "Hodnocení"
+
+#: includes/admin/class-extras.php:307
+msgid "Visit"
+msgstr "Návštěva"
+
+#: includes/admin/class-extras.php:309
+msgid "No reviews yet."
+msgstr "Zatím žádná hodnocení."
+
+#: includes/admin/class-extras.php:326
+msgid "Publish"
+msgstr "Zveřejnit"
+
+#: includes/admin/class-extras.php:326
+msgid "Hide"
+msgstr "Skrýt"
+
+#: includes/admin/class-extras.php:326
+msgid "Delete this review?"
+msgstr "Smazat hodnocení?"
+
+#: includes/admin/class-extras.php:327
+msgid "Edit reply"
+msgstr "Upravit odpověď"
+
+#: includes/admin/class-extras.php:327
+msgid "Reply"
+msgstr "Odpovědět"
+
+#. translators: %s: reply text
+#: includes/admin/class-extras.php:336
+#, php-format
+msgid "Reply: %s"
+msgstr "Odpověď: %s"
+
+#: includes/admin/class-settingspage.php:26
+msgid "— None —"
+msgstr "— žádná —"
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: includes/admin/class-settingspage.php:35
+#, php-format
+msgid "%s – Subject"
+msgstr "%s – předmět"
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: includes/admin/class-settingspage.php:40
+#, php-format
+msgid "%s – Body"
+msgstr "%s – text"
+
+#: includes/admin/class-settingspage.php:48
+msgid "Business"
+msgstr "Provozovna"
+
+#: includes/admin/class-settingspage.php:52
+msgid "Business name"
+msgstr "Název provozovny"
+
+#: includes/admin/class-settingspage.php:64
+msgid "Business email"
+msgstr "E-mail provozovny"
+
+#: includes/admin/class-settingspage.php:69
+#: includes/class-health.php:207
+msgid "Booking page"
+msgstr "Stránka s rezervací"
+
+#: includes/admin/class-settingspage.php:72
+msgid "Page with the shortcode <code>[rezervacie]</code>. Email links point here."
+msgstr "Stránka se shortcode <code>[rezervacie]</code>. Sem vedou odkazy z e-mailů."
+
+#: includes/admin/class-settingspage.php:76
+msgid "Currency"
+msgstr "Měna"
+
+#: includes/admin/class-settingspage.php:86
+msgid "Create booking at the latest"
+msgstr "Vytvoření rezervace nejpozději"
+
+#: includes/admin/class-settingspage.php:89
+#: includes/admin/class-settingspage.php:220
+#: includes/admin/class-settingspage.php:305
+msgid "hours before the appointment"
+msgstr "hodin před termínem"
+
+#: includes/admin/class-settingspage.php:93
+msgid "Bookings in advance"
+msgstr "Rezervace dopředu"
+
+#: includes/admin/class-settingspage.php:95
+#: includes/admin/class-settingspage.php:420
+#: includes/class-frontend.php:324
+msgid "days"
+msgstr "dní"
+
+#: includes/admin/class-settingspage.php:99
+msgid "Time interval"
+msgstr "Časový interval"
+
+#: includes/admin/class-settingspage.php:110
+msgid "The step at which times are offered to customers."
+msgstr "Krok, po kterém se zákazníkům nabízejí časy."
+
+#: includes/admin/class-settingspage.php:114
+msgid "Staff member selection"
+msgstr "Výběr pracovníka"
+
+#: includes/admin/class-settingspage.php:116
+msgid "Customer can choose a staff member"
+msgstr "Zákazník si může vybrat pracovníka"
+
+#: includes/admin/class-settingspage.php:120
+msgid "Phone required"
+msgstr "Telefon povinný"
+
+#: includes/admin/class-settingspage.php:127
+msgid "When a day is full, the customer can join the waitlist"
+msgstr "Pokud je den plně obsazený, může se zákazník přihlásit jako náhradník"
+
+#: includes/admin/class-settingspage.php:131
+msgid "Automatically completed"
+msgstr "Automaticky zrealizováno"
+
+#: includes/admin/class-settingspage.php:133
+msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
+msgstr "Potvrzené rezervace hodinu po skončení označit jako zrealizované (nedostavil se označíte ručně)"
+
+#: includes/admin/class-settingspage.php:137
+msgid "Notify waitlist"
+msgstr "Upozornit náhradníky"
+
+#: includes/admin/class-settingspage.php:139
+msgid "Automatically email the waitlist when a booking is cancelled"
+msgstr "Při zrušení rezervace automaticky poslat e-mail náhradníkům"
+
+#: includes/admin/class-settingspage.php:144
+#: includes/admin/class-settingspage.php:148
+msgid "Business hours"
+msgstr "Provozní doba provozovny"
+
+#: includes/admin/class-settingspage.php:150
+msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
+msgstr "Určuje dostupné časy pro online rezervace. Pracovník může mít vlastní čas. Přestávky a dovolené zadejte v Blokovaných časech."
+
+#: includes/admin/class-settingspage.php:155
+msgid "Emails"
+msgstr "E-maily"
+
+#: includes/admin/class-settingspage.php:160
+msgid "Sender name"
+msgstr "Odesílatel – jméno"
+
+#: includes/admin/class-settingspage.php:164
+msgid "Sender email"
+msgstr "Odesílatel – e-mail"
+
+#: includes/admin/class-settingspage.php:169
+msgid "Notifications to business"
+msgstr "Upozornění provozovně"
+
+#: includes/admin/class-settingspage.php:171
+msgid "Send an email about new / cancelled bookings"
+msgstr "Zasílat e-mail o nových / zrušených rezervacích"
+
+#: includes/admin/class-settingspage.php:175
+msgid "Copy to emails"
+msgstr "Kopie na e-maily"
+
+#: includes/admin/class-settingspage.php:176
+msgid "Comma-separated. Leave empty to use the business email."
+msgstr "Oddělené čárkou. Prázdné = e-mail provozovny."
+
+#: includes/admin/class-settingspage.php:180
+msgid "Reminder to customer"
+msgstr "Připomínka zákazníkovi"
+
+#: includes/admin/class-settingspage.php:185
+msgid "When to remind"
+msgstr "Kdy připomenout"
+
+#: includes/admin/class-settingspage.php:188
+msgid "A set number of hours before the appointment"
+msgstr "Určený počet hodin před termínem"
+
+#: includes/admin/class-settingspage.php:189
+msgid "A set number of days in advance, at a fixed time"
+msgstr "Určený počet dní předem v pevnou hodinu"
+
+#: includes/admin/class-settingspage.php:194
+msgid "Hours before the appointment"
+msgstr "Hodin před termínem"
+
+#: includes/admin/class-settingspage.php:196
+msgid "hours (for the \"number of hours\" option)"
+msgstr "hodin (při volbě „počet hodin“)"
+
+#: includes/admin/class-settingspage.php:200
+msgid "Days in advance"
+msgstr "Dní předem"
+
+#: includes/admin/class-settingspage.php:202
+msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
+msgstr "dní (při volbě „počet dní“; 0 = v den termínu)"
+
+#: includes/admin/class-settingspage.php:206
+msgid "At what time"
+msgstr "V kolik hodin"
+
+#: includes/admin/class-settingspage.php:208
+msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
+msgstr "Čas odeslání při volbě „počet dní“, např. 08:00. Odesílá se do 15 minut od tohoto času."
+
+#: includes/admin/class-settingspage.php:212
+msgid "Repeat reminder"
+msgstr "Opakovat připomínku"
+
+#: includes/admin/class-settingspage.php:214
+msgid "Send another reminder shortly before the appointment"
+msgstr "Poslat ještě jednu připomínku krátce před termínem"
+
+#: includes/admin/class-settingspage.php:218
+msgid "Second reminder"
+msgstr "Druhá připomínka"
+
+#: includes/admin/class-settingspage.php:224
+msgid "Email footer"
+msgstr "Patička e-mailů"
+
+#: includes/admin/class-settingspage.php:229
+msgid "Pending (awaiting)"
+msgstr "Přijatá (čeká)"
+
+#: includes/admin/class-settingspage.php:230
+#: includes/class-booking.php:26
+msgid "Confirmed"
+msgstr "Potvrzená"
+
+#: includes/admin/class-settingspage.php:231
+msgid "Changed"
+msgstr "Změněná"
+
+#. translators: %d: number of cancelled bookings
+#: includes/admin/class-settingspage.php:232
+#: includes/admin/class-stats.php:244
+msgid "Cancelled"
+msgstr "Zrušená"
+
+#: includes/admin/class-settingspage.php:233
+msgid "Reminder"
+msgstr "Připomínka"
+
+#: includes/admin/class-settingspage.php:234
+msgid "Waitlist – slot available"
+msgstr "Náhradník – uvolněný termín"
+
+#: includes/admin/class-settingspage.php:238
+msgid "Consents"
+msgstr "Souhlasy"
+
+#: includes/admin/class-settingspage.php:242
+msgid "Select all"
+msgstr "Označit vše"
+
+#: includes/admin/class-settingspage.php:244
+msgid "Show a \"Select all\" option above the consents"
+msgstr "Zobrazit nad souhlasy volbu „Označit všechny možnosti“"
+
+#: includes/admin/class-settingspage.php:248
+msgid "Terms and conditions"
+msgstr "Všeobecné obchodní podmínky"
+
+#: includes/admin/class-settingspage.php:251
+msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
+msgstr "Zákazník s nimi musí souhlasit. Ve formuláři se otevřou v okně. Odstavce oddělte prázdným řádkem, nadpis začněte „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text ze záložky Storno). Na samostatnou stránku je vložíte shortcodem [rezervacie_dokument typ=\"vop\"]."
+
+#: includes/admin/class-settingspage.php:255
+msgid "Terms and conditions – link"
+msgstr "Obchodní podmínky – odkaz"
+
+#: includes/admin/class-settingspage.php:257
+msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
+msgstr "Nepovinné. Pokud je vyplněný, formulář odkazuje na tuto adresu (stránka nebo PDF) místo textu výše."
+
+#: includes/admin/class-settingspage.php:261
+#: includes/class-frontend.php:248
+msgid "Privacy policy"
+msgstr "Zásady ochrany osobních údajů"
+
+#: includes/admin/class-settingspage.php:264
+msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+msgstr "Stejný zápis a značky jako u podmínek. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+
+#: includes/admin/class-settingspage.php:268
+msgid "Privacy policy – link"
+msgstr "Ochrana osobních údajů – odkaz"
+
+#: includes/admin/class-settingspage.php:270
+msgid "Optional. If filled in, it is used instead of the text above."
+msgstr "Nepovinné. Pokud je vyplněný, použije se místo textu výše."
+
+#: includes/admin/class-settingspage.php:276
+msgid "Ask for optional marketing consent in the form"
+msgstr "Vyžádat ve formuláři nepovinný souhlas s marketingem"
+
+#: includes/admin/class-settingspage.php:280
+msgid "Marketing consent – wording"
+msgstr "Souhlas s marketingem – znění"
+
+#: includes/admin/class-settingspage.php:285
+msgid "Marketing consent – details"
+msgstr "Souhlas s marketingem – podrobnosti"
+
+#: includes/admin/class-settingspage.php:288
+msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
+msgstr "Rozbalí se po kliknutí na „Podrobnosti“. Datum udělení souhlasu se ukládá u zákazníka."
+
+#: includes/admin/class-settingspage.php:293
+msgid "Cancellation"
+msgstr "Storno"
+
+#: includes/admin/class-settingspage.php:297
+msgid "Online cancellation"
+msgstr "Online zrušení"
+
+#: includes/admin/class-settingspage.php:299
+msgid "Customer can cancel the booking via the link in the email"
+msgstr "Zákazník může zrušit rezervaci přes odkaz v e-mailu"
+
+#: includes/admin/class-settingspage.php:303
+msgid "Cancel at the latest"
+msgstr "Zrušení nejpozději"
+
+#: includes/admin/class-settingspage.php:309
+msgid "Cancellation policy (text shown in the form)"
+msgstr "Storno podmínky (text ve formuláři)"
+
+#: includes/admin/class-settingspage.php:320
+msgid "QR payments"
+msgstr "QR platby"
+
+#: includes/admin/class-settingspage.php:322
+msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
+msgstr "Zobrazovat QR kód (PAY by square) a údaje k převodu v potvrzení a e-mailech"
+
+#: includes/admin/class-settingspage.php:326
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/admin/class-settingspage.php:327
+msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
+msgstr "Peníze jdou přímo na váš účet. Přijetí platby si ověříte v bance a potvrdíte v seznamu Platby."
+
+#: includes/admin/class-settingspage.php:331
+msgid "BIC/SWIFT (optional)"
+msgstr "BIC/SWIFT (nepovinné)"
+
+#: includes/admin/class-settingspage.php:336
+msgid "Beneficiary (name on account)"
+msgstr "Příjemce (jméno na účtu)"
+
+#: includes/admin/class-settingspage.php:340
+msgid "Due date"
+msgstr "Splatnost"
+
+#: includes/admin/class-settingspage.php:342
+msgid "days from creation (0 = day of the appointment)"
+msgstr "dní od vytvoření (0 = den termínu)"
+
+#: includes/admin/class-settingspage.php:346
+msgid "Online card payments"
+msgstr "Online platby kartou"
+
+#: includes/admin/class-settingspage.php:348
+msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
+msgstr "Stripe Checkout (karta, Apple Pay, Google Pay)"
+
+#: includes/admin/class-settingspage.php:352
+msgid "Stripe Secret key"
+msgstr "Stripe Secret key"
+
+#: includes/admin/class-settingspage.php:354
+msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
+msgstr "sk_test_… pro zkoušení, sk_live_… pro ostrý provoz. Stripe → Developers → API keys."
+
+#: includes/admin/class-settingspage.php:358
+msgid "Stripe Webhook secret"
+msgstr "Stripe Webhook secret"
+
+#. translators: %s: webhook URL
+#: includes/admin/class-settingspage.php:361
+#, php-format
+msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
+msgstr "whsec_… Webhook URL: <code>%s</code>, události <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku se platba ověří při návratu zákazníka ze Stripe."
+
+#: includes/admin/class-settingspage.php:365
+msgid "When to pay online"
+msgstr "Kdy platit online"
+
+#: includes/admin/class-settingspage.php:368
+msgid "Only services set to \"pay in advance\" (deposit)"
+msgstr "Jen služby s nastavenou „platbou předem“ (záloha)"
+
+#: includes/admin/class-settingspage.php:369
+msgid "Always the full amount at booking"
+msgstr "Vždy celou částku při rezervaci"
+
+#: includes/admin/class-settingspage.php:370
+msgid "Optional – deposits are required, the rest can be paid online"
+msgstr "Dobrovolně – zálohy povinné, zbytek může zaplatit online"
+
+#: includes/admin/class-settingspage.php:375
+msgid "Time to pay"
+msgstr "Čas na zaplacení"
+
+#: includes/admin/class-settingspage.php:377
+msgid "minutes (the slot is then released; Stripe minimum 30)"
+msgstr "minut (potom se termín uvolní; Stripe min. 30)"
+
+#: includes/admin/class-settingspage.php:381
+msgid "Payment text in email"
+msgstr "Text platby v e-mailu"
+
+#: includes/admin/class-settingspage.php:384
+msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
+msgstr "Proměnné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablon e-mailů se vkládá jako {platba}."
+
+#. translators: %d: number of vouchers sold
+#: includes/admin/class-settingspage.php:389
+#: includes/admin/class-stats.php:249
+msgid "Vouchers"
+msgstr "Poukazy"
+
+#: includes/admin/class-settingspage.php:396
+msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
+msgstr "Stránka se shortcode <code>[rezervacie_poukazky]</code>."
+
+#: includes/admin/class-settingspage.php:400
+msgid "Code prefix"
+msgstr "Předpona kódu"
+
+#: includes/admin/class-settingspage.php:402
+msgid "E.g. DAR → DAR-7KQ2-M9XA"
+msgstr "Např. DAR → DAR-7KQ2-M9XA"
+
+#: includes/admin/class-settingspage.php:406
+msgid "Intro text on the sales page"
+msgstr "Úvodní text na prodejní stránce"
+
+#: includes/admin/class-settingspage.php:412
+msgid "Terms on the voucher"
+msgstr "Podmínky na poukazu"
+
+#: includes/admin/class-settingspage.php:418
+msgid "Cancel unpaid orders after"
+msgstr "Nezaplacené objednávky zrušit po"
+
+#: includes/admin/class-settingspage.php:424
+msgid "Order – subject"
+msgstr "Objednávka – předmět"
+
+#: includes/admin/class-settingspage.php:428
+msgid "Order – body"
+msgstr "Objednávka – text"
+
+#: includes/admin/class-settingspage.php:431
+msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+msgstr "Proměnné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+
+#: includes/admin/class-settingspage.php:435
+msgid "Voucher – subject"
+msgstr "Poukaz – předmět"
+
+#: includes/admin/class-settingspage.php:439
+msgid "Voucher – body"
+msgstr "Poukaz – text"
+
+#: includes/admin/class-settingspage.php:442
+msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+msgstr "Proměnné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+
+#: includes/admin/class-settingspage.php:451
+msgid "Collect ratings"
+msgstr "Sběr hodnocení"
+
+#: includes/admin/class-settingspage.php:453
+msgid "Send the customer an email requesting a rating after the visit"
+msgstr "Po návštěvě poslat zákazníkovi e-mail se žádostí o hodnocení"
+
+#: includes/admin/class-settingspage.php:457
+msgid "Where to rate"
+msgstr "Kde hodnotit"
+
+#: includes/admin/class-settingspage.php:460
+msgid "On our site (stars + comment)"
+msgstr "U nás (hvězdičky + komentář)"
+
+#: includes/admin/class-settingspage.php:461
+msgid "On our site, and invite to a public portal for a good rating"
+msgstr "U nás a při dobrém hodnocení pozvat i na veřejný portál"
+
+#: includes/admin/class-settingspage.php:462
+msgid "Directly on a public portal (e.g. Google)"
+msgstr "Přímo na veřejném portálu (např. Google)"
+
+#: includes/admin/class-settingspage.php:467
+msgid "Link to public reviews"
+msgstr "Odkaz na veřejné recenze"
+
+#: includes/admin/class-settingspage.php:469
+msgid "E.g. the \"Write a review\" link from the Google Business Profile."
+msgstr "Např. odkaz „Napsat recenzi“ z profilu firmy na Google."
+
+#: includes/admin/class-settingspage.php:473
+msgid "Portal name"
+msgstr "Název portálu"
+
+#: includes/admin/class-settingspage.php:478
+msgid "Positive from"
+msgstr "Pozitivní od"
+
+#: includes/admin/class-settingspage.php:480
+msgid "stars"
+msgstr "hvězdiček"
+
+#: includes/admin/class-settingspage.php:484
+msgid "Publishing"
+msgstr "Zveřejňování"
+
+#: includes/admin/class-settingspage.php:486
+msgid "Automatically publish positive ratings (others wait for approval)"
+msgstr "Pozitivní hodnocení zveřejnit automaticky (ostatní čekají na schválení)"
+
+#: includes/admin/class-settingspage.php:490
+msgid "Send after"
+msgstr "Poslat po"
+
+#: includes/admin/class-settingspage.php:493
+msgid "hours after the end of the visit"
+msgstr "hodinách od konce návštěvy"
+
+#: includes/admin/class-settingspage.php:497
+msgid "Email – subject"
+msgstr "E-mail – předmět"
+
+#: includes/admin/class-settingspage.php:501
+msgid "Email – body"
+msgstr "E-mail – text"
+
+#: includes/admin/class-settingspage.php:504
+msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
+msgstr "Proměnné jako u rezervací + {hodnotenie} (odkaz na hodnocení)."
+
+#: includes/admin/class-settingspage.php:509
+#: includes/admin/class-settingspage.php:513
+msgid "Loyalty program"
+msgstr "Věrnostní program"
+
+#: includes/admin/class-settingspage.php:515
+msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
+msgstr "Zapnout – zákazník dostane slevu podle úrovně automaticky (rozpozná se podle e-mailu)"
+
+#: includes/admin/class-settingspage.php:519
+msgid "Level based on"
+msgstr "Úroveň podle"
+
+#: includes/admin/class-settingspage.php:522
+msgid "Number of visits"
+msgstr "Počtu návštěv"
+
+#: includes/admin/class-settingspage.php:523
+msgid "Spending (€)"
+msgstr "Útraty (€)"
+
+#: includes/admin/class-settingspage.php:528
+msgid "Levels"
+msgstr "Úrovně"
+
+#: includes/admin/class-settingspage.php:530
+msgid "A visit = a completed booking. An empty name means the level is not used."
+msgstr "Návštěva = zrealizovaná rezervace. Prázdný název = úroveň se nepoužije."
+
+#: includes/admin/class-settingspage.php:534
+msgid "With discount code"
+msgstr "Se slevovým kódem"
+
+#: includes/admin/class-settingspage.php:536
+msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
+msgstr "Věrnostní slevu sečíst se slevovým kódem (jinak se při kódu nepoužije)"
+
+#: includes/admin/class-settingspage.php:541
+msgid "Form appearance"
+msgstr "Vzhled formuláře"
+
+#: includes/admin/class-settingspage.php:545
+msgid "Style"
+msgstr "Styl"
+
+#: includes/admin/class-settingspage.php:548
+msgid "Match the site theme (colors and fonts are taken from the site)"
+msgstr "Podle tématu webu (barvy a písma se převezmou ze stránky)"
+
+#: includes/admin/class-settingspage.php:549
+msgid "Light (white background, accent color from the theme)"
+msgstr "Světlý (bílé pozadí, barva zvýraznění z tématu)"
+
+#: includes/admin/class-settingspage.php:550
+msgid "Dark"
+msgstr "Tmavý"
+
+#: includes/admin/class-settingspage.php:551
+msgid "Custom colors (below)"
+msgstr "Vlastní barvy (níže)"
+
+#: includes/admin/class-settingspage.php:553
+msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
+msgstr "Pro jednu stránku lze styl změnit i v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. Téma může formulář doladit proměnnými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> nebo souborem <code>rezervacie/widget.css</code> ve složce tématu."
+
+#: includes/admin/class-settingspage.php:557
+msgid "Accent color"
+msgstr "Barva zvýraznění"
+
+#: includes/admin/class-settingspage.php:559
+msgid "Use the \"Primary color\" below instead of the theme color"
+msgstr "Použít „Hlavní barvu“ níže místo barvy z tématu"
+
+#: includes/admin/class-settingspage.php:563
+msgid "Primary color"
+msgstr "Hlavní barva"
+
+#: includes/admin/class-settingspage.php:565
+msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
+msgstr "Použije se u stylu „Vlastní barvy“, při zaškrtnuté volbě výše a jako náhrada, když téma barvu neposkytuje. Používá se i v e-mailech a na poukazech."
+
+#: includes/admin/class-settingspage.php:569
+msgid "Background (custom colors)"
+msgstr "Pozadí (vlastní barvy)"
+
+#: includes/admin/class-settingspage.php:574
+msgid "Text (custom colors)"
+msgstr "Text (vlastní barvy)"
+
+#: includes/admin/class-settingspage.php:579
+msgid "Corner radius"
+msgstr "Zaoblení rohů"
+
+#: includes/admin/class-settingspage.php:581
+msgid "px (0 = square)"
+msgstr "px (0 = hranaté)"
+
+#: includes/admin/class-settingspage.php:585
+msgid "Button shape"
+msgstr "Tvar tlačítek"
+
+#: includes/admin/class-settingspage.php:588
+msgid "Fully rounded"
+msgstr "Úplně zaoblené"
+
+#: includes/admin/class-settingspage.php:589
+msgid "Slightly rounded"
+msgstr "Mírně zaoblené"
+
+#: includes/admin/class-settingspage.php:590
+msgid "Square"
+msgstr "Hranaté"
+
+#: includes/admin/class-settingspage.php:595
+msgid "Category selection"
+msgstr "Výběr kategorie"
+
+#: includes/admin/class-settingspage.php:598
+msgid "Tiles with service count"
+msgstr "Dlaždice s počtem služeb"
+
+#: includes/admin/class-settingspage.php:599
+msgid "Simple tags in a row"
+msgstr "Jednoduché štítky v řádku"
+
+#: includes/admin/class-settingspage.php:604
+msgid "Step indicator"
+msgstr "Ukazatel kroků"
+
+#: includes/admin/class-settingspage.php:606
+msgid "Show progress (Service → Time → Your details)"
+msgstr "Zobrazit průběh (Služba → Termín → Vaše údaje)"
+
+#: includes/admin/class-settingspage.php:610
+msgid "Maximum width"
+msgstr "Největší šířka"
+
+#: includes/admin/class-settingspage.php:616
+msgid "Custom CSS"
+msgstr "Vlastní CSS"
+
+#: includes/admin/class-settingspage.php:619
+msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+msgstr "Nepovinné. Např. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+
+#: includes/admin/class-settingspage.php:623
+msgid "Show prices"
+msgstr "Zobrazovat ceny"
+
+#: includes/admin/class-settingspage.php:628
+msgid "Show duration"
+msgstr "Zobrazovat trvání"
+
+#: includes/admin/class-settingspage.php:705
+msgid "The IBAN is not valid – please check it."
+msgstr "IBAN není platný – zkontrolujte ho."
+
+#: includes/admin/class-settingspage.php:709
+msgid "The Stripe Secret key must start with sk_test_ or sk_live_."
+msgstr "Stripe Secret key musí začínat sk_test_ nebo sk_live_."
+
+#: includes/admin/class-settingspage.php:729
+msgid "Booking settings"
+msgstr "Nastavení rezervací"
+
+#: includes/admin/class-settingspage.php:731
+msgid "Settings saved."
+msgstr "Nastavení uloženo."
+
+#: includes/admin/class-settingspage.php:781
+msgid "From (visits / €)"
+msgstr "Od (návštěv / €)"
+
+#: includes/admin/class-settingspage.php:781
+msgid "Discount %"
+msgstr "Sleva %"
+
+#: includes/admin/class-settingspage.php:811
+msgid "Template variables"
+msgstr "Proměnné v šablonách"
+
+#: includes/admin/class-settingspage.php:818
+msgid "Embedding on the site"
+msgstr "Vložení na web"
+
+#. translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode
+#: includes/admin/class-settingspage.php:820
+#, php-format
+msgid "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s."
+msgstr "Shortcode: %1$s, jen kategorie: %2$s, jen služba: %3$s, konkrétní pracovník: %4$s."
+
+#: includes/admin/class-stats.php:31
+msgid "This month"
+msgstr "Tento měsíc"
+
+#: includes/admin/class-stats.php:32
+msgid "Last month"
+msgstr "Minulý měsíc"
+
+#: includes/admin/class-stats.php:33
+msgid "Last 30 days"
+msgstr "Posledních 30 dní"
+
+#: includes/admin/class-stats.php:34
+msgid "Next 30 days"
+msgstr "Následujících 30 dní"
+
+#: includes/admin/class-stats.php:35
+msgid "This year"
+msgstr "Tento rok"
+
+#: includes/admin/class-stats.php:227
+msgid "Show"
+msgstr "Zobrazit"
+
+#: includes/admin/class-stats.php:237
+#, php-format
+msgid "%d including cancelled"
+msgstr "%d včetně zrušených"
+
+#. translators: %s: average revenue per booking, formatted as money
+#: includes/admin/class-stats.php:239
+msgid "Revenue (after discounts)"
+msgstr "Tržba (po slevách)"
+
+#: includes/admin/class-stats.php:239
+#, php-format
+msgid "average %s"
+msgstr "průměr %s"
+
+#: includes/admin/class-stats.php:240
+msgid "Payments received"
+msgstr "Přijaté platby"
+
+#: includes/admin/class-stats.php:240
+msgid "online, by transfer and on site"
+msgstr "online, převodem a na místě"
+
+#: includes/admin/class-stats.php:242
+#, php-format
+msgid "%1$d new, %2$d returning"
+msgstr "%1$d nových, %2$d vracejících se"
+
+#: includes/admin/class-stats.php:244
+#: includes/admin/class-stats.php:246
+#, php-format
+msgid "%d booking"
+msgid_plural "%d bookings"
+msgstr[0] "%d rezervace"
+msgstr[1] "%d rezervace"
+msgstr[2] "%d rezervací"
+
+#. translators: %d: number of no-show bookings
+#: includes/admin/class-stats.php:246
+msgid "No-shows"
+msgstr "Nedostavili se"
+
+#: includes/admin/class-stats.php:247
+msgid "Online"
+msgstr "Online"
+
+#: includes/admin/class-stats.php:247
+msgid "bookings via the web"
+msgstr "rezervací přes web"
+
+#: includes/admin/class-stats.php:249
+#, php-format
+msgid "%d sold"
+msgstr "%d prodaných"
+
+#: includes/admin/class-stats.php:250
+msgid "used in bookings"
+msgstr "použité v rezervacích"
+
+#. translators: %d: number of ratings
+#: includes/admin/class-stats.php:252
+#: includes/admin/class-stats.php:292
+msgid "Rating"
+msgstr "Hodnocení"
+
+#: includes/admin/class-stats.php:252
+#, php-format
+msgid "%d rating"
+msgid_plural "%d ratings"
+msgstr[0] "%d hodnocení"
+msgstr[1] "%d hodnocení"
+msgstr[2] "%d hodnocení"
+
+#: includes/admin/class-stats.php:270
+msgid "Bookings by day"
+msgstr "Rezervace po dnech"
+
+#: includes/admin/class-stats.php:270
+msgid "Number of bookings by day"
+msgstr "Počet rezervací po dnech"
+
+#. translators: 1: date, 2: number of bookings, 3: revenue formatted as money
+#: includes/admin/class-stats.php:279
+#, php-format
+msgid "%1$s: %2$d bookings, %3$s"
+msgstr "%1$s: %2$d rez., %3$s"
+
+#: includes/admin/class-stats.php:280
+msgctxt "short date format"
+msgid "n/j"
+msgstr "j. n."
+
+#: includes/admin/class-stats.php:292
+#: includes/admin/class-stats.php:307
+msgid "Revenue"
+msgstr "Tržba"
+
+#: includes/admin/class-stats.php:292
+msgid "Utilization"
+msgstr "Vytíženost"
+
+#: includes/admin/class-stats.php:307
+msgid "Services and rentals"
+msgstr "Služby a pronájmy"
+
+#: includes/admin/class-stats.php:307
+msgid "Count"
+msgstr "Počet"
+
+#: includes/admin/class-stats.php:322
+msgid "When customers book"
+msgstr "Kdy si zákazníci rezervují"
+
+#: includes/admin/class-stats.php:329
+msgctxt "weekday abbreviation"
+msgid "Mon"
+msgstr "Po"
+
+#: includes/admin/class-stats.php:330
+msgctxt "weekday abbreviation"
+msgid "Tue"
+msgstr "Út"
+
+#: includes/admin/class-stats.php:331
+msgctxt "weekday abbreviation"
+msgid "Wed"
+msgstr "St"
+
+#: includes/admin/class-stats.php:332
+msgctxt "weekday abbreviation"
+msgid "Thu"
+msgstr "Čt"
+
+#: includes/admin/class-stats.php:333
+msgctxt "weekday abbreviation"
+msgid "Fri"
+msgstr "Pá"
+
+#: includes/admin/class-stats.php:334
+msgctxt "weekday abbreviation"
+msgid "Sat"
+msgstr "So"
+
+#: includes/admin/class-stats.php:335
+msgctxt "weekday abbreviation"
+msgid "Sun"
+msgstr "Ne"
+
+#. translators: 1: weekday abbreviation, 2: hour, 3: number of bookings
+#: includes/admin/class-stats.php:347
+#, php-format
+msgid "%1$s %2$d:00 – %3$d bookings"
+msgstr "%1$s %2$d:00 – %3$d rez."
+
+#: includes/admin/class-stats.php:359
+msgid "Booking status"
+msgstr "Stav rezervací"
+
+#: includes/admin/class-stats.php:364
+msgid "Top customers"
+msgstr "Nejlepší zákazníci"
+
+#: includes/class-access.php:76
+msgid "You do not have permission for this action."
+msgstr "Na tuto akci nemáte oprávnění."
+
+#: includes/class-addons.php:24
+#: includes/class-fields.php:47
+msgid "Only for selected services and rentals"
+msgstr "Jen u vybraných služeb a pronájmů"
+
+#: includes/class-addons.php:25
+#: includes/class-fields.php:45
+msgid "For all services"
+msgstr "U všech služeb"
+
+#: includes/class-addons.php:26
+#: includes/class-fields.php:46
+msgid "For all rentals"
+msgstr "U všech pronájmů"
+
+#: includes/class-addons.php:27
+#: includes/class-fields.php:44
+msgid "For everything (services and rentals)"
+msgstr "U všeho (služby i pronájmy)"
+
+#: includes/class-booking.php:24
+msgid "Awaiting payment"
+msgstr "Čeká na platbu"
+
+#: includes/class-booking.php:25
+msgid "Awaiting confirmation"
+msgstr "Čeká na potvrzení"
+
+#: includes/class-booking.php:27
+msgid "Completed"
+msgstr "Zrealizovaná"
+
+#: includes/class-booking.php:29
+msgctxt "booking status"
+msgid "Cancelled"
+msgstr "Zrušená"
+
+#: includes/class-booking.php:53
+msgid "Invalid date or time."
+msgstr "Neplatné datum nebo čas."
+
+#: includes/class-booking.php:61
+msgid "Online booking is not possible. Please contact us by phone."
+msgstr "Online rezervace není možná. Kontaktujte nás prosím telefonicky."
+
+#: includes/class-booking.php:71
+msgid "This service is not available."
+msgstr "Služba není dostupná."
+
+#: includes/class-booking.php:98
+msgid "This time slot is no longer available. Please choose another time."
+msgstr "Tento termín už není volný. Vyberte prosím jiný čas."
+
+#: includes/class-booking.php:167
+msgid "The booking could not be saved."
+msgstr "Rezervaci se nepodařilo uložit."
+
+#: includes/class-booking.php:194
+#: includes/class-booking.php:317
+msgid "Booking not found."
+msgstr "Rezervace neexistuje."
+
+#: includes/class-booking.php:209
+#: includes/class-pricing.php:30
+msgid "Invalid service."
+msgstr "Neplatná služba."
+
+#: includes/class-booking.php:213
+msgid "The time slot conflicts with another booking or block."
+msgstr "Termín koliduje s jinou rezervací nebo blokací."
+
+#: includes/class-booking.php:263
+msgid "Invalid status."
+msgstr "Neplatný stav."
+
+#. translators: %d: booking ID.
+#: includes/class-booking.php:294
+#, php-format
+msgid "Booking #%d restored"
+msgstr "Obnovená rezervace #%d"
+
+#: includes/class-booking.php:336
+msgid "This booking can no longer be cancelled."
+msgstr "Rezervaci už není možné zrušit."
+
+#: includes/class-booking.php:339
+msgid "Online cancellation is not allowed. Please contact us."
+msgstr "Online zrušení není povolené. Kontaktujte nás prosím."
+
+#. translators: %s: number of hours before the appointment.
+#: includes/class-booking.php:344
+#, php-format
+msgid "You can cancel the booking at most %s hours before the appointment. Please contact us."
+msgstr "Rezervaci lze zrušit nejpozději %s h před termínem. Kontaktujte nás prosím."
+
+#: includes/class-cennik.php:31
+msgid "Add-on services"
+msgstr "Doplňkové služby"
+
+#: includes/class-cennik.php:33
+msgid "Do not import"
+msgstr "Nepřebírat"
+
+#: includes/class-cennik.php:257
+msgid "The Listino plugin is not active."
+msgstr "Plugin Listino není aktivní."
+
+#: includes/class-cennik.php:260
+msgid "A sync is already in progress."
+msgstr "Synchronizace už probíhá."
+
+#: includes/class-cennik.php:425
+msgid "Duration added from the booking system"
+msgstr "Trvání doplněné z rezervačního systému"
+
+#: includes/class-cennik.php:559
+msgid "Change from the booking system"
+msgstr "Změna z rezervačního systému"
+
+#: includes/class-cennik.php:575
+msgid "This service cannot be added to the price list - its category is not linked to the price list."
+msgstr "Službu nelze přidat do ceníku – její kategorie není propojená s ceníkem."
+
+#: includes/class-cennik.php:591
+msgid "The price list did not accept the row."
+msgstr "Ceník řádek nepřijal."
+
+#: includes/class-consents.php:47
+msgid "## 1. Introductory provisions"
+msgstr "## 1. Úvodní ustanovení"
+
+#: includes/class-consents.php:48
+msgid "These terms govern online appointment booking at {prevadzka}, {adresa} (\"the business\"). By submitting a booking, the customer confirms that they have read and agree to these terms."
+msgstr "Tyto podmínky upravují online rezervaci termínů v provozovně {prevadzka}, {adresa} (dále jen „provozovna“). Odesláním rezervace zákazník potvrzuje, že se s nimi seznámil a souhlasí s nimi."
+
+#: includes/class-consents.php:49
+msgid "## 2. Booking an appointment"
+msgstr "## 2. Rezervace termínu"
+
+#: includes/class-consents.php:50
+msgid "A booking is created by submitting the booking form. The business confirms it by e-mail to the address the customer provided. The customer must provide true and complete contact details."
+msgstr "Rezervace vzniká odesláním rezervačního formuláře. Provozovna ji potvrdí e-mailem na adresu, kterou zákazník uvedl. Zákazník je povinen uvést pravdivé a úplné kontaktní údaje."
+
+#: includes/class-consents.php:51
+msgid "The business may change or cancel a booking for operational or health reasons. It will inform the customer without undue delay and offer an alternative appointment."
+msgstr "Provozovna může rezervaci z provozních nebo zdravotních důvodů změnit nebo zrušit. Zákazníka o tom bez zbytečného odkladu informuje a nabídne mu náhradní termín."
+
+#: includes/class-consents.php:52
+msgid "## 3. Prices and payment"
+msgstr "## 3. Ceny a platba"
+
+#: includes/class-consents.php:53
+msgid "Service prices follow the price list valid on the booking date. A price marked \"from\" is indicative; the business determines the final price based on the scope of the treatment and informs the customer before it begins. Unless stated otherwise, payment is made at the business after the treatment."
+msgstr "Ceny služeb se řídí ceníkem platným v den rezervace. Cena označená „od“ je orientační; konečnou cenu určí provozovna podle rozsahu ošetření a zákazníkovi ji sdělí před jeho zahájením. Pokud není uvedeno jinak, platí se v provozovně po ošetření."
+
+#: includes/class-consents.php:54
+msgid "## 4. Cancelling and changing a booking"
+msgstr "## 4. Zrušení a změna rezervace"
+
+#: includes/class-consents.php:55
+msgid "A booking can be cancelled or changed free of charge at least {storno_hodin} hours before the appointment, using the link in the booking e-mail or by phone at {telefon}."
+msgstr "Rezervaci lze bezplatně zrušit nebo změnit nejpozději {storno_hodin} hodin před termínem, a to odkazem v rezervačním e-mailu nebo telefonicky na čísle {telefon}."
+
+#: includes/class-consents.php:57
+msgid "## 5. Lateness"
+msgstr "## 5. Zpoždění"
+
+#: includes/class-consents.php:58
+msgid "If the customer is late, the business may reasonably shorten the treatment or move it to another time, so as not to inconvenience other customers."
+msgstr "Pokud zákazník přijde pozdě, provozovna může ošetření přiměřeně zkrátit nebo ho přesunout na jiný termín, aby neomezila ostatní zákazníky."
+
+#: includes/class-consents.php:59
+msgid "## 6. Health condition and contraindications"
+msgstr "## 6. Zdravotní stav a kontraindikace"
+
+#: includes/class-consents.php:60
+msgid "Before the treatment, the customer must truthfully disclose their health condition, pregnancy, medication, and allergies. The business may refuse or stop the treatment if it could endanger the customer's health."
+msgstr "Zákazník je povinen před ošetřením pravdivě informovat o svém zdravotním stavu, těhotenství, užívaných lécích a alergiích. Provozovna může ošetření odmítnout nebo přerušit, pokud by mohlo ohrozit zdraví zákazníka."
+
+#: includes/class-consents.php:61
+msgid "## 7. Complaints"
+msgstr "## 7. Reklamace"
+
+#: includes/class-consents.php:62
+msgid "A complaint about the service can be made without undue delay in person at the business or by e-mail to {email}. The business will resolve it within 30 days at the latest. The consumer may also contact the Slovak Trade Inspection (www.soi.sk) to request alternative dispute resolution."
+msgstr "Reklamaci služby lze uplatnit bez zbytečného odkladu osobně v provozovně nebo e-mailem na {email}. Provozovna ji vyřídí nejpozději do 30 dnů. Spotřebitel se může obrátit i na Českou obchodní inspekci (www.coi.cz) se žádostí o mimosoudní řešení spotřebitelského sporu (ADR)."
+
+#: includes/class-consents.php:63
+msgid "## 8. Personal data protection"
+msgstr "## 8. Ochrana osobních údajů"
+
+#: includes/class-consents.php:64
+msgid "The processing of personal data is governed by the Privacy Policy, available in the booking form."
+msgstr "Zpracování osobních údajů se řídí Zásadami ochrany osobních údajů, které jsou dostupné v rezervačním formuláři."
+
+#: includes/class-consents.php:65
+msgid "## 9. Final provisions"
+msgstr "## 9. Závěrečná ustanovení"
+
+#: includes/class-consents.php:66
+msgid "These terms are valid from the date of their publication. The business may change them; the version in effect at the time of submission applies to each booking. Matters not covered by these terms are governed by the laws of the Slovak Republic."
+msgstr "Tyto podmínky jsou platné ode dne jejich zveřejnění. Provozovna je může měnit; pro rezervaci platí znění účinné v době jejího odeslání. Vztahy neupravené těmito podmínkami se řídí právními předpisy České republiky, zejména zákonem č. 89/2012 Sb., občanský zákoník, a zákonem č. 634/1992 Sb., o ochraně spotřebitele."
+
+#: includes/class-consents.php:73
+msgid "## Data controller"
+msgstr "## Správce osobních údajů"
+
+#: includes/class-consents.php:74
+msgid "{prevadzka}, {adresa}, e-mail {email}, phone {telefon}."
+msgstr "{prevadzka}, {adresa}, e-mail {email}, telefon {telefon}."
+
+#: includes/class-consents.php:75
+msgid "## What data we process"
+msgstr "## Jaké údaje zpracováváme"
+
+#: includes/class-consents.php:76
+msgid "First and last name, e-mail, phone number, booking details (service, appointment, note), and answers to the questions in the booking form. These may also include health information needed to assess whether the treatment is suitable for you."
+msgstr "Jméno a příjmení, e-mail, telefonní číslo, údaje o rezervaci (služba, termín, poznámka) a odpovědi na otázky v rezervačním formuláři. Ty mohou obsahovat i údaje o zdravotním stavu potřebné k posouzení, zda je ošetření pro vás vhodné."
+
+#: includes/class-consents.php:77
+msgid "## For what purpose and on what legal basis"
+msgstr "## Za jakým účelem a na jakém právním základě"
+
+#: includes/class-consents.php:78
+msgid "Processing the booking and providing the service, including confirmations and appointment reminders – performance of a contract (GDPR Art. 6(1)(b))."
+msgstr "Zpracování rezervace a poskytnutí služby včetně potvrzení a připomenutí termínu – plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR)."
+
+#: includes/class-consents.php:79
+msgid "Accounting and tax obligations – compliance with a legal obligation (GDPR Art. 6(1)(c))."
+msgstr "Účetní a daňové povinnosti – splnění právní povinnosti (čl. 6 odst. 1 písm. c) GDPR)."
+
+#: includes/class-consents.php:80
+msgid "Sending news and offers – only based on your consent (GDPR Art. 6(1)(a)), which you can withdraw at any time."
+msgstr "Zasílání novinek a nabídek – pouze na základě vašeho souhlasu (čl. 6 odst. 1 písm. a) GDPR), který můžete kdykoli odvolat."
+
+#: includes/class-consents.php:81
+msgid "Health data – based on your explicit consent, given by entering it in the form (GDPR Art. 9(2)(a))."
+msgstr "Údaje o zdravotním stavu – na základě vašeho výslovného souhlasu, který udělujete jejich uvedením ve formuláři (čl. 9 odst. 2 písm. a) GDPR)."
+
+#: includes/class-consents.php:82
+msgid "## How long we keep the data"
+msgstr "## Jak dlouho údaje uchováváme"
+
+#: includes/class-consents.php:83
+msgid "Booking data for 3 years from the last visit, accounting records for 10 years, marketing data until consent is withdrawn."
+msgstr "Údaje o rezervacích 3 roky od poslední návštěvy, účetní doklady 10 let, údaje pro marketing do odvolání souhlasu."
+
+#: includes/class-consents.php:84
+msgid "## Who we share the data with"
+msgstr "## Komu údaje poskytujeme"
+
+#: includes/class-consents.php:85
+msgid "We process the data ourselves. Only providers of the technical services we use to run the booking system (web hosting, e-mail, calendar) may have access to it. We do not sell the data or provide it to third parties for their own purposes."
+msgstr "Údaje zpracováváme sami. Přístup k nim mohou mít jen poskytovatelé technických služeb, které pro provoz rezervačního systému používáme (webhosting, e-mail, kalendář). Údaje neprodáváme a neposkytujeme třetím stranám pro jejich vlastní účely."
+
+#: includes/class-consents.php:86
+msgid "## Your rights"
+msgstr "## Vaše práva"
+
+#: includes/class-consents.php:87
+msgid "You have the right to access, correct, erase and restrict the processing of your data, the right to data portability, the right to object to processing, and the right to withdraw consent at any time. Just write to {email}. You also have the right to file a complaint with the Slovak Data Protection Authority (www.dataprotection.gov.sk)."
+msgstr "Máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost, právo vznést námitku proti zpracování a právo kdykoli odvolat souhlas. Stačí napsat na {email}. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (ÚOOÚ, www.uoou.cz)."
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-consents.php:92
+msgid "I agree to the processing of my personal data by {prevadzka} for marketing purposes and to its use for direct marketing"
+msgstr "Souhlasím se zpracováním osobních údajů pro {prevadzka} na marketingové účely a s jejich použitím pro účely přímého marketingu"
+
+#: includes/class-consents.php:97
+msgid "You grant consent to {prevadzka} to send news, promotional offers, and information about services by e-mail or SMS to the contact details you provided when booking."
+msgstr "Souhlas udělujete provozovně {prevadzka} se zasíláním novinek, akčních nabídek a informací o službách e-mailem nebo SMS na kontakty, které jste uvedli při rezervaci."
+
+#: includes/class-consents.php:98
+msgid "Consent is voluntary and the booking does not depend on it. It is valid until withdrawn – you can withdraw it at any time by e-mail at {email} or by phone at {telefon}."
+msgstr "Souhlas je dobrovolný a rezervace na něm nezávisí. Platí do odvolání – odvolat ho můžete kdykoli e-mailem na {email} nebo telefonicky na čísle {telefon}."
+
+#: includes/class-consents.php:99
+msgid "You can read more in the Privacy Policy."
+msgstr "Více se dočtete v Zásadách ochrany osobních údajů."
+
+#: includes/class-coupons.php:24
+msgid "Percentage"
+msgstr "Procenta"
+
+#: includes/class-coupons.php:25
+msgid "Fixed amount"
+msgstr "Pevná částka"
+
+#: includes/class-coupons.php:35
+msgid "Bookings and vouchers"
+msgstr "Rezervace i poukazy"
+
+#: includes/class-coupons.php:36
+msgid "Bookings only"
+msgstr "Jen rezervace"
+
+#: includes/class-coupons.php:37
+msgid "Vouchers only"
+msgstr "Jen poukazy"
+
+#: includes/class-coupons.php:81
+msgid "Discount code is not valid."
+msgstr "Slevový kód není platný."
+
+#: includes/class-coupons.php:84
+msgid "This code is valid only for buying vouchers."
+msgstr "Tento kód platí jen pro nákup poukazů."
+
+#: includes/class-coupons.php:84
+msgid "This code is valid only for bookings."
+msgstr "Tento kód platí jen pro rezervace."
+
+#: includes/class-coupons.php:87
+msgid "The discount code has expired."
+msgstr "Platnost slevového kódu vypršela."
+
+#: includes/class-coupons.php:90
+msgid "The discount code has already been used up."
+msgstr "Slevový kód už byl vyčerpán."
+
+#. translators: %s: minimum amount.
+#: includes/class-coupons.php:94
+#, php-format
+msgid "The discount code is valid from an amount of %s."
+msgstr "Slevový kód platí od částky %s."
+
+#: includes/class-coupons.php:99
+msgid "The discount code is not valid for the selected service."
+msgstr "Slevový kód neplatí pro zvolenou službu."
+
+#: includes/class-coupons.php:122
+msgid "You have already used this discount code."
+msgstr "Tento slevový kód jste už použili."
+
+#: includes/class-customers.php:27
+msgid "Customer does not exist."
+msgstr "Zákazník neexistuje."
+
+#: includes/class-customers.php:37
+msgid "Enter your first and last name."
+msgstr "Zadejte jméno a příjmení."
+
+#: includes/class-customers.php:41
+msgid "Enter a valid email address."
+msgstr "Zadejte platný e-mail."
+
+#: includes/class-customers.php:44
+msgid "Enter a valid phone number."
+msgstr "Zadejte platné telefonní číslo."
+
+#: includes/class-embed.php:151
+#: includes/class-frontend.php:135
+#: includes/class-frontend.php:193
+msgid "Loading…"
+msgstr "Načítám…"
+
+#: includes/class-fields.php:25
+msgid "Short text"
+msgstr "Krátký text"
+
+#: includes/class-fields.php:26
+msgid "Long text"
+msgstr "Dlouhý text"
+
+#: includes/class-fields.php:27
+msgid "Number"
+msgstr "Číslo"
+
+#: includes/class-fields.php:28
+#: includes/class-mailer.php:29
+#: assets/admin.js:525
+msgid "Date"
+msgstr "Datum"
+
+#: includes/class-fields.php:29
+msgid "Choice from options (drop-down list)"
+msgstr "Výběr z možností (rozbalovací seznam)"
+
+#: includes/class-fields.php:30
+msgid "One option (radio buttons)"
+msgstr "Jedna možnost (přepínač)"
+
+#: includes/class-fields.php:31
+msgid "Several options (checkboxes)"
+msgstr "Více možností (zaškrtávací)"
+
+#: includes/class-fields.php:32
+msgid "Yes / No"
+msgstr "Ano / Ne"
+
+#: includes/class-fields.php:33
+msgid "Confirmation by ticking (required check)"
+msgstr "Potvrzení zaškrtnutím (ověřovací)"
+
+#: includes/class-fields.php:86
+msgid "Unfortunately, online booking is not possible with this answer. Please contact us."
+msgstr "U této odpovědi bohužel není online rezervace možná. Kontaktujte nás prosím."
+
+#. translators: %s: field label.
+#: includes/class-fields.php:128
+#, php-format
+msgid "Confirmation required: %s"
+msgstr "Je potřeba potvrdit: %s"
+
+#: includes/class-fields.php:128
+#, php-format
+msgid "Please fill in: %s"
+msgstr "Vyplňte prosím: %s"
+
+#: includes/class-frontend.php:134
+msgid "Booking requires JavaScript."
+msgstr "Rezervace vyžaduje JavaScript."
+
+#: includes/class-frontend.php:220
+msgid "Select a category"
+msgstr "Vyberte kategorii"
+
+#: includes/class-frontend.php:222
+msgid "Online booking is coming soon. Please call us to book."
+msgstr "Online rezervace se připravuje. Objednejte se prosím telefonicky."
+
+#: includes/class-frontend.php:224
+msgid "Change"
+msgstr "Změnit"
+
+#: includes/class-frontend.php:225
+#: includes/class-payments.php:30
+msgid "Other"
+msgstr "Jiné"
+
+#: includes/class-frontend.php:226
+#: includes/class-frontend.php:227
+#: includes/class-frontend.php:228
+msgctxt "service count"
+msgid "service"
+msgid_plural "services"
+msgstr[0] "služba"
+msgstr[1] "služby"
+msgstr[2] "služeb"
+
+#: includes/class-frontend.php:230
+msgid "Appointment"
+msgstr "Termín"
+
+#: includes/class-frontend.php:231
+#: includes/class-frontend.php:321
+msgid "Your details"
+msgstr "Vaše údaje"
+
+#: includes/class-frontend.php:235
+msgid "Select a service"
+msgstr "Vyberte službu"
+
+#: includes/class-frontend.php:237
+msgid "Select a staff member"
+msgstr "Vyberte pracovníka"
+
+#: includes/class-frontend.php:238
+#: assets/admin.js:169
+msgid "Anyone available"
+msgstr "Kdokoli volný"
+
+#: includes/class-frontend.php:239
+msgid "Select a date"
+msgstr "Vyberte datum"
+
+#: includes/class-frontend.php:240
+msgid "Select a time"
+msgstr "Vyberte čas"
+
+#: includes/class-frontend.php:241
+msgid "Enter your details"
+msgstr "Vyplňte vaše údaje"
+
+#: includes/class-frontend.php:247
+msgid "I agree to the terms and conditions"
+msgstr "Souhlasím se všeobecnými obchodními podmínkami"
+
+#: includes/class-frontend.php:249
+msgid "I want to receive news and offers"
+msgstr "Chci dostávat novinky a nabídky"
+
+#: includes/class-frontend.php:250
+msgid "I agree to the"
+msgstr "Souhlasím se"
+
+#: includes/class-frontend.php:251
+msgid "terms and conditions"
+msgstr "všeobecnými obchodními podmínkami"
+
+#: includes/class-frontend.php:252
+msgid "Terms and Conditions"
+msgstr "Všeobecné obchodní podmínky"
+
+#: includes/class-frontend.php:253
+msgid "Select all options"
+msgstr "Označit všechny možnosti"
+
+#: includes/class-frontend.php:254
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: includes/class-frontend.php:255
+#: assets/catalog.js:57
+msgid "Close"
+msgstr "Zavřít"
+
+#: includes/class-frontend.php:256
+msgid "required"
+msgstr "povinné"
+
+#: includes/class-frontend.php:257
+msgid "Got it"
+msgstr "Rozumím"
+
+#: includes/class-frontend.php:258
+msgid "Consent to the terms is missing"
+msgstr "Chybí souhlas s podmínkami"
+
+#: includes/class-frontend.php:259
+msgid "You can submit the booking only after agreeing to the terms and conditions. Please check the box."
+msgstr "Rezervaci lze odeslat jen se souhlasem se všeobecnými obchodními podmínkami. Zaškrtněte ho, prosím."
+
+#: includes/class-frontend.php:260
+msgid "Book"
+msgstr "Rezervovat"
+
+#: includes/class-frontend.php:261
+msgid "There are no available times on this day."
+msgstr "V tento den nejsou volné termíny."
+
+#: includes/class-frontend.php:262
+msgid "Join the waitlist for this day"
+msgstr "Přihlásit se jako náhradník na tento den"
+
+#: includes/class-frontend.php:263
+msgid "You're on the waitlist. We'll email you if a time slot opens up."
+msgstr "Jste na seznamu náhradníků. Pokud se termín uvolní, pošleme vám e-mail."
+
+#: includes/class-frontend.php:264
+msgid "Your booking is confirmed"
+msgstr "Rezervace je potvrzena"
+
+#: includes/class-frontend.php:265
+msgid "Your booking was received and is awaiting confirmation"
+msgstr "Rezervace byla přijata a čeká na potvrzení"
+
+#: includes/class-frontend.php:266
+msgid "We've sent a confirmation to your email."
+msgstr "Potvrzení jsme vám zaslali na e-mail."
+
+#: includes/class-frontend.php:268
+#: assets/admin.js:235
+msgid "Cancel booking"
+msgstr "Zrušit rezervaci"
+
+#: includes/class-frontend.php:269
+msgid "Are you sure you want to cancel this booking?"
+msgstr "Opravdu chcete zrušit tuto rezervaci?"
+
+#: includes/class-frontend.php:270
+msgid "Your booking has been cancelled."
+msgstr "Rezervace byla zrušena."
+
+#: includes/class-frontend.php:271
+msgid "Your booking"
+msgstr "Vaše rezervace"
+
+#: includes/class-frontend.php:273
+msgctxt "month name"
+msgid "January"
+msgstr "leden"
+
+#: includes/class-frontend.php:274
+msgctxt "month name"
+msgid "February"
+msgstr "únor"
+
+#: includes/class-frontend.php:275
+msgctxt "month name"
+msgid "March"
+msgstr "březen"
+
+#: includes/class-frontend.php:276
+msgctxt "month name"
+msgid "April"
+msgstr "duben"
+
+#: includes/class-frontend.php:277
+msgctxt "month name"
+msgid "May"
+msgstr "květen"
+
+#: includes/class-frontend.php:278
+msgctxt "month name"
+msgid "June"
+msgstr "červen"
+
+#: includes/class-frontend.php:279
+msgctxt "month name"
+msgid "July"
+msgstr "červenec"
+
+#: includes/class-frontend.php:280
+msgctxt "month name"
+msgid "August"
+msgstr "srpen"
+
+#: includes/class-frontend.php:281
+msgctxt "month name"
+msgid "September"
+msgstr "září"
+
+#: includes/class-frontend.php:282
+msgctxt "month name"
+msgid "October"
+msgstr "říjen"
+
+#: includes/class-frontend.php:283
+msgctxt "month name"
+msgid "November"
+msgstr "listopad"
+
+#: includes/class-frontend.php:284
+msgctxt "month name"
+msgid "December"
+msgstr "prosinec"
+
+#: includes/class-frontend.php:287
+msgctxt "short weekday"
+msgid "Mon"
+msgstr "PO"
+
+#: includes/class-frontend.php:288
+msgctxt "short weekday"
+msgid "Tue"
+msgstr "ÚT"
+
+#: includes/class-frontend.php:289
+msgctxt "short weekday"
+msgid "Wed"
+msgstr "ST"
+
+#: includes/class-frontend.php:290
+msgctxt "short weekday"
+msgid "Thu"
+msgstr "ČT"
+
+#: includes/class-frontend.php:291
+msgctxt "short weekday"
+msgid "Fri"
+msgstr "PÁ"
+
+#: includes/class-frontend.php:292
+msgctxt "short weekday"
+msgid "Sat"
+msgstr "SO"
+
+#: includes/class-frontend.php:293
+msgctxt "short weekday"
+msgid "Sun"
+msgstr "NE"
+
+#: includes/class-frontend.php:295
+msgid "Morning"
+msgstr "Dopoledne"
+
+#: includes/class-frontend.php:296
+msgid "Afternoon"
+msgstr "Odpoledne"
+
+#: includes/class-frontend.php:297
+msgid "Summary"
+msgstr "Shrnutí"
+
+#: includes/class-frontend.php:298
+#: assets/admin.js:266
+msgid "Total"
+msgstr "Celkem"
+
+#: includes/class-frontend.php:299
+msgid "min."
+msgstr "min."
+
+#: includes/class-frontend.php:300
+msgid "Something went wrong. Please try again."
+msgstr "Nastala chyba. Zkuste to prosím znovu."
+
+#: includes/class-frontend.php:303
+msgid "— select —"
+msgstr "— vyberte —"
+
+#: includes/class-frontend.php:304
+msgid "Discount code or gift voucher"
+msgstr "Slevový kód nebo poukaz"
+
+#: includes/class-frontend.php:305
+msgid "Apply"
+msgstr "Uplatnit"
+
+#: includes/class-frontend.php:306
+msgid "remove"
+msgstr "odstranit"
+
+#: includes/class-frontend.php:308
+msgid "Pay online by card"
+msgstr "Zaplatit kartou online"
+
+#: includes/class-frontend.php:309
+msgid "Pay by bank transfer / QR code"
+msgstr "Zaplatit převodem / QR kódem"
+
+#: includes/class-frontend.php:310
+#: includes/class-restpayments.php:225
+msgid "Scan the QR code in your banking app."
+msgstr "Naskenujte QR kód v aplikaci banky."
+
+#: includes/class-frontend.php:311
+msgid "Payment is required to complete the booking"
+msgstr "K dokončení rezervace je potřeba platba"
+
+#: includes/class-frontend.php:312
+msgid "We hold your time slot until"
+msgstr "Termín držíme do"
+
+#: includes/class-frontend.php:313
+msgid "Payment was successful. Thank you!"
+msgstr "Platba proběhla úspěšně. Děkujeme!"
+
+#: includes/class-frontend.php:314
+msgid "Payment was not completed."
+msgstr "Platba nebyla dokončena."
+
+#: includes/class-frontend.php:315
+msgid "Pay online now"
+msgstr "Zaplatit online nyní"
+
+#: includes/class-frontend.php:316
+msgid "Redirecting to the payment gateway…"
+msgstr "Přesměrovávám na platební bránu…"
+
+#: includes/class-frontend.php:317
+#: includes/class-install.php:127
+msgid "Gift vouchers"
+msgstr "Dárkové poukazy"
+
+#: includes/class-frontend.php:318
+msgid "Order a voucher"
+msgstr "Objednat poukaz"
+
+#: includes/class-frontend.php:319
+msgid "Who is this voucher for (name on the voucher)"
+msgstr "Pro koho je poukaz (jméno na poukazu)"
+
+#: includes/class-frontend.php:320
+msgid "Personal message"
+msgstr "Věnování"
+
+#: includes/class-frontend.php:322
+msgid "First and last name"
+msgstr "Jméno a příjmení"
+
+#: includes/class-frontend.php:325
+msgid "Thank you for your order!"
+msgstr "Děkujeme za objednávku!"
+
+#: includes/class-frontend.php:326
+msgid "Your voucher is active — we sent it to your email."
+msgstr "Poukaz je aktivní – zaslali jsme ho na váš e-mail."
+
+#: includes/class-frontend.php:327
+msgid "We'll email you the voucher as soon as payment is received."
+msgstr "Poukaz vám zašleme e-mailem hned po přijetí platby."
+
+#: includes/class-frontend.php:328
+msgid "View voucher"
+msgstr "Zobrazit poukaz"
+
+#: includes/class-frontend.php:329
+msgid "Discount code"
+msgstr "Slevový kód"
+
+#. translators: %s: remaining amount due
+#: includes/class-frontend.php:333
+#, php-format
+msgid "(%s remaining)"
+msgstr "(zbývá %s)"
+
+#: includes/class-frontend.php:335
+msgid "Rate your visit"
+msgstr "Ohodnotit návštěvu"
+
+#: includes/class-frontend.php:337
+#: includes/class-restpayments.php:227
+msgid "Reference"
+msgstr "VS"
+
+#: includes/class-frontend.php:338
+msgid "Recipient"
+msgstr "Příjemce"
+
+#: includes/class-health.php:26
+msgid "Booking is not possible"
+msgstr "Nelze rezervovat"
+
+#: includes/class-health.php:27
+msgid "Needs completing / checking"
+msgstr "Je třeba doplnit / zkontrolovat"
+
+#: includes/class-health.php:28
+msgid "Recommendation"
+msgstr "Doporučení"
+
+#: includes/class-health.php:93
+msgid "Duration is missing"
+msgstr "Chybí doba trvání"
+
+#: includes/class-health.php:93
+msgid " – it is not filled in the price list. Fill it in here"
+msgstr " – v ceníku není vyplněno. Doplňte ho tady"
+
+#: includes/class-health.php:93
+msgid " (it will also be written to the price list)"
+msgstr " (zapíše se i do ceníku)"
+
+#: includes/class-health.php:93
+msgid " or in the price list."
+msgstr " nebo v ceníku."
+
+#: includes/class-health.php:97
+msgid "The rental has no item / room assigned."
+msgstr "Pronájem nemá přiřazený předmět / místnost."
+
+#: includes/class-health.php:102
+msgid "No active staff member performs this service. Assign it under the staff member (What they do)."
+msgstr "Službu nedělá žádný aktivní pracovník. Přiřaďte ji u pracovníka (Co dělá)."
+
+#. translators: %s: price text from the price list.
+#: includes/class-health.php:107
+#, php-format
+msgid "The price in the price list is not a number (\"%s\"). Fill in the amount the booking should use."
+msgstr "Cena v ceníku není číslo („%s“). Doplňte částku, se kterou má počítat rezervace."
+
+#: includes/class-health.php:109
+msgid "The price is 0 – if the service is free, that is fine."
+msgstr "Cena je 0 – pokud je služba zdarma, je to v pořádku."
+
+#. translators: %s: starting price.
+#: includes/class-health.php:113
+#, php-format
+msgid "The price is \"from %s\" – the booking uses this base amount."
+msgstr "Cena je „od %s“ – při rezervaci se počítá s touto spodní částkou."
+
+#: includes/class-health.php:116
+msgid "Has no category – it will show in the \"Other\" group on the form."
+msgstr "Nemá kategorii – ve formuláři bude ve skupině „Ostatní“."
+
+#: includes/class-health.php:119
+msgid "The row is no longer in the price list (deleted). The service will be removed at the next sync; disconnect it if you want to keep it as a custom service."
+msgstr "Řádek už v ceníku není (smazaný). Při nejbližší synchronizaci se služba odstraní; pokud ji chcete zachovat jako vlastní, odpojte ji."
+
+#. translators: %s: price list group name.
+#: includes/class-health.php:122
+#, php-format
+msgid "The price list group \"%s\" is set to \"Do not import\" – the service is no longer updated from the price list."
+msgstr "Skupina ceníku „%s“ je nastavena na „Nepřebírat“ – služba se už z ceníku neaktualizuje."
+
+#: includes/class-health.php:134
+msgid "The row is no longer in the price list. Deactivate or edit the add-on."
+msgstr "Řádek už v ceníku není. Doplněk deaktivujte nebo upravte."
+
+#: includes/class-health.php:145
+#, php-format
+msgid "The price list has %1$d rows not yet in bookings: %2$s%3$s. Run the sync."
+msgstr "V ceníku je %1$d řádků, které ještě nejsou v rezervacích: %2$s%3$s. Spusťte synchronizaci."
+
+#: includes/class-health.php:148
+msgid "The Listino (BS Cenník) plugin is an older version (no duration or write-back). Update it to 2.3 or newer."
+msgstr "Plugin Listino (BS Ceník) je starší verze (bez doby trvání a zpětného zápisu). Aktualizujte ho na verzi 2.3 nebo novější."
+
+#: includes/class-health.php:154
+msgid "Custom service in a category linked to the price list – it is not in the price list on the site."
+msgstr "Vlastní služba v kategorii propojené s ceníkem – v ceníku na webu není."
+
+#: includes/class-health.php:159
+msgid "The Listino plugin is active on the site – categories, services, prices and duration can be imported from it."
+msgstr "Na webu je plugin Listino – kategorie, služby, ceny a dobu trvání lze z něj přebírat."
+
+#: includes/class-health.php:164
+msgid "The add-on is not assigned to any service – the customer will not see it."
+msgstr "Doplněk není přiřazený k žádné službě – zákazník ho neuvidí."
+
+#. translators: %s: price text from the price list.
+#: includes/class-health.php:169
+#, php-format
+msgid "The price in the price list is not a number (\"%s\"). Fill in the amount."
+msgstr "Cena v ceníku není číslo („%s“). Doplňte částku."
+
+#: includes/class-health.php:176
+msgid "A choice question needs at least two options."
+msgstr "Výběrová otázka potřebuje alespoň dvě možnosti."
+
+#. translators: %s: required answer value.
+#: includes/class-health.php:181
+#, php-format
+msgid "The required answer (\"%s\") is not among the options – nobody could pass this question."
+msgstr "Požadovaná odpověď „%s“ není mezi možnostmi – otázkou by neprošel nikdo."
+
+#: includes/class-health.php:184
+msgid "The question is not assigned to any service."
+msgstr "Otázka není přiřazena k žádné službě."
+
+#: includes/class-health.php:191
+msgid "The staff member does not perform any service – set what they do."
+msgstr "Pracovník nedělá žádnou službu – nastavte, co dělá."
+
+#: includes/class-health.php:195
+msgid "No active staff member is set."
+msgstr "Není zadán žádný aktivní pracovník."
+
+#: includes/class-health.php:201
+msgid "The category has no bookable service – it will not show on the form."
+msgstr "V kategorii není žádná rezervovatelná služba – ve formuláři se nezobrazí."
+
+#: includes/class-health.php:207
+msgid "The page with the [rezervacie] form is not published – links from e-mails will not work."
+msgstr "Stránka s formulářem [rezervacie] není zveřejněná – odkazy z e-mailů nebudou fungovat."
+
+#: includes/class-install.php:74
+msgid "Staff member (bookings)"
+msgstr "Pracovník (rezervace)"
+
+#: includes/class-install.php:94
+msgid "VIP"
+msgstr "VIP"
+
+#: includes/class-install.php:94
+msgid "Regular or important customer."
+msgstr "Stálý nebo významný zákazník."
+
+#: includes/class-install.php:95
+msgid "Forgetful"
+msgstr "Zapomnětlivý"
+
+#: includes/class-install.php:95
+msgid "Forgets appointments - worth a reminder call."
+msgstr "Zapomíná na termíny – vyplatí se připomenout telefonicky."
+
+#: includes/class-install.php:96
+msgid "Allergy"
+msgstr "Alergie"
+
+#: includes/class-install.php:96
+msgid "Watch for allergies / contraindications - see note."
+msgstr "Pozor na alergie / kontraindikace – viz poznámka."
+
+#: includes/class-install.php:150
+#: includes/class-mailer.php:201
+#: includes/class-vouchers.php:485
+msgid "Booking"
+msgstr "Rezervace"
+
+#. translators: %d: number of visits.
+#. translators: %d: number of visits still missing.
+#: includes/class-loyalty.php:123
+#: includes/class-loyalty.php:128
+#, php-format
+msgid "%d visit"
+msgid_plural "%d visits"
+msgstr[0] "%d návštěva"
+msgstr[1] "%d návštěvy"
+msgstr[2] "%d návštěv"
+
+#. translators: %1$s: level name, %2$s: discount percentage, %3$s: current progress (visits or amount).
+#: includes/class-loyalty.php:125
+#, php-format
+msgid "Loyalty level %1$s - %2$s%% discount (%3$s)."
+msgstr "Věrnostní úroveň %1$s – sleva %2$s %% (%3$s)."
+
+#. translators: %s: current progress (visits or amount).
+#: includes/class-loyalty.php:125
+#, php-format
+msgid "So far you have %s."
+msgstr "Zatím máte %s."
+
+#. translators: %1$s: next level name, %2$s: amount still missing to reach it.
+#: includes/class-loyalty.php:130
+#, php-format
+msgid "You need %2$s more to reach level %1$s."
+msgstr "Do úrovně %1$s chybí %2$s."
+
+#: includes/class-mailer.php:25
+msgid "Customer's first name"
+msgstr "Křestní jméno zákazníka"
+
+#: includes/class-mailer.php:26
+msgid "Customer's last name"
+msgstr "Příjmení zákazníka"
+
+#: includes/class-mailer.php:27
+#: assets/catalog.js:74
+msgid "Service name"
+msgstr "Název služby"
+
+#: includes/class-mailer.php:30
+msgid "Start time"
+msgstr "Čas začátku"
+
+#: includes/class-mailer.php:31
+#: assets/catalog.js:80
+msgid "Duration in minutes"
+msgstr "Doba trvání v minutách"
+
+#: includes/class-mailer.php:33
+msgid "Booking summary"
+msgstr "Shrnutí rezervace"
+
+#: includes/class-mailer.php:34
+msgid "Link to manage / cancel"
+msgstr "Odkaz na správu / zrušení"
+
+#: includes/class-mailer.php:35
+msgid "Business name and contact"
+msgstr "Název a kontakt provozovny"
+
+#: includes/class-mailer.php:36
+msgid "Link to the booking form"
+msgstr "Odkaz na rezervační formulář"
+
+#: includes/class-mailer.php:37
+msgid "Payment details (QR / online), if anything is due"
+msgstr "Platební údaje (QR / online), pokud je co platit"
+
+#: includes/class-mailer.php:38
+msgid "Voucher code (voucher e-mails)"
+msgstr "Kód poukazu (e-maily poukazů)"
+
+#: includes/class-mailer.php:39
+msgid "Voucher name"
+msgstr "Název poukazu"
+
+#: includes/class-mailer.php:40
+msgid "Voucher validity"
+msgstr "Platnost poukazu"
+
+#: includes/class-mailer.php:96
+msgid "New booking (awaiting confirmation)"
+msgstr "Nová rezervace (čeká na potvrzení)"
+
+#. translators: %s: e-mail address.
+#: includes/class-mailer.php:101
+#, php-format
+msgid "E-mail: %s"
+msgstr "E-mail: %s"
+
+#. translators: %s: phone number.
+#. translators: %s: customer phone number.
+#: includes/class-mailer.php:103
+#: includes/sync/class-manager.php:501
+#, php-format
+msgid "Phone: %s"
+msgstr "Telefon: %s"
+
+#. translators: %s: note text.
+#. translators: %s: booking note.
+#: includes/class-mailer.php:106
+#: includes/class-mailer.php:197
+#: includes/sync/class-manager.php:513
+#, php-format
+msgid "Note: %s"
+msgstr "Poznámka: %s"
+
+#. translators: %s: admin URL.
+#: includes/class-mailer.php:109
+#, php-format
+msgid "Administration: %s"
+msgstr "Administrace: %s"
+
+#. translators: 1: service name, 2: date and time.
+#: includes/class-mailer.php:121
+#, php-format
+msgid "Customer cancelled the booking – %1$s %2$s"
+msgstr "Zákazník zrušil rezervaci – %1$s %2$s"
+
+#. translators: 1: customer name, 2: phone number.
+#: includes/class-mailer.php:123
+#: includes/class-mailer.php:194
+#, php-format
+msgid "Customer: %1$s %2$s"
+msgstr "Zákazník: %1$s %2$s"
+
+#: includes/class-mailer.php:168
+#: includes/class-mailer.php:219
+#: includes/class-ratings.php:245
+#: includes/class-ratings.php:331
+#: includes/class-vouchers.php:374
+msgctxt "date format"
+msgid "n/j/Y"
+msgstr "j. n. Y"
+
+#: includes/class-mailer.php:189
+msgid "Confirmed booking"
+msgstr "Potvrzená rezervace"
+
+#: includes/class-mailer.php:190
+msgid "Changed booking"
+msgstr "Změněná rezervace"
+
+#: includes/class-mailer.php:191
+msgid "Cancelled booking"
+msgstr "Zrušená rezervace"
+
+#. translators: %s: link to the voucher and payment.
+#: includes/class-mailer.php:244
+#, php-format
+msgid "Voucher and payment: %s"
+msgstr "Poukaz a platba: %s"
+
+#. translators: 1: service name.
+#: includes/class-mailer.php:304
+#, php-format
+msgid "Service: %s"
+msgstr "Služba: %s"
+
+#. translators: 1: start date and time, 2: end time.
+#: includes/class-mailer.php:306
+#, php-format
+msgid "Appointment: %1$s – %2$s"
+msgstr "Termín: %1$s – %2$s"
+
+#: includes/class-mailer.php:306
+msgctxt "day name and date and time format"
+msgid "l n/j/Y, H:i"
+msgstr "l j. n. Y, H:i"
+
+#. translators: %s: staff member name.
+#: includes/class-mailer.php:310
+#: includes/sync/class-manager.php:518
+#, php-format
+msgid "Staff member: %s"
+msgstr "Pracovník: %s"
+
+#. translators: %s: loyalty level name.
+#: includes/class-mailer.php:318
+#: includes/class-rest.php:360
+#, php-format
+msgid "loyalty %s"
+msgstr "věrnostní %s"
+
+#. translators: 1: discount reason, 2: discount amount.
+#: includes/class-mailer.php:320
+#, php-format
+msgid "Discount (%1$s): −%2$s"
+msgstr "Sleva (%1$s): −%2$s"
+
+#: includes/class-mailer.php:320
+#, php-format
+msgid "Discount: −%s"
+msgstr "Sleva: −%s"
+
+#. translators: %s: paid amount.
+#: includes/class-mailer.php:324
+#, php-format
+msgid "Paid with voucher: −%s"
+msgstr "Uhrazeno poukazem: −%s"
+
+#. translators: %s: total price.
+#: includes/class-mailer.php:327
+#, php-format
+msgid "Price: %s"
+msgstr "Cena: %s"
+
+#. translators: 1: amount paid, 2: amount still due.
+#: includes/class-mailer.php:330
+#, php-format
+msgid "Paid: %1$s, remaining: %2$s"
+msgstr "Zaplaceno: %1$s, zbývá: %2$s"
+
+#: includes/class-mailer.php:368
+msgctxt "date and time format"
+msgid "n/j/Y H:i"
+msgstr "j. n. Y H:i"
+
+#: includes/class-payments.php:24
+msgctxt "payment method"
+msgid "Unpaid"
+msgstr "Nezaplaceno"
+
+#: includes/class-payments.php:25
+msgid "Online by card"
+msgstr "Online kartou"
+
+#: includes/class-payments.php:26
+msgid "Bank transfer / QR"
+msgstr "Převod / QR"
+
+#: includes/class-payments.php:27
+msgid "Cash"
+msgstr "Hotovost"
+
+#: includes/class-payments.php:28
+msgid "Card on site"
+msgstr "Karta na provozovně"
+
+#: includes/class-payments.php:29
+#: assets/admin.js:265
+msgid "Voucher"
+msgstr "Poukaz"
+
+#: includes/class-payments.php:40
+msgctxt "payment status"
+msgid "Pending"
+msgstr "Čeká"
+
+#: includes/class-payments.php:43
+msgid "Refunded"
+msgstr "Vráceno"
+
+#. translators: %s: voucher code. Bank payment note - keep short and ASCII-safe.
+#: includes/class-payments.php:215
+#, php-format
+msgctxt "payment note"
+msgid "Voucher %s"
+msgstr "Poukaz %s"
+
+#. translators: %1$d: booking ID, %2$s: service name. Bank payment note - keep short and ASCII-safe.
+#: includes/class-payments.php:292
+#, php-format
+msgctxt "payment note"
+msgid "Booking %1$d %2$s"
+msgstr "Rezervace %1$d %2$s"
+
+#. translators: %s: payment link URL.
+#: includes/class-payments.php:354
+#, php-format
+msgid "Pay by card online: %s"
+msgstr "Zaplatit kartou online: %s"
+
+#: includes/class-pricing.php:55
+msgid "Only one discount code can be used."
+msgstr "Použít lze jen jeden slevový kód."
+
+#. translators: %s: coupon label, e.g. "10 %".
+#: includes/class-pricing.php:67
+#, php-format
+msgid "Discount %s"
+msgstr "Sleva %s"
+
+#: includes/class-pricing.php:75
+msgid "Only one voucher can be used."
+msgstr "Použít lze jen jeden poukaz."
+
+#. translators: %s: code entered by the customer.
+#: includes/class-pricing.php:81
+#, php-format
+msgid "Code %s does not exist."
+msgstr "Kód %s neexistuje."
+
+#. translators: %1$s: loyalty level name, %2$s: discount percentage.
+#: includes/class-pricing.php:96
+#, php-format
+msgid "Loyalty discount %1$s %2$s %%"
+msgstr "Věrnostní sleva %1$s %2$s %%"
+
+#: includes/class-ratings.php:24
+msgid "Awaiting approval"
+msgstr "Čeká na schválení"
+
+#: includes/class-ratings.php:25
+msgid "Published"
+msgstr "Zveřejněno"
+
+#: includes/class-ratings.php:26
+msgid "Hidden"
+msgstr "Skryto"
+
+#: includes/class-ratings.php:134
+msgid "Please select a star rating."
+msgstr "Vyberte počet hvězdiček."
+
+#: includes/class-ratings.php:137
+#: includes/class-ratings.php:248
+msgid "You have already rated this visit. Thank you!"
+msgstr "Tuto návštěvu jste už hodnotili. Děkujeme!"
+
+#: includes/class-ratings.php:140
+msgid "You can only rate after the visit."
+msgstr "Hodnotit je možné až po návštěvě."
+
+#. translators: 1: stars as ★/☆ characters, 2: service name.
+#: includes/class-ratings.php:159
+#, php-format
+msgid "New rating %1$s – %2$s"
+msgstr "Nové hodnocení %1$s – %2$s"
+
+#: includes/class-ratings.php:160
+msgid "(no comment)"
+msgstr "(bez komentáře)"
+
+#: includes/class-ratings.php:216
+msgid "Thank you for your rating!"
+msgstr "Děkujeme za hodnocení!"
+
+#. translators: %s: business name.
+#: includes/class-ratings.php:228
+#, php-format
+msgid "Rating – %s"
+msgstr "Hodnocení – %s"
+
+#: includes/class-ratings.php:251
+msgid "Would you also help us with a public review? We really appreciate it."
+msgstr "Pomůžete nám i veřejnou recenzí? Velmi si to ceníme."
+
+#. translators: %s: name of the external review site.
+#: includes/class-ratings.php:253
+#, php-format
+msgid "Rate us on %s"
+msgstr "Ohodnotit na %s"
+
+#: includes/class-ratings.php:257
+msgid "How satisfied were you?"
+msgstr "Jak jste byli spokojeni?"
+
+#: includes/class-ratings.php:263
+msgid "Number of stars"
+msgstr "Počet hvězdiček"
+
+#. translators: %d: number of stars (1-5).
+#. translators: %d: number of stars (0-5).
+#: includes/class-ratings.php:267
+#: includes/class-ratings.php:359
+#, php-format
+msgid "%d out of 5"
+msgstr "%d z 5"
+
+#: includes/class-ratings.php:270
+msgid "What did you like, what could we improve? (optional)"
+msgstr "Co se vám líbilo, co můžeme zlepšit? (nepovinné)"
+
+#: includes/class-ratings.php:271
+msgid "Submit rating"
+msgstr "Odeslat hodnocení"
+
+#: includes/class-rest.php:198
+msgid "Service is not available."
+msgstr "Služba není dostupná."
+
+#: includes/class-rest.php:225
+#: includes/class-rest.php:482
+#: includes/class-rest.php:679
+msgid "Invalid request."
+msgstr "Neplatný požadavek."
+
+#: includes/class-rest.php:240
+#: includes/class-rest.php:284
+#: includes/class-restpayments.php:283
+msgid "Error."
+msgstr "Chyba."
+
+#: includes/class-rest.php:247
+#: includes/class-restpayments.php:286
+msgid "You must accept the terms."
+msgstr "Je nutný souhlas s podmínkami."
+
+#: includes/class-rest.php:307
+#: includes/class-restpayments.php:92
+msgid "Booking does not exist."
+msgstr "Rezervace neexistuje."
+
+#: includes/class-rest.php:350
+msgctxt "date format"
+msgid "l, n/j/Y"
+msgstr "l j. n. Y"
+
+#. translators: %1$s: coupon code and/or loyalty level, %2$s: discount amount.
+#: includes/class-rest.php:360
+#, php-format
+msgid "Discount %1$s: -%2$s"
+msgstr "Sleva %1$s: −%2$s"
+
+#. translators: %s: voucher amount.
+#: includes/class-rest.php:362
+#, php-format
+msgid "Voucher: -%s"
+msgstr "Poukaz: −%s"
+
+#: includes/class-rest.php:384
+msgid "Invalid range."
+msgstr "Neplatný rozsah."
+
+#: includes/class-rest.php:500
+#: includes/class-restpayments.php:360
+#: includes/class-restpayments.php:372
+msgid "Does not exist."
+msgstr "Neexistuje."
+
+#: includes/class-rest.php:533
+msgid "This service is not assigned to you."
+msgstr "Tuto službu nemáte přiřazenou."
+
+#: includes/class-rest.php:611
+msgid "Invalid time."
+msgstr "Neplatný čas."
+
+#: includes/class-rest.php:744
+msgid "Too many attempts. Please try again later."
+msgstr "Příliš mnoho pokusů. Zkuste to prosím později."
+
+#: includes/class-restpayments.php:96
+msgid "Online payment is not available."
+msgstr "Online platba není dostupná."
+
+#: includes/class-restpayments.php:127
+#: includes/class-restpayments.php:150
+#: includes/class-restpayments.php:208
+msgid "Payment does not exist."
+msgstr "Platba neexistuje."
+
+#. translators: %d: booking ID. Bank payment note - keep short and ASCII-safe.
+#: includes/class-restpayments.php:211
+#, php-format
+msgctxt "payment note"
+msgid "Booking %d"
+msgstr "Rezervace %d"
+
+#. translators: %d: voucher ID. Bank payment note - keep short and ASCII-safe.
+#: includes/class-restpayments.php:211
+#, php-format
+msgctxt "payment note"
+msgid "Voucher %d"
+msgstr "Poukaz %d"
+
+#: includes/class-restpayments.php:216
+msgid "QR payment"
+msgstr "QR platba"
+
+#: includes/class-restpayments.php:221
+msgid "This payment is already settled. Thank you."
+msgstr "Tato platba je již uhrazena. Děkujeme."
+
+#: includes/class-restpayments.php:223
+msgid "This payment is no longer valid."
+msgstr "Tato platba již není aktuální."
+
+#: includes/class-restpayments.php:227
+msgid "Beneficiary"
+msgstr "Příjemce"
+
+#: includes/class-restpayments.php:326
+msgid "Enter an amount."
+msgstr "Zadejte částku."
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:85
+msgid "Booking received – awaiting confirmation"
+msgstr "Rezervace přijata – čeká na potvrzení"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:87
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for your booking. Your request is awaiting confirmation.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za rezervaci. Vaše žádost čeká na potvrzení.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:89
+msgid "Booking confirmed – {sluzba} {datum} {cas}"
+msgstr "Rezervace potvrzena – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:91
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking is confirmed.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace je potvrzena.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:93
+msgid "Booking cancelled – {sluzba} {datum} {cas}"
+msgstr "Rezervace zrušena – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:95
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking has been cancelled.\n"
+"\n"
+"{detail}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace byla zrušena.\n"
+"\n"
+"{detail}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:97
+msgid "Booking changed – {sluzba} {datum} {cas}"
+msgstr "Změna rezervace – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:99
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking has been changed.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace byla změněna.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:101
+msgid "Reminder: {sluzba} {datum} at {cas}"
+msgstr "Připomínka: {sluzba} {datum} v {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:103
+msgid ""
+"Hello {meno},\n"
+"\n"
+"this is a reminder of your booking.\n"
+"\n"
+"{detail}\n"
+"\n"
+"If you cannot make it, please cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"připomínáme vaši rezervaci.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Pokud nemůžete přijít, zrušte ji prosím: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:105
+msgid "A time slot opened up – {sluzba} {datum}"
+msgstr "Uvolnil se termín – {sluzba} {datum}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:107
+msgid ""
+"Hello {meno},\n"
+"\n"
+"a time slot you were interested in has opened up ({sluzba}, {datum}).\n"
+"Book it as soon as possible: {rezervacia}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"uvolnil se termín, o který jste měli zájem ({sluzba}, {datum}).\n"
+"Rezervujte si ho co nejdříve: {rezervacia}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:120
+msgid ""
+"Payment by bank transfer:\n"
+"IBAN: {iban}\n"
+"Amount: {suma}\n"
+"Variable symbol: {vs}\n"
+"QR payment: {qr_odkaz}"
+msgstr ""
+"Platba převodem:\n"
+"IBAN: {iban}\n"
+"Částka: {suma}\n"
+"Variabilní symbol: {vs}\n"
+"QR platba: {qr_odkaz}"
+
+#: includes/class-settings.php:124
+msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
+msgstr "Darujte zážitek – poukaz zašleme e-mailem hned po zaplacení."
+
+#: includes/class-settings.php:125
+msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
+msgstr "Poukaz lze uplatnit při online rezervaci zadáním kódu nebo osobně na provozovně."
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:128
+msgid "Voucher order {kod}"
+msgstr "Objednávka poukazu {kod}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:130
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for ordering the voucher \"{poukazka}\" ({cena}).\n"
+"We will e-mail it to you once the payment is received.\n"
+"\n"
+"{platba}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za objednávku poukazu „{poukazka}“ ({cena}).\n"
+"Po přijetí platby vám ho zašleme e-mailem.\n"
+"\n"
+"{platba}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:132
+msgid "Your gift voucher {kod}"
+msgstr "Váš dárkový poukaz {kod}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:134
+msgid ""
+"Hello {meno},\n"
+"\n"
+"here is your voucher \"{poukazka}\".\n"
+"Code: {kod}\n"
+"Valid until: {platnost}\n"
+"\n"
+"You can print or forward the voucher: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"zasíláme váš poukaz „{poukazka}“.\n"
+"Kód: {kod}\n"
+"Platnost do: {platnost}\n"
+"\n"
+"Poukaz si můžete vytisknout nebo přeposlat: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:144
+msgid "How satisfied were you? – {sluzba}"
+msgstr "Jak jste byli spokojeni? – {sluzba}"
+
+#. translators: Keep the {tokens} unchanged.
+#: includes/class-settings.php:146
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for your visit. We would appreciate it if you could let us know how satisfied you were – it only takes a few seconds:\n"
+"{hodnotenie}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za návštěvu. Budeme rádi, když nám dáte vědět, jak jste byli spokojeni – zabere to pár sekund:\n"
+"{hodnotenie}\n"
+"\n"
+"{prevadzka}"
+
+#: includes/class-skills.php:30
+msgid "Does all services (including new ones)"
+msgstr "Dělá všechny služby (i nové)"
+
+#: includes/class-skills.php:31
+msgid "Does only selected categories and services"
+msgstr "Dělá jen vybrané kategorie a služby"
+
+#: includes/class-skills.php:32
+msgid "Does everything except the selected ones"
+msgstr "Dělá vše kromě vybraných"
+
+#: includes/class-skills.php:33
+msgid "Manually – tick individual services"
+msgstr "Ručně – zaškrtnout jednotlivé služby"
+
+#. translators: %d: number of services.
+#: includes/class-skills.php:124
+#, php-format
+msgid "everything (%d)"
+msgstr "vše (%d)"
+
+#. translators: %d: number of services.
+#: includes/class-skills.php:127
+#, php-format
+msgid "only selected (%d)"
+msgstr "jen vybrané (%d)"
+
+#. translators: %d: number of services.
+#: includes/class-skills.php:130
+#, php-format
+msgid "everything except selected (%d)"
+msgstr "vše kromě vybraných (%d)"
+
+#. translators: %d: number of services.
+#: includes/class-skills.php:133
+#, php-format
+msgid "manual (%d)"
+msgstr "ručně (%d)"
+
+#: includes/class-stripe.php:88
+msgid "Payment has already been processed."
+msgstr "Platba už byla zpracována."
+
+#: includes/class-stripe.php:96
+msgid "Booking is no longer valid."
+msgstr "Rezervace už není platná."
+
+#: includes/class-stripe.php:98
+msgctxt "date format"
+msgid "n/j/Y H:i"
+msgstr "j. n. Y H:i"
+
+#: includes/class-stripe.php:104
+msgid "Voucher is no longer available for payment."
+msgstr "Poukaz už není k zaplacení."
+
+#: includes/class-stripe.php:176
+msgid "Invalid signature."
+msgstr "Neplatný podpis."
+
+#: includes/class-tree.php:109
+msgid "Invalid data."
+msgstr "Neplatná data."
+
+#: includes/class-tree.php:112
+msgid "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved."
+msgstr "Služby mezitím změnil někdo jiný (nebo jiné okno, nebo synchronizace s ceníkem). Načtěte stránku znovu – vaše změny se neuložily."
+
+#: includes/class-tree.php:175
+msgid "New subcategory"
+msgstr "Nová podkategorie"
+
+#: includes/class-tree.php:175
+msgid "New category"
+msgstr "Nová kategorie"
+
+#. translators: %s: service name.
+#: includes/class-tree.php:208
+#, php-format
+msgid "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link."
+msgstr "„%s“ se už z ceníku nepřebírá (v ceníku zůstává). Vrátit se to dá v Propojení s ceníkem."
+
+#. translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted.
+#: includes/class-tree.php:220
+#, php-format
+msgid "\"%1$s\" was not deleted, only deactivated (%2$s)."
+msgstr "„%1$s“ se nesmazala, jen deaktivovala (%2$s)."
+
+#: includes/class-tree.php:220
+msgid "has bookings"
+msgstr "má rezervace"
+
+#: includes/class-tree.php:220
+msgid "is from the price list"
+msgstr "je z ceníku"
+
+#. translators: %d: number of rows.
+#: includes/class-tree.php:238
+#, php-format
+msgid "Changes to %d rows were written to the price list."
+msgstr "Do ceníku se zapsaly změny %d řádků."
+
+#: includes/class-vouchers.php:27
+msgid "Value (amount)"
+msgstr "Hodnotový (částka)"
+
+#: includes/class-vouchers.php:28
+msgid "For a service"
+msgstr "Na službu"
+
+#: includes/class-vouchers.php:29
+msgid "Pass (number of visits)"
+msgstr "Permanentka (počet vstupů)"
+
+#: includes/class-vouchers.php:39
+msgctxt "voucher status"
+msgid "Unpaid"
+msgstr "Nezaplacený"
+
+#: includes/class-vouchers.php:41
+msgid "Used up"
+msgstr "Vyčerpaný"
+
+#: includes/class-vouchers.php:42
+msgid "Expired"
+msgstr "Expirovaný"
+
+#: includes/class-vouchers.php:43
+msgctxt "voucher status"
+msgid "Cancelled"
+msgstr "Zrušený"
+
+#: includes/class-vouchers.php:89
+msgid "The voucher has not been paid yet."
+msgstr "Poukaz ještě nebyl zaplacen."
+
+#. translators: %s: voucher status.
+#: includes/class-vouchers.php:93
+#, php-format
+msgid "The voucher is no longer valid (%s)."
+msgstr "Poukaz už není platný (%s)."
+
+#. translators: %s: expiry date.
+#: includes/class-vouchers.php:97
+#, php-format
+msgid "The voucher expired on %s."
+msgstr "Platnost poukazu vypršela %s."
+
+#: includes/class-vouchers.php:101
+#: includes/class-vouchers.php:114
+msgid "The voucher has been used up."
+msgstr "Poukaz je vyčerpaný."
+
+#. translators: %s: service name.
+#: includes/class-vouchers.php:111
+#, php-format
+msgid "The voucher is valid only for the service: %s."
+msgstr "Poukaz platí jen na službu: %s."
+
+#: includes/class-vouchers.php:179
+msgid "This voucher is not available."
+msgstr "Poukaz není v nabídce."
+
+#: includes/class-vouchers.php:184
+msgid "Enter a name and a valid e-mail address."
+msgstr "Zadejte jméno a platný e-mail."
+
+#: includes/class-vouchers.php:192
+msgid "This discount code does not exist."
+msgstr "Slevový kód neexistuje."
+
+#. translators: %s: voucher code.
+#: includes/class-vouchers.php:235
+#, php-format
+msgid "Voucher order %s"
+msgstr "Objednávka poukazu %s"
+
+#. translators: 1: entries left, 2: total entries.
+#: includes/class-vouchers.php:364
+#, php-format
+msgid "%1$d / %2$d entries"
+msgstr "%1$d / %2$d vstupů"
+
+#. translators: 1: voucher code, 2: business name.
+#: includes/class-vouchers.php:423
+#, php-format
+msgid "Voucher %1$s – %2$s"
+msgstr "Poukaz %1$s – %2$s"
+
+#. translators: %s: voucher status.
+#: includes/class-vouchers.php:446
+msgid "The voucher is awaiting payment. Once the payment is received, it will become active and we will e-mail it to you."
+msgstr "Poukaz čeká na zaplacení. Po přijetí platby bude aktivní a zašleme vám ho e-mailem."
+
+#: includes/class-vouchers.php:446
+#, php-format
+msgid "The voucher is not active: %s."
+msgstr "Poukaz není aktivní: %s."
+
+#: includes/class-vouchers.php:460
+msgid "To:"
+msgstr "Pro:"
+
+#: includes/class-vouchers.php:476
+msgid "Valid until"
+msgstr "Platnost do"
+
+#. translators: %s: payment amount.
+#: includes/class-vouchers.php:493
+#, php-format
+msgid "Payment %s"
+msgstr "Platba %s"
+
+#: includes/class-vouchers.php:497
+msgid "Pay by card online"
+msgstr "Zaplatit kartou online"
+
+#: includes/class-vouchers.php:499
+msgid "By bank transfer / QR payment:"
+msgstr "Převodem / QR platbou:"
+
+#: includes/class-vouchers.php:499
+msgid "Variable symbol:"
+msgstr "Variabilní symbol:"
+
+#: includes/class-vouchers.php:510
+msgid "Print / save as PDF"
+msgstr "Vytisknout / uložit jako PDF"
+
+#: includes/class-waitlist.php:26
+msgid "The waitlist is not enabled."
+msgstr "Čekací listina není zapnutá."
+
+#: includes/class-waitlist.php:32
+msgid "Invalid service or date."
+msgstr "Neplatná služba nebo datum."
+
+#. translators: %1$s: service name, %2$s: date.
+#: includes/class-waitlist.php:55
+#, php-format
+msgid "New waitlist entry - %1$s %2$s"
+msgstr "Nový náhradník – %1$s %2$s"
+
+#: includes/sync/class-caldav.php:37
+#: includes/sync/class-google.php:121
+msgid "Reading the calendar"
+msgstr "Čtení kalendáře"
+
+#: includes/sync/class-caldav.php:76
+msgid "Writing the event"
+msgstr "Zápis události"
+
+#: includes/sync/class-caldav.php:90
+#: includes/sync/class-google.php:183
+msgid "Deleting the event"
+msgstr "Smazání události"
+
+#: includes/sync/class-caldav.php:107
+#: includes/sync/class-google.php:200
+msgid "Checking the event"
+msgstr "Ověření události"
+
+#: includes/sync/class-caldav.php:132
+msgid "Login failed"
+msgstr "Přihlášení se nezdařilo"
+
+#: includes/sync/class-caldav.php:132
+msgid "Server did not respond as CalDAV"
+msgstr "Server neodpovídá jako CalDAV"
+
+#: includes/sync/class-caldav.php:148
+msgid "The server did not provide a user account – enter the calendar address directly."
+msgstr "Server neuvedl účet uživatele – zadejte přímo adresu kalendáře."
+
+#: includes/sync/class-caldav.php:152
+msgid "Reading the account"
+msgstr "Čtení účtu"
+
+#: includes/sync/class-caldav.php:157
+msgid "The server did not provide a calendar folder – enter the calendar address directly."
+msgstr "Server neuvedl složku kalendářů – zadejte přímo adresu kalendáře."
+
+#: includes/sync/class-caldav.php:162
+#: includes/sync/class-google.php:89
+msgid "Reading the calendar list"
+msgstr "Čtení seznamu kalendářů"
+
+#: includes/sync/class-caldav.php:197
+msgid "The calendar address is missing."
+msgstr "Chybí adresa kalendáře."
+
+#: includes/sync/class-caldav.php:293
+msgid "The server returned an invalid response (XML)."
+msgstr "Server vrátil neplatnou odpověď (XML)."
+
+#. translators: %s: business (and, if set, staff member) name used as the calendar title.
+#: includes/sync/class-feed.php:62
+#, php-format
+msgid "%s – bookings"
+msgstr "%s – rezervace"
+
+#: includes/sync/class-google.php:70
+msgid "Google did not return a refresh token. Remove the app's access in your Google account, then connect it again."
+msgstr "Google nevrátil obnovovací token. Odeberte aplikaci přístup v účtu Google a připojte ji znovu."
+
+#: includes/sync/class-google.php:160
+msgid "Editing the event"
+msgstr "Úprava události"
+
+#: includes/sync/class-google.php:165
+msgid "Creating the event"
+msgstr "Vytvoření události"
+
+#: includes/sync/class-google.php:169
+msgid "Google did not return an event ID."
+msgstr "Google nevrátil ID události."
+
+#: includes/sync/class-google.php:278
+msgid "Google Calendar is not connected – connect the account again."
+msgstr "Kalendář Google není připojen – připojte účet znovu."
+
+#. translators: %s: connection error message.
+#: includes/sync/class-google.php:319
+#, php-format
+msgid "Connection to Google failed: %s"
+msgstr "Spojení s Google se nezdařilo: %s"
+
+#. translators: %s: reason Google gave for refusing the login, or "unknown error".
+#: includes/sync/class-google.php:332
+#, php-format
+msgid "Google refused the login: %s"
+msgstr "Google odmítl přihlášení: %s"
+
+#: includes/sync/class-google.php:333
+#: assets/catalog.js:247
+msgid "unknown error"
+msgstr "neznámá chyba"
+
+#: includes/sync/class-icsurl.php:37
+msgid "The subscription feed address is missing."
+msgstr "Chybí adresa odběru."
+
+#: includes/sync/class-icsurl.php:41
+msgid "Reading the subscription feed"
+msgstr "Čtení odběru"
+
+#: includes/sync/class-icsurl.php:44
+msgid "The address does not return a calendar in iCalendar format."
+msgstr "Adresa nevrací kalendář ve formátu iCalendar."
+
+#: includes/sync/class-manager.php:51
+msgid "Google Calendar (Gmail)"
+msgstr "Kalendář Google (Gmail)"
+
+#: includes/sync/class-manager.php:52
+msgid "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)"
+msgstr "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)"
+
+#: includes/sync/class-manager.php:53
+msgid "ICS subscription feed (read-only)"
+msgstr "Odběr adresy .ics (jen čtení)"
+
+#: includes/sync/class-manager.php:367
+msgid "Busy"
+msgstr "Obsazeno"
+
+#. translators: %1$d: number of missing booking events, %2$d: number of booking events checked.
+#: includes/sync/class-manager.php:404
+#, php-format
+msgid "Suspiciously many booking events are missing from the calendar (%1$d of %2$d) – changes were not pulled. Check the calendar."
+msgstr "V kalendáři chybí podezřele mnoho událostí rezervací (%1$d z %2$d) – změny se nepřevezmou. Zkontrolujte kalendář."
+
+#: includes/sync/class-manager.php:445
+msgid "This calendar is write-only – nothing to pull."
+msgstr "Kalendář se jen zapisuje – není co přebírat."
+
+#. translators: %1$d: number of blocked times, %2$d: number of moved bookings, %3$d: number of cancelled bookings.
+#: includes/sync/class-manager.php:452
+#, php-format
+msgid "Done: %1$d blocked times, %2$d moved bookings, %3$d cancelled bookings."
+msgstr "Hotovo: blokované časy %1$d, přesunuté rezervace %2$d, zrušené rezervace %3$d."
+
+#. translators: %s: error message.
+#: includes/sync/class-manager.php:460
+#, php-format
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+#. translators: %s: customer email address.
+#: includes/sync/class-manager.php:505
+#, php-format
+msgid "Email: %s"
+msgstr "E-mail: %s"
+
+#. translators: %s: comma-separated list of add-on names.
+#: includes/sync/class-manager.php:509
+#, php-format
+msgid "Add-ons: %s"
+msgstr "Doplňky: %s"
+
+#. translators: %s: booking status label.
+#: includes/sync/class-manager.php:521
+#, php-format
+msgid "Status: %s"
+msgstr "Stav: %s"
+
+#. translators: %1$d: booking ID, %2$s: business name.
+#: includes/sync/class-manager.php:523
+#, php-format
+msgid "Booking #%1$d – %2$s"
+msgstr "Rezervace č. %1$d – %2$s"
+
+#. translators: %1$d: booking ID, %2$s: error message.
+#: includes/sync/class-manager.php:609
+#, php-format
+msgid "Moving booking #%1$d failed: %2$s"
+msgstr "Přesun rezervace č. %1$d se nezdařil: %2$s"
+
+#. translators: %s: connection error message.
+#: includes/sync/class-provider.php:114
+#, php-format
+msgid "Connection failed: %s"
+msgstr "Spojení se nezdařilo: %s"
+
+#. translators: %1$s: action description, %2$d: HTTP status code, %3$s: response detail from the server.
+#: includes/sync/class-provider.php:145
+#, php-format
+msgid "%1$s: HTTP %2$d %3$s"
+msgstr "%1$s: HTTP %2$d %3$s"
+
+#: rezervacie.php:44
+msgid "Every 15 minutes"
+msgstr "Každých 15 minut"
+
+#: assets/admin.js:29
+msgctxt "short weekday (admin calendar)"
+msgid "Sun"
+msgstr "Ne"
+
+#: assets/admin.js:30
+msgctxt "short weekday (admin calendar)"
+msgid "Mon"
+msgstr "Po"
+
+#: assets/admin.js:31
+msgctxt "short weekday (admin calendar)"
+msgid "Tue"
+msgstr "Út"
+
+#: assets/admin.js:32
+msgctxt "short weekday (admin calendar)"
+msgid "Wed"
+msgstr "St"
+
+#: assets/admin.js:33
+msgctxt "short weekday (admin calendar)"
+msgid "Thu"
+msgstr "Čt"
+
+#: assets/admin.js:34
+msgctxt "short weekday (admin calendar)"
+msgid "Fri"
+msgstr "Pá"
+
+#: assets/admin.js:35
+msgctxt "short weekday (admin calendar)"
+msgid "Sat"
+msgstr "So"
+
+#: assets/admin.js:46
+msgid "Error"
+msgstr "Chyba"
+
+#: assets/admin.js:97
+msgid "customer profile"
+msgstr "karta zákazníka"
+
+#: assets/admin.js:102
+msgid "Search for an existing customer (name, phone, email)…"
+msgstr "Hledat existujícího zákazníka (jméno, telefon, e-mail)…"
+
+#: assets/admin.js:105
+msgid "First name *"
+msgstr "Jméno *"
+
+#: assets/admin.js:127
+msgid "Existing customer selected. "
+msgstr "Vybraný existující zákazník. "
+
+#: assets/admin.js:127
+msgid "cancel selection"
+msgstr "zrušit výběr"
+
+#: assets/admin.js:154
+msgid "from price list"
+msgstr "podle ceníku"
+
+#: assets/admin.js:168
+msgid "— rental without staff member —"
+msgstr "— pronájem bez pracovníka —"
+
+#: assets/admin.js:183
+msgid "Loading available times…"
+msgstr "Načítám volné časy…"
+
+#: assets/admin.js:187
+msgid "No available slot during business hours (you can enter a time manually)."
+msgstr "V pracovní době není volný termín (čas můžete zadat ručně)."
+
+#: assets/admin.js:209
+msgctxt "row label"
+msgid "Add-ons"
+msgstr "Doplňky"
+
+#: assets/admin.js:211
+msgid "Date and time"
+msgstr "Datum a čas"
+
+#: assets/admin.js:212
+msgid "price list, before discount"
+msgstr "ceník, před slevou"
+
+#: assets/admin.js:213
+msgid "discount code or voucher code"
+msgstr "slevový kód nebo kód poukazu"
+
+#: assets/admin.js:214
+msgid "Code / voucher"
+msgstr "Kód / poukaz"
+
+#: assets/admin.js:217
+msgid "Customer note"
+msgstr "Poznámka zákazníka"
+
+#: assets/admin.js:223
+#, js-format
+msgid "Created %1$s (%2$s)"
+msgstr "Vytvořena %1$s (%2$s)"
+
+#: assets/admin.js:223
+msgid "online"
+msgstr "online"
+
+#: assets/admin.js:223
+msgid "admin"
+msgstr "admin"
+
+#: assets/admin.js:224
+#, js-format
+msgid ", updated %s"
+msgstr ", upravena %s"
+
+#: assets/admin.js:225
+msgid "Info"
+msgstr "Info"
+
+#: assets/admin.js:228
+msgid "Notify the customer by email"
+msgstr "Upozornit zákazníka e-mailem"
+
+#: assets/admin.js:229
+msgid "Allow overlap with another booking / blocked time"
+msgstr "Povolit překrytí s jinou rezervací / blokací"
+
+#: assets/admin.js:233
+#: assets/catalog.js:245
+#: assets/catalog.js:309
+msgid "Save changes"
+msgstr "Uložit změny"
+
+#: assets/admin.js:233
+msgid "Create booking"
+msgstr "Vytvořit rezervaci"
+
+#: assets/admin.js:236
+msgid "Cancel this booking? The customer will get an email if notification is checked."
+msgstr "Zrušit rezervaci? Zákazník dostane e-mail, pokud je zaškrtnuté upozornění."
+
+#: assets/admin.js:254
+#: assets/catalog.js:234
+msgid "Saving…"
+msgstr "Ukládám…"
+
+#: assets/admin.js:275
+msgid "Ref"
+msgstr "VS"
+
+#: assets/admin.js:288
+msgid "Record payment"
+msgstr "Zapsat platbu"
+
+#: assets/admin.js:342
+msgid "Everyone"
+msgstr "Všichni"
+
+#: assets/admin.js:366
+msgid "Today"
+msgstr "Dnes"
+
+#: assets/admin.js:372
+msgid "cancelled"
+msgstr "zrušené"
+
+#: assets/admin.js:375
+msgid "Week"
+msgstr "Týden"
+
+#: assets/admin.js:468
+#: assets/admin.js:469
+msgid "Blocked"
+msgstr "Blokované"
+
+#: assets/admin.js:469
+msgctxt "whole business block"
+msgid "business"
+msgstr "provozovna"
+
+#: assets/admin.js:475
+#, js-format
+msgid "Remove the blocked time %1$s–%2$s?"
+msgstr "Zrušit blokaci %1$s–%2$s?"
+
+#: assets/admin.js:507
+#: assets/admin.js:518
+msgid "Block time"
+msgstr "Blokovat čas"
+
+#: assets/admin.js:523
+msgid "Reason (lunch, vacation…)"
+msgstr "Důvod (oběd, dovolená…)"
+
+#: assets/admin.js:525
+msgctxt "block dialog label"
+msgid "For"
+msgstr "Pro"
+
+#: assets/admin.js:525
+msgid "From – to"
+msgstr "Od – do"
+
+#: assets/admin.js:528
+msgid "Set up longer or repeating blocked times (vacation, every lunch) in "
+msgstr "Delší nebo opakované blokace (dovolená, každý oběd) nastavíte v "
+
+#: assets/admin.js:528
+msgid "Blocked Times"
+msgstr "Blokovaných časech"
+
+#: assets/admin.js:530
+msgid "Block"
+msgstr "Blokovat"
+
+#: assets/admin.js:548
+msgid "Select image"
+msgstr "Vybrat obrázek"
+
+#: assets/admin.js:572
+msgid "Check what the staff member DOES. They do not do anything else."
+msgstr "Zaškrtněte, co pracovník DĚLÁ. Všechno ostatní nedělá."
+
+#: assets/admin.js:573
+msgid "Check what the staff member DOES NOT do. They do everything else – including services added later."
+msgstr "Zaškrtněte, co pracovník NEDĚLÁ. Všechno ostatní dělá – i služby, které přibudou později."
+
+#: assets/admin.js:594
+msgid "Filled in"
+msgstr "doplněno"
+
+#: assets/catalog.js:8
+msgctxt "item being deleted"
+msgid "service"
+msgstr "službu"
+
+#: assets/catalog.js:9
+msgctxt "item being deleted"
+msgid "subcategory"
+msgstr "podkategorii"
+
+#: assets/catalog.js:10
+msgctxt "item being deleted"
+msgid "category"
+msgstr "kategorii"
+
+#: assets/catalog.js:49
+msgid "You have unsaved changes"
+msgstr "Máte neuložené změny"
+
+#: assets/catalog.js:49
+msgid "Everything is saved"
+msgstr "Vše je uloženo"
+
+#: assets/catalog.js:72
+msgid "Move (drag and drop)"
+msgstr "Přesunout (chytněte a táhněte)"
+
+#: assets/catalog.js:74
+msgid "The name is taken from the price list. Change it there."
+msgstr "Název se přebírá z ceníku. Změňte ho tam."
+
+#: assets/catalog.js:76
+#, js-format
+msgid "- price in price list: %s"
+msgstr "- cena v ceníku: %s"
+
+#: assets/catalog.js:77
+msgid "Rental without a staff member"
+msgstr "Pronájem bez pracovníka"
+
+#: assets/catalog.js:78
+msgid "cannot be booked"
+msgstr "nelze rezervovat"
+
+#: assets/catalog.js:78
+msgid "to complete"
+msgstr "doplnit"
+
+#: assets/catalog.js:81
+msgid "Buffer after the service in minutes"
+msgstr "Rezerva po službě v minutách"
+
+#: assets/catalog.js:81
+msgid "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it."
+msgstr "Čas po službě (úklid, příprava). Zákazník ho nevidí. Další termín se nabídne až po něm."
+
+#: assets/catalog.js:82
+msgid "The price is taken from the price list."
+msgstr "Cena se přebírá z ceníku."
+
+#: assets/catalog.js:82
+msgid "Price \"from\""
+msgstr "Cena „od“"
+
+#: assets/catalog.js:83
+msgid "Active - can be booked"
+msgstr "Aktivní – lze rezervovat"
+
+#: assets/catalog.js:84
+msgid "Details: staff members, add-ons, questions, breaks, deposit..."
+msgstr "Podrobnosti: pracovníci, doplňky, otázky, přestávky, záloha…"
+
+#: assets/catalog.js:85
+msgid "Delete service"
+msgstr "Smazat službu"
+
+#: assets/catalog.js:104
+msgid "Move subcategory"
+msgstr "Přesunout podkategorii"
+
+#: assets/catalog.js:105
+msgid "Subcategory name"
+msgstr "Název podkategorie"
+
+#: assets/catalog.js:106
+msgid "Subcategory from the price list"
+msgstr "Podkategorie z ceníku"
+
+#: assets/catalog.js:107
+msgid "Delete subcategory"
+msgstr "Smazat podkategorii"
+
+#: assets/catalog.js:110
+#: assets/catalog.js:129
+msgid "Add service"
+msgstr "Přidat službu"
+
+#: assets/catalog.js:119
+msgid "Move category"
+msgstr "Přesunout kategorii"
+
+#: assets/catalog.js:120
+msgid "Expand / collapse"
+msgstr "Rozbalit / sbalit"
+
+#: assets/catalog.js:121
+msgid "Category name, e.g. Skin treatment"
+msgstr "Název kategorie, např. Ošetření pleti"
+
+#: assets/catalog.js:121
+msgid "Category name"
+msgstr "Název kategorie"
+
+#: assets/catalog.js:122
+msgid "Category from the price list"
+msgstr "Kategorie z ceníku"
+
+#: assets/catalog.js:124
+msgid "Show category in the online form"
+msgstr "Zobrazit kategorii v online formuláři"
+
+#: assets/catalog.js:124
+msgid "in form"
+msgstr "ve formuláři"
+
+#: assets/catalog.js:125
+msgid "Delete entire category"
+msgstr "Smazat celou kategorii"
+
+#: assets/catalog.js:137
+msgid "Add subcategory"
+msgstr "Přidat podkategorii"
+
+#. translators: %d: number of services inside the deleted category or subcategory
+#: assets/catalog.js:148
+#, js-format
+msgid ", together with %d services"
+msgstr ", i s %d službami"
+
+#. translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any
+#: assets/catalog.js:150
+#, js-format
+msgid ""
+"Delete %1$s \"%2$s\"%3$s?\n"
+"\n"
+"Services that already have bookings or come from the price list will not be deleted. They will only be deactivated."
+msgstr ""
+"Smazat %1$s „%2$s“%3$s?\n"
+"\n"
+"Služby, které už mají rezervace nebo jsou z ceníku, se nesmažou. Jen se deaktivují."
+
+#. translators: %s: name of the deleted item, or its kind if it has no name
+#: assets/catalog.js:158
+#, js-format
+msgid "Deleted: %s. Final only after saving."
+msgstr "Smazáno: %s. Definitivní až po uložení."
+
+#: assets/catalog.js:158
+msgid "Undo"
+msgstr "Zpět"
+
+#. translators: %d: number of services in the category
+#: assets/catalog.js:177
+#, js-format
+msgid "%d service"
+msgid_plural "%d services"
+msgstr[0] "%d služba"
+msgstr[1] "%d služby"
+msgstr[2] "%d služeb"
+
+#: assets/catalog.js:177
+#, js-format
+msgid "%d to complete"
+msgstr "%d na doplnění"
+
+#: assets/catalog.js:231
+msgid "Nothing to save. Everything is up to date."
+msgstr "Není co uložit. Vše je aktuální."
+
+#. translators: %s: error message
+#: assets/catalog.js:247
+#, js-format
+msgid "Could not save: %s"
+msgstr "Nepodařilo se uložit: %s"
+
+#: assets/catalog.js:270
+msgid "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service."
+msgstr "Všechny kategorie a služby na jednom místě. Pište přímo do řádků, Enter přidá další řádek, pořadí změníte tažením. Pracovníky, doplňky, otázky a další podrobnosti nastavíte přes ozubené kolečko u služby."
+
+#: assets/catalog.js:272
+msgid "Services marked"
+msgstr "Služby označené"
+
+#: assets/catalog.js:274
+msgid "are taken from the price list"
+msgstr "se přebírají z ceníku"
+
+#: assets/catalog.js:275
+msgid "- a change to the name, price, or duration also writes to the price list there."
+msgstr "- změna názvu, ceny nebo trvání se zapíše i tam."
+
+#: assets/catalog.js:275
+msgid "- change the name and price in the price list."
+msgstr "- název a cenu měňte v ceníku."
+
+#: assets/catalog.js:277
+msgid "Connection settings"
+msgstr "Nastavení propojení"
+
+#: assets/catalog.js:278
+msgid "Services can be taken from the price list on the site ->"
+msgstr "Služby lze přebrat z ceníku na webu →"
+
+#: assets/catalog.js:280
+msgid "Something is missing:"
+msgstr "Něco chybí:"
+
+#. translators: %d: number of services that cannot be booked
+#: assets/catalog.js:282
+#, js-format
+msgid "%d service cannot be booked"
+msgid_plural "%d services cannot be booked"
+msgstr[0] "%d služba nelze rezervovat"
+msgstr[1] "%d služby nelze rezervovat"
+msgstr[2] "%d služeb nelze rezervovat"
+
+#. translators: %d: number of items to check
+#: assets/catalog.js:284
+#, js-format
+msgid "%d to check"
+msgstr "%d na kontrolu"
+
+#: assets/catalog.js:285
+msgid "Show what needs completing"
+msgstr "Zobrazit, co je třeba doplnit"
+
+#: assets/catalog.js:287
+msgid "Search for a service…"
+msgstr "Hledat službu…"
+
+#: assets/catalog.js:288
+msgid "only to complete"
+msgstr "jen na doplnění"
+
+#: assets/catalog.js:289
+msgid "Expand all"
+msgstr "Rozbalit vše"
+
+#: assets/catalog.js:290
+msgid "Collapse all"
+msgstr "Sbalit vše"
+
+#: assets/catalog.js:291
+msgid "Export"
+msgstr "Export"
+
+#: assets/catalog.js:295
+msgid "+ after (min)"
+msgstr "+ po (min)"
+
+#: assets/catalog.js:295
+#, js-format
+msgid "Price (%s)"
+msgstr "Cena (%s)"
+
+#: assets/catalog.js:305
+msgid "Add category"
+msgstr "Přidat kategorii"
+
+#: assets/catalog.js:308
+msgid "Discard all unsaved changes?"
+msgstr "Zahodit všechny neuložené změny?"
+
+#: assets/catalog.js:308
+msgid "Discard changes"
+msgstr "Zahodit změny"

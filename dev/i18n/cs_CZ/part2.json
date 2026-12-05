@@ -1,0 +1,1011 @@
+[
+ {
+  "msgid": "Include the customer's name and contact details in the event",
+  "t": "V události uvádět jméno a kontakt zákazníka"
+ },
+ {
+  "msgid": "Events from the calendar block available time slots",
+  "t": "Události z kalendáře blokují volné termíny"
+ },
+ {
+  "msgid": "Connection is enabled",
+  "t": "Připojení je zapnuté"
+ },
+ {
+  "msgid": "Sync",
+  "t": "Synchronizace"
+ },
+ {
+  "msgid": "Save and verify connection",
+  "t": "Uložit a ověřit připojení"
+ },
+ {
+  "msgid": "← Back to list",
+  "t": "← Zpět na seznam"
+ },
+ {
+  "msgid": "For Google Calendar, create an OAuth client of type \"Web application\" in %1$sGoogle Cloud Console%2$s, enable the Google Calendar API, and add this address to the allowed redirect URIs:",
+  "t": "Pro Google Kalendář vytvořte v %1$sGoogle Cloud Console%2$s OAuth klienta typu „Webová aplikace“, zapněte Google Calendar API a mezi povolené přesměrovací adresy přidejte:"
+ },
+ {
+  "msgid": "Google App",
+  "t": "Aplikace Google"
+ },
+ {
+  "msgid": "Saved – fill in only to change it.",
+  "t": "Uloženo – vyplňte jen při změně."
+ },
+ {
+  "msgid": "Save app credentials",
+  "t": "Uložit údaje aplikace"
+ },
+ {
+  "msgid": "Booking subscription (.ics)",
+  "t": "Odběr rezervací (.ics)"
+ },
+ {
+  "msgid": "Add these secret addresses to any calendar as a subscription (Outlook, Apple, Google, Thunderbird). The calendar fetches bookings itself, usually with a delay of a few hours; changes made there are not sent back.",
+  "t": "Tyto tajné adresy přidejte do libovolného kalendáře jako odběr (Outlook, Apple, Google, Thunderbird). Kalendář si rezervace načítá sám, obvykle se zpožděním několika hodin; změny v něm se zpět nepřenášejí."
+ },
+ {
+  "msgid": "Services and categories",
+  "t": "Služby a kategorie"
+ },
+ {
+  "msgid": "Check – what is missing",
+  "t": "Kontrola – co chybí"
+ },
+ {
+  "msgid": "Check",
+  "t": "Kontrola"
+ },
+ {
+  "msgid": "Price list connection",
+  "t": "Propojení s ceníkem"
+ },
+ {
+  "msgid": "Import and export",
+  "t": "Import a export"
+ },
+ {
+  "msgid": "Linked to price list, row %d",
+  "t": "Propojeno s ceníkem, řádek č. %d"
+ },
+ {
+  "msgid": "A change to the name, price, or duration also writes to the price list on the site.",
+  "t": "Změna názvu, ceny nebo trvání se zapíše i do ceníku na webu."
+ },
+ {
+  "msgid": "The name and price come from the price list. Change them there. Add the duration here while it is missing from the price list.",
+  "t": "Název a cena se přebírají z ceníku. Změňte je tam. Trvání doplníte tu, dokud v ceníku chybí."
+ },
+ {
+  "msgid": "The connection to the price list is off.",
+  "t": "Propojení s ceníkem je vypnuté."
+ },
+ {
+  "msgid": "row %d",
+  "t": "řádek č. %d"
+ },
+ {
+  "msgid": "%1$s, price in price list: \"%2$s\"",
+  "t": "%1$s, cena v ceníku: „%2$s“"
+ },
+ {
+  "msgid": "Unlink from the price list? The record stays as its own and stops updating.",
+  "t": "Odpojit od ceníku? Záznam zůstane jako vlastní a přestane se aktualizovat."
+ },
+ {
+  "msgid": "Linked to price list",
+  "t": "Propojeno s ceníkem"
+ },
+ {
+  "msgid": "Unlink",
+  "t": "Odpojit"
+ },
+ {
+  "msgid": "(inactive)",
+  "t": "(neaktivní)"
+ },
+ {
+  "msgid": "– whole category",
+  "t": "– celá kategorie"
+ },
+ {
+  "msgid": "No category",
+  "t": "Bez kategorie"
+ },
+ {
+  "msgid": "Loading services…",
+  "t": "Načítám služby…"
+ },
+ {
+  "msgid": "Editing services needs JavaScript.",
+  "t": "K úpravě služeb je potřeba JavaScript."
+ },
+ {
+  "msgid": "Add-on",
+  "t": "Doplněk"
+ },
+ {
+  "msgid": "Price list",
+  "t": "Ceník"
+ },
+ {
+  "msgid": "Setting",
+  "t": "Nastavení"
+ },
+ {
+  "msgid": "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here.",
+  "t": "Systém průběžně kontroluje služby, pronájmy, doplňky, otázky, pracovníky a propojení s ceníkem. Chybějící trvání nebo cenu doplníte přímo tu."
+ },
+ {
+  "msgid": "Everything is fine. Nothing is missing.",
+  "t": "Vše je v pořádku. Nic nechybí."
+ },
+ {
+  "msgid": "What",
+  "t": "Co"
+ },
+ {
+  "msgid": "Problem",
+  "t": "Problém"
+ },
+ {
+  "msgid": "Fix",
+  "t": "Doplnit"
+ },
+ {
+  "msgid": "Save",
+  "t": "Uložit"
+ },
+ {
+  "msgid": "Add to price list",
+  "t": "Přidat do ceníku"
+ },
+ {
+  "msgid": "Open",
+  "t": "Otevřít"
+ },
+ {
+  "msgid": "The Listino plugin is not active on this site. Add services and categories manually in %s.",
+  "t": "Plugin Listino není na tomto webu aktivní. Služby a kategorie zadejte ručně v %s."
+ },
+ {
+  "msgid": "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later.",
+  "t": "Listino (BS Ceník) je starší verze. Nemá sloupec „Trvání“ ani zpětný zápis. Aktualizujte ho na verzi 2.3 nebo novější."
+ },
+ {
+  "msgid": "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them.",
+  "t": "Kategorie, služby, ceny a trvání lze přebírat z ceníku na webu. %s ukáže, co chybí: trvání, cena jako číslo nebo pracovník. Doplníte to tu. Vlastní služby mimo ceník můžete přidávat dál. Synchronizace se jich nedotkne."
+ },
+ {
+  "msgid": "Take from price list",
+  "t": "Přebírat z ceníku"
+ },
+ {
+  "msgid": "Enabled",
+  "t": "Zapnuto"
+ },
+ {
+  "msgid": "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended.",
+  "t": "Oboustranně. Změna názvu, ceny nebo trvání v rezervacích se zapíše i do ceníku. Doporučeno."
+ },
+ {
+  "msgid": "From price list to bookings only. You cannot change the name and price of linked services here.",
+  "t": "Jen z ceníku do rezervací. Název a cenu propojených služeb tu nelze měnit."
+ },
+ {
+  "msgid": "New rows",
+  "t": "Nové řádky"
+ },
+ {
+  "msgid": "Take new price list rows as services right away",
+  "t": "Nové řádky ceníku hned přebírat jako služby"
+ },
+ {
+  "msgid": "While they have no duration or staff member, customers do not see them. Check flags them.",
+  "t": "Dokud nemají trvání nebo pracovníka, zákazník je nevidí. Kontrola na ně upozorní."
+ },
+ {
+  "msgid": "What to take from the price list",
+  "t": "Co se má přebírat z ceníku"
+ },
+ {
+  "msgid": "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher.",
+  "t": "Režim určíte pro celou skupinu. Řádek vynecháte odškrtnutím v seznamu „řádky“. V ceníku zůstane, v rezervacích se nezobrazí, například dárkový poukaz."
+ },
+ {
+  "msgid": "Price list category / subcategory",
+  "t": "Kategorie / podkategorie ceníku"
+ },
+ {
+  "msgid": "Rows",
+  "t": "Řádků"
+ },
+ {
+  "msgid": "Take as",
+  "t": "Přebírat jako"
+ },
+ {
+  "msgid": "rows",
+  "t": "řádky"
+ },
+ {
+  "msgid": ", skipped: %d",
+  "t": ", vynecháno: %d"
+ },
+ {
+  "msgid": "as category (%s)",
+  "t": "jako kategorie (%s)"
+ },
+ {
+  "msgid": "Save and sync",
+  "t": "Uložit a synchronizovat"
+ },
+ {
+  "msgid": "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d.",
+  "t": "Poslední synchronizace: %1$s. Nové služby: %2$d. Nové doplňky: %3$d. Nové kategorie: %4$d. Aktualizováno: %5$d. Zapsáno do ceníku: %6$d."
+ },
+ {
+  "msgid": "Open price list",
+  "t": "Otevřít ceník"
+ },
+ {
+  "msgid": "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings.",
+  "t": "Synchronizováno. Nové služby: %1$d. Nové doplňky: %2$d. Aktualizováno: %3$d. Odstraněno: %4$d. Kontrola našla %5$d chyb a %6$d upozornění."
+ },
+ {
+  "msgid": "Saved. Taking from the price list is off. Existing services stay. They no longer update.",
+  "t": "Uloženo. Přebírání z ceníku je vypnuté. Existující služby zůstaly. Už se neaktualizují."
+ },
+ {
+  "msgid": "Import complete.",
+  "t": "Import hotový."
+ },
+ {
+  "msgid": "You did not select a file.",
+  "t": "Nevybrali jste soubor."
+ },
+ {
+  "msgid": "The file is not a booking catalog export.",
+  "t": "Soubor není export katalogu rezervací."
+ },
+ {
+  "msgid": "Export categories, services, and settings",
+  "t": "Export kategorií, služeb a nastavení"
+ },
+ {
+  "msgid": "Full export (JSON)",
+  "t": "Úplný export (JSON)"
+ },
+ {
+  "msgid": "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site.",
+  "t": "kategorie, služby, pronájmy, doplňky, otázky, místnosti a přístroje, se všemi vazbami (kdo co dělá a které doplňky a otázky patří ke které službě). Slouží jako záloha nebo k přenosu na jiný web."
+ },
+ {
+  "msgid": "Download JSON",
+  "t": "Stáhnout JSON"
+ },
+ {
+  "msgid": "Service table (CSV for Excel)",
+  "t": "Tabulka služeb (CSV pro Excel)"
+ },
+ {
+  "msgid": "an overview: category, name, duration, price, staff members, add-ons, status.",
+  "t": "přehled: kategorie, název, trvání, cena, pracovníci, doplňky, stav."
+ },
+ {
+  "msgid": "Download CSV",
+  "t": "Stáhnout CSV"
+ },
+ {
+  "msgid": "Import (JSON)",
+  "t": "Import (JSON)"
+ },
+ {
+  "msgid": "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change.",
+  "t": "Importuje úplný export. Záznamy se stejným ID přepíše. Nové přidá. Nic nesmaže. Rezervace a zákazníci se nemění."
+ },
+ {
+  "msgid": "Import the catalog? This overwrites records with the same ID.",
+  "t": "Importovat katalog? Záznamy se stejným ID přepíše."
+ },
+ {
+  "msgid": "Import",
+  "t": "Importovat"
+ },
+ {
+  "msgid": "Customers, export CSV",
+  "t": "Zákazníci, export CSV"
+ },
+ {
+  "msgid": "Booking list, export",
+  "t": "Seznam rezervací, export"
+ },
+ {
+  "msgid": "Customers: %1$s. Bookings: %2$s.",
+  "t": "Zákazníci: %1$s. Rezervace: %2$s."
+ },
+ {
+  "msgid": "Price list, tools",
+  "t": "Ceník, nástroje"
+ },
+ {
+  "msgid": "Price list: %s.",
+  "t": "Ceník: %s."
+ },
+ {
+  "msgid": "Other exports",
+  "t": "Další exporty"
+ },
+ {
+  "msgid": "Subcategory",
+  "t": "Podkategorie"
+ },
+ {
+  "msgid": "Duration (min)",
+  "t": "Trvání (min)"
+ },
+ {
+  "msgid": "Before (min)",
+  "t": "Před (min)"
+ },
+ {
+  "msgid": "After (min)",
+  "t": "Po (min)"
+ },
+ {
+  "msgid": "Price from",
+  "t": "Cena od"
+ },
+ {
+  "msgid": "Deposit",
+  "t": "Záloha"
+ },
+ {
+  "msgid": "Staff members",
+  "t": "Pracovníci"
+ },
+ {
+  "msgid": "Questions",
+  "t": "Otázky"
+ },
+ {
+  "msgid": "In form",
+  "t": "Ve formuláři"
+ },
+ {
+  "msgid": "Price list row",
+  "t": "Řádek ceníku"
+ },
+ {
+  "msgid": "rental",
+  "t": "pronájem"
+ },
+ {
+  "msgid": "discount code",
+  "t": "slevový kód"
+ },
+ {
+  "msgid": "Codes that customers enter when booking or buying a voucher.",
+  "t": "Kódy, které zákazníci zadají při rezervaci nebo nákupu poukazu."
+ },
+ {
+  "msgid": "Code",
+  "t": "Kód"
+ },
+ {
+  "msgid": "Applies to",
+  "t": "Platí pro"
+ },
+ {
+  "msgid": "Validity",
+  "t": "Platnost"
+ },
+ {
+  "msgid": "Uses",
+  "t": "Použití"
+ },
+ {
+  "msgid": "Limits",
+  "t": "Omezení"
+ },
+ {
+  "msgid": "%d× per customer",
+  "t": "%d× na zákazníka"
+ },
+ {
+  "msgid": "from %s",
+  "t": "od %s"
+ },
+ {
+  "msgid": "selected services",
+  "t": "vybrané služby"
+ },
+ {
+  "msgid": "E.g. SUMMER20. Not case-sensitive.",
+  "t": "Např. LÉTO20. Velká/malá písmena se nerozlišují."
+ },
+ {
+  "msgid": "Discount type",
+  "t": "Typ slevy"
+ },
+ {
+  "msgid": "Value",
+  "t": "Hodnota"
+ },
+ {
+  "msgid": "Percentage or amount in EUR.",
+  "t": "Procenta nebo částka v €."
+ },
+ {
+  "msgid": "Only for services",
+  "t": "Jen pro služby"
+ },
+ {
+  "msgid": "Nothing selected = all services.",
+  "t": "Nic nevybráno = všechny služby."
+ },
+ {
+  "msgid": "Valid from",
+  "t": "Platí od"
+ },
+ {
+  "msgid": "Valid to",
+  "t": "Platí do"
+ },
+ {
+  "msgid": "Max. number of uses",
+  "t": "Max. počet použití"
+ },
+ {
+  "msgid": "Empty = unlimited.",
+  "t": "Prázdné = neomezeně."
+ },
+ {
+  "msgid": "Max. per customer",
+  "t": "Max. na zákazníka"
+ },
+ {
+  "msgid": "By email address. Empty = unlimited.",
+  "t": "Podle e-mailu. Prázdné = neomezeně."
+ },
+ {
+  "msgid": "Minimum amount",
+  "t": "Minimální částka"
+ },
+ {
+  "msgid": "Enter a code.",
+  "t": "Zadejte kód."
+ },
+ {
+  "msgid": "Code already exists.",
+  "t": "Kód už existuje."
+ },
+ {
+  "msgid": "Percentage discount can be at most 100%.",
+  "t": "Procentuální sleva může být nejvýše 100 %."
+ },
+ {
+  "msgid": "Vouchers and passes – offer",
+  "t": "Poukazy a permanentky – nabídka"
+ },
+ {
+  "msgid": "voucher",
+  "t": "poukaz"
+ },
+ {
+  "msgid": "What you are selling. Sales page: shortcode %s.",
+  "t": "Co prodáváte. Prodejní stránka: shortcode %s."
+ },
+ {
+  "msgid": "Sales page",
+  "t": "Prodejní stránka"
+ },
+ {
+  "msgid": "Kind",
+  "t": "Druh"
+ },
+ {
+  "msgid": "Content",
+  "t": "Obsah"
+ },
+ {
+  "msgid": "%d day",
+  "msgid_plural": "%d days",
+  "t": [
+   "%d den",
+   "%d dny",
+   "%d dní"
+  ]
+ },
+ {
+  "msgid": "Online sales",
+  "t": "Online prodej"
+ },
+ {
+  "msgid": "Voucher value",
+  "t": "Hodnota poukazu"
+ },
+ {
+  "msgid": "For a value voucher – the amount the customer redeems.",
+  "t": "U hodnotového poukazu – částka, kterou zákazník čerpá."
+ },
+ {
+  "msgid": "For a service voucher and a pass.",
+  "t": "U poukazu na službu a permanentky."
+ },
+ {
+  "msgid": "Number of entries",
+  "t": "Počet vstupů"
+ },
+ {
+  "msgid": "Pass only.",
+  "t": "Jen permanentka."
+ },
+ {
+  "msgid": "Sale price",
+  "t": "Prodejní cena"
+ },
+ {
+  "msgid": "E.g. a pass with 10 entries for a price of 9.",
+  "t": "Např. permanentka 10 vstupů za cenu 9."
+ },
+ {
+  "msgid": "days from payment",
+  "t": "dní od zaplacení"
+ },
+ {
+  "msgid": "Image",
+  "t": "Obrázek"
+ },
+ {
+  "msgid": "Sell online",
+  "t": "Prodávat online"
+ },
+ {
+  "msgid": "Select a service.",
+  "t": "Vyberte službu."
+ },
+ {
+  "msgid": "Enter the voucher value.",
+  "t": "Zadejte hodnotu poukazu."
+ },
+ {
+  "msgid": "Add one to issue a voucher manually (e.g. a sale at the business). Unpaid online orders are cancelled after %d day.",
+  "msgid_plural": "Add one to issue a voucher manually (e.g. a sale at the business). Unpaid online orders are cancelled after %d days.",
+  "t": [
+   "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dni.",
+   "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dnech.",
+   "Přidáním vystavíte poukaz ručně (např. prodej na provozovně). Nezaplacené online objednávky se zruší po %d dnech."
+  ]
+ },
+ {
+  "msgid": "Remaining",
+  "t": "Zbývá"
+ },
+ {
+  "msgid": "Buyer",
+  "t": "Kupující"
+ },
+ {
+  "msgid": "for: %s",
+  "t": "pro: %s"
+ },
+ {
+  "msgid": "Mark as paid and send to the customer?",
+  "t": "Označit jako zaplacený a odeslat zákazníkovi?"
+ },
+ {
+  "msgid": "Send email",
+  "t": "Odeslat e-mail"
+ },
+ {
+  "msgid": "View",
+  "t": "Zobrazit"
+ },
+ {
+  "msgid": "From the offer",
+  "t": "Z nabídky"
+ },
+ {
+  "msgid": "For a new voucher, fills in the kind, value, service and validity.",
+  "t": "U nového poukazu doplní druh, hodnotu, službu a platnost."
+ },
+ {
+  "msgid": "Empty = generated automatically.",
+  "t": "Prázdné = vygeneruje se."
+ },
+ {
+  "msgid": "Balance",
+  "t": "Zůstatek"
+ },
+ {
+  "msgid": "Value voucher.",
+  "t": "Hodnotový poukaz."
+ },
+ {
+  "msgid": "Total entries",
+  "t": "Vstupů celkem"
+ },
+ {
+  "msgid": "Entries remaining",
+  "t": "Zbývá vstupů"
+ },
+ {
+  "msgid": "Buyer email",
+  "t": "E-mail kupujícího"
+ },
+ {
+  "msgid": "For whom",
+  "t": "Pro koho"
+ },
+ {
+  "msgid": "Dedication",
+  "t": "Věnování"
+ },
+ {
+  "msgid": "Gift voucher",
+  "t": "Dárkový poukaz"
+ },
+ {
+  "msgid": "Usage",
+  "t": "Čerpání"
+ },
+ {
+  "msgid": "Not used yet.",
+  "t": "Zatím nečerpaný."
+ },
+ {
+  "msgid": "%d entry",
+  "msgid_plural": "%d entries",
+  "t": [
+   "%d vstup",
+   "%d vstupy",
+   "%d vstupů"
+  ]
+ },
+ {
+  "msgid": "(ref. %s)",
+  "t": "(VS %s)"
+ },
+ {
+  "msgid": "Received this month: %s",
+  "t": "Přijato tento měsíc: %s"
+ },
+ {
+  "msgid": "All",
+  "t": "Všechny"
+ },
+ {
+  "msgid": "Pending",
+  "t": "Čekající"
+ },
+ {
+  "msgid": "Cancelled",
+  "msgctxt": "payment status",
+  "t": "Zrušeno"
+ },
+ {
+  "msgid": "For",
+  "t": "Za co"
+ },
+ {
+  "msgid": "Amount",
+  "t": "Částka"
+ },
+ {
+  "msgid": "Ref.",
+  "t": "VS"
+ },
+ {
+  "msgid": "Method",
+  "t": "Způsob"
+ },
+ {
+  "msgid": "Paid on",
+  "t": "Zaplaceno"
+ },
+ {
+  "msgid": "No payments.",
+  "t": "Žádné platby."
+ },
+ {
+  "msgid": "Booking #%d",
+  "t": "Rezervace #%d"
+ },
+ {
+  "msgid": "Voucher %s",
+  "t": "Poukaz %s"
+ },
+ {
+  "msgid": "Mark payment as received?",
+  "t": "Označit platbu jako přijatou?"
+ },
+ {
+  "msgid": "Received",
+  "t": "Přijatá"
+ },
+ {
+  "msgid": "Saved.",
+  "t": "Uloženo."
+ },
+ {
+  "msgid": "Deleted.",
+  "t": "Smazáno."
+ },
+ {
+  "msgid": "Add",
+  "t": "Přidat"
+ },
+ {
+  "msgid": "Search…",
+  "t": "Hledat…"
+ },
+ {
+  "msgid": "Search",
+  "t": "Hledat"
+ },
+ {
+  "msgid": "Nothing yet.",
+  "t": "Zatím nic."
+ },
+ {
+  "msgid": "Delete this?",
+  "t": "Opravdu smazat?"
+ },
+ {
+  "msgid": "Record not found.",
+  "t": "Záznam neexistuje."
+ },
+ {
+  "msgid": "Add: %s",
+  "t": "Přidat: %s"
+ },
+ {
+  "msgid": "Back to list",
+  "t": "Zpět na seznam"
+ },
+ {
+  "msgid": "Save and continue",
+  "t": "Uložit a pokračovat"
+ },
+ {
+  "msgid": "Yes",
+  "t": "Ano"
+ },
+ {
+  "msgid": "— none selected —",
+  "t": "— nevybráno —"
+ },
+ {
+  "msgid": "Nothing to select yet.",
+  "t": "Zatím nic k výběru."
+ },
+ {
+  "msgid": "Select",
+  "t": "Vybrat"
+ },
+ {
+  "msgid": "Monday",
+  "t": "Pondělí"
+ },
+ {
+  "msgid": "Tuesday",
+  "t": "Úterý"
+ },
+ {
+  "msgid": "Wednesday",
+  "t": "Středa"
+ },
+ {
+  "msgid": "Thursday",
+  "t": "Čtvrtek"
+ },
+ {
+  "msgid": "Friday",
+  "t": "Pátek"
+ },
+ {
+  "msgid": "Saturday",
+  "t": "Sobota"
+ },
+ {
+  "msgid": "Sunday",
+  "t": "Neděle"
+ },
+ {
+  "msgid": "Custom hours (otherwise the business hours apply)",
+  "t": "Vlastní pracovní doba (jinak platí pracovní doba provozovny)"
+ },
+ {
+  "msgid": "open",
+  "t": "otevřeno"
+ },
+ {
+  "msgid": "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM.",
+  "t": "Více intervalů oddělte čárkou (např. polední pauza). Formát HH:MM-HH:MM."
+ },
+ {
+  "msgid": "Rental of a room or an item without a staff member. How many rentals can run at once is set by the number of units of the item (Rooms, equipment and items). Available during the business hours.",
+  "t": "Pronájem místnosti nebo předmětu bez pracovníka. Kolik pronájmů může probíhat najednou, určuje počet kusů předmětu (Místnosti, přístroje a předměty). Dostupný je v pracovní době provozovny."
+ },
+ {
+  "msgid": "Items",
+  "t": "Předměty"
+ },
+ {
+  "msgid": "Setup before",
+  "t": "Příprava před"
+ },
+ {
+  "msgid": "Cleanup after",
+  "t": "Úklid po"
+ },
+ {
+  "msgid": "Rental items",
+  "t": "Předměty pronájmu"
+ },
+ {
+  "msgid": "Required. E.g. \"Lounge\" with a unit count of 1 = one rental at a time.",
+  "t": "Povinné. Např. „Salonek“ s počtem kusů 1 = jeden pronájem najednou."
+ },
+ {
+  "msgid": "Add-ons with scope \"for all rentals\" are offered even when not checked.",
+  "t": "Doplňky s rozsahem „u všech pronájmů“ se nabídnou i bez zaškrtnutí."
+ },
+ {
+  "msgid": "Questions with scope \"for all rentals\" are always shown.",
+  "t": "Otázky s rozsahem „u všech pronájmů“ se zobrazí vždy."
+ },
+ {
+  "msgid": "Auto-confirmation",
+  "t": "Automatické potvrzení"
+ },
+ {
+  "msgid": "Show in the online form",
+  "t": "Zobrazit v online formuláři"
+ },
+ {
+  "msgid": "Select at least one rental item (add it first in Rooms, equipment and items).",
+  "t": "Vyberte alespoň jeden předmět pronájmu (nejprve ho přidejte v Místnosti, přístroje a předměty)."
+ },
+ {
+  "msgid": "Reviews",
+  "t": "Hodnocení"
+ },
+ {
+  "msgid": "Collecting reviews is turned off. Turn it on in %s.",
+  "t": "Sběr hodnocení je vypnutý. Zapnete ho v %s."
+ },
+ {
+  "msgid": "Reply saved.",
+  "t": "Odpověď uložena."
+ },
+ {
+  "msgid": "Average",
+  "t": "Průměr"
+ },
+ {
+  "msgid": "%d review",
+  "msgid_plural": "%d reviews",
+  "t": [
+   "%d hodnocení",
+   "%d hodnocení",
+   "%d hodnocení"
+  ]
+ },
+ {
+  "msgid": "Add it to the website with the shortcode %1$s (optionally %2$s).",
+  "t": "Na web je vložíte shortcodem %1$s (volitelně %2$s)."
+ },
+ {
+  "msgid": "Review",
+  "t": "Hodnocení"
+ },
+ {
+  "msgid": "Visit",
+  "t": "Návštěva"
+ },
+ {
+  "msgid": "No reviews yet.",
+  "t": "Zatím žádná hodnocení."
+ },
+ {
+  "msgid": "Publish",
+  "t": "Zveřejnit"
+ },
+ {
+  "msgid": "Hide",
+  "t": "Skrýt"
+ },
+ {
+  "msgid": "Delete this review?",
+  "t": "Smazat hodnocení?"
+ },
+ {
+  "msgid": "Edit reply",
+  "t": "Upravit odpověď"
+ },
+ {
+  "msgid": "Reply",
+  "t": "Odpovědět"
+ },
+ {
+  "msgid": "Reply: %s",
+  "t": "Odpověď: %s"
+ },
+ {
+  "msgid": "— None —",
+  "t": "— žádná —"
+ },
+ {
+  "msgid": "%s – Subject",
+  "t": "%s – předmět"
+ },
+ {
+  "msgid": "%s – Body",
+  "t": "%s – text"
+ },
+ {
+  "msgid": "Business",
+  "t": "Provozovna"
+ },
+ {
+  "msgid": "Business name",
+  "t": "Název provozovny"
+ },
+ {
+  "msgid": "Business email",
+  "t": "E-mail provozovny"
+ },
+ {
+  "msgid": "Booking page",
+  "t": "Stránka s rezervací"
+ },
+ {
+  "msgid": "Page with the shortcode <code>[rezervacie]</code>. Email links point here.",
+  "t": "Stránka se shortcode <code>[rezervacie]</code>. Sem vedou odkazy z e-mailů."
+ },
+ {
+  "msgid": "Currency",
+  "t": "Měna"
+ },
+ {
+  "msgid": "Create booking at the latest",
+  "t": "Vytvoření rezervace nejpozději"
+ },
+ {
+  "msgid": "hours before the appointment",
+  "t": "hodin před termínem"
+ },
+ {
+  "msgid": "Bookings in advance",
+  "t": "Rezervace dopředu"
+ },
+ {
+  "msgid": "days",
+  "t": "dní"
+ },
+ {
+  "msgid": "Time interval",
+  "t": "Časový interval"
+ },
+ {
+  "msgid": "The step at which times are offered to customers.",
+  "t": "Krok, po kterém se zákazníkům nabízejí časy."
+ },
+ {
+  "msgid": "Staff member selection",
+  "t": "Výběr pracovníka"
+ },
+ {
+  "msgid": "Customer can choose a staff member",
+  "t": "Zákazník si může vybrat pracovníka"
+ },
+ {
+  "msgid": "Phone required",
+  "t": "Telefon povinný"
+ }
+]

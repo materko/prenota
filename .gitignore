@@ -5,3 +5,4 @@ Thumbs.db
 .idea/
 .vscode/
 /vendor/
+/dev/i18n/_src/

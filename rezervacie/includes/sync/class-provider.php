@@ -107,7 +107,15 @@ abstract class Provider {
 			)
 		);
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( esc_html( 'Spojenie zlyhalo: ' . $res->get_error_message() ) );
+			throw new \RuntimeException(
+				esc_html(
+					sprintf(
+						/* translators: %s: connection error message. */
+						__( 'Connection failed: %s', 'rezervacie' ),
+						$res->get_error_message()
+					)
+				)
+			);
 		}
 		$headers = array();
 		foreach ( wp_remote_retrieve_headers( $res ) as $k => $v ) {
@@ -130,6 +138,16 @@ abstract class Provider {
 	 */
 	protected function fail( string $what, array $res ) {
 		$detail = trim( wp_strip_all_tags( substr( $res['body'], 0, 300 ) ) );
-		throw new \RuntimeException( esc_html( sprintf( '%s: HTTP %d %s', $what, $res['code'], $detail ) ) );
+		throw new \RuntimeException(
+			esc_html(
+				sprintf(
+					/* translators: %1$s: action description, %2$d: HTTP status code, %3$s: response detail from the server. */
+					__( '%1$s: HTTP %2$d %3$s', 'rezervacie' ),
+					$what,
+					$res['code'],
+					$detail
+				)
+			)
+		);
 	}
 }

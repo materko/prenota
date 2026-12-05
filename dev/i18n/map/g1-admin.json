@@ -1,0 +1,658 @@
+[
+ {
+  "msgid": "Services",
+  "sk": "Služby"
+ },
+ {
+  "msgid": "service",
+  "sk": "služba"
+ },
+ {
+  "msgid": "Quick entry and ordering: %s. This is where you configure the details of a single service.",
+  "sk": "Rýchle zadávanie a poradie: %s. Tu sú podrobné nastavenia jednej služby."
+ },
+ {
+  "msgid": "Services & categories",
+  "sk": "Služby a kategórie"
+ },
+ {
+  "msgid": "Name",
+  "sk": "Názov"
+ },
+ {
+  "msgid": "Category",
+  "sk": "Kategória"
+ },
+ {
+  "msgid": "Duration",
+  "sk": "Trvanie"
+ },
+ {
+  "msgid": "missing",
+  "sk": "chýba"
+ },
+ {
+  "msgid": "Price",
+  "sk": "Cena"
+ },
+ {
+  "msgid": "from",
+  "sk": "od"
+ },
+ {
+  "msgid": "Capacity",
+  "sk": "Kapacita"
+ },
+ {
+  "msgid": "Staff",
+  "sk": "Pracovníci"
+ },
+ {
+  "msgid": "none – cannot be booked",
+  "sk": "žiadny – nedá sa rezervovať"
+ },
+ {
+  "msgid": "Auto-confirm",
+  "sk": "Autom. potvrdenie"
+ },
+ {
+  "msgid": "Active",
+  "sk": "Aktívna"
+ },
+ {
+  "msgid": "Description",
+  "sk": "Popis"
+ },
+ {
+  "msgid": "Buffer before",
+  "sk": "Prestávka pred"
+ },
+ {
+  "msgid": "Preparation time – the staff member cannot have another booking during this time.",
+  "sk": "Príprava – v tomto čase nemôže mať pracovník inú rezerváciu."
+ },
+ {
+  "msgid": "Buffer after",
+  "sk": "Prestávka po"
+ },
+ {
+  "msgid": "Cleaning / disinfection after the service.",
+  "sk": "Upratanie / dezinfekcia po službe."
+ },
+ {
+  "msgid": "\"From\" price",
+  "sk": "Cena „od“"
+ },
+ {
+  "msgid": "Show as \"from …\" (final price determined on site)",
+  "sk": "Zobrazovať ako „od …“ (konečná cena sa určí na mieste)"
+ },
+ {
+  "msgid": "Deposit required",
+  "sk": "Požadovaná platba vopred"
+ },
+ {
+  "msgid": "Deposit for online bookings (uses the payments module).",
+  "sk": "Záloha pri online rezervácii (použije modul platieb)."
+ },
+ {
+  "msgid": "How many customers at once (group lessons, courses). 1 = individual service.",
+  "sk": "Koľko zákazníkov naraz (skupinové lekcie, kurzy). 1 = individuálna služba."
+ },
+ {
+  "msgid": "Applies to staff members with manually selected services. Others are assigned services based on the \"What they do\" rule on their profile.",
+  "sk": "Platí pre pracovníkov s ručným výberom služieb. Ostatným sa služby prideľujú podľa pravidla „Čo robí“ v karte pracovníka."
+ },
+ {
+  "msgid": "Add-ons",
+  "sk": "Doplnkové služby"
+ },
+ {
+  "msgid": "Add-ons scoped to \"all services\" are offered even without being checked.",
+  "sk": "Doplnky s rozsahom „pri všetkých službách“ sa ponúknu aj bez zaškrtnutia."
+ },
+ {
+  "msgid": "Rooms / equipment",
+  "sk": "Miestnosti / prístroje"
+ },
+ {
+  "msgid": "The service occupies one unit of each selected resource.",
+  "sk": "Služba obsadí jednu jednotku každého zvoleného zdroja."
+ },
+ {
+  "msgid": "Form questions",
+  "sk": "Otázky vo formulári"
+ },
+ {
+  "msgid": "Questions scoped to \"all services\" are always shown.",
+  "sk": "Otázky s rozsahom „pri všetkých službách“ sa zobrazia vždy."
+ },
+ {
+  "msgid": "Automatic confirmation",
+  "sk": "Automatické potvrdenie"
+ },
+ {
+  "msgid": "The booking is confirmed immediately (otherwise it awaits approval)",
+  "sk": "Rezervácia sa potvrdí hneď (inak čaká na schválenie)"
+ },
+ {
+  "msgid": "Calendar color",
+  "sk": "Farba v kalendári"
+ },
+ {
+  "msgid": "Priority (order)",
+  "sk": "Priorita (poradie)"
+ },
+ {
+  "msgid": "Higher number = higher in the list.",
+  "sk": "Vyššie číslo = vyššie v zozname."
+ },
+ {
+  "msgid": "Show in online form",
+  "sk": "Zobraziť v online formulári"
+ },
+ {
+  "msgid": "Categories",
+  "sk": "Kategórie"
+ },
+ {
+  "msgid": "category",
+  "sk": "kategória"
+ },
+ {
+  "msgid": "Order and quick edits: %s.",
+  "sk": "Poradie a rýchle úpravy: %s."
+ },
+ {
+  "msgid": "Linked to the price list",
+  "sk": "Prepojené s cenníkom"
+ },
+ {
+  "msgid": "price list",
+  "sk": "cenník"
+ },
+ {
+  "msgid": "Parent",
+  "sk": "Nadradená"
+ },
+ {
+  "msgid": "Priority",
+  "sk": "Priorita"
+ },
+ {
+  "msgid": "Show in form",
+  "sk": "Zobraziť vo formulári"
+ },
+ {
+  "msgid": "Parent category",
+  "sk": "Nadradená kategória"
+ },
+ {
+  "msgid": "Empty = main category. Filled in = subcategory (shown in the form as a group heading for services).",
+  "sk": "Prázdne = hlavná kategória. Vyplnené = podkategória (vo formulári sa zobrazí ako nadpis skupiny služieb)."
+ },
+ {
+  "msgid": "staff member",
+  "sk": "pracovník"
+ },
+ {
+  "msgid": "Email",
+  "sk": "E-mail"
+ },
+ {
+  "msgid": "Phone",
+  "sk": "Telefón"
+ },
+ {
+  "msgid": "What they do",
+  "sk": "Čo robí"
+ },
+ {
+  "msgid": "Working hours",
+  "sk": "Pracovný čas"
+ },
+ {
+  "msgid": "custom",
+  "sk": "vlastný"
+ },
+ {
+  "msgid": "business",
+  "sk": "prevádzky"
+ },
+ {
+  "msgid": "Full name",
+  "sk": "Meno a priezvisko"
+ },
+ {
+  "msgid": "Description (shown to customers)",
+  "sk": "Popis (zobrazí sa zákazníkom)"
+ },
+ {
+  "msgid": "Photo",
+  "sk": "Fotka"
+ },
+ {
+  "msgid": "WordPress user",
+  "sk": "WP používateľ"
+ },
+ {
+  "msgid": "A user with the \"Staff member (bookings)\" role sees only their own calendar and bookings after logging in.",
+  "sk": "Používateľ s rolou „Pracovník (rezervácie)“ uvidí po prihlásení len svoj kalendár a svoje rezervácie."
+ },
+ {
+  "msgid": "\"Only selected\" = whitelist, \"Everything except\" = blacklist. A checked category also applies to services added to it later (e.g. from the price list).",
+  "sk": "„Len vybrané“ = whitelist, „všetko okrem“ = blacklist. Zaškrtnutá kategória platí aj pre služby, ktoré do nej pribudnú neskôr (napr. z cenníka)."
+ },
+ {
+  "msgid": "Services (manual selection)",
+  "sk": "Služby (ručný výber)"
+ },
+ {
+  "msgid": "Email on new booking",
+  "sk": "E-mail pri novej rezervácii"
+ },
+ {
+  "msgid": "When \"anyone\" is selected, the booking goes to the staff member with higher priority.",
+  "sk": "Pri voľbe \"ktokoľvek\" dostane rezerváciu pracovník s vyššou prioritou."
+ },
+ {
+  "msgid": "add-on",
+  "sk": "doplnková služba"
+ },
+ {
+  "msgid": "Customers add add-ons to the main service or rental (they extend the duration and increase the price). They can apply to all services, all rentals, or only selected ones.",
+  "sk": "Doplnky si zákazník pridá k hlavnej službe alebo prenájmu (predĺžia trvanie a zvýšia cenu). Môžu platiť pre všetky služby, všetky prenájmy, alebo len pre vybrané."
+ },
+ {
+  "msgid": "— nowhere —",
+  "sk": "— nikde —"
+ },
+ {
+  "msgid": "Offered",
+  "sk": "Ponúka sa"
+ },
+ {
+  "msgid": "Extension",
+  "sk": "Predĺženie"
+ },
+ {
+  "msgid": "Selected services and rentals",
+  "sk": "Vybrané služby a prenájmy"
+ },
+ {
+  "msgid": "Rooms, equipment and rental items",
+  "sk": "Miestnosti, prístroje a predmety prenájmu"
+ },
+ {
+  "msgid": "room / equipment / item",
+  "sk": "miestnosť / prístroj / predmet"
+ },
+ {
+  "msgid": "Service blocking: if two services use the same piece of equipment (e.g. 1 laser), they cannot be booked at the same time, even with different staff members.",
+  "sk": "Blokácia služieb: ak dve služby používajú ten istý prístroj (napr. 1 laser), nedajú sa rezervovať naraz, ani keď ich robia rôzni pracovníci."
+ },
+ {
+  "msgid": "Quantity",
+  "sk": "Počet kusov"
+ },
+ {
+  "msgid": "question",
+  "sk": "otázka"
+ },
+ {
+  "msgid": "Questions the customer fills in when booking a service or rental: open-ended (text, number, date), choice-based (list, radio, checkbox, yes/no), and verification questions – confirmation via checkbox, or a choice question with a required answer (a different answer stops the booking and shows the customer your message).",
+  "sk": "Otázky, ktoré zákazník vyplní pri rezervácii služby alebo prenájmu: otvorené (text, číslo, dátum), výberové (zoznam, prepínač, zaškrtávacie, áno/nie) a overovacie – potvrdenie zaškrtnutím, alebo výberová otázka s požadovanou odpoveďou (pri inej odpovedi sa rezervácia nedokončí a zákazník uvidí vašu správu)."
+ },
+ {
+  "msgid": "Question",
+  "sk": "Otázka"
+ },
+ {
+  "msgid": "Type",
+  "sk": "Typ"
+ },
+ {
+  "msgid": "verification",
+  "sk": "overovacia"
+ },
+ {
+  "msgid": "Required",
+  "sk": "Povinná"
+ },
+ {
+  "msgid": "Shown",
+  "sk": "Zobrazí sa"
+ },
+ {
+  "msgid": "Options",
+  "sk": "Možnosti"
+ },
+ {
+  "msgid": "For choice-based questions – one option per line.",
+  "sk": "Pri výberových otázkach – jedna možnosť na riadok."
+ },
+ {
+  "msgid": "Explanation",
+  "sk": "Vysvetlivka"
+ },
+ {
+  "msgid": "Small text below the question (optional).",
+  "sk": "Malý text pod otázkou (nepovinné)."
+ },
+ {
+  "msgid": "The \"Checkbox confirmation\" type is always required.",
+  "sk": "Typ „Potvrdenie zaškrtnutím“ je povinný vždy."
+ },
+ {
+  "msgid": "Required answer (verification)",
+  "sk": "Požadovaná odpoveď (overenie)"
+ },
+ {
+  "msgid": "Optional, for choice / radio / yes-no types. Enter exactly one of the options (e.g. %s). A different answer stops the online booking.",
+  "sk": "Nepovinné, pre typy výber / prepínač / áno-nie. Napíšte presne jednu z možností (napr. %s). Pri inej odpovedi sa online rezervácia nedokončí."
+ },
+ {
+  "msgid": "No",
+  "sk": "Nie"
+ },
+ {
+  "msgid": "Message for incorrect answer",
+  "sk": "Správa pri nesprávnej odpovedi"
+ },
+ {
+  "msgid": "For example: \"We don't perform this treatment during pregnancy. Please call us and we'll suggest another option.\"",
+  "sk": "Napr. „Pri tehotenstve ošetrenie nevykonávame. Zavolajte nám, poradíme inú procedúru.“"
+ },
+ {
+  "msgid": "Blocked times",
+  "sk": "Blokované časy"
+ },
+ {
+  "msgid": "blocked time",
+  "sk": "blokovaný čas"
+ },
+ {
+  "msgid": "Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day.",
+  "sk": "Dovolenky, sviatky, obedy, školenia. Bez pracovníka = blokuje celú prevádzku. Týždenné opakovanie zopakuje časový úsek každý týždeň v rovnaký deň."
+ },
+ {
+  "msgid": "From",
+  "sk": "Od"
+ },
+ {
+  "msgid": "To",
+  "sk": "Do"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Whole business",
+  "sk": "Celá prevádzka"
+ },
+ {
+  "msgid": "Room/equipment",
+  "sk": "Miestnosť/prístroj"
+ },
+ {
+  "msgid": "Repeat",
+  "sk": "Opakovanie"
+ },
+ {
+  "msgid": "every week",
+  "sk": "každý týždeň"
+ },
+ {
+  "msgid": "until %s",
+  "sk": "do %s"
+ },
+ {
+  "msgid": "Note",
+  "sk": "Poznámka"
+ },
+ {
+  "msgid": "Empty = whole business.",
+  "sk": "Prázdne = celá prevádzka."
+ },
+ {
+  "msgid": "Room / equipment",
+  "sk": "Miestnosť / prístroj"
+ },
+ {
+  "msgid": "E.g. equipment servicing – blocks only the services that use it.",
+  "sk": "Napr. servis prístroja – zablokuje len služby, ktoré ho používajú."
+ },
+ {
+  "msgid": "Repeat every week",
+  "sk": "Opakovať každý týždeň"
+ },
+ {
+  "msgid": "Repeat until",
+  "sk": "Opakovať do"
+ },
+ {
+  "msgid": "The end must be after the start.",
+  "sk": "Koniec musí byť po začiatku."
+ },
+ {
+  "msgid": "Customers",
+  "sk": "Zákazníci"
+ },
+ {
+  "msgid": "customer",
+  "sk": "zákazník"
+ },
+ {
+  "msgid": "Export CSV",
+  "sk": "Export CSV"
+ },
+ {
+  "msgid": "blocked",
+  "sk": "blokovaný"
+ },
+ {
+  "msgid": "Tags",
+  "sk": "Štítky"
+ },
+ {
+  "msgid": "Bookings",
+  "sk": "Rezervácie"
+ },
+ {
+  "msgid": "%d× no-show",
+  "sk": "%d× neprišiel"
+ },
+ {
+  "msgid": "Marketing",
+  "sk": "Marketing"
+ },
+ {
+  "msgid": "History",
+  "sk": "História"
+ },
+ {
+  "msgid": "First name",
+  "sk": "Meno"
+ },
+ {
+  "msgid": "Last name",
+  "sk": "Priezvisko"
+ },
+ {
+  "msgid": "Manage the list of tags on %s.",
+  "sk": "Zoznam štítkov upravíte v %s."
+ },
+ {
+  "msgid": "Bookings → Customer tags",
+  "sk": "Rezervácie → Štítky zákazníkov"
+ },
+ {
+  "msgid": "Internal note",
+  "sk": "Interná poznámka"
+ },
+ {
+  "msgid": "Marketing consent",
+  "sk": "Súhlas s marketingom"
+ },
+ {
+  "msgid": "Block online bookings",
+  "sk": "Blokovať online rezervácie"
+ },
+ {
+  "msgid": "<p><strong>Bookings:</strong> %1$d · completed %2$d · no-show %3$d · cancelled %4$d · revenue %5$s · last visit %6$s</p>",
+  "sk": "<p><strong>Rezervácie:</strong> %1$d · zrealizované %2$d · neprišiel %3$d · zrušené %4$d · tržba %5$s · posledná %6$s</p>"
+ },
+ {
+  "msgid": "<p><strong>Loyalty program:</strong> %s</p>",
+  "sk": "<p><strong>Vernostný program:</strong> %s</p>"
+ },
+ {
+  "msgid": "Customer tags",
+  "sk": "Štítky zákazníkov"
+ },
+ {
+  "msgid": "tag",
+  "sk": "štítok"
+ },
+ {
+  "msgid": "Assign tags on the customer's profile (VIP, forgetful, allergy…). They appear in the calendar and when booking; a tag with an alert is highlighted.",
+  "sk": "Štítky si priradíte v karte zákazníka (VIP, zábudlivý, alergia…). Zobrazujú sa v kalendári a pri rezervácii; štítok s upozornením je zvýraznený."
+ },
+ {
+  "msgid": "Tag",
+  "sk": "Štítok"
+ },
+ {
+  "msgid": "Alert",
+  "sk": "Upozornenie"
+ },
+ {
+  "msgid": "Color",
+  "sk": "Farba"
+ },
+ {
+  "msgid": "Highlight when booking (warning tag)",
+  "sk": "Zvýrazniť pri rezervácii (výstražný štítok)"
+ },
+ {
+  "msgid": "What the tag means – shown on hover.",
+  "sk": "Čo štítok znamená – zobrazí sa po prejdení myšou."
+ },
+ {
+  "msgid": "My calendar",
+  "sk": "Môj kalendár"
+ },
+ {
+  "msgid": "Calendar",
+  "sk": "Kalendár"
+ },
+ {
+  "msgid": "All bookings",
+  "sk": "Zoznam rezervácií"
+ },
+ {
+  "msgid": "Services – details",
+  "sk": "Služby – podrobnosti"
+ },
+ {
+  "msgid": "Categories – details",
+  "sk": "Kategórie – podrobnosti"
+ },
+ {
+  "msgid": "Rooms, equipment, items",
+  "sk": "Miestnosti, prístroje, predmety"
+ },
+ {
+  "msgid": "Rentals",
+  "sk": "Prenájmy"
+ },
+ {
+  "msgid": "Discount codes",
+  "sk": "Zľavové kódy"
+ },
+ {
+  "msgid": "Vouchers – offering",
+  "sk": "Poukážky – ponuka"
+ },
+ {
+  "msgid": "Sold vouchers",
+  "sk": "Predané poukážky"
+ },
+ {
+  "msgid": "Waitlist",
+  "sk": "Čakacia listina"
+ },
+ {
+  "msgid": "Payments",
+  "sk": "Platby"
+ },
+ {
+  "msgid": "Ratings",
+  "sk": "Hodnotenia"
+ },
+ {
+  "msgid": "Statistics",
+  "sk": "Štatistiky"
+ },
+ {
+  "msgid": "Settings",
+  "sk": "Nastavenia"
+ },
+ {
+  "msgid": "Insufficient permissions.",
+  "sk": "Nedostatočné oprávnenia."
+ },
+ {
+  "msgid": "ID",
+  "sk": "ID"
+ },
+ {
+  "msgid": "Created",
+  "sk": "Vytvorený"
+ },
+ {
+  "msgid": "yes",
+  "sk": "áno"
+ },
+ {
+  "msgid": "no",
+  "sk": "nie"
+ },
+ {
+  "msgid": "Start",
+  "sk": "Začiatok"
+ },
+ {
+  "msgid": "End",
+  "sk": "Koniec"
+ },
+ {
+  "msgid": "Service",
+  "sk": "Služba"
+ },
+ {
+  "msgid": "Customer",
+  "sk": "Zákazník"
+ },
+ {
+  "msgid": "Status",
+  "sk": "Stav"
+ },
+ {
+  "msgid": "Discount",
+  "sk": "Zľava"
+ },
+ {
+  "msgid": "Paid",
+  "sk": "Zaplatené"
+ },
+ {
+  "msgid": "Answers",
+  "sk": "Odpovede"
+ },
+ {
+  "msgid": "Source",
+  "sk": "Zdroj"
+ }
+]

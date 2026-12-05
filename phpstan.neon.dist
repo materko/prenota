@@ -4,6 +4,7 @@ parameters:
         - rezervacie
     excludePaths:
         - rezervacie/assets
+        - rezervacie/languages
     treatPhpDocTypesAsCertain: false
     bootstrapFiles:
         - dev/phpstan-bootstrap.php

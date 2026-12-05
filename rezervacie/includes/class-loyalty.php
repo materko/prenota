@@ -119,10 +119,15 @@ class Loyalty {
 			return '';
 		}
 		$unit = 'spend' === Settings::get( 'loyalty_basis' );
-		$have = $unit ? Settings::money( $l['value'] ) : (int) $l['value'] . ' návštev';
-		$s    = $l['name'] ? sprintf( 'Vernostná úroveň %s – zľava %s %% (%s).', $l['name'], self::num( $l['discount'] ), $have ) : sprintf( 'Zatiaľ máte %s.', $have );
+		/* translators: %d: number of visits. */
+		$have = $unit ? Settings::money( $l['value'] ) : sprintf( _n( '%d visit', '%d visits', (int) $l['value'], 'rezervacie' ), (int) $l['value'] );
+		/* translators: %1$s: level name, %2$s: discount percentage, %3$s: current progress (visits or amount). */
+		$s = $l['name'] ? sprintf( __( 'Loyalty level %1$s - %2$s%% discount (%3$s).', 'rezervacie' ), $l['name'], self::num( $l['discount'] ), $have ) : sprintf( /* translators: %s: current progress (visits or amount). */ __( 'So far you have %s.', 'rezervacie' ), $have );
 		if ( $l['next'] ) {
-			$s .= ' ' . sprintf( 'Do úrovne %s chýba %s.', $l['next']['name'], $unit ? Settings::money( $l['next']['missing'] ) : (int) ceil( $l['next']['missing'] ) . ' návštev' );
+			/* translators: %d: number of visits still missing. */
+			$missing = $unit ? Settings::money( $l['next']['missing'] ) : sprintf( _n( '%d visit', '%d visits', (int) ceil( $l['next']['missing'] ), 'rezervacie' ), (int) ceil( $l['next']['missing'] ) );
+			/* translators: %1$s: next level name, %2$s: amount still missing to reach it. */
+			$s .= ' ' . sprintf( __( 'You need %2$s more to reach level %1$s.', 'rezervacie' ), $l['next']['name'], $missing );
 		}
 		return $s;
 	}

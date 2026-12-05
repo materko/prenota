@@ -14,14 +14,21 @@ defined( 'ABSPATH' ) || exit;
  */
 class Booking {
 
-	const STATUSES = array(
-		'awaiting_payment' => 'Čaká na platbu',
-		'pending'          => 'Čaká na potvrdenie',
-		'confirmed'        => 'Potvrdená',
-		'completed'        => 'Zrealizovaná',
-		'no_show'          => 'Neprišiel',
-		'cancelled'        => 'Zrušená',
-	);
+	/**
+	 * Popisy hodnôt (STATUSES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function statuses(): array {
+		return array(
+			'awaiting_payment' => __( 'Awaiting payment', 'rezervacie' ),
+			'pending'          => __( 'Awaiting confirmation', 'rezervacie' ),
+			'confirmed'        => __( 'Confirmed', 'rezervacie' ),
+			'completed'        => __( 'Completed', 'rezervacie' ),
+			'no_show'          => __( 'No-show', 'rezervacie' ),
+			'cancelled'        => _x( 'Cancelled', 'booking status', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Vytvorí rezerváciu.
@@ -43,7 +50,7 @@ class Booking {
 		$addons     = array_map( 'intval', (array) ( $d['addons'] ?? array() ) );
 
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) || ! preg_match( '/^\d{2}:\d{2}$/', $time ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatný dátum alebo čas.' );
+			return new \WP_Error( 'rzv_input', __( 'Invalid date or time.', 'rezervacie' ) );
 		}
 
 		$customer = Customers::validate( $d, $admin );
@@ -51,7 +58,7 @@ class Booking {
 			return $customer;
 		}
 		if ( ! $admin && ! empty( $customer['id'] ) && ! empty( $customer['blocked'] ) ) {
-			return new \WP_Error( 'rzv_blocked', 'Online rezervácia nie je možná. Kontaktujte nás prosím telefonicky.' );
+			return new \WP_Error( 'rzv_blocked', __( 'Online booking is not possible. Please contact us by phone.', 'rezervacie' ) );
 		}
 
 		$answers = Fields::validate( $service_id, (array) ( $d['answers'] ?? array() ), $admin );
@@ -61,7 +68,7 @@ class Booking {
 
 		$slots = Slots::make( $service_id, $addons, $worker_id, 0, $admin );
 		if ( ! $slots || ! $slots->worker_ids() ) {
-			return new \WP_Error( 'rzv_input', 'Služba nie je dostupná.' );
+			return new \WP_Error( 'rzv_input', __( 'This service is not available.', 'rezervacie' ) );
 		}
 
 		$lock = 'rzv_book_' . $wpdb->prefix;
@@ -88,7 +95,7 @@ class Booking {
 				$chosen = $free ? $free[0] : null;
 			}
 			if ( null === $chosen ) {
-				return new \WP_Error( 'rzv_taken', 'Tento termín už nie je voľný. Vyberte prosím iný čas.' );
+				return new \WP_Error( 'rzv_taken', __( 'This time slot is no longer available. Please choose another time.', 'rezervacie' ) );
 			}
 
 			$service    = Db::row( 'services', $service_id );
@@ -109,7 +116,7 @@ class Booking {
 			$customer_id = Customers::upsert( $customer );
 
 			$status = $service['auto_confirm'] ? 'confirmed' : 'pending';
-			if ( $admin && ! empty( $d['status'] ) && isset( self::STATUSES[ $d['status'] ] ) ) {
+			if ( $admin && ! empty( $d['status'] ) && isset( self::statuses()[ $d['status'] ] ) ) {
 				$status = $d['status'];
 			}
 			$expires = null;
@@ -157,7 +164,7 @@ class Booking {
 		}
 
 		if ( ! $id ) {
-			return new \WP_Error( 'rzv_db', 'Rezerváciu sa nepodarilo uložiť.' );
+			return new \WP_Error( 'rzv_db', __( 'The booking could not be saved.', 'rezervacie' ) );
 		}
 		$booking = self::get( $id );
 		do_action( 'rezervacie_booking_created', $booking, $d, $admin );
@@ -184,7 +191,7 @@ class Booking {
 		global $wpdb;
 		$b = self::get( $id );
 		if ( ! $b ) {
-			return new \WP_Error( 'rzv_404', 'Rezervácia neexistuje.' );
+			return new \WP_Error( 'rzv_404', __( 'Booking not found.', 'rezervacie' ) );
 		}
 		$upd   = array();
 		$moved = false;
@@ -199,11 +206,11 @@ class Booking {
 		if ( $service_id !== (int) $b['service_id'] || $worker_id !== (int) $b['worker_id'] || $start_at !== $b['start_at'] || isset( $d['addons'] ) ) {
 			$slots = Slots::make( $service_id, $addons, $worker_id, $id, true );
 			if ( ! $slots ) {
-				return new \WP_Error( 'rzv_input', 'Neplatná služba.' );
+				return new \WP_Error( 'rzv_input', __( 'Invalid service.', 'rezervacie' ) );
 			}
 			$slots->load( $date, $date );
 			if ( empty( $d['force'] ) && ! $slots->check( $worker_id, $start_at, true ) ) {
-				return new \WP_Error( 'rzv_taken', 'Termín koliduje s inou rezerváciou alebo blokáciou.' );
+				return new \WP_Error( 'rzv_taken', __( 'The time slot conflicts with another booking or block.', 'rezervacie' ) );
 			}
 			$upd['service_id'] = $service_id;
 			$upd['worker_id']  = $worker_id;
@@ -245,15 +252,15 @@ class Booking {
 	 * Zmení stav rezervácie, vyrieši kódy a poukážky, odošle e-mail a uvoľní termín čakateľom.
 	 *
 	 * @param int    $id     ID rezervácie.
-	 * @param string $status Nový stav (kľúč z self::STATUSES).
+	 * @param string $status Nový stav (kľúč z self::statuses()).
 	 * @param bool   $notify Či poslať zákazníkovi e-mail.
 	 * @return array<string,mixed>|\WP_Error Rezervácia po zmene alebo chyba.
 	 */
 	public static function set_status( int $id, string $status, bool $notify = true ) {
 		global $wpdb;
 		$b = self::get( $id );
-		if ( ! $b || ! isset( self::STATUSES[ $status ] ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatný stav.' );
+		if ( ! $b || ! isset( self::statuses()[ $status ] ) ) {
+			return new \WP_Error( 'rzv_input', __( 'Invalid status.', 'rezervacie' ) );
 		}
 		if ( $b['status'] === $status ) {
 			return $b;
@@ -283,7 +290,8 @@ class Booking {
 			}
 			if ( $b['voucher_id'] && (float) $b['voucher_amount'] > 0 ) {
 				$v = Vouchers::get( (int) $b['voucher_id'] );
-				Vouchers::redeem( (int) $b['voucher_id'], $id, (float) $b['voucher_amount'], $v && 'value' !== $v['kind'] ? 1 : 0, 'Obnovená rezervácia #' . $id );
+				// translators: %d: booking ID.
+				Vouchers::redeem( (int) $b['voucher_id'], $id, (float) $b['voucher_amount'], $v && 'value' !== $v['kind'] ? 1 : 0, sprintf( __( 'Booking #%d restored', 'rezervacie' ), $id ) );
 			}
 		}
 		$nb = self::get( $id );
@@ -306,7 +314,7 @@ class Booking {
 	public static function cancel_by_customer( string $token ) {
 		$b = self::by_token( $token );
 		if ( ! $b ) {
-			return new \WP_Error( 'rzv_404', 'Rezervácia neexistuje.' );
+			return new \WP_Error( 'rzv_404', __( 'Booking not found.', 'rezervacie' ) );
 		}
 		$can = self::can_customer_cancel( $b );
 		if ( is_wp_error( $can ) ) {
@@ -325,14 +333,15 @@ class Booking {
 	 */
 	public static function can_customer_cancel( array $b ) {
 		if ( ! in_array( $b['status'], array( 'pending', 'confirmed', 'awaiting_payment' ), true ) ) {
-			return new \WP_Error( 'rzv_state', 'Rezerváciu už nie je možné zrušiť.' );
+			return new \WP_Error( 'rzv_state', __( 'This booking can no longer be cancelled.', 'rezervacie' ) );
 		}
 		if ( ! Settings::get( 'cancel_allowed' ) ) {
-			return new \WP_Error( 'rzv_state', 'Online zrušenie nie je povolené. Kontaktujte nás prosím.' );
+			return new \WP_Error( 'rzv_state', __( 'Online cancellation is not allowed. Please contact us.', 'rezervacie' ) );
 		}
 		$limit = (float) Settings::get( 'cancel_hours_before', 0 ) * HOUR_IN_SECONDS;
 		if ( Db::ts( $b['start_at'] ) - time() < $limit ) {
-			return new \WP_Error( 'rzv_late', sprintf( 'Rezerváciu je možné zrušiť najneskôr %s h pred termínom. Kontaktujte nás prosím.', Settings::get( 'cancel_hours_before' ) ) );
+			// translators: %s: number of hours before the appointment.
+			return new \WP_Error( 'rzv_late', sprintf( __( 'You can cancel the booking at most %s hours before the appointment. Please contact us.', 'rezervacie' ), Settings::get( 'cancel_hours_before' ) ) );
 		}
 		return true;
 	}
@@ -419,7 +428,7 @@ class Booking {
 			$a[] = Db::dt( $f['to'] )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00';
 		}
 		if ( ! empty( $f['status'] ) ) {
-			$st = array_values( array_intersect( (array) $f['status'], array_keys( self::STATUSES ) ) );
+			$st = array_values( array_intersect( (array) $f['status'], array_keys( self::statuses() ) ) );
 			if ( $st ) {
 				$w[] = 'b.status IN (' . implode( ',', array_fill( 0, count( $st ), '%s' ) ) . ')';
 				array_push( $a, ...$st );
@@ -445,7 +454,7 @@ class Booking {
 	 * @return string SQL so štyrmi zástupnými znakmi %i; hodnoty vráti select_args().
 	 */
 	private static function select_sql(): string {
-		return 'SELECT b.*, c.first_name, c.last_name, c.email, c.phone, s.name AS service_name, s.color AS service_color,
+		return 'SELECT b.*, c.first_name, c.last_name, c.email, c.phone, c.locale, s.name AS service_name, s.color AS service_color,
                 w.name AS worker_name, w.color AS worker_color
                 FROM %i b
                 LEFT JOIN %i c ON c.id = b.customer_id
@@ -476,7 +485,7 @@ class Booking {
 		$r['addons_list']   = json_decode( $r['addons'] ?: '[]', true ) ?: array();
 		$r['answers_list']  = json_decode( $r['answers'] ?: '[]', true ) ?: array();
 		$r['customer_name'] = trim( $r['first_name'] . ' ' . $r['last_name'] );
-		$r['status_label']  = self::STATUSES[ $r['status'] ] ?? $r['status'];
+		$r['status_label']  = self::statuses()[ $r['status'] ] ?? $r['status'];
 		return $r;
 	}
 

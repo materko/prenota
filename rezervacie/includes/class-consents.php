@@ -16,10 +16,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class Consents {
 
+	/**
+	 * Typ dokumentu shortcodu => kľúč nastavenia s textom (druhá položka je len popis pre programátora).
+	 */
 	const DOCS = array(
-		'vop'       => array( 'terms_text', 'Všeobecné obchodné podmienky' ),
-		'ochrana'   => array( 'privacy_text', 'Zásady ochrany osobných údajov' ),
-		'marketing' => array( 'marketing_detail', 'Súhlas s marketingom' ),
+		'vop'       => array( 'terms_text', 'Terms and conditions' ),
+		'ochrana'   => array( 'privacy_text', 'Privacy policy' ),
+		'marketing' => array( 'marketing_detail', 'Marketing consent' ),
 	);
 
 	/**
@@ -37,59 +40,63 @@ class Consents {
 	public static function defaults(): array {
 		return array(
 			'consent_all'       => 1,
+			/* translators: Keep the {tokens} unchanged. Lines starting with "## " are headings. */
 			'terms_text'        => implode(
 				"\n\n",
 				array(
-					'## 1. Úvodné ustanovenia',
-					'Tieto podmienky upravujú online rezerváciu termínov v prevádzke {prevadzka}, {adresa} (ďalej len „prevádzka“). Odoslaním rezervácie zákazník potvrdzuje, že sa s nimi oboznámil a súhlasí s nimi.',
-					'## 2. Rezervácia termínu',
-					'Rezervácia vzniká odoslaním rezervačného formulára. Prevádzka ju potvrdí e-mailom na adresu, ktorú zákazník uviedol. Zákazník je povinný uviesť pravdivé a úplné kontaktné údaje.',
-					'Prevádzka môže rezerváciu z prevádzkových alebo zdravotných dôvodov zmeniť alebo zrušiť. Zákazníka o tom bez zbytočného odkladu informuje a ponúkne mu náhradný termín.',
-					'## 3. Ceny a platba',
-					'Ceny služieb sa riadia cenníkom platným v deň rezervácie. Cena označená „od“ je orientačná; konečnú cenu určí prevádzka podľa rozsahu ošetrenia a zákazníkovi ju oznámi pred jeho začatím. Ak nie je uvedené inak, platí sa na prevádzke po ošetrení.',
-					'## 4. Zrušenie a zmena rezervácie',
-					'Rezerváciu možno bezplatne zrušiť alebo zmeniť najneskôr {storno_hodin} hodín pred termínom, a to odkazom v rezervačnom e-maile alebo telefonicky na čísle {telefon}.',
+					__( '## 1. Introductory provisions', 'rezervacie' ),
+					__( 'These terms govern online appointment booking at {prevadzka}, {adresa} ("the business"). By submitting a booking, the customer confirms that they have read and agree to these terms.', 'rezervacie' ),
+					__( '## 2. Booking an appointment', 'rezervacie' ),
+					__( 'A booking is created by submitting the booking form. The business confirms it by e-mail to the address the customer provided. The customer must provide true and complete contact details.', 'rezervacie' ),
+					__( 'The business may change or cancel a booking for operational or health reasons. It will inform the customer without undue delay and offer an alternative appointment.', 'rezervacie' ),
+					__( '## 3. Prices and payment', 'rezervacie' ),
+					__( 'Service prices follow the price list valid on the booking date. A price marked "from" is indicative; the business determines the final price based on the scope of the treatment and informs the customer before it begins. Unless stated otherwise, payment is made at the business after the treatment.', 'rezervacie' ),
+					__( '## 4. Cancelling and changing a booking', 'rezervacie' ),
+					__( 'A booking can be cancelled or changed free of charge at least {storno_hodin} hours before the appointment, using the link in the booking e-mail or by phone at {telefon}.', 'rezervacie' ),
 					'{storno}',
-					'## 5. Meškanie',
-					'Ak zákazník mešká, prevádzka môže ošetrenie primerane skrátiť alebo ho presunúť na iný termín, aby neobmedzila ďalších zákazníkov.',
-					'## 6. Zdravotný stav a kontraindikácie',
-					'Zákazník je povinný pred ošetrením pravdivo informovať o svojom zdravotnom stave, tehotenstve, užívaných liekoch a alergiách. Prevádzka môže ošetrenie odmietnuť alebo prerušiť, ak by mohlo ohroziť zdravie zákazníka.',
-					'## 7. Reklamácie',
-					'Reklamáciu služby možno uplatniť bez zbytočného odkladu osobne na prevádzke alebo e-mailom na {email}. Prevádzka ju vybaví najneskôr do 30 dní. Spotrebiteľ sa môže obrátiť aj na Slovenskú obchodnú inšpekciu (www.soi.sk) so žiadosťou o alternatívne riešenie sporu.',
-					'## 8. Ochrana osobných údajov',
-					'Spracúvanie osobných údajov sa riadi Zásadami ochrany osobných údajov, ktoré sú dostupné v rezervačnom formulári.',
-					'## 9. Záverečné ustanovenia',
-					'Tieto podmienky sú platné odo dňa ich zverejnenia. Prevádzka ich môže meniť; pre rezerváciu platí znenie účinné v čase jej odoslania. Vzťahy neupravené týmito podmienkami sa riadia právnym poriadkom Slovenskej republiky.',
+					__( '## 5. Lateness', 'rezervacie' ),
+					__( 'If the customer is late, the business may reasonably shorten the treatment or move it to another time, so as not to inconvenience other customers.', 'rezervacie' ),
+					__( '## 6. Health condition and contraindications', 'rezervacie' ),
+					__( "Before the treatment, the customer must truthfully disclose their health condition, pregnancy, medication, and allergies. The business may refuse or stop the treatment if it could endanger the customer's health.", 'rezervacie' ),
+					__( '## 7. Complaints', 'rezervacie' ),
+					__( 'A complaint about the service can be made without undue delay in person at the business or by e-mail to {email}. The business will resolve it within 30 days at the latest. The consumer may also contact the Slovak Trade Inspection (www.soi.sk) to request alternative dispute resolution.', 'rezervacie' ),
+					__( '## 8. Personal data protection', 'rezervacie' ),
+					__( 'The processing of personal data is governed by the Privacy Policy, available in the booking form.', 'rezervacie' ),
+					__( '## 9. Final provisions', 'rezervacie' ),
+					__( 'These terms are valid from the date of their publication. The business may change them; the version in effect at the time of submission applies to each booking. Matters not covered by these terms are governed by the laws of the Slovak Republic.', 'rezervacie' ),
 				)
 			),
+			/* translators: Keep the {tokens} unchanged. Lines starting with "## " are headings. */
 			'privacy_text'      => implode(
 				"\n\n",
 				array(
-					'## Prevádzkovateľ',
-					'{prevadzka}, {adresa}, e-mail {email}, telefón {telefon}.',
-					'## Aké údaje spracúvame',
-					'Meno a priezvisko, e-mail, telefónne číslo, údaje o rezervácii (služba, termín, poznámka) a odpovede na otázky v rezervačnom formulári. Tie môžu obsahovať aj údaje o zdravotnom stave potrebné na posúdenie, či je ošetrenie pre vás vhodné.',
-					'## Na aký účel a na akom právnom základe',
-					'Vybavenie rezervácie a poskytnutie služby vrátane potvrdení a pripomienok termínu – plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR).',
-					'Účtovné a daňové povinnosti – plnenie zákonnej povinnosti (čl. 6 ods. 1 písm. c) GDPR).',
-					'Zasielanie noviniek a ponúk – len na základe vášho súhlasu (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať.',
-					'Údaje o zdravotnom stave – na základe vášho výslovného súhlasu, ktorý dávate ich uvedením vo formulári (čl. 9 ods. 2 písm. a) GDPR).',
-					'## Ako dlho údaje uchovávame',
-					'Údaje o rezerváciách 3 roky od poslednej návštevy, účtovné doklady 10 rokov, údaje na marketing do odvolania súhlasu.',
-					'## Komu údaje poskytujeme',
-					'Údaje spracúvame sami. Prístup k nim môžu mať len poskytovatelia technických služieb, ktoré na prevádzku rezervačného systému používame (webhosting, e-mail, kalendár). Údaje nepredávame a neposkytujeme tretím stranám na ich vlastné účely.',
-					'## Vaše práva',
-					'Máte právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania a prenosnosť, právo namietať proti spracúvaniu a právo kedykoľvek odvolať súhlas. Stačí napísať na {email}. Máte tiež právo podať sťažnosť na Úrad na ochranu osobných údajov SR (www.dataprotection.gov.sk).',
+					__( '## Data controller', 'rezervacie' ),
+					__( '{prevadzka}, {adresa}, e-mail {email}, phone {telefon}.', 'rezervacie' ),
+					__( '## What data we process', 'rezervacie' ),
+					__( 'First and last name, e-mail, phone number, booking details (service, appointment, note), and answers to the questions in the booking form. These may also include health information needed to assess whether the treatment is suitable for you.', 'rezervacie' ),
+					__( '## For what purpose and on what legal basis', 'rezervacie' ),
+					__( 'Processing the booking and providing the service, including confirmations and appointment reminders – performance of a contract (GDPR Art. 6(1)(b)).', 'rezervacie' ),
+					__( 'Accounting and tax obligations – compliance with a legal obligation (GDPR Art. 6(1)(c)).', 'rezervacie' ),
+					__( 'Sending news and offers – only based on your consent (GDPR Art. 6(1)(a)), which you can withdraw at any time.', 'rezervacie' ),
+					__( 'Health data – based on your explicit consent, given by entering it in the form (GDPR Art. 9(2)(a)).', 'rezervacie' ),
+					__( '## How long we keep the data', 'rezervacie' ),
+					__( 'Booking data for 3 years from the last visit, accounting records for 10 years, marketing data until consent is withdrawn.', 'rezervacie' ),
+					__( '## Who we share the data with', 'rezervacie' ),
+					__( 'We process the data ourselves. Only providers of the technical services we use to run the booking system (web hosting, e-mail, calendar) may have access to it. We do not sell the data or provide it to third parties for their own purposes.', 'rezervacie' ),
+					__( '## Your rights', 'rezervacie' ),
+					__( 'You have the right to access, correct, erase and restrict the processing of your data, the right to data portability, the right to object to processing, and the right to withdraw consent at any time. Just write to {email}. You also have the right to file a complaint with the Slovak Data Protection Authority (www.dataprotection.gov.sk).', 'rezervacie' ),
 				)
 			),
 			'marketing_enabled' => 1,
-			'marketing_label'   => 'Súhlasím so spracovaním osobných údajov pre {prevadzka} na marketingové účely a s ich použitím na účely priameho marketingu',
+			/* translators: Keep the {tokens} unchanged. */
+			'marketing_label'   => __( 'I agree to the processing of my personal data by {prevadzka} for marketing purposes and to its use for direct marketing', 'rezervacie' ),
+			/* translators: Keep the {tokens} unchanged. */
 			'marketing_detail'  => implode(
 				"\n\n",
 				array(
-					'Súhlas udeľujete prevádzke {prevadzka} na zasielanie noviniek, akciových ponúk a informácií o službách e-mailom alebo SMS na kontakty, ktoré ste uviedli pri rezervácii.',
-					'Súhlas je dobrovoľný a rezervácia od neho nezávisí. Platí do odvolania – odvolať ho môžete kedykoľvek e-mailom na {email} alebo telefonicky na čísle {telefon}.',
-					'Viac sa dočítate v Zásadách ochrany osobných údajov.',
+					__( 'You grant consent to {prevadzka} to send news, promotional offers, and information about services by e-mail or SMS to the contact details you provided when booking.', 'rezervacie' ),
+					__( 'Consent is voluntary and the booking does not depend on it. It is valid until withdrawn – you can withdraw it at any time by e-mail at {email} or by phone at {telefon}.', 'rezervacie' ),
+					__( 'You can read more in the Privacy Policy.', 'rezervacie' ),
 				)
 			),
 		);

@@ -89,11 +89,11 @@ trait RestPayments {
 	public static function manage_pay( \WP_REST_Request $r ) {
 		$b = Booking::by_token( (string) $r['token'] );
 		if ( ! $b ) {
-			return new \WP_Error( 'rzv_404', 'Rezervácia neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Booking does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
 		$ins = self::payment_block( $b );
 		if ( ! $ins || empty( $ins['online_url'] ) ) {
-			return new \WP_Error( 'rzv_pay', 'Online platba nie je dostupná.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_pay', __( 'Online payment is not available.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$url = Stripe::checkout( Payments::get( (int) $ins['payment_id'] ) );
 		if ( is_wp_error( $url ) ) {
@@ -124,7 +124,7 @@ trait RestPayments {
 		$id = (int) $r['id'];
 		$p  = Payments::get( $id );
 		if ( ! $p || ! self::check_sig( $r, $id ) ) {
-			return new \WP_Error( 'rzv_404', 'Platba neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Payment does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
 		if ( 'paid' === $p['status'] ) {
 			self::redirect( self::after_pay_url( $p ) );
@@ -147,7 +147,7 @@ trait RestPayments {
 		$id = (int) $r['pid'];
 		$p  = Payments::get( $id );
 		if ( ! $p || ! self::check_sig( $r, $id ) ) {
-			return new \WP_Error( 'rzv_404', 'Platba neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Payment does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
 		if ( 'paid' !== $p['status'] ) {
 			Stripe::verify_session( $p, (string) $r['session_id'] );
@@ -205,25 +205,26 @@ trait RestPayments {
 		$id = (int) $r['id'];
 		$p  = Payments::get( $id );
 		if ( ! $p || ! self::check_sig( $r, $id ) || ! Settings::get( 'qr_enabled' ) ) {
-			return new \WP_Error( 'rzv_404', 'Platba neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Payment does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
-		$note = $p['booking_id'] ? 'Rezervacia ' . $p['booking_id'] : 'Poukazka ' . $p['voucher_id'];
+		/* translators: %d: booking ID. Bank payment note - keep short and ASCII-safe. */
+		$note = $p['booking_id'] ? sprintf( _x( 'Booking %d', 'payment note', 'rezervacie' ), $p['booking_id'] ) : sprintf( /* translators: %d: voucher ID. Bank payment note - keep short and ASCII-safe. */ _x( 'Voucher %d', 'payment note', 'rezervacie' ), $p['voucher_id'] );
 		$ins  = Payments::instructions( $p, $note, null );
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
-		echo '<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR platba</title>'
+		echo '<!doctype html><html lang="' . esc_attr( str_replace( '_', '-', I18n::current() ) ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . esc_html__( 'QR payment', 'rezervacie' ) . '</title>'
 			. '<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:30px auto;padding:0 16px;color:#222;text-align:center}#qr svg{width:260px;height:260px}'
 			. 'dl{text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{color:#777}dd{margin:0;font-weight:600}</style></head><body>';
 		echo '<h1>' . esc_html( Settings::get( 'business_name' ) ) . '</h1>';
 		if ( 'paid' === $p['status'] ) {
-			echo '<p>✓ Táto platba je už uhradená. Ďakujeme.</p>';
+			echo '<p>&#10003; ' . esc_html__( 'This payment is already settled. Thank you.', 'rezervacie' ) . '</p>';
 		} elseif ( 'pending' !== $p['status'] ) {
-			echo '<p>Táto platba už nie je aktuálna.</p>';
+			echo '<p>' . esc_html__( 'This payment is no longer valid.', 'rezervacie' ) . '</p>';
 		} else {
-			echo '<p>Naskenujte QR kód v aplikácii svojej banky.</p><div id="qr" data-qr="' . esc_attr( $ins['qr'] ?? '' ) . '"></div>';
-			echo '<dl><dt>Suma</dt><dd>' . esc_html( Settings::money( $p['amount'] ) ) . '</dd><dt>IBAN</dt><dd>' . esc_html( $ins['iban'] ?? '' )
-				. '</dd><dt>VS</dt><dd>' . esc_html( $p['reference'] ) . '</dd><dt>Príjemca</dt><dd>' . esc_html( $ins['beneficiary'] ?? '' ) . '</dd></dl>';
+			echo '<p>' . esc_html__( 'Scan the QR code in your banking app.', 'rezervacie' ) . '</p><div id="qr" data-qr="' . esc_attr( $ins['qr'] ?? '' ) . '"></div>';
+			echo '<dl><dt>' . esc_html__( 'Amount', 'rezervacie' ) . '</dt><dd>' . esc_html( Settings::money( $p['amount'] ) ) . '</dd><dt>IBAN</dt><dd>' . esc_html( $ins['iban'] ?? '' )
+				. '</dd><dt>' . esc_html__( 'Reference', 'rezervacie' ) . '</dt><dd>' . esc_html( $p['reference'] ) . '</dd><dt>' . esc_html__( 'Beneficiary', 'rezervacie' ) . '</dt><dd>' . esc_html( $ins['beneficiary'] ?? '' ) . '</dd></dl>';
 			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- samostatná stránka mimo šablóny témy, wp_enqueue_script tu nie je k dispozícii.
 			echo '<script src="' . esc_url( REZERVACIE_URL . 'assets/vendor/qrcode.js?ver=' . REZERVACIE_VERSION ) . '"></script>';
 			echo '<script>var e=document.getElementById("qr"),q=qrcode(0,"M");q.addData(e.getAttribute("data-qr"));q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});</script>';
@@ -279,10 +280,10 @@ trait RestPayments {
 	public static function voucher_order( \WP_REST_Request $r ) {
 		$d = $r->get_json_params() ?: array();
 		if ( ! empty( $d['website'] ) ) {
-			return new \WP_Error( 'rzv_spam', 'Chyba.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_spam', __( 'Error.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		if ( empty( $d['terms'] ) ) {
-			return new \WP_Error( 'rzv_input', 'Je potrebný súhlas s podmienkami.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'You must accept the terms.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$e = self::throttle( 'voucher', 10 );
 		if ( $e ) {
@@ -322,7 +323,7 @@ trait RestPayments {
 		$d      = $r->get_json_params() ?: array();
 		$amount = round( (float) ( $d['amount'] ?? 0 ), 2 );
 		if ( $amount <= 0 || ( empty( $d['booking_id'] ) && empty( $d['voucher_id'] ) ) ) {
-			return new \WP_Error( 'rzv_input', 'Zadajte sumu.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Enter an amount.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		// Čakajúcu platbu (QR) nahradí skutočná.
 		if ( ! empty( $d['booking_id'] ) ) {
@@ -356,7 +357,7 @@ trait RestPayments {
 	 */
 	public static function admin_payment_paid( \WP_REST_Request $r ) {
 		$d = $r->get_json_params() ?: array();
-		return Payments::mark_paid( (int) $r['id'], (string) ( $d['method'] ?? 'transfer' ) ) ?: new \WP_Error( 'rzv_404', 'Neexistuje.', array( 'status' => 404 ) );
+		return Payments::mark_paid( (int) $r['id'], (string) ( $d['method'] ?? 'transfer' ) ) ?: new \WP_Error( 'rzv_404', __( 'Does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -368,7 +369,7 @@ trait RestPayments {
 	public static function admin_voucher_paid( \WP_REST_Request $r ) {
 		$v = Vouchers::get( (int) $r['id'] );
 		if ( ! $v ) {
-			return new \WP_Error( 'rzv_404', 'Neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
 		$pending = array_values( array_filter( Payments::for_voucher( (int) $v['id'] ), fn( $p ) => 'pending' === $p['status'] ) );
 		if ( $pending ) {

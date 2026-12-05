@@ -1,0 +1,738 @@
+[
+  {
+    "msgid": "— None —",
+    "sk": "— žiadna —"
+  },
+  {
+    "msgid": "%s – Subject",
+    "sk": "%s – predmet"
+  },
+  {
+    "msgid": "%s – Body",
+    "sk": "%s – text"
+  },
+  {
+    "msgid": "Business",
+    "sk": "Prevádzka"
+  },
+  {
+    "msgid": "Business name",
+    "sk": "Názov prevádzky"
+  },
+  {
+    "msgid": "Address",
+    "sk": "Adresa"
+  },
+  {
+    "msgid": "Phone",
+    "sk": "Telefón"
+  },
+  {
+    "msgid": "Business email",
+    "sk": "E-mail prevádzky"
+  },
+  {
+    "msgid": "Booking page",
+    "sk": "Stránka s rezerváciou"
+  },
+  {
+    "msgid": "Page with the shortcode <code>[rezervacie]</code>. Email links point here.",
+    "sk": "Stránka so shortcode <code>[rezervacie]</code>. Sem vedú odkazy z e-mailov."
+  },
+  {
+    "msgid": "Currency",
+    "sk": "Mena"
+  },
+  {
+    "msgid": "Bookings",
+    "sk": "Rezervácie"
+  },
+  {
+    "msgid": "Create booking at the latest",
+    "sk": "Vytvorenie rezervácie najneskôr"
+  },
+  {
+    "msgid": "hours before the appointment",
+    "sk": "hodín pred termínom"
+  },
+  {
+    "msgid": "Bookings in advance",
+    "sk": "Rezervácie dopredu"
+  },
+  {
+    "msgid": "days",
+    "sk": "dní"
+  },
+  {
+    "msgid": "Time interval",
+    "sk": "Časový interval"
+  },
+  {
+    "msgid": "The step at which times are offered to customers.",
+    "sk": "Krok, po ktorom sa zákazníkom ponúkajú časy."
+  },
+  {
+    "msgid": "Staff member selection",
+    "sk": "Výber pracovníka"
+  },
+  {
+    "msgid": "Customer can choose a staff member",
+    "sk": "Zákazník si môže vybrať pracovníka"
+  },
+  {
+    "msgid": "Phone required",
+    "sk": "Telefón povinný"
+  },
+  {
+    "msgid": "Waitlist (substitutes)",
+    "sk": "Čakacia listina (náhradníci)"
+  },
+  {
+    "msgid": "When a day is full, the customer can join the waitlist",
+    "sk": "Pri plnom dni sa zákazník môže prihlásiť ako náhradník"
+  },
+  {
+    "msgid": "Automatically completed",
+    "sk": "Automaticky zrealizované"
+  },
+  {
+    "msgid": "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)",
+    "sk": "Potvrdené rezervácie hodinu po skončení označiť ako zrealizované (neprišiel označíte ručne)"
+  },
+  {
+    "msgid": "Notify waitlist",
+    "sk": "Upozorniť náhradníkov"
+  },
+  {
+    "msgid": "Automatically email the waitlist when a booking is cancelled",
+    "sk": "Pri zrušení rezervácie automaticky poslať e-mail náhradníkom"
+  },
+  {
+    "msgid": "Business hours",
+    "sk": "Pracovný čas prevádzky"
+  },
+  {
+    "msgid": "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times.",
+    "sk": "Určuje dostupné časy pre online rezervácie. Pracovník môže mať vlastný čas. Prestávky a dovolenky zadajte v Blokovaných časoch."
+  },
+  {
+    "msgid": "Emails",
+    "sk": "E-maily"
+  },
+  {
+    "msgid": "Sender name",
+    "sk": "Odosielateľ – meno"
+  },
+  {
+    "msgid": "Sender email",
+    "sk": "Odosielateľ – e-mail"
+  },
+  {
+    "msgid": "Notifications to business",
+    "sk": "Upozornenia prevádzke"
+  },
+  {
+    "msgid": "Send an email about new / cancelled bookings",
+    "sk": "Posielať e-mail o nových / zrušených rezerváciách"
+  },
+  {
+    "msgid": "Copy to emails",
+    "sk": "Kópia na e-maily"
+  },
+  {
+    "msgid": "Comma-separated. Leave empty to use the business email.",
+    "sk": "Oddelené čiarkou. Prázdne = e-mail prevádzky."
+  },
+  {
+    "msgid": "Reminder to customer",
+    "sk": "Pripomienka zákazníkovi"
+  },
+  {
+    "msgid": "When to remind",
+    "sk": "Kedy pripomenúť"
+  },
+  {
+    "msgid": "A set number of hours before the appointment",
+    "sk": "Určený počet hodín pred termínom"
+  },
+  {
+    "msgid": "A set number of days in advance, at a fixed time",
+    "sk": "Určený počet dní vopred v pevnú hodinu"
+  },
+  {
+    "msgid": "Hours before the appointment",
+    "sk": "Hodín pred termínom"
+  },
+  {
+    "msgid": "hours (for the \"number of hours\" option)",
+    "sk": "hodín (pri voľbe „počet hodín“)"
+  },
+  {
+    "msgid": "Days in advance",
+    "sk": "Dní vopred"
+  },
+  {
+    "msgid": "days (for the \"number of days\" option; 0 = on the day of the appointment)",
+    "sk": "dní (pri voľbe „počet dní“; 0 = v deň termínu)"
+  },
+  {
+    "msgid": "At what time",
+    "sk": "O koľkej"
+  },
+  {
+    "msgid": "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time.",
+    "sk": "Čas odoslania pri voľbe „počet dní“, napr. 08:00. Odosiela sa do 15 minút od tohto času."
+  },
+  {
+    "msgid": "Repeat reminder",
+    "sk": "Opakovať pripomienku"
+  },
+  {
+    "msgid": "Send another reminder shortly before the appointment",
+    "sk": "Poslať ešte jednu pripomienku krátko pred termínom"
+  },
+  {
+    "msgid": "Second reminder",
+    "sk": "Druhá pripomienka"
+  },
+  {
+    "msgid": "Email footer",
+    "sk": "Pätička e-mailov"
+  },
+  {
+    "msgid": "Pending (awaiting)",
+    "sk": "Prijatá (čaká)"
+  },
+  {
+    "msgid": "Confirmed",
+    "sk": "Potvrdená"
+  },
+  {
+    "msgid": "Changed",
+    "sk": "Zmenená"
+  },
+  {
+    "msgid": "Cancelled",
+    "sk": "Zrušená"
+  },
+  {
+    "msgid": "Reminder",
+    "sk": "Pripomienka"
+  },
+  {
+    "msgid": "Waitlist – slot available",
+    "sk": "Náhradník – uvoľnený termín"
+  },
+  {
+    "msgid": "Consents",
+    "sk": "Súhlasy"
+  },
+  {
+    "msgid": "Select all",
+    "sk": "Označiť všetko"
+  },
+  {
+    "msgid": "Show a \"Select all\" option above the consents",
+    "sk": "Zobraziť nad súhlasmi voľbu „Označiť všetky možnosti“"
+  },
+  {
+    "msgid": "Terms and conditions",
+    "sk": "Všeobecné obchodné podmienky"
+  },
+  {
+    "msgid": "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"].",
+    "sk": "Zákazník s nimi musí súhlasiť. Vo formulári sa otvoria v okne. Odseky oddeľte prázdnym riadkom, nadpis začnite „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text zo záložky Storno). Na samostatnú stránku ich vložíte shortcodom [rezervacie_dokument typ=\"vop\"]."
+  },
+  {
+    "msgid": "Terms and conditions – link",
+    "sk": "Obchodné podmienky – odkaz"
+  },
+  {
+    "msgid": "Optional. If filled in, the form links to this address (page or PDF) instead of the text above.",
+    "sk": "Nepovinné. Ak je vyplnený, formulár odkazuje na túto adresu (stránka alebo PDF) namiesto textu vyššie."
+  },
+  {
+    "msgid": "Privacy policy",
+    "sk": "Zásady ochrany osobných údajov"
+  },
+  {
+    "msgid": "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"].",
+    "sk": "Rovnaký zápis a značky ako pri podmienkach. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+  },
+  {
+    "msgid": "Privacy policy – link",
+    "sk": "Ochrana osobných údajov – odkaz"
+  },
+  {
+    "msgid": "Optional. If filled in, it is used instead of the text above.",
+    "sk": "Nepovinné. Ak je vyplnený, použije sa namiesto textu vyššie."
+  },
+  {
+    "msgid": "Marketing consent",
+    "sk": "Súhlas s marketingom"
+  },
+  {
+    "msgid": "Ask for optional marketing consent in the form",
+    "sk": "Pýtať si vo formulári nepovinný súhlas s marketingom"
+  },
+  {
+    "msgid": "Marketing consent – wording",
+    "sk": "Súhlas s marketingom – znenie"
+  },
+  {
+    "msgid": "Marketing consent – details",
+    "sk": "Súhlas s marketingom – podrobnosti"
+  },
+  {
+    "msgid": "Expands when \"Details\" is clicked. The consent date is stored with the customer.",
+    "sk": "Rozbalí sa po kliknutí na „Podrobnosti“. Dátum udelenia súhlasu sa ukladá pri zákazníkovi."
+  },
+  {
+    "msgid": "Cancellation",
+    "sk": "Storno"
+  },
+  {
+    "msgid": "Online cancellation",
+    "sk": "Online zrušenie"
+  },
+  {
+    "msgid": "Customer can cancel the booking via the link in the email",
+    "sk": "Zákazník môže zrušiť rezerváciu cez odkaz v e-maile"
+  },
+  {
+    "msgid": "Cancel at the latest",
+    "sk": "Zrušenie najneskôr"
+  },
+  {
+    "msgid": "Cancellation policy (text shown in the form)",
+    "sk": "Storno podmienky (text vo formulári)"
+  },
+  {
+    "msgid": "Payments",
+    "sk": "Platby"
+  },
+  {
+    "msgid": "QR payments",
+    "sk": "QR platby"
+  },
+  {
+    "msgid": "Show the QR code (PAY by square) and transfer details in the confirmation and emails",
+    "sk": "Zobrazovať QR kód (PAY by square) a údaje na prevod v potvrdení a e-mailoch"
+  },
+  {
+    "msgid": "IBAN",
+    "sk": "IBAN"
+  },
+  {
+    "msgid": "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list.",
+    "sk": "Peniaze idú priamo na váš účet. Pripísanie platby si overujete v banke a potvrdíte v zozname Platby."
+  },
+  {
+    "msgid": "BIC/SWIFT (optional)",
+    "sk": "BIC/SWIFT (nepovinné)"
+  },
+  {
+    "msgid": "Beneficiary (name on account)",
+    "sk": "Príjemca (meno na účte)"
+  },
+  {
+    "msgid": "Due date",
+    "sk": "Splatnosť"
+  },
+  {
+    "msgid": "days from creation (0 = day of the appointment)",
+    "sk": "dní od vytvorenia (0 = deň termínu)"
+  },
+  {
+    "msgid": "Online card payments",
+    "sk": "Online platby kartou"
+  },
+  {
+    "msgid": "Stripe Checkout (card, Apple Pay, Google Pay)",
+    "sk": "Stripe Checkout (karta, Apple Pay, Google Pay)"
+  },
+  {
+    "msgid": "Stripe Secret key",
+    "sk": "Stripe Secret key"
+  },
+  {
+    "msgid": "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys.",
+    "sk": "sk_test_… na skúšanie, sk_live_… naostro. Stripe → Developers → API keys."
+  },
+  {
+    "msgid": "Stripe Webhook secret",
+    "sk": "Stripe Webhook secret"
+  },
+  {
+    "msgid": "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe.",
+    "sk": "whsec_… Webhook URL: <code>%s</code>, udalosti <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku sa platba overí pri návrate zákazníka zo Stripe."
+  },
+  {
+    "msgid": "When to pay online",
+    "sk": "Kedy platiť online"
+  },
+  {
+    "msgid": "Only services set to \"pay in advance\" (deposit)",
+    "sk": "Len služby s nastavenou „platbou vopred“ (záloha)"
+  },
+  {
+    "msgid": "Always the full amount at booking",
+    "sk": "Vždy celú sumu pri rezervácii"
+  },
+  {
+    "msgid": "Optional – deposits are required, the rest can be paid online",
+    "sk": "Dobrovoľne – zálohy povinné, ostatné môže zaplatiť online"
+  },
+  {
+    "msgid": "Time to pay",
+    "sk": "Čas na zaplatenie"
+  },
+  {
+    "msgid": "minutes (the slot is then released; Stripe minimum 30)",
+    "sk": "minút (potom sa termín uvoľní; Stripe min. 30)"
+  },
+  {
+    "msgid": "Payment text in email",
+    "sk": "Text platby v e-maile"
+  },
+  {
+    "msgid": "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}.",
+    "sk": "Premenné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablón e-mailov sa vkladá ako {platba}."
+  },
+  {
+    "msgid": "Vouchers",
+    "sk": "Poukážky"
+  },
+  {
+    "msgid": "Sales page",
+    "sk": "Predajná stránka"
+  },
+  {
+    "msgid": "Page with the shortcode <code>[rezervacie_poukazky]</code>.",
+    "sk": "Stránka so shortcode <code>[rezervacie_poukazky]</code>."
+  },
+  {
+    "msgid": "Code prefix",
+    "sk": "Predpona kódu"
+  },
+  {
+    "msgid": "E.g. DAR → DAR-7KQ2-M9XA",
+    "sk": "Napr. DAR → DAR-7KQ2-M9XA"
+  },
+  {
+    "msgid": "Intro text on the sales page",
+    "sk": "Úvodný text na predajnej stránke"
+  },
+  {
+    "msgid": "Terms on the voucher",
+    "sk": "Podmienky na poukážke"
+  },
+  {
+    "msgid": "Cancel unpaid orders after",
+    "sk": "Nezaplatené objednávky zrušiť po"
+  },
+  {
+    "msgid": "Order – subject",
+    "sk": "Objednávka – predmet"
+  },
+  {
+    "msgid": "Order – body",
+    "sk": "Objednávka – text"
+  },
+  {
+    "msgid": "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}",
+    "sk": "Premenné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+  },
+  {
+    "msgid": "Voucher – subject",
+    "sk": "Poukážka – predmet"
+  },
+  {
+    "msgid": "Voucher – body",
+    "sk": "Poukážka – text"
+  },
+  {
+    "msgid": "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}",
+    "sk": "Premenné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+  },
+  {
+    "msgid": "Ratings",
+    "sk": "Hodnotenia"
+  },
+  {
+    "msgid": "Collect ratings",
+    "sk": "Zber hodnotení"
+  },
+  {
+    "msgid": "Send the customer an email requesting a rating after the visit",
+    "sk": "Po návšteve poslať zákazníkovi e-mail so žiadosťou o hodnotenie"
+  },
+  {
+    "msgid": "Where to rate",
+    "sk": "Kde hodnotiť"
+  },
+  {
+    "msgid": "On our site (stars + comment)",
+    "sk": "U nás (hviezdičky + komentár)"
+  },
+  {
+    "msgid": "On our site, and invite to a public portal for a good rating",
+    "sk": "U nás a pri dobrom hodnotení pozvať aj na verejný portál"
+  },
+  {
+    "msgid": "Directly on a public portal (e.g. Google)",
+    "sk": "Priamo na verejnom portáli (napr. Google)"
+  },
+  {
+    "msgid": "Link to public reviews",
+    "sk": "Odkaz na verejné recenzie"
+  },
+  {
+    "msgid": "E.g. the \"Write a review\" link from the Google Business Profile.",
+    "sk": "Napr. odkaz „Napísať recenziu“ z Google profilu firmy."
+  },
+  {
+    "msgid": "Portal name",
+    "sk": "Názov portálu"
+  },
+  {
+    "msgid": "Positive from",
+    "sk": "Pozitívne od"
+  },
+  {
+    "msgid": "stars",
+    "sk": "hviezdičiek"
+  },
+  {
+    "msgid": "Publishing",
+    "sk": "Zverejňovanie"
+  },
+  {
+    "msgid": "Automatically publish positive ratings (others wait for approval)",
+    "sk": "Pozitívne hodnotenia zverejniť automaticky (ostatné čakajú na schválenie)"
+  },
+  {
+    "msgid": "Send after",
+    "sk": "Poslať po"
+  },
+  {
+    "msgid": "hours after the end of the visit",
+    "sk": "hodinách od konca návštevy"
+  },
+  {
+    "msgid": "Email – subject",
+    "sk": "E-mail – predmet"
+  },
+  {
+    "msgid": "Email – body",
+    "sk": "E-mail – text"
+  },
+  {
+    "msgid": "Same variables as for bookings, plus {hodnotenie} (link to the rating).",
+    "sk": "Premenné ako pri rezerváciách + {hodnotenie} (odkaz na hodnotenie)."
+  },
+  {
+    "msgid": "Loyalty program",
+    "sk": "Vernostný program"
+  },
+  {
+    "msgid": "Enable – the customer automatically gets a discount based on their level (recognized by email)",
+    "sk": "Zapnúť – zákazník dostane zľavu podľa úrovne automaticky (rozpozná sa podľa e-mailu)"
+  },
+  {
+    "msgid": "Level based on",
+    "sk": "Úroveň podľa"
+  },
+  {
+    "msgid": "Number of visits",
+    "sk": "Počtu návštev"
+  },
+  {
+    "msgid": "Spending (€)",
+    "sk": "Útraty (€)"
+  },
+  {
+    "msgid": "Levels",
+    "sk": "Úrovne"
+  },
+  {
+    "msgid": "A visit = a completed booking. An empty name means the level is not used.",
+    "sk": "Návšteva = zrealizovaná rezervácia. Prázdny názov = úroveň sa nepoužije."
+  },
+  {
+    "msgid": "With discount code",
+    "sk": "So zľavovým kódom"
+  },
+  {
+    "msgid": "Add the loyalty discount to the discount code (otherwise it is not used together with a code)",
+    "sk": "Vernostnú zľavu sčítať so zľavovým kódom (inak sa pri kóde nepoužije)"
+  },
+  {
+    "msgid": "Form appearance",
+    "sk": "Vzhľad formulára"
+  },
+  {
+    "msgid": "Style",
+    "sk": "Štýl"
+  },
+  {
+    "msgid": "Match the site theme (colors and fonts are taken from the site)",
+    "sk": "Podľa témy webu (farby a písma sa preberú zo stránky)"
+  },
+  {
+    "msgid": "Light (white background, accent color from the theme)",
+    "sk": "Svetlý (biele pozadie, farba zvýraznenia z témy)"
+  },
+  {
+    "msgid": "Dark",
+    "sk": "Tmavý"
+  },
+  {
+    "msgid": "Custom colors (below)",
+    "sk": "Vlastné farby (nižšie)"
+  },
+  {
+    "msgid": "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder.",
+    "sk": "Pre jednu stránku sa dá štýl zmeniť aj v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"moja-trieda\"]</code>. Téma môže formulár doladiť premennými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> alebo súborom <code>rezervacie/widget.css</code> v priečinku témy."
+  },
+  {
+    "msgid": "Accent color",
+    "sk": "Farba zvýraznenia"
+  },
+  {
+    "msgid": "Use the \"Primary color\" below instead of the theme color",
+    "sk": "Použiť „Hlavnú farbu“ nižšie namiesto farby z témy"
+  },
+  {
+    "msgid": "Primary color",
+    "sk": "Hlavná farba"
+  },
+  {
+    "msgid": "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers.",
+    "sk": "Použije sa pri štýle „Vlastné farby“, pri zaškrtnutej voľbe vyššie a ako náhrada, keď téma farbu neposkytuje. Používa sa aj v e-mailoch a na poukážkach."
+  },
+  {
+    "msgid": "Background (custom colors)",
+    "sk": "Pozadie (vlastné farby)"
+  },
+  {
+    "msgid": "Text (custom colors)",
+    "sk": "Text (vlastné farby)"
+  },
+  {
+    "msgid": "Corner radius",
+    "sk": "Zaoblenie rohov"
+  },
+  {
+    "msgid": "px (0 = square)",
+    "sk": "px (0 = hranaté)"
+  },
+  {
+    "msgid": "Button shape",
+    "sk": "Tvar tlačidiel"
+  },
+  {
+    "msgid": "Fully rounded",
+    "sk": "Úplné zaoblené"
+  },
+  {
+    "msgid": "Slightly rounded",
+    "sk": "Mierne zaoblené"
+  },
+  {
+    "msgid": "Square",
+    "sk": "Hranaté"
+  },
+  {
+    "msgid": "Category selection",
+    "sk": "Výber kategórie"
+  },
+  {
+    "msgid": "Tiles with service count",
+    "sk": "Dlaždice s počtom služieb"
+  },
+  {
+    "msgid": "Simple tags in a row",
+    "sk": "Jednoduché štítky v riadku"
+  },
+  {
+    "msgid": "Step indicator",
+    "sk": "Ukazovateľ krokov"
+  },
+  {
+    "msgid": "Show progress (Service → Time → Your details)",
+    "sk": "Zobraziť priebeh (Služba → Termín → Vaše údaje)"
+  },
+  {
+    "msgid": "Maximum width",
+    "sk": "Najväčšia šírka"
+  },
+  {
+    "msgid": "Custom CSS",
+    "sk": "Vlastné CSS"
+  },
+  {
+    "msgid": "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>",
+    "sk": "Nepovinné. Napr. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+  },
+  {
+    "msgid": "Show prices",
+    "sk": "Zobrazovať ceny"
+  },
+  {
+    "msgid": "Show duration",
+    "sk": "Zobrazovať trvanie"
+  },
+  {
+    "msgid": "Insufficient permissions.",
+    "sk": "Nedostatočné oprávnenia."
+  },
+  {
+    "msgid": "The IBAN is not valid – please check it.",
+    "sk": "IBAN nie je platný – skontrolujte ho."
+  },
+  {
+    "msgid": "The Stripe Secret key must start with sk_test_ or sk_live_.",
+    "sk": "Stripe Secret key musí začínať sk_test_ alebo sk_live_."
+  },
+  {
+    "msgid": "Booking settings",
+    "sk": "Nastavenia rezervácií"
+  },
+  {
+    "msgid": "Settings saved.",
+    "sk": "Nastavenia uložené."
+  },
+  {
+    "msgid": "Yes",
+    "sk": "Áno"
+  },
+  {
+    "msgid": "Name",
+    "sk": "Názov"
+  },
+  {
+    "msgid": "From (visits / €)",
+    "sk": "Od (návštev / €)"
+  },
+  {
+    "msgid": "Discount %",
+    "sk": "Zľava %"
+  },
+  {
+    "msgid": "Template variables",
+    "sk": "Premenné v šablónach"
+  },
+  {
+    "msgid": "Embedding on the site",
+    "sk": "Vloženie na web"
+  },
+  {
+    "msgid": "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s.",
+    "sk": "Shortcode: %1$s, len kategória: %2$s, len služba: %3$s, konkrétny pracovník: %4$s."
+  },
+  {
+    "msgid": "Save",
+    "sk": "Uložiť"
+  }
+]

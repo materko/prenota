@@ -23,7 +23,7 @@ class SettingsPage {
 	 * @return array<string,array<int,mixed>> Kľúč záložky => [ názov záložky, zoznam polí ].
 	 */
 	public static function tabs(): array {
-		$pages = array( '0' => '— žiadna —' );
+		$pages = array( '0' => __( '— None —', 'rezervacie' ) );
 		foreach ( get_pages( array( 'post_status' => 'publish,private' ) ) as $p ) {
 			$pages[ $p->ID ] = $p->post_title;
 		}
@@ -31,11 +31,13 @@ class SettingsPage {
 			return array(
 				array(
 					'key'   => "tpl_{$key}_subject",
-					'label' => $label . ' – predmet',
+					/* translators: %s: name of the email template, e.g. "Confirmed" */
+					'label' => sprintf( __( '%s – Subject', 'rezervacie' ), $label ),
 				),
 				array(
 					'key'   => "tpl_{$key}_body",
-					'label' => $label . ' – text',
+					/* translators: %s: name of the email template, e.g. "Confirmed" */
+					'label' => sprintf( __( '%s – Body', 'rezervacie' ), $label ),
 					'type'  => 'textarea',
 					'rows'  => 7,
 				),
@@ -43,58 +45,58 @@ class SettingsPage {
 		};
 		$tabs = array(
 			'general'  => array(
-				'Prevádzka',
+				__( 'Business', 'rezervacie' ),
 				array(
 					array(
 						'key'   => 'business_name',
-						'label' => 'Názov prevádzky',
+						'label' => __( 'Business name', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'business_address',
-						'label' => 'Adresa',
+						'label' => __( 'Address', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'business_phone',
-						'label' => 'Telefón',
+						'label' => __( 'Phone', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'business_email',
-						'label' => 'E-mail prevádzky',
+						'label' => __( 'Business email', 'rezervacie' ),
 						'type'  => 'email',
 					),
 					array(
 						'key'     => 'booking_page',
-						'label'   => 'Stránka s rezerváciou',
+						'label'   => __( 'Booking page', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => $pages,
-						'help'    => 'Stránka so shortcode <code>[rezervacie]</code>. Sem vedú odkazy z e-mailov.',
+						'help'    => __( 'Page with the shortcode <code>[rezervacie]</code>. Email links point here.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'currency',
-						'label' => 'Mena',
+						'label' => __( 'Currency', 'rezervacie' ),
 						'class' => 'small-text',
 					),
 				),
 			),
 			'booking'  => array(
-				'Rezervácie',
+				__( 'Bookings', 'rezervacie' ),
 				array(
 					array(
 						'key'    => 'hours_before',
-						'label'  => 'Vytvorenie rezervácie najneskôr',
+						'label'  => __( 'Create booking at the latest', 'rezervacie' ),
 						'type'   => 'number',
 						'step'   => '0.5',
-						'suffix' => 'hodín pred termínom',
+						'suffix' => __( 'hours before the appointment', 'rezervacie' ),
 					),
 					array(
 						'key'    => 'days_ahead',
-						'label'  => 'Rezervácie dopredu',
+						'label'  => __( 'Bookings in advance', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'dní',
+						'suffix' => __( 'days', 'rezervacie' ),
 					),
 					array(
 						'key'     => 'interval',
-						'label'   => 'Časový interval',
+						'label'   => __( 'Time interval', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
 							5  => '5 min',
@@ -105,524 +107,525 @@ class SettingsPage {
 							45 => '45 min',
 							60 => '60 min',
 						),
-						'help'    => 'Krok, po ktorom sa zákazníkom ponúkajú časy.',
+						'help'    => __( 'The step at which times are offered to customers.', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'allow_worker_choice',
-						'label'    => 'Výber pracovníka',
+						'label'    => __( 'Staff member selection', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zákazník si môže vybrať pracovníka',
+						'cb_label' => __( 'Customer can choose a staff member', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'require_phone',
-						'label' => 'Telefón povinný',
+						'label' => __( 'Phone required', 'rezervacie' ),
 						'type'  => 'checkbox',
 					),
 					array(
 						'key'      => 'waitlist',
-						'label'    => 'Čakacia listina (náhradníci)',
+						'label'    => __( 'Waitlist (substitutes)', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Pri plnom dni sa zákazník môže prihlásiť ako náhradník',
+						'cb_label' => __( 'When a day is full, the customer can join the waitlist', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'auto_complete',
-						'label'    => 'Automaticky zrealizované',
+						'label'    => __( 'Automatically completed', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Potvrdené rezervácie hodinu po skončení označiť ako zrealizované (neprišiel označíte ručne)',
+						'cb_label' => __( 'Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'waitlist_auto',
-						'label'    => 'Upozorniť náhradníkov',
+						'label'    => __( 'Notify waitlist', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Pri zrušení rezervácie automaticky poslať e-mail náhradníkom',
+						'cb_label' => __( 'Automatically email the waitlist when a booking is cancelled', 'rezervacie' ),
 					),
 				),
 			),
 			'hours'    => array(
-				'Pracovný čas',
+				__( 'Business hours', 'rezervacie' ),
 				array(
 					array(
 						'key'   => 'hours',
-						'label' => 'Pracovný čas prevádzky',
+						'label' => __( 'Business hours', 'rezervacie' ),
 						'type'  => 'hours',
-						'help'  => 'Určuje dostupné časy pre online rezervácie. Pracovník môže mať vlastný čas. Prestávky a dovolenky zadajte v Blokovaných časoch.',
+						'help'  => __( 'Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times.', 'rezervacie' ),
 					),
 				),
 			),
 			'emails'   => array(
-				'E-maily',
+				__( 'Emails', 'rezervacie' ),
 				array_merge(
 					array(
 						array(
 							'key'   => 'email_from_name',
-							'label' => 'Odosielateľ – meno',
+							'label' => __( 'Sender name', 'rezervacie' ),
 						),
 						array(
 							'key'   => 'email_from',
-							'label' => 'Odosielateľ – e-mail',
+							'label' => __( 'Sender email', 'rezervacie' ),
 							'type'  => 'email',
 						),
 						array(
 							'key'      => 'notify_admin',
-							'label'    => 'Upozornenia prevádzke',
+							'label'    => __( 'Notifications to business', 'rezervacie' ),
 							'type'     => 'checkbox',
-							'cb_label' => 'Posielať e-mail o nových / zrušených rezerváciách',
+							'cb_label' => __( 'Send an email about new / cancelled bookings', 'rezervacie' ),
 						),
 						array(
 							'key'   => 'notify_emails',
-							'label' => 'Kópia na e-maily',
-							'help'  => 'Oddelené čiarkou. Prázdne = e-mail prevádzky.',
+							'label' => __( 'Copy to emails', 'rezervacie' ),
+							'help'  => __( 'Comma-separated. Leave empty to use the business email.', 'rezervacie' ),
 						),
 						array(
 							'key'   => 'reminder',
-							'label' => 'Pripomienka zákazníkovi',
+							'label' => __( 'Reminder to customer', 'rezervacie' ),
 							'type'  => 'checkbox',
 						),
 						array(
 							'key'     => 'reminder_mode',
-							'label'   => 'Kedy pripomenúť',
+							'label'   => __( 'When to remind', 'rezervacie' ),
 							'type'    => 'select',
 							'options' => array(
-								'hours' => 'Určený počet hodín pred termínom',
-								'days'  => 'Určený počet dní vopred v pevnú hodinu',
+								'hours' => __( 'A set number of hours before the appointment', 'rezervacie' ),
+								'days'  => __( 'A set number of days in advance, at a fixed time', 'rezervacie' ),
 							),
 						),
 						array(
 							'key'    => 'reminder_hours',
-							'label'  => 'Hodín pred termínom',
+							'label'  => __( 'Hours before the appointment', 'rezervacie' ),
 							'type'   => 'number',
-							'suffix' => 'hodín (pri voľbe „počet hodín“)',
+							'suffix' => __( 'hours (for the "number of hours" option)', 'rezervacie' ),
 						),
 						array(
 							'key'    => 'reminder_days',
-							'label'  => 'Dní vopred',
+							'label'  => __( 'Days in advance', 'rezervacie' ),
 							'type'   => 'number',
-							'suffix' => 'dní (pri voľbe „počet dní“; 0 = v deň termínu)',
+							'suffix' => __( 'days (for the "number of days" option; 0 = on the day of the appointment)', 'rezervacie' ),
 						),
 						array(
 							'key'   => 'reminder_time',
-							'label' => 'O koľkej',
+							'label' => __( 'At what time', 'rezervacie' ),
 							'class' => 'small-text',
-							'help'  => 'Čas odoslania pri voľbe „počet dní“, napr. 08:00. Odosiela sa do 15 minút od tohto času.',
+							'help'  => __( 'Send time for the "number of days" option, e.g. 08:00. Sent within 15 minutes of this time.', 'rezervacie' ),
 						),
 						array(
 							'key'      => 'reminder2',
-							'label'    => 'Opakovať pripomienku',
+							'label'    => __( 'Repeat reminder', 'rezervacie' ),
 							'type'     => 'checkbox',
-							'cb_label' => 'Poslať ešte jednu pripomienku krátko pred termínom',
+							'cb_label' => __( 'Send another reminder shortly before the appointment', 'rezervacie' ),
 						),
 						array(
 							'key'    => 'reminder2_hours',
-							'label'  => 'Druhá pripomienka',
+							'label'  => __( 'Second reminder', 'rezervacie' ),
 							'type'   => 'number',
-							'suffix' => 'hodín pred termínom',
+							'suffix' => __( 'hours before the appointment', 'rezervacie' ),
 						),
 						array(
 							'key'   => 'email_footer',
-							'label' => 'Pätička e-mailov',
+							'label' => __( 'Email footer', 'rezervacie' ),
 							'type'  => 'textarea',
 							'rows'  => 2,
 						),
 					),
-					$tpl( 'pending', 'Prijatá (čaká)' ),
-					$tpl( 'confirmed', 'Potvrdená' ),
-					$tpl( 'changed', 'Zmenená' ),
-					$tpl( 'cancelled', 'Zrušená' ),
-					$tpl( 'reminder', 'Pripomienka' ),
-					$tpl( 'waitlist', 'Náhradník – uvoľnený termín' )
+					$tpl( 'pending', __( 'Pending (awaiting)', 'rezervacie' ) ),
+					$tpl( 'confirmed', __( 'Confirmed', 'rezervacie' ) ),
+					$tpl( 'changed', __( 'Changed', 'rezervacie' ) ),
+					$tpl( 'cancelled', __( 'Cancelled', 'rezervacie' ) ),
+					$tpl( 'reminder', __( 'Reminder', 'rezervacie' ) ),
+					$tpl( 'waitlist', __( 'Waitlist – slot available', 'rezervacie' ) )
 				),
 			),
 			'consents' => array(
-				'Súhlasy',
+				__( 'Consents', 'rezervacie' ),
 				array(
 					array(
 						'key'      => 'consent_all',
-						'label'    => 'Označiť všetko',
+						'label'    => __( 'Select all', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zobraziť nad súhlasmi voľbu „Označiť všetky možnosti“',
+						'cb_label' => __( 'Show a "Select all" option above the consents', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'terms_text',
-						'label' => 'Všeobecné obchodné podmienky',
+						'label' => __( 'Terms and conditions', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 16,
-						'help'  => 'Zákazník s nimi musí súhlasiť. Vo formulári sa otvoria v okne. Odseky oddeľte prázdnym riadkom, nadpis začnite „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text zo záložky Storno). Na samostatnú stránku ich vložíte shortcodom [rezervacie_dokument typ="vop"].',
+						'help'  => __( 'The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with "## ". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ="vop"].', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'terms_url',
-						'label' => 'Obchodné podmienky – odkaz',
+						'label' => __( 'Terms and conditions – link', 'rezervacie' ),
 						'type'  => 'url',
-						'help'  => 'Nepovinné. Ak je vyplnený, formulár odkazuje na túto adresu (stránka alebo PDF) namiesto textu vyššie.',
+						'help'  => __( 'Optional. If filled in, the form links to this address (page or PDF) instead of the text above.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'privacy_text',
-						'label' => 'Zásady ochrany osobných údajov',
+						'label' => __( 'Privacy policy', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 16,
-						'help'  => 'Rovnaký zápis a značky ako pri podmienkach. Shortcode: [rezervacie_dokument typ="ochrana"].',
+						'help'  => __( 'Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ="ochrana"].', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'privacy_url',
-						'label' => 'Ochrana osobných údajov – odkaz',
+						'label' => __( 'Privacy policy – link', 'rezervacie' ),
 						'type'  => 'url',
-						'help'  => 'Nepovinné. Ak je vyplnený, použije sa namiesto textu vyššie.',
+						'help'  => __( 'Optional. If filled in, it is used instead of the text above.', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'marketing_enabled',
-						'label'    => 'Súhlas s marketingom',
+						'label'    => __( 'Marketing consent', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Pýtať si vo formulári nepovinný súhlas s marketingom',
+						'cb_label' => __( 'Ask for optional marketing consent in the form', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'marketing_label',
-						'label' => 'Súhlas s marketingom – znenie',
+						'label' => __( 'Marketing consent – wording', 'rezervacie' ),
 						'class' => 'large-text',
 					),
 					array(
 						'key'   => 'marketing_detail',
-						'label' => 'Súhlas s marketingom – podrobnosti',
+						'label' => __( 'Marketing consent – details', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 6,
-						'help'  => 'Rozbalí sa po kliknutí na „Podrobnosti“. Dátum udelenia súhlasu sa ukladá pri zákazníkovi.',
+						'help'  => __( 'Expands when "Details" is clicked. The consent date is stored with the customer.', 'rezervacie' ),
 					),
 				),
 			),
 			'cancel'   => array(
-				'Storno',
+				__( 'Cancellation', 'rezervacie' ),
 				array(
 					array(
 						'key'      => 'cancel_allowed',
-						'label'    => 'Online zrušenie',
+						'label'    => __( 'Online cancellation', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zákazník môže zrušiť rezerváciu cez odkaz v e-maile',
+						'cb_label' => __( 'Customer can cancel the booking via the link in the email', 'rezervacie' ),
 					),
 					array(
 						'key'    => 'cancel_hours_before',
-						'label'  => 'Zrušenie najneskôr',
+						'label'  => __( 'Cancel at the latest', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'hodín pred termínom',
+						'suffix' => __( 'hours before the appointment', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'cancel_policy',
-						'label' => 'Storno podmienky (text vo formulári)',
+						'label' => __( 'Cancellation policy (text shown in the form)', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 3,
 					),
 				),
 			),
 			'payments' => array(
-				'Platby',
+				__( 'Payments', 'rezervacie' ),
 				array(
 					array(
 						'key'      => 'qr_enabled',
-						'label'    => 'QR platby',
+						'label'    => __( 'QR payments', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zobrazovať QR kód (PAY by square) a údaje na prevod v potvrdení a e-mailoch',
+						'cb_label' => __( 'Show the QR code (PAY by square) and transfer details in the confirmation and emails', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'iban',
-						'label' => 'IBAN',
-						'help'  => 'Peniaze idú priamo na váš účet. Pripísanie platby si overujete v banke a potvrdíte v zozname Platby.',
+						'label' => __( 'IBAN', 'rezervacie' ),
+						'help'  => __( 'Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'bic',
-						'label' => 'BIC/SWIFT (nepovinné)',
+						'label' => __( 'BIC/SWIFT (optional)', 'rezervacie' ),
 						'class' => 'small-text',
 					),
 					array(
 						'key'   => 'beneficiary',
-						'label' => 'Príjemca (meno na účte)',
+						'label' => __( 'Beneficiary (name on account)', 'rezervacie' ),
 					),
 					array(
 						'key'    => 'qr_due_days',
-						'label'  => 'Splatnosť',
+						'label'  => __( 'Due date', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'dní od vytvorenia (0 = deň termínu)',
+						'suffix' => __( 'days from creation (0 = day of the appointment)', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'online_enabled',
-						'label'    => 'Online platby kartou',
+						'label'    => __( 'Online card payments', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Stripe Checkout (karta, Apple Pay, Google Pay)',
+						'cb_label' => __( 'Stripe Checkout (card, Apple Pay, Google Pay)', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'stripe_secret',
-						'label' => 'Stripe Secret key',
+						'label' => __( 'Stripe Secret key', 'rezervacie' ),
 						'class' => 'regular-text',
-						'help'  => 'sk_test_… na skúšanie, sk_live_… naostro. Stripe → Developers → API keys.',
+						'help'  => __( 'sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'stripe_webhook_secret',
-						'label' => 'Stripe Webhook secret',
+						'label' => __( 'Stripe Webhook secret', 'rezervacie' ),
 						'class' => 'regular-text',
-						'help'  => 'whsec_… Webhook URL: <code>' . esc_html( rest_url( 'rzv/v1/stripe/webhook' ) ) . '</code>, udalosti <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku sa platba overí pri návrate zákazníka zo Stripe.',
+						/* translators: %s: webhook URL */
+						'help'  => sprintf( __( 'whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe.', 'rezervacie' ), esc_html( rest_url( 'rzv/v1/stripe/webhook' ) ) ),
 					),
 					array(
 						'key'     => 'payment_mode',
-						'label'   => 'Kedy platiť online',
+						'label'   => __( 'When to pay online', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'deposit'  => 'Len služby s nastavenou „platbou vopred“ (záloha)',
-							'full'     => 'Vždy celú sumu pri rezervácii',
-							'optional' => 'Dobrovoľne – zálohy povinné, ostatné môže zaplatiť online',
+							'deposit'  => __( 'Only services set to "pay in advance" (deposit)', 'rezervacie' ),
+							'full'     => __( 'Always the full amount at booking', 'rezervacie' ),
+							'optional' => __( 'Optional – deposits are required, the rest can be paid online', 'rezervacie' ),
 						),
 					),
 					array(
 						'key'    => 'payment_timeout',
-						'label'  => 'Čas na zaplatenie',
+						'label'  => __( 'Time to pay', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'minút (potom sa termín uvoľní; Stripe min. 30)',
+						'suffix' => __( 'minutes (the slot is then released; Stripe minimum 30)', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_payment_text',
-						'label' => 'Text platby v e-maile',
+						'label' => __( 'Payment text in email', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 5,
-						'help'  => 'Premenné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablón e-mailov sa vkladá ako {platba}.',
+						'help'  => __( 'Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}.', 'rezervacie' ),
 					),
 				),
 			),
 			'vouchers' => array(
-				'Poukážky',
+				__( 'Vouchers', 'rezervacie' ),
 				array(
 					array(
 						'key'     => 'voucher_page',
-						'label'   => 'Predajná stránka',
+						'label'   => __( 'Sales page', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => $pages,
-						'help'    => 'Stránka so shortcode <code>[rezervacie_poukazky]</code>.',
+						'help'    => __( 'Page with the shortcode <code>[rezervacie_poukazky]</code>.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'voucher_prefix',
-						'label' => 'Predpona kódu',
+						'label' => __( 'Code prefix', 'rezervacie' ),
 						'class' => 'small-text',
-						'help'  => 'Napr. DAR → DAR-7KQ2-M9XA',
+						'help'  => __( 'E.g. DAR → DAR-7KQ2-M9XA', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'voucher_intro',
-						'label' => 'Úvodný text na predajnej stránke',
+						'label' => __( 'Intro text on the sales page', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 2,
 					),
 					array(
 						'key'   => 'voucher_terms',
-						'label' => 'Podmienky na poukážke',
+						'label' => __( 'Terms on the voucher', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 3,
 					),
 					array(
 						'key'    => 'voucher_pay_days',
-						'label'  => 'Nezaplatené objednávky zrušiť po',
+						'label'  => __( 'Cancel unpaid orders after', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'dňoch',
+						'suffix' => __( 'days', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_voucher_order_subject',
-						'label' => 'Objednávka – predmet',
+						'label' => __( 'Order – subject', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_voucher_order_body',
-						'label' => 'Objednávka – text',
+						'label' => __( 'Order – body', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 6,
-						'help'  => 'Premenné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}',
+						'help'  => __( 'Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_voucher_subject',
-						'label' => 'Poukážka – predmet',
+						'label' => __( 'Voucher – subject', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_voucher_body',
-						'label' => 'Poukážka – text',
+						'label' => __( 'Voucher – body', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 6,
-						'help'  => 'Premenné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}',
+						'help'  => __( 'Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}', 'rezervacie' ),
 					),
 				),
 			),
 			'ratings'  => array(
-				'Hodnotenia',
+				__( 'Ratings', 'rezervacie' ),
 				array(
 					array(
 						'key'      => 'ratings_enabled',
-						'label'    => 'Zber hodnotení',
+						'label'    => __( 'Collect ratings', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Po návšteve poslať zákazníkovi e-mail so žiadosťou o hodnotenie',
+						'cb_label' => __( 'Send the customer an email requesting a rating after the visit', 'rezervacie' ),
 					),
 					array(
 						'key'     => 'ratings_mode',
-						'label'   => 'Kde hodnotiť',
+						'label'   => __( 'Where to rate', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'internal' => 'U nás (hviezdičky + komentár)',
-							'both'     => 'U nás a pri dobrom hodnotení pozvať aj na verejný portál',
-							'external' => 'Priamo na verejnom portáli (napr. Google)',
+							'internal' => __( 'On our site (stars + comment)', 'rezervacie' ),
+							'both'     => __( 'On our site, and invite to a public portal for a good rating', 'rezervacie' ),
+							'external' => __( 'Directly on a public portal (e.g. Google)', 'rezervacie' ),
 						),
 					),
 					array(
 						'key'   => 'ratings_external_url',
-						'label' => 'Odkaz na verejné recenzie',
+						'label' => __( 'Link to public reviews', 'rezervacie' ),
 						'type'  => 'url',
-						'help'  => 'Napr. odkaz „Napísať recenziu“ z Google profilu firmy.',
+						'help'  => __( 'E.g. the "Write a review" link from the Google Business Profile.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'ratings_external_name',
-						'label' => 'Názov portálu',
+						'label' => __( 'Portal name', 'rezervacie' ),
 						'class' => 'small-text',
 					),
 					array(
 						'key'    => 'ratings_threshold',
-						'label'  => 'Pozitívne od',
+						'label'  => __( 'Positive from', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'hviezdičiek',
+						'suffix' => __( 'stars', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'ratings_autopublish',
-						'label'    => 'Zverejňovanie',
+						'label'    => __( 'Publishing', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Pozitívne hodnotenia zverejniť automaticky (ostatné čakajú na schválenie)',
+						'cb_label' => __( 'Automatically publish positive ratings (others wait for approval)', 'rezervacie' ),
 					),
 					array(
 						'key'    => 'ratings_delay_hours',
-						'label'  => 'Poslať po',
+						'label'  => __( 'Send after', 'rezervacie' ),
 						'type'   => 'number',
 						'step'   => '0.5',
-						'suffix' => 'hodinách od konca návštevy',
+						'suffix' => __( 'hours after the end of the visit', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_rating_subject',
-						'label' => 'E-mail – predmet',
+						'label' => __( 'Email – subject', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'tpl_rating_body',
-						'label' => 'E-mail – text',
+						'label' => __( 'Email – body', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 6,
-						'help'  => 'Premenné ako pri rezerváciách + {hodnotenie} (odkaz na hodnotenie).',
+						'help'  => __( 'Same variables as for bookings, plus {hodnotenie} (link to the rating).', 'rezervacie' ),
 					),
 				),
 			),
 			'loyalty'  => array(
-				'Vernostný program',
+				__( 'Loyalty program', 'rezervacie' ),
 				array(
 					array(
 						'key'      => 'loyalty_enabled',
-						'label'    => 'Vernostný program',
+						'label'    => __( 'Loyalty program', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zapnúť – zákazník dostane zľavu podľa úrovne automaticky (rozpozná sa podľa e-mailu)',
+						'cb_label' => __( 'Enable – the customer automatically gets a discount based on their level (recognized by email)', 'rezervacie' ),
 					),
 					array(
 						'key'     => 'loyalty_basis',
-						'label'   => 'Úroveň podľa',
+						'label'   => __( 'Level based on', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'visits' => 'Počtu návštev',
-							'spend'  => 'Útraty (€)',
+							'visits' => __( 'Number of visits', 'rezervacie' ),
+							'spend'  => __( 'Spending (€)', 'rezervacie' ),
 						),
 					),
 					array(
 						'key'   => 'loyalty_levels',
-						'label' => 'Úrovne',
+						'label' => __( 'Levels', 'rezervacie' ),
 						'type'  => 'levels',
-						'help'  => 'Návšteva = zrealizovaná rezervácia. Prázdny názov = úroveň sa nepoužije.',
+						'help'  => __( 'A visit = a completed booking. An empty name means the level is not used.', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'loyalty_combine',
-						'label'    => 'So zľavovým kódom',
+						'label'    => __( 'With discount code', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Vernostnú zľavu sčítať so zľavovým kódom (inak sa pri kóde nepoužije)',
+						'cb_label' => __( 'Add the loyalty discount to the discount code (otherwise it is not used together with a code)', 'rezervacie' ),
 					),
 				),
 			),
 			'look'     => array(
-				'Vzhľad formulára',
+				__( 'Form appearance', 'rezervacie' ),
 				array(
 					array(
 						'key'     => 'look_preset',
-						'label'   => 'Štýl',
+						'label'   => __( 'Style', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'theme'  => 'Podľa témy webu (farby a písma sa preberú zo stránky)',
-							'light'  => 'Svetlý (biele pozadie, farba zvýraznenia z témy)',
-							'dark'   => 'Tmavý',
-							'custom' => 'Vlastné farby (nižšie)',
+							'theme'  => __( 'Match the site theme (colors and fonts are taken from the site)', 'rezervacie' ),
+							'light'  => __( 'Light (white background, accent color from the theme)', 'rezervacie' ),
+							'dark'   => __( 'Dark', 'rezervacie' ),
+							'custom' => __( 'Custom colors (below)', 'rezervacie' ),
 						),
-						'help'    => 'Pre jednu stránku sa dá štýl zmeniť aj v shortcode: <code>[rezervacie preset="dark" accent="#0a7a55" radius="6" buttons="square" class="moja-trieda"]</code>. Téma môže formulár doladiť premennými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> alebo súborom <code>rezervacie/widget.css</code> v priečinku témy.',
+						'help'    => __( 'For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset="dark" accent="#0a7a55" radius="6" buttons="square" class="my-class"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder.', 'rezervacie' ),
 					),
 					array(
 						'key'      => 'look_custom_color',
-						'label'    => 'Farba zvýraznenia',
+						'label'    => __( 'Accent color', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Použiť „Hlavnú farbu“ nižšie namiesto farby z témy',
+						'cb_label' => __( 'Use the "Primary color" below instead of the theme color', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'color_primary',
-						'label' => 'Hlavná farba',
+						'label' => __( 'Primary color', 'rezervacie' ),
 						'type'  => 'color',
-						'help'  => 'Použije sa pri štýle „Vlastné farby“, pri zaškrtnutej voľbe vyššie a ako náhrada, keď téma farbu neposkytuje. Používa sa aj v e-mailoch a na poukážkach.',
+						'help'  => __( 'Used with the "Custom colors" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers.', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'look_color_bg',
-						'label' => 'Pozadie (vlastné farby)',
+						'label' => __( 'Background (custom colors)', 'rezervacie' ),
 						'type'  => 'color',
 					),
 					array(
 						'key'   => 'look_color_text',
-						'label' => 'Text (vlastné farby)',
+						'label' => __( 'Text (custom colors)', 'rezervacie' ),
 						'type'  => 'color',
 					),
 					array(
 						'key'    => 'look_radius',
-						'label'  => 'Zaoblenie rohov',
+						'label'  => __( 'Corner radius', 'rezervacie' ),
 						'type'   => 'number',
-						'suffix' => 'px (0 = hranaté)',
+						'suffix' => __( 'px (0 = square)', 'rezervacie' ),
 					),
 					array(
 						'key'     => 'look_buttons',
-						'label'   => 'Tvar tlačidiel',
+						'label'   => __( 'Button shape', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'pill'   => 'Úplne zaoblené',
-							'round'  => 'Mierne zaoblené',
-							'square' => 'Hranaté',
+							'pill'   => __( 'Fully rounded', 'rezervacie' ),
+							'round'  => __( 'Slightly rounded', 'rezervacie' ),
+							'square' => __( 'Square', 'rezervacie' ),
 						),
 					),
 					array(
 						'key'     => 'look_layout',
-						'label'   => 'Výber kategórie',
+						'label'   => __( 'Category selection', 'rezervacie' ),
 						'type'    => 'select',
 						'options' => array(
-							'cards' => 'Dlaždice s počtom služieb',
-							'chips' => 'Jednoduché štítky v riadku',
+							'cards' => __( 'Tiles with service count', 'rezervacie' ),
+							'chips' => __( 'Simple tags in a row', 'rezervacie' ),
 						),
 					),
 					array(
 						'key'      => 'look_steps',
-						'label'    => 'Ukazovateľ krokov',
+						'label'    => __( 'Step indicator', 'rezervacie' ),
 						'type'     => 'checkbox',
-						'cb_label' => 'Zobraziť priebeh (Služba → Termín → Vaše údaje)',
+						'cb_label' => __( 'Show progress (Service → Time → Your details)', 'rezervacie' ),
 					),
 					array(
 						'key'    => 'look_width',
-						'label'  => 'Najväčšia šírka',
+						'label'  => __( 'Maximum width', 'rezervacie' ),
 						'type'   => 'number',
 						'suffix' => 'px',
 					),
 					array(
 						'key'   => 'look_css',
-						'label' => 'Vlastné CSS',
+						'label' => __( 'Custom CSS', 'rezervacie' ),
 						'type'  => 'textarea',
 						'rows'  => 5,
-						'help'  => 'Nepovinné. Napr. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>',
+						'help'  => __( 'Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>', 'rezervacie' ),
 					),
 					array(
 						'key'   => 'show_prices',
-						'label' => 'Zobrazovať ceny',
+						'label' => __( 'Show prices', 'rezervacie' ),
 						'type'  => 'checkbox',
 					),
 					array(
 						'key'   => 'show_duration',
-						'label' => 'Zobrazovať trvanie',
+						'label' => __( 'Show duration', 'rezervacie' ),
 						'type'  => 'checkbox',
 					),
 				),
@@ -642,7 +645,7 @@ class SettingsPage {
 		}
 		check_admin_referer( 'rzv_settings' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( 'Nedostatočné oprávnenia.' );
+			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
 		}
 		$tab  = sanitize_key( $_POST['rzv_settings_tab'] );
 		$tabs = self::tabs();
@@ -699,11 +702,11 @@ class SettingsPage {
 		if ( 'payments' === $tab ) {
 			$all['iban'] = strtoupper( preg_replace( '/\s+/', '', (string) $all['iban'] ) );
 			if ( '' !== $all['iban'] && ! \Rezervacie\PayBySquare::iban_valid( $all['iban'] ) ) {
-				set_transient( 'rzv_settings_err', 'IBAN nie je platný – skontrolujte ho.', 60 );
+				set_transient( 'rzv_settings_err', __( 'The IBAN is not valid – please check it.', 'rezervacie' ), 60 );
 				$all['qr_enabled'] = 0;
 			}
 			if ( $all['online_enabled'] && ! preg_match( '/^(sk|rk)_(test|live)_/', (string) $all['stripe_secret'] ) ) {
-				set_transient( 'rzv_settings_err', 'Stripe Secret key musí začínať sk_test_ alebo sk_live_.', 60 );
+				set_transient( 'rzv_settings_err', __( 'The Stripe Secret key must start with sk_test_ or sk_live_.', 'rezervacie' ), 60 );
 				$all['online_enabled'] = 0;
 			}
 		}
@@ -723,9 +726,9 @@ class SettingsPage {
 			$tab = 'general';
 		}
 		$s = Settings::all();
-		echo '<div class="wrap rzv-admin"><h1>Nastavenia rezervácií</h1>';
+		echo '<div class="wrap rzv-admin"><h1>' . esc_html__( 'Booking settings', 'rezervacie' ) . '</h1>';
 		if ( ! empty( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- iba zobrazenie hlášky po uložení.
-			echo '<div class="notice notice-success is-dismissible"><p>Nastavenia uložené.</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'rezervacie' ) . '</p></div>';
 		}
 		$err = get_transient( 'rzv_settings_err' );
 		if ( $err ) {
@@ -746,7 +749,7 @@ class SettingsPage {
 			echo '<tr><th scope="row">' . esc_html( $f['label'] ) . '</th><td>';
 			switch ( $f['type'] ?? 'text' ) {
 				case 'checkbox':
-					printf( '<label><input type="checkbox" name="%s" value="1"%s> %s</label>', esc_attr( $name ), checked( (bool) $v, true, false ), esc_html( $f['cb_label'] ?? 'Áno' ) );
+					printf( '<label><input type="checkbox" name="%s" value="1"%s> %s</label>', esc_attr( $name ), checked( (bool) $v, true, false ), esc_html( $f['cb_label'] ?? __( 'Yes', 'rezervacie' ) ) );
 					break;
 				case 'number':
 					printf( '<input type="number" name="%s" value="%s" class="small-text" step="%s" min="0"> %s', esc_attr( $name ), esc_attr( (string) $v ), esc_attr( $f['step'] ?? '1' ), esc_html( $f['suffix'] ?? '' ) );
@@ -775,7 +778,7 @@ class SettingsPage {
 					);
 					break;
 				case 'levels':
-					echo '<table class="rzv-levels"><thead><tr><th>Názov</th><th>Od (návštev / €)</th><th>Zľava %</th></tr></thead><tbody>';
+					echo '<table class="rzv-levels"><thead><tr><th>' . esc_html__( 'Name', 'rezervacie' ) . '</th><th>' . esc_html__( 'From (visits / €)', 'rezervacie' ) . '</th><th>' . esc_html__( 'Discount %', 'rezervacie' ) . '</th></tr></thead><tbody>';
 					$levels = array_values( (array) $v );
 					for ( $i = 0; $i < 3; $i++ ) {
 						$l = $levels[ $i ] ?? array(
@@ -805,16 +808,23 @@ class SettingsPage {
 		}
 		echo '</tbody></table>';
 		if ( 'emails' === $tab ) {
-			echo '<h2>Premenné v šablónach</h2><ul class="rzv-placeholders">';
-			foreach ( Mailer::PLACEHOLDERS as $k => $l ) {
+			echo '<h2>' . esc_html__( 'Template variables', 'rezervacie' ) . '</h2><ul class="rzv-placeholders">';
+			foreach ( Mailer::placeholders() as $k => $l ) {
 				echo '<li><code>' . esc_html( $k ) . '</code> ' . esc_html( $l ) . '</li>';
 			}
 			echo '</ul>';
 		}
 		if ( 'general' === $tab ) {
-			echo '<h2>Vloženie na web</h2><p>Shortcode: <code>[rezervacie]</code>, len kategória: <code>[rezervacie category="ID"]</code>, len služba: <code>[rezervacie service="ID"]</code>, konkrétny pracovník: <code>[rezervacie worker="ID"]</code>.</p>';
+			echo '<h2>' . esc_html__( 'Embedding on the site', 'rezervacie' ) . '</h2><p>' . sprintf(
+				/* translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode */
+				esc_html__( 'Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s.', 'rezervacie' ),
+				'<code>[rezervacie]</code>',
+				'<code>[rezervacie category="ID"]</code>',
+				'<code>[rezervacie service="ID"]</code>',
+				'<code>[rezervacie worker="ID"]</code>'
+			) . '</p>';
 		}
-		submit_button( 'Uložiť' );
+		submit_button( __( 'Save', 'rezervacie' ) );
 		echo '</form></div>';
 	}
 }

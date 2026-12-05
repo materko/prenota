@@ -20,12 +20,19 @@ defined( 'ABSPATH' ) || exit;
  */
 class Skills {
 
-	const MODES = array(
-		'all'    => 'Robí všetky služby (aj nové)',
-		'allow'  => 'Robí len vybrané kategórie a služby',
-		'deny'   => 'Robí všetko okrem vybraných',
-		'manual' => 'Ručne – zaškrtnúť jednotlivé služby',
-	);
+	/**
+	 * Popisy hodnôt (MODES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function modes(): array {
+		return array(
+			'all'    => __( 'Does all services (including new ones)', 'rezervacie' ),
+			'allow'  => __( 'Does only selected categories and services', 'rezervacie' ),
+			'deny'   => __( 'Does everything except the selected ones', 'rezervacie' ),
+			'manual' => __( 'Manually – tick individual services', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Pravidlá pracovníka.
@@ -113,13 +120,17 @@ class Skills {
 		$n = count( Db::pivot( 'service_worker', 'worker_id', (int) $w['id'], 'service_id' ) );
 		switch ( $w['skill_mode'] ?? 'manual' ) {
 			case 'all':
-				return 'všetko (' . $n . ')';
+				/* translators: %d: number of services. */
+				return sprintf( __( 'everything (%d)', 'rezervacie' ), $n );
 			case 'allow':
-				return 'len vybrané (' . $n . ')';
+				/* translators: %d: number of services. */
+				return sprintf( __( 'only selected (%d)', 'rezervacie' ), $n );
 			case 'deny':
-				return 'všetko okrem vybraných (' . $n . ')';
+				/* translators: %d: number of services. */
+				return sprintf( __( 'everything except selected (%d)', 'rezervacie' ), $n );
 			default:
-				return 'ručne (' . $n . ')';
+				/* translators: %d: number of services. */
+				return sprintf( __( 'manual (%d)', 'rezervacie' ), $n );
 		}
 	}
 }

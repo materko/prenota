@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name: Prenota
- * Description: Online rezervačný systém – služby, pracovníci, prenájmy, online formulár, kalendár, e-maily, storno, čakacia listina, zľavové kódy, poukážky a permanentky, QR a online platby, hodnotenia, vernostný program, štatistiky, synchronizácia s kalendármi (Google, CalDAV, .ics).
+ * Description: Online booking system – services, staff, rentals, booking form, calendar, e-mails, cancellations, waitlist, discount codes, vouchers and passes, QR and online payments, reviews, loyalty program, statistics, calendar sync (Google, CalDAV, .ics).
  * Version: 0.5.11
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: Parmigiana
  * Text Domain: rezervacie
+ * Domain Path: /languages
  *
  * @package Rezervacie
  */
@@ -14,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'REZERVACIE_VERSION', '0.5.11' );
-define( 'REZERVACIE_DB_VERSION', 6 );
+define( 'REZERVACIE_DB_VERSION', 7 );
 define( 'REZERVACIE_FILE', __FILE__ );
 define( 'REZERVACIE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REZERVACIE_URL', plugin_dir_url( __FILE__ ) );
@@ -40,7 +41,7 @@ add_filter(
 	function ( $s ) {
 		$s['rzv_quarter'] = array(
 			'interval' => 15 * MINUTE_IN_SECONDS,
-			'display'  => 'Každých 15 minút',
+			'display'  => __( 'Every 15 minutes', 'rezervacie' ),
 		);
 		return $s;
 	}
@@ -54,6 +55,14 @@ add_action(
 	function () {
 		Rezervacie\Plugin::instance();
 	}
+);
+// Preklady: languages/rezervacie-<jazyk>.mo (aj .l10n.php), texty v kóde sú po anglicky.
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'rezervacie', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	},
+	0
 );
 // Upgrade až na init – vytváranie stránok potrebuje inicializovaný $wp_rewrite.
 add_action( 'init', array( 'Rezervacie\\Install', 'maybe_upgrade' ), 1 );

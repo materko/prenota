@@ -1,0 +1,475 @@
+[
+ {
+  "msgid": "Booking requires JavaScript.",
+  "sk": "Rezervácia vyžaduje JavaScript."
+ },
+ {
+  "msgid": "Loading…",
+  "sk": "Načítavam…"
+ },
+ {
+  "msgid": "Select a category",
+  "sk": "Vyberte kategóriu"
+ },
+ {
+  "msgid": "Category",
+  "sk": "Kategória"
+ },
+ {
+  "msgid": "Online booking is coming soon. Please call us to book.",
+  "sk": "Online rezervácia sa pripravuje. Objednajte sa prosím telefonicky."
+ },
+ {
+  "msgid": "Service",
+  "sk": "Služba"
+ },
+ {
+  "msgid": "Change",
+  "sk": "Zmeniť"
+ },
+ {
+  "msgid": "Other",
+  "sk": "Ostatné"
+ },
+ {
+  "msgid": "service",
+  "msgid_plural": "services",
+  "sk": [
+   "služba",
+   "služby",
+   "služieb"
+  ],
+  "msgctxt": "service count"
+ },
+ {
+  "msgid": "Appointment",
+  "sk": "Termín"
+ },
+ {
+  "msgid": "Your details",
+  "sk": "Vaše údaje"
+ },
+ {
+  "msgid": "from",
+  "sk": "od"
+ },
+ {
+  "msgid": "Duration",
+  "sk": "Trvanie"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Select a service",
+  "sk": "Vyberte službu"
+ },
+ {
+  "msgid": "Add-ons",
+  "sk": "Doplnkové služby"
+ },
+ {
+  "msgid": "Select a staff member",
+  "sk": "Vyberte pracovníka"
+ },
+ {
+  "msgid": "Anyone available",
+  "sk": "Ktokoľvek voľný"
+ },
+ {
+  "msgid": "Select a date",
+  "sk": "Vyberte dátum"
+ },
+ {
+  "msgid": "Select a time",
+  "sk": "Vyberte čas"
+ },
+ {
+  "msgid": "Enter your details",
+  "sk": "Vyplňte vaše údaje"
+ },
+ {
+  "msgid": "First name",
+  "sk": "Meno"
+ },
+ {
+  "msgid": "Last name",
+  "sk": "Priezvisko"
+ },
+ {
+  "msgid": "Email",
+  "sk": "E-mail"
+ },
+ {
+  "msgid": "Phone",
+  "sk": "Telefón"
+ },
+ {
+  "msgid": "Note",
+  "sk": "Poznámka"
+ },
+ {
+  "msgid": "I agree to the terms and conditions",
+  "sk": "Súhlasím so všeobecnými obchodnými podmienkami"
+ },
+ {
+  "msgid": "Privacy policy",
+  "sk": "Zásady ochrany osobných údajov"
+ },
+ {
+  "msgid": "I want to receive news and offers",
+  "sk": "Chcem dostávať novinky a ponuky"
+ },
+ {
+  "msgid": "I agree to the",
+  "sk": "Súhlasím so"
+ },
+ {
+  "msgid": "terms and conditions",
+  "sk": "všeobecnými obchodnými podmienkami"
+ },
+ {
+  "msgid": "Terms and Conditions",
+  "sk": "Všeobecné obchodné podmienky"
+ },
+ {
+  "msgid": "Select all options",
+  "sk": "Označiť všetky možnosti"
+ },
+ {
+  "msgid": "Details",
+  "sk": "Podrobnosti"
+ },
+ {
+  "msgid": "Close",
+  "sk": "Zavrieť"
+ },
+ {
+  "msgid": "required",
+  "sk": "povinné"
+ },
+ {
+  "msgid": "Got it",
+  "sk": "Rozumiem"
+ },
+ {
+  "msgid": "Consent to the terms is missing",
+  "sk": "Chýba súhlas s podmienkami"
+ },
+ {
+  "msgid": "You can submit the booking only after agreeing to the terms and conditions. Please check the box.",
+  "sk": "Rezerváciu možno odoslať len so súhlasom so všeobecnými obchodnými podmienkami. Zaškrtnite ho, prosím."
+ },
+ {
+  "msgid": "Book",
+  "sk": "Rezervovať"
+ },
+ {
+  "msgid": "There are no available times on this day.",
+  "sk": "V tento deň nie sú voľné termíny."
+ },
+ {
+  "msgid": "Join the waitlist for this day",
+  "sk": "Prihlásiť sa ako náhradník na tento deň"
+ },
+ {
+  "msgid": "You're on the waitlist. We'll email you if a time slot opens up.",
+  "sk": "Ste na zozname náhradníkov. Ak sa termín uvoľní, pošleme vám e-mail."
+ },
+ {
+  "msgid": "Your booking is confirmed",
+  "sk": "Rezervácia je potvrdená"
+ },
+ {
+  "msgid": "Your booking was received and is awaiting confirmation",
+  "sk": "Rezervácia bola prijatá a čaká na potvrdenie"
+ },
+ {
+  "msgid": "We've sent a confirmation to your email.",
+  "sk": "Potvrdenie sme vám poslali na e-mail."
+ },
+ {
+  "msgid": "New booking",
+  "sk": "Nová rezervácia"
+ },
+ {
+  "msgid": "Cancel booking",
+  "sk": "Zrušiť rezerváciu"
+ },
+ {
+  "msgid": "Are you sure you want to cancel this booking?",
+  "sk": "Naozaj chcete zrušiť túto rezerváciu?"
+ },
+ {
+  "msgid": "Your booking has been cancelled.",
+  "sk": "Rezervácia bola zrušená."
+ },
+ {
+  "msgid": "Your booking",
+  "sk": "Vaša rezervácia"
+ },
+ {
+  "msgid": "January",
+  "msgctxt": "month name",
+  "sk": "január"
+ },
+ {
+  "msgid": "February",
+  "msgctxt": "month name",
+  "sk": "február"
+ },
+ {
+  "msgid": "March",
+  "msgctxt": "month name",
+  "sk": "marec"
+ },
+ {
+  "msgid": "April",
+  "msgctxt": "month name",
+  "sk": "apríl"
+ },
+ {
+  "msgid": "May",
+  "msgctxt": "month name",
+  "sk": "máj"
+ },
+ {
+  "msgid": "June",
+  "msgctxt": "month name",
+  "sk": "jún"
+ },
+ {
+  "msgid": "July",
+  "msgctxt": "month name",
+  "sk": "júl"
+ },
+ {
+  "msgid": "August",
+  "msgctxt": "month name",
+  "sk": "august"
+ },
+ {
+  "msgid": "September",
+  "msgctxt": "month name",
+  "sk": "september"
+ },
+ {
+  "msgid": "October",
+  "msgctxt": "month name",
+  "sk": "október"
+ },
+ {
+  "msgid": "November",
+  "msgctxt": "month name",
+  "sk": "november"
+ },
+ {
+  "msgid": "December",
+  "msgctxt": "month name",
+  "sk": "december"
+ },
+ {
+  "msgid": "Mon",
+  "msgctxt": "short weekday",
+  "sk": "PO"
+ },
+ {
+  "msgid": "Tue",
+  "msgctxt": "short weekday",
+  "sk": "UT"
+ },
+ {
+  "msgid": "Wed",
+  "msgctxt": "short weekday",
+  "sk": "ST"
+ },
+ {
+  "msgid": "Thu",
+  "msgctxt": "short weekday",
+  "sk": "ŠT"
+ },
+ {
+  "msgid": "Fri",
+  "msgctxt": "short weekday",
+  "sk": "PI"
+ },
+ {
+  "msgid": "Sat",
+  "msgctxt": "short weekday",
+  "sk": "SO"
+ },
+ {
+  "msgid": "Sun",
+  "msgctxt": "short weekday",
+  "sk": "NE"
+ },
+ {
+  "msgid": "Morning",
+  "sk": "Dopoludnia"
+ },
+ {
+  "msgid": "Afternoon",
+  "sk": "Popoludní"
+ },
+ {
+  "msgid": "Summary",
+  "sk": "Zhrnutie"
+ },
+ {
+  "msgid": "Total",
+  "sk": "Spolu"
+ },
+ {
+  "msgid": "min.",
+  "sk": "min."
+ },
+ {
+  "msgid": "Something went wrong. Please try again.",
+  "sk": "Nastala chyba. Skúste to prosím znova."
+ },
+ {
+  "msgid": "Yes",
+  "sk": "Áno"
+ },
+ {
+  "msgid": "No",
+  "sk": "Nie"
+ },
+ {
+  "msgid": "— select —",
+  "sk": "— vyberte —"
+ },
+ {
+  "msgid": "Discount code or gift voucher",
+  "sk": "Zľavový kód alebo poukážka"
+ },
+ {
+  "msgid": "Apply",
+  "sk": "Uplatniť"
+ },
+ {
+  "msgid": "remove",
+  "sk": "odstrániť"
+ },
+ {
+  "msgid": "Payment",
+  "sk": "Platba"
+ },
+ {
+  "msgid": "Pay online by card",
+  "sk": "Zaplatiť kartou online"
+ },
+ {
+  "msgid": "Pay by bank transfer / QR code",
+  "sk": "Zaplatiť prevodom / QR kódom"
+ },
+ {
+  "msgid": "Scan the QR code in your banking app.",
+  "sk": "Naskenujte QR kód v aplikácii banky."
+ },
+ {
+  "msgid": "Payment is required to complete the booking",
+  "sk": "Na dokončenie rezervácie je potrebná platba"
+ },
+ {
+  "msgid": "We hold your time slot until",
+  "sk": "Termín držíme do"
+ },
+ {
+  "msgid": "Payment was successful. Thank you!",
+  "sk": "Platba prebehla úspešne. Ďakujeme!"
+ },
+ {
+  "msgid": "Payment was not completed.",
+  "sk": "Platba nebola dokončená."
+ },
+ {
+  "msgid": "Pay online now",
+  "sk": "Zaplatiť online teraz"
+ },
+ {
+  "msgid": "Redirecting to the payment gateway…",
+  "sk": "Presmerovávam na platobnú bránu…"
+ },
+ {
+  "msgid": "Gift vouchers",
+  "sk": "Darčekové poukážky"
+ },
+ {
+  "msgid": "Order a voucher",
+  "sk": "Objednať poukážku"
+ },
+ {
+  "msgid": "Who is this voucher for (name on the voucher)",
+  "sk": "Pre koho je poukážka (meno na poukážke)"
+ },
+ {
+  "msgid": "Personal message",
+  "sk": "Venovanie"
+ },
+ {
+  "msgid": "First and last name",
+  "sk": "Meno a priezvisko"
+ },
+ {
+  "msgid": "Validity",
+  "sk": "Platnosť"
+ },
+ {
+  "msgid": "days",
+  "sk": "dní"
+ },
+ {
+  "msgid": "Thank you for your order!",
+  "sk": "Ďakujeme za objednávku!"
+ },
+ {
+  "msgid": "Your voucher is active — we sent it to your email.",
+  "sk": "Poukážka je aktívna – poslali sme ju na váš e-mail."
+ },
+ {
+  "msgid": "We'll email you the voucher as soon as payment is received.",
+  "sk": "Poukážku vám pošleme e-mailom hneď po prijatí platby."
+ },
+ {
+  "msgid": "View voucher",
+  "sk": "Zobraziť poukážku"
+ },
+ {
+  "msgid": "Discount code",
+  "sk": "Zľavový kód"
+ },
+ {
+  "msgid": "Price",
+  "sk": "Cena"
+ },
+ {
+  "msgid": "Paid",
+  "sk": "Zaplatené"
+ },
+ {
+  "msgid": "(%s remaining)",
+  "sk": "(zostáva %s)"
+ },
+ {
+  "msgid": "Status",
+  "sk": "Stav"
+ },
+ {
+  "msgid": "Rate your visit",
+  "sk": "Ohodnotiť návštevu"
+ },
+ {
+  "msgid": "Amount",
+  "sk": "Suma"
+ },
+ {
+  "msgid": "Reference",
+  "sk": "VS"
+ },
+ {
+  "msgid": "Recipient",
+  "sk": "Príjemca"
+ }
+]

@@ -61,6 +61,7 @@ class Rest {
 			array( '/admin/tree', 'POST', 'admin_tree_save', $adm ),
 			array( '/admin/quickfix', 'POST', 'admin_quickfix', $adm ),
 		);
+		add_filter( 'rest_request_before_callbacks', array( self::class, 'request_locale' ), 10, 3 );
 		foreach ( $routes as [$path, $method, $cb, $perm] ) {
 			register_rest_route(
 				self::NS,
@@ -194,7 +195,7 @@ class Rest {
 	public static function days( \WP_REST_Request $r ) {
 		$slots = Slots::make( (int) $r['service'], self::ids( $r['addons'] ), (int) $r['worker'] );
 		if ( ! $slots ) {
-			return new \WP_Error( 'rzv_input', 'Služba nie je dostupná.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Service is not available.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$month        = preg_match( '/^\d{4}-\d{2}$/', (string) $r['month'] ) ? $r['month'] : wp_date( 'Y-m' );
 		$first        = Db::dt( $month . '-01' );
@@ -221,7 +222,7 @@ class Rest {
 		$slots = Slots::make( (int) $r['service'], self::ids( $r['addons'] ), (int) $r['worker'] );
 		$date  = (string) $r['date'];
 		if ( ! $slots || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatná požiadavka.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Invalid request.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$slots->load( $date, $date );
 		return array( 'times' => array_keys( $slots->day( $date ) ) );
@@ -236,14 +237,14 @@ class Rest {
 	public static function book( \WP_REST_Request $r ) {
 		$d = $r->get_json_params() ?: $r->get_params();
 		if ( ! empty( $d['website'] ) ) { // Honeypot.
-			return new \WP_Error( 'rzv_spam', 'Chyba.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_spam', __( 'Error.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$e = self::throttle( 'book', 10 );
 		if ( $e ) {
 			return $e;
 		}
 		if ( empty( $d['terms'] ) ) {
-			return new \WP_Error( 'rzv_input', 'Je potrebný súhlas s podmienkami.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'You must accept the terms.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$b = Booking::create( $d, false );
 		if ( is_wp_error( $b ) ) {
@@ -280,7 +281,7 @@ class Rest {
 	public static function waitlist( \WP_REST_Request $r ) {
 		$d = $r->get_json_params() ?: $r->get_params();
 		if ( ! empty( $d['website'] ) ) {
-			return new \WP_Error( 'rzv_spam', 'Chyba.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_spam', __( 'Error.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$e = self::throttle( 'wait', 10 );
 		if ( $e ) {
@@ -303,7 +304,7 @@ class Rest {
 	public static function manage_get( \WP_REST_Request $r ) {
 		$b = Booking::by_token( (string) $r['token'] );
 		if ( ! $b ) {
-			return new \WP_Error( 'rzv_404', 'Rezervácia neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Booking does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
 		$can = Booking::can_customer_cancel( $b );
 		return array(
@@ -346,7 +347,7 @@ class Rest {
 		return array(
 			'service'      => $b['service_name'],
 			'worker'       => $b['worker_name'],
-			'date'         => wp_date( 'l j. n. Y', $ts, Db::tz() ),
+			'date'         => wp_date( _x( 'l, n/j/Y', 'date format', 'rezervacie' ), $ts, Db::tz() ),
 			'time'         => wp_date( 'H:i', $ts, Db::tz() ),
 			'end'          => wp_date( 'H:i', Db::ts( $b['end_at'] ), Db::tz() ),
 			'price'        => Settings::money( Pricing::total( $b ) ),
@@ -355,8 +356,10 @@ class Rest {
 			'discounts'    => array_values(
 				array_filter(
 					array(
-						(float) $b['discount'] > 0 ? 'Zľava ' . trim( $b['coupon_code'] . ' ' . ( $b['loyalty_level'] ? 'vernostná ' . $b['loyalty_level'] : '' ) ) . ': −' . Settings::money( $b['discount'] ) : '',
-						(float) $b['voucher_amount'] > 0 ? 'Poukážka: −' . Settings::money( $b['voucher_amount'] ) : '',
+						/* translators: %1$s: coupon code and/or loyalty level, %2$s: discount amount. */
+						(float) $b['discount'] > 0 ? sprintf( __( 'Discount %1$s: -%2$s', 'rezervacie' ), trim( $b['coupon_code'] . ' ' . ( $b['loyalty_level'] ? sprintf( __( 'loyalty %s', 'rezervacie' ), $b['loyalty_level'] ) : '' ) ), Settings::money( $b['discount'] ) ) : '',
+						/* translators: %s: voucher amount. */
+						(float) $b['voucher_amount'] > 0 ? sprintf( __( 'Voucher: -%s', 'rezervacie' ), Settings::money( $b['voucher_amount'] ) ) : '',
 					)
 				)
 			),
@@ -378,7 +381,7 @@ class Rest {
 		$from = (string) $r['from'];
 		$to   = (string) $r['to'];
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $from ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $to ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatný rozsah.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Invalid range.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$f = array(
 			'from' => $from,
@@ -476,7 +479,7 @@ class Rest {
 		$slots = Slots::make( (int) $r['service'], self::ids( $r['addons'] ), $worker, (int) $r['exclude'], true );
 		$date  = (string) $r['date'];
 		if ( ! $slots || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatná požiadavka.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Invalid request.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$slots->load( $date, $date );
 		return array(
@@ -494,15 +497,15 @@ class Rest {
 	public static function admin_get( \WP_REST_Request $r ) {
 		$b = Booking::get( (int) $r['id'] );
 		if ( ! $b ) {
-			return new \WP_Error( 'rzv_404', 'Neexistuje.', array( 'status' => 404 ) );
+			return new \WP_Error( 'rzv_404', __( 'Does not exist.', 'rezervacie' ), array( 'status' => 404 ) );
 		}
-		if ( Access::is_worker() && (int) $b['worker_id'] !== Access::worker_id() ) {
+		if ( Access::is_worker() && Access::worker_id() !== (int) $b['worker_id'] ) {
 			return Access::denied();
 		}
 		$b['payments']     = array_map(
 			fn( $p ) => $p + array(
-				'method_label' => Payments::METHODS[ $p['method'] ] ?? $p['method'],
-				'status_label' => Payments::STATUSES[ $p['status'] ] ?? $p['status'],
+				'method_label' => Payments::methods()[ $p['method'] ] ?? $p['method'],
+				'status_label' => Payments::statuses()[ $p['status'] ] ?? $p['status'],
 			),
 			Payments::for_booking( (int) $b['id'] )
 		);
@@ -527,7 +530,7 @@ class Rest {
 			$d['worker_id'] = $me;
 			$slots          = Slots::make( (int) ( $d['service_id'] ?? 0 ), array_map( 'intval', (array) ( $d['addons'] ?? array() ) ), $me, 0, true );
 			if ( ! $slots || ! in_array( $me, $slots->worker_ids(), true ) ) {
-				return new \WP_Error( 'rzv_input', 'Túto službu nemáte priradenú.', array( 'status' => 400 ) );
+				return new \WP_Error( 'rzv_input', __( 'This service is not assigned to you.', 'rezervacie' ), array( 'status' => 400 ) );
 			}
 		}
 		$b = Booking::create( $d, true );
@@ -605,7 +608,7 @@ class Rest {
 		$s = (string) ( $d['start'] ?? '' );
 		$e = (string) ( $d['end'] ?? '' );
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $s ) || ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $e ) || $e <= $s ) {
-			return new \WP_Error( 'rzv_input', 'Neplatný čas.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Invalid time.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$wpdb->insert(
 			Db::t( 'blocked' ),
@@ -629,7 +632,7 @@ class Rest {
 		global $wpdb;
 		if ( Access::is_worker() ) {
 			$owner = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT worker_id FROM %i WHERE id = %d', Db::t( 'blocked' ), (int) $r['id'] ) );
-			if ( $owner !== Access::worker_id() ) {
+			if ( Access::worker_id() !== $owner ) {
 				return Access::denied();
 			}
 		}
@@ -673,7 +676,7 @@ class Rest {
 		$row   = Db::row( $table, (int) ( $d['id'] ?? 0 ) );
 		$field = (string) ( $d['field'] ?? '' );
 		if ( ! $row || ! in_array( $field, array( 'duration', 'price' ), true ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatná požiadavka.', array( 'status' => 400 ) );
+			return new \WP_Error( 'rzv_input', __( 'Invalid request.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$val = 'duration' === $field ? max( 0, (int) ( $d['value'] ?? 0 ) ) : round( max( 0, (float) str_replace( ',', '.', (string) ( $d['value'] ?? 0 ) ) ), 2 );
 		$wpdb->update( Db::t( $table ), array( $field => $val ), array( 'id' => (int) $row['id'] ) );
@@ -704,7 +707,23 @@ class Rest {
 	 */
 	private static function own_booking( int $id ): bool {
 		$b = Booking::get( $id );
-		return $b && (int) $b['worker_id'] === Access::worker_id();
+		return $b && Access::worker_id() === (int) $b['worker_id'];
+	}
+
+	/**
+	 * Verejné požiadavky formulára: texty odpovede v jazyku stránky (parameter lang).
+	 *
+	 * @param mixed            $response Odpoveď (nemení sa).
+	 * @param array<mixed>     $handler  Obsluha cesty.
+	 * @param \WP_REST_Request $request  Požiadavka.
+	 * @return mixed
+	 */
+	public static function request_locale( $response, $handler, $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- podpis filtra.
+		$route = (string) $request->get_route();
+		if ( 0 === strpos( $route, '/' . self::NS . '/' ) && 0 !== strpos( $route, '/' . self::NS . '/admin/' ) && $request['lang'] ) {
+			I18n::apply( I18n::sanitize( $request['lang'] ) );
+		}
+		return $response;
 	}
 
 	/**
@@ -722,7 +741,7 @@ class Rest {
 		$t  = 'rzv_thr_' . $key . '_' . md5( $ip );
 		$n  = (int) get_transient( $t );
 		if ( $n >= $per_hour ) {
-			return new \WP_Error( 'rzv_throttle', 'Príliš veľa pokusov. Skúste to prosím neskôr.', array( 'status' => 429 ) );
+			return new \WP_Error( 'rzv_throttle', __( 'Too many attempts. Please try again later.', 'rezervacie' ), array( 'status' => 429 ) );
 		}
 		set_transient( $t, $n + 1, HOUR_IN_SECONDS );
 		return null;

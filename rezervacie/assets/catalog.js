@@ -2,6 +2,14 @@
 ( function ( $ ) {
 	'use strict';
 
+	var __ = wp.i18n.__, _x = wp.i18n._x, _n = wp.i18n._n, sprintf = wp.i18n.sprintf;
+
+	const KIND_LABELS = {
+		service: _x( 'service', 'item being deleted', 'rezervacie' ),
+		subcategory: _x( 'subcategory', 'item being deleted', 'rezervacie' ),
+		category: _x( 'category', 'item being deleted', 'rezervacie' ),
+	};
+
 	let tree = window.rzvCatalog;
 	let dirty = false;
 	const OPEN_KEY = 'rzvCatalogOpen';
@@ -38,7 +46,7 @@
 		dirty = v;
 		app.classList.toggle( 'is-dirty', v );
 		const st = app.querySelector( '.rzc-status' );
-		if ( st ) st.textContent = v ? 'Máte neuložené zmeny' : 'Všetko je uložené';
+		if ( st ) st.textContent = v ? __( 'You have unsaved changes', 'rezervacie' ) : __( 'Everything is saved', 'rezervacie' );
 		updateCounts();
 	}
 
@@ -46,7 +54,7 @@
 		const box = document.getElementById( 'rzc-toasts' );
 		const t = h( 'div', { class: 'rzc-toast', role: 'status' }, h( 'span', null, msg ) );
 		if ( actionLabel ) t.appendChild( h( 'button', { type: 'button', class: 'button-link', onclick: () => { action(); t.remove(); } }, actionLabel ) );
-		t.appendChild( h( 'button', { type: 'button', class: 'rzc-toast-x', 'aria-label': 'Zavrieť', onclick: () => t.remove() }, '×' ) );
+		t.appendChild( h( 'button', { type: 'button', class: 'rzc-toast-x', 'aria-label': __( 'Close', 'rezervacie' ), onclick: () => t.remove() }, '×' ) );
 		box.appendChild( t );
 		setTimeout( () => t.remove(), timeout || 8000 );
 	}
@@ -61,19 +69,20 @@
 		const worst = issues.some( ( i ) => i.level === 'error' ) ? 'error' : ( issues.length ? 'warn' : '' );
 		const detail = it.id ? 'admin.php?page=' + ( rental ? 'rzv-rentals' : 'rzv-services' ) + '&edit=' + it.id : null;
 		return h( 'li', { class: 'rzc-item' + ( it.active === 0 ? ' is-off' : '' ) + ( worst ? ' has-' + worst : '' ), 'data-id': it.id || 0 },
-			h( 'span', { class: 'rzc-handle', title: 'Presunúť (chyťte a ťahajte)' }, icon( 'menu' ) ),
+			h( 'span', { class: 'rzc-handle', title: __( 'Move (drag and drop)', 'rezervacie' ) }, icon( 'menu' ) ),
 			h( 'span', { class: 'rzc-name-wrap' },
-				h( 'input', { type: 'text', class: 'rzc-in rzc-name', value: it.name || '', placeholder: 'Názov služby', 'aria-label': 'Názov služby', readonly: locked, title: locked ? 'Názov sa preberá z cenníka – zmeňte ho tam.' : null } ),
-				linked ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: 'Prepojené s cenníkom' + ( it.price_text ? ' – cena v cenníku: ' + it.price_text : '' ) }, icon( 'admin-links' ), 'cenník' ) : null,
-				rental ? h( 'span', { class: 'rzc-badge', title: 'Prenájom bez pracovníka' }, 'prenájom' ) : null,
-				worst ? h( 'span', { class: 'rzc-badge rzc-badge--' + worst, title: issues.map( ( i ) => i.msg ).join( '\n' ) }, icon( 'warning' ), worst === 'error' ? 'nedá sa rezervovať' : 'doplniť' ) : null
+				h( 'input', { type: 'text', class: 'rzc-in rzc-name', value: it.name || '', placeholder: __( 'Service name', 'rezervacie' ), 'aria-label': __( 'Service name', 'rezervacie' ), readonly: locked, title: locked ? __( 'The name is taken from the price list. Change it there.', 'rezervacie' ) : null } ),
+				/* translators: %s: price shown in the price list */
+				linked ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: __( 'Linked to price list', 'rezervacie' ) + ( it.price_text ? ' ' + sprintf( __( '- price in price list: %s', 'rezervacie' ), it.price_text ) : '' ) }, icon( 'admin-links' ), __( 'price list', 'rezervacie' ) ) : null,
+				rental ? h( 'span', { class: 'rzc-badge', title: __( 'Rental without a staff member', 'rezervacie' ) }, __( 'rental', 'rezervacie' ) ) : null,
+				worst ? h( 'span', { class: 'rzc-badge rzc-badge--' + worst, title: issues.map( ( i ) => i.msg ).join( '\n' ) }, icon( 'warning' ), worst === 'error' ? __( 'cannot be booked', 'rezervacie' ) : __( 'to complete', 'rezervacie' ) ) : null
 			),
-			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-duration', value: it.duration || '', min: '0', max: '1440', step: '5', placeholder: 'min', 'aria-label': 'Trvanie v minútach' } ) ),
-			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-buffer', value: it.buffer || '', min: '0', max: '720', step: '5', placeholder: '0', 'aria-label': 'Rezerva po službe v minútach', title: 'Čas po službe (upratanie, príprava) – zákazník ho nevidí, ďalší termín sa ponúkne až po ňom.' } ) ),
-			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-price', value: it.price || ( it.id ? 0 : '' ), min: '0', step: '0.01', placeholder: tree.currency, 'aria-label': 'Cena', readonly: locked, title: locked ? 'Cena sa preberá z cenníka.' : ( it.price_from ? 'Cena „od“' : null ) } ) ),
-			h( 'label', { class: 'rzc-active', title: 'Aktívna – dá sa rezervovať' }, h( 'input', { type: 'checkbox', class: 'rzc-act', checked: it.active !== 0 } ) ),
-			detail ? h( 'a', { class: 'rzc-detail', href: detail, title: 'Podrobnosti: pracovníci, doplnky, otázky, prestávky, záloha…' }, icon( 'admin-generic' ) ) : h( 'span', { class: 'rzc-detail' } ),
-			h( 'button', { type: 'button', class: 'rzc-del', title: 'Zmazať službu', 'aria-label': 'Zmazať službu', onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-item' ), 'službu' ) }, icon( 'trash' ) )
+			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-duration', value: it.duration || '', min: '0', max: '1440', step: '5', placeholder: 'min', 'aria-label': __( 'Duration in minutes', 'rezervacie' ) } ) ),
+			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-buffer', value: it.buffer || '', min: '0', max: '720', step: '5', placeholder: '0', 'aria-label': __( 'Buffer after the service in minutes', 'rezervacie' ), title: __( 'Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it.', 'rezervacie' ) } ) ),
+			h( 'span', { class: 'rzc-num' }, h( 'input', { type: 'number', class: 'rzc-in rzc-price', value: it.price || ( it.id ? 0 : '' ), min: '0', step: '0.01', placeholder: tree.currency, 'aria-label': __( 'Price', 'rezervacie' ), readonly: locked, title: locked ? __( 'The price is taken from the price list.', 'rezervacie' ) : ( it.price_from ? __( 'Price "from"', 'rezervacie' ) : null ) } ) ),
+			h( 'label', { class: 'rzc-active', title: __( 'Active - can be booked', 'rezervacie' ) }, h( 'input', { type: 'checkbox', class: 'rzc-act', checked: it.active !== 0 } ) ),
+			detail ? h( 'a', { class: 'rzc-detail', href: detail, title: __( 'Details: staff members, add-ons, questions, breaks, deposit...', 'rezervacie' ) }, icon( 'admin-generic' ) ) : h( 'span', { class: 'rzc-detail' } ),
+			h( 'button', { type: 'button', class: 'rzc-del', title: __( 'Delete service', 'rezervacie' ), 'aria-label': __( 'Delete service', 'rezervacie' ), onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-item' ), 'service' ) }, icon( 'trash' ) )
 		);
 	}
 
@@ -92,13 +101,13 @@
 		const list = itemsList( pk.services );
 		return h( 'div', { class: 'rzc-pk', 'data-id': pk.id || 0 },
 			h( 'div', { class: 'rzc-pk-head' },
-				h( 'span', { class: 'rzc-handle rzc-pk-handle', title: 'Presunúť podkategóriu' }, icon( 'menu' ) ),
-				h( 'input', { type: 'text', class: 'rzc-in rzc-pk-name', value: pk.name || '', placeholder: 'Názov podkategórie', 'aria-label': 'Názov podkategórie' } ),
-				pk.cennik_ref ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: 'Podkategória z cenníka' }, icon( 'admin-links' ), 'cenník' ) : null,
-				h( 'button', { type: 'button', class: 'rzc-del', title: 'Zmazať podkategóriu', onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-pk' ), 'podkategóriu' ) }, icon( 'trash' ) )
+				h( 'span', { class: 'rzc-handle rzc-pk-handle', title: __( 'Move subcategory', 'rezervacie' ) }, icon( 'menu' ) ),
+				h( 'input', { type: 'text', class: 'rzc-in rzc-pk-name', value: pk.name || '', placeholder: __( 'Subcategory name', 'rezervacie' ), 'aria-label': __( 'Subcategory name', 'rezervacie' ) } ),
+				pk.cennik_ref ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: __( 'Subcategory from the price list', 'rezervacie' ) }, icon( 'admin-links' ), __( 'price list', 'rezervacie' ) ) : null,
+				h( 'button', { type: 'button', class: 'rzc-del', title: __( 'Delete subcategory', 'rezervacie' ), onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-pk' ), 'subcategory' ) }, icon( 'trash' ) )
 			),
 			list,
-			h( 'button', { type: 'button', class: 'button rzc-add', onclick: () => addItem( list ) }, icon( 'plus-alt2' ), ' Pridať službu' )
+			h( 'button', { type: 'button', class: 'button rzc-add', onclick: () => addItem( list ) }, icon( 'plus-alt2' ), ' ', __( 'Add service', 'rezervacie' ) )
 		);
 	}
 
@@ -107,17 +116,17 @@
 		const pks = h( 'div', { class: 'rzc-pks' }, ( k.children || [] ).map( pkEl ) );
 		return h( 'div', { class: 'rzc-kat' + ( open ? ' is-open' : '' ) + ( k.fixed ? ' rzc-kat--fixed' : '' ), 'data-id': k.id || 0 },
 			h( 'div', { class: 'rzc-kat-head' },
-				k.fixed ? h( 'span', { class: 'rzc-handle' } ) : h( 'span', { class: 'rzc-handle rzc-kat-handle', title: 'Presunúť kategóriu' }, icon( 'menu' ) ),
-				h( 'button', { type: 'button', class: 'rzc-toggle', 'aria-label': 'Rozbaliť / zbaliť', onclick: ( e ) => { e.currentTarget.closest( '.rzc-kat' ).classList.toggle( 'is-open' ); saveOpen(); } }, icon( 'arrow-right-alt2' ) ),
-				k.fixed ? h( 'strong', { class: 'rzc-kat-name' }, k.name ) : h( 'input', { type: 'text', class: 'rzc-in rzc-kat-name', value: k.name || '', placeholder: 'Názov kategórie, napr. Ošetrenie pleti', 'aria-label': 'Názov kategórie' } ),
-				k.cennik_ref ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: 'Kategória z cenníka' }, icon( 'admin-links' ), 'cenník' ) : null,
+				k.fixed ? h( 'span', { class: 'rzc-handle' } ) : h( 'span', { class: 'rzc-handle rzc-kat-handle', title: __( 'Move category', 'rezervacie' ) }, icon( 'menu' ) ),
+				h( 'button', { type: 'button', class: 'rzc-toggle', 'aria-label': __( 'Expand / collapse', 'rezervacie' ), onclick: ( e ) => { e.currentTarget.closest( '.rzc-kat' ).classList.toggle( 'is-open' ); saveOpen(); } }, icon( 'arrow-right-alt2' ) ),
+				k.fixed ? h( 'strong', { class: 'rzc-kat-name' }, k.name ) : h( 'input', { type: 'text', class: 'rzc-in rzc-kat-name', value: k.name || '', placeholder: __( 'Category name, e.g. Skin treatment', 'rezervacie' ), 'aria-label': __( 'Category name', 'rezervacie' ) } ),
+				k.cennik_ref ? h( 'span', { class: 'rzc-badge rzc-badge--cennik', title: __( 'Category from the price list', 'rezervacie' ) }, icon( 'admin-links' ), __( 'price list', 'rezervacie' ) ) : null,
 				h( 'span', { class: 'rzc-count' } ),
-				k.fixed ? null : h( 'label', { class: 'rzc-vis', title: 'Zobraziť kategóriu v online formulári' }, h( 'input', { type: 'checkbox', class: 'rzc-kat-visible', checked: k.visible !== 0 } ), ' vo formulári' ),
-				k.fixed ? null : h( 'button', { type: 'button', class: 'rzc-del', title: 'Zmazať celú kategóriu', onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-kat' ), 'kategóriu' ) }, icon( 'trash' ) )
+				k.fixed ? null : h( 'label', { class: 'rzc-vis', title: __( 'Show category in the online form', 'rezervacie' ) }, h( 'input', { type: 'checkbox', class: 'rzc-kat-visible', checked: k.visible !== 0 } ), ' ', __( 'in form', 'rezervacie' ) ),
+				k.fixed ? null : h( 'button', { type: 'button', class: 'rzc-del', title: __( 'Delete entire category', 'rezervacie' ), onclick: ( e ) => removeWithUndo( e.currentTarget.closest( '.rzc-kat' ), 'category' ) }, icon( 'trash' ) )
 			),
 			h( 'div', { class: 'rzc-kat-body' },
 				free,
-				h( 'button', { type: 'button', class: 'button rzc-add', onclick: () => addItem( free ) }, icon( 'plus-alt2' ), ' Pridať službu' ),
+				h( 'button', { type: 'button', class: 'button rzc-add', onclick: () => addItem( free ) }, icon( 'plus-alt2' ), ' ', __( 'Add service', 'rezervacie' ) ),
 				k.fixed ? null : pks,
 				k.fixed ? null : h( 'button', { type: 'button', class: 'button rzc-add-pk', onclick: () => {
 					const el = pkEl( { id: 0, services: [] } );
@@ -125,22 +134,28 @@
 					initSortables( el );
 					el.querySelector( '.rzc-pk-name' ).focus();
 					setDirty( true );
-				} }, icon( 'plus-alt2' ), ' Pridať podkategóriu' )
+				} }, icon( 'plus-alt2' ), ' ', __( 'Add subcategory', 'rezervacie' ) )
 			)
 		);
 	}
 
-	function removeWithUndo( node, what ) {
+	function removeWithUndo( node, kind ) {
 		const name = ( node.querySelector( '.rzc-in' ) || {} ).value || '';
-		if ( what !== 'službu' ) {
+		const label = KIND_LABELS[ kind ] || kind;
+		if ( 'service' !== kind ) {
 			const n = node.querySelectorAll( '.rzc-item' ).length;
-			if ( ! window.confirm( 'Zmazať ' + what + ' „' + name + '“' + ( n ? ' aj s ' + n + ' službami' : '' ) + '?\n\nSlužby, ktoré už majú rezervácie alebo sú z cenníka, sa nezmažú – len sa deaktivujú.' ) ) return;
+			/* translators: %d: number of services inside the deleted category or subcategory */
+			const extra = n ? sprintf( __( ', together with %d services', 'rezervacie' ), n ) : '';
+			/* translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any */
+			const msg = sprintf( __( 'Delete %1$s "%2$s"%3$s?\n\nServices that already have bookings or come from the price list will not be deleted. They will only be deactivated.', 'rezervacie' ), label, name, extra );
+			if ( ! window.confirm( msg ) ) return;
 		}
 		const parent = node.parentNode;
 		const next = node.nextSibling;
 		node.remove();
 		setDirty( true );
-		toast( 'Zmazané: ' + ( name || what ) + '. Definitívne až po uložení.', 'Späť', () => {
+		/* translators: %s: name of the deleted item, or its kind if it has no name */
+		toast( sprintf( __( 'Deleted: %s. Final only after saving.', 'rezervacie' ), name || label ), __( 'Undo', 'rezervacie' ), () => {
 			parent.insertBefore( node, next && next.parentNode === parent ? next : null );
 			setDirty( true );
 		}, 12000 );
@@ -158,7 +173,8 @@
 			const bad = k.querySelectorAll( '.rzc-item.has-error, .rzc-item.has-warn' ).length;
 			const c = k.querySelector( '.rzc-count' );
 			if ( c ) {
-				c.textContent = ( n === 1 ? '1 služba' : ( n >= 2 && n <= 4 ? n + ' služby' : n + ' služieb' ) ) + ( bad ? ' · ' + bad + ' na doplnenie' : '' );
+				/* translators: %d: number of services in the category */
+				c.textContent = sprintf( _n( '%d service', '%d services', n, 'rezervacie' ), n ) + ( bad ? ' · ' + sprintf( __( '%d to complete', 'rezervacie' ), bad ) : '' );
 				c.classList.toggle( 'has-bad', bad > 0 );
 			}
 		} );
@@ -212,22 +228,23 @@
 	}
 
 	function save() {
-		if ( ! dirty ) { toast( 'Nie je čo uložiť – všetko je aktuálne.' ); return; }
+		if ( ! dirty ) { toast( __( 'Nothing to save. Everything is up to date.', 'rezervacie' ) ); return; }
 		const btn = app.querySelector( '.rzc-save' );
 		btn.disabled = true;
-		btn.textContent = 'Ukladám…';
+		btn.textContent = __( 'Saving…', 'rezervacie' );
 		wp.apiFetch( { path: '/rzv/v1/admin/tree', method: 'POST', data: serialize() } )
 			.then( ( t ) => {
 				const notes = t.notes || [];
 				tree = t;
 				dirty = false;
 				render();
-				toast( 'Uložené.' + ( notes.length ? ' ' + notes.join( ' ' ) : '' ), null, null, notes.length ? 15000 : 5000 );
+				toast( __( 'Saved.', 'rezervacie' ) + ( notes.length ? ' ' + notes.join( ' ' ) : '' ), null, null, notes.length ? 15000 : 5000 );
 			} )
 			.catch( ( err ) => {
 				btn.disabled = false;
-				btn.textContent = 'Uložiť zmeny';
-				window.alert( 'Neuložilo sa: ' + ( ( err && err.message ) || 'neznáma chyba' ) );
+				btn.textContent = __( 'Save changes', 'rezervacie' );
+				/* translators: %s: error message */
+				window.alert( sprintf( __( 'Could not save: %s', 'rezervacie' ), ( err && err.message ) || __( 'unknown error', 'rezervacie' ) ) );
 			} );
 	}
 
@@ -239,7 +256,7 @@
 		app.textContent = '';
 		const kats = h( 'div', { class: 'rzc-kats' }, tree.categories.map( ( k ) => katEl( k, first || open.has( String( k.id ) ) ) ) );
 		if ( tree.uncategorized.length || ! tree.categories.length ) {
-			kats.appendChild( katEl( { id: 0, name: 'Bez kategórie', fixed: true, services: tree.uncategorized }, true ) );
+			kats.appendChild( katEl( { id: 0, name: __( 'No category', 'rezervacie' ), fixed: true, services: tree.uncategorized }, true ) );
 		}
 		const c = tree.cennik;
 		const n = tree.counts || { error: 0, warn: 0 };
@@ -248,24 +265,34 @@
 
 		app.append(
 			h( 'div', { class: 'rzc-header' },
-				h( 'h1', null, 'Služby a kategórie' ),
+				h( 'h1', null, __( 'Services and categories', 'rezervacie' ) ),
 				h( 'p', { class: 'rzc-intro' },
-					'Všetky kategórie a služby na jednom mieste. Píšte priamo do riadkov, Enter pridá ďalší riadok, poradie zmeníte ťahaním. Pracovníkov, doplnky, otázky a ďalšie podrobnosti nastavíte cez ozubené koliesko pri službe. ',
-					c.enabled ? h( 'span', null, 'Služby označené ', h( 'span', { class: 'rzc-badge rzc-badge--cennik' }, 'cenník' ), ' sa preberajú z cenníka', c.two_way ? ' – zmena názvu, ceny a trvania sa zapíše aj tam.' : ' – názov a cenu meňte v cenníku.', ' ', h( 'a', { href: c.settings }, 'Nastavenie prepojenia' ) )
-						: ( c.url ? h( 'a', { href: c.settings }, 'Služby sa dajú prebrať z cenníka na webe →' ) : null )
+					__( 'All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service.', 'rezervacie' ) + ' ',
+					c.enabled ? h( 'span', null,
+						__( 'Services marked', 'rezervacie' ), ' ',
+						h( 'span', { class: 'rzc-badge rzc-badge--cennik' }, __( 'price list', 'rezervacie' ) ),
+						' ' + __( 'are taken from the price list', 'rezervacie' ),
+						c.two_way ? ' ' + __( '- a change to the name, price, or duration also writes to the price list there.', 'rezervacie' ) : ' ' + __( '- change the name and price in the price list.', 'rezervacie' ),
+						' ',
+						h( 'a', { href: c.settings }, __( 'Connection settings', 'rezervacie' ) )
+					) : ( c.url ? h( 'a', { href: c.settings }, __( 'Services can be taken from the price list on the site ->', 'rezervacie' ) ) : null )
 				),
-				( n.error + n.warn ) ? h( 'div', { class: 'rzc-alert' }, icon( 'warning' ), ' Niečo chýba: ',
-					n.error ? h( 'strong', null, n.error + ' služieb sa nedá rezervovať' ) : null, n.error && n.warn ? ', ' : '', n.warn ? n.warn + ' na skontrolovanie' : '', '. ',
-					h( 'a', { href: 'admin.php?page=rzv-health' }, 'Zobraziť, čo treba doplniť' ) ) : null,
+				( n.error + n.warn ) ? h( 'div', { class: 'rzc-alert' }, icon( 'warning' ), ' ' + __( 'Something is missing:', 'rezervacie' ) + ' ',
+					/* translators: %d: number of services that cannot be booked */
+					n.error ? h( 'strong', null, sprintf( _n( '%d service cannot be booked', '%d services cannot be booked', n.error, 'rezervacie' ), n.error ) ) : null, n.error && n.warn ? ', ' : '',
+					/* translators: %d: number of items to check */
+					n.warn ? sprintf( __( '%d to check', 'rezervacie' ), n.warn ) : '', '. ',
+					h( 'a', { href: 'admin.php?page=rzv-health' }, __( 'Show what needs completing', 'rezervacie' ) ) ) : null,
 				h( 'div', { class: 'rzc-tools' },
-					h( 'span', { class: 'rzc-search' }, icon( 'search' ), h( 'input', { type: 'search', class: 'rzc-in', placeholder: 'Hľadať službu…', oninput: ( e ) => { q = e.target.value; search( q, onlyBad ); } } ) ),
-					h( 'label', { class: 'rzc-filter' }, h( 'input', { type: 'checkbox', onchange: ( e ) => { onlyBad = e.target.checked; search( q, onlyBad ); } } ), ' len na doplnenie' ),
-					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.add( 'is-open' ) ); saveOpen(); } }, 'Rozbaliť všetko' ),
-					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.remove( 'is-open' ) ); saveOpen(); } }, 'Zbaliť všetko' ),
-					h( 'a', { class: 'button', href: 'admin.php?page=rzv-tools' }, icon( 'download' ), ' Export' ),
-					c.url ? h( 'a', { class: 'button', href: c.url }, icon( 'tag' ), ' Cenník' ) : null
+					h( 'span', { class: 'rzc-search' }, icon( 'search' ), h( 'input', { type: 'search', class: 'rzc-in', placeholder: __( 'Search for a service…', 'rezervacie' ), oninput: ( e ) => { q = e.target.value; search( q, onlyBad ); } } ) ),
+					h( 'label', { class: 'rzc-filter' }, h( 'input', { type: 'checkbox', onchange: ( e ) => { onlyBad = e.target.checked; search( q, onlyBad ); } } ), ' ' + __( 'only to complete', 'rezervacie' ) ),
+					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.add( 'is-open' ) ); saveOpen(); } }, __( 'Expand all', 'rezervacie' ) ),
+					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.remove( 'is-open' ) ); saveOpen(); } }, __( 'Collapse all', 'rezervacie' ) ),
+					h( 'a', { class: 'button', href: 'admin.php?page=rzv-tools' }, icon( 'download' ), ' ', __( 'Export', 'rezervacie' ) ),
+					c.url ? h( 'a', { class: 'button', href: c.url }, icon( 'tag' ), ' ', __( 'Price list', 'rezervacie' ) ) : null
 				),
-				h( 'div', { class: 'rzc-legend', 'aria-hidden': 'true' }, h( 'span' ), h( 'span', null, 'Názov' ), h( 'span', null, 'Trvanie (min)' ), h( 'span', null, '+ po (min)' ), h( 'span', null, 'Cena (' + tree.currency + ')' ), h( 'span', null, 'Aktívna' ), h( 'span' ), h( 'span' ) )
+				/* translators: %s: currency code */
+				h( 'div', { class: 'rzc-legend', 'aria-hidden': 'true' }, h( 'span' ), h( 'span', null, __( 'Name', 'rezervacie' ) ), h( 'span', null, __( 'Duration (min)', 'rezervacie' ) ), h( 'span', null, __( '+ after (min)', 'rezervacie' ) ), h( 'span', null, sprintf( __( 'Price (%s)', 'rezervacie' ), tree.currency ) ), h( 'span', null, __( 'Active', 'rezervacie' ) ), h( 'span' ), h( 'span' ) )
 			),
 			kats,
 			h( 'button', { type: 'button', class: 'button button-hero rzc-add-kat', onclick: () => {
@@ -275,11 +302,11 @@
 				initSortables( el );
 				el.querySelector( '.rzc-kat-name' ).focus();
 				setDirty( true );
-			} }, icon( 'plus-alt2' ), ' Pridať kategóriu' ),
+			} }, icon( 'plus-alt2' ), ' ', __( 'Add category', 'rezervacie' ) ),
 			h( 'div', { class: 'rzc-savebar' },
 				h( 'span', { class: 'rzc-status' } ),
-				h( 'button', { type: 'button', class: 'button rzc-discard', onclick: () => { if ( window.confirm( 'Zahodiť všetky neuložené zmeny?' ) ) { dirty = false; render(); } } }, 'Zahodiť zmeny' ),
-				h( 'button', { type: 'button', class: 'button button-primary button-large rzc-save', onclick: save }, 'Uložiť zmeny' )
+				h( 'button', { type: 'button', class: 'button rzc-discard', onclick: () => { if ( window.confirm( __( 'Discard all unsaved changes?', 'rezervacie' ) ) ) { dirty = false; render(); } } }, __( 'Discard changes', 'rezervacie' ) ),
+				h( 'button', { type: 'button', class: 'button button-primary button-large rzc-save', onclick: save }, __( 'Save changes', 'rezervacie' ) )
 			),
 			h( 'div', { id: 'rzc-toasts', 'aria-live': 'polite' } )
 		);

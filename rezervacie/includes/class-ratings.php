@@ -14,11 +14,18 @@ defined( 'ABSPATH' ) || exit;
  */
 class Ratings {
 
-	const STATUSES = array(
-		'pending'   => 'Čaká na schválenie',
-		'published' => 'Zverejnené',
-		'hidden'    => 'Skryté',
-	);
+	/**
+	 * Popisy hodnôt (STATUSES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function statuses(): array {
+		return array(
+			'pending'   => __( 'Awaiting approval', 'rezervacie' ),
+			'published' => __( 'Published', 'rezervacie' ),
+			'hidden'    => __( 'Hidden', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Zaregistruje hooky verejnej stránky hodnotenia a shortcodu.
@@ -98,7 +105,7 @@ class Ratings {
 		$vars                 = Mailer::vars( $b );
 		$vars['{hodnotenie}'] = $link;
 		$vars['{platba}']     = '';
-		Mailer::send( $b['email'], strtr( Settings::get( 'tpl_rating_subject' ), $vars ), strtr( Settings::get( 'tpl_rating_body' ), $vars ) );
+		I18n::with( $b['locale'] ?? '', fn() => Mailer::send( $b['email'], strtr( Settings::get( 'tpl_rating_subject' ), $vars ), strtr( Settings::get( 'tpl_rating_body' ), $vars ) ) );
 	}
 
 	/**
@@ -124,13 +131,13 @@ class Ratings {
 	public static function save( array $b, int $stars, string $comment ) {
 		global $wpdb;
 		if ( $stars < 1 || $stars > 5 ) {
-			return new \WP_Error( 'rzv_input', 'Vyberte počet hviezdičiek.' );
+			return new \WP_Error( 'rzv_input', __( 'Please select a star rating.', 'rezervacie' ) );
 		}
 		if ( self::for_booking( (int) $b['id'] ) ) {
-			return new \WP_Error( 'rzv_input', 'Túto návštevu ste už hodnotili. Ďakujeme!' );
+			return new \WP_Error( 'rzv_input', __( 'You have already rated this visit. Thank you!', 'rezervacie' ) );
 		}
 		if ( ! in_array( $b['status'], array( 'completed', 'confirmed' ), true ) || Db::ts( $b['start_at'] ) > time() ) {
-			return new \WP_Error( 'rzv_input', 'Hodnotiť je možné až po návšteve.' );
+			return new \WP_Error( 'rzv_input', __( 'You can only rate after the visit.', 'rezervacie' ) );
 		}
 		$positive = $stars >= (int) Settings::get( 'ratings_threshold', 4 );
 		$wpdb->insert(
@@ -148,8 +155,9 @@ class Ratings {
 		);
 		$r = self::for_booking( (int) $b['id'] );
 		Mailer::admin_text(
-			'Nové hodnotenie ' . str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ) . ' – ' . $b['service_name'],
-			$b['customer_name'] . ' · ' . $b['service_name'] . ' · ' . $b['worker_name'] . "\n\n" . ( $comment ?: '(bez komentára)' ) . "\n\n" . admin_url( 'admin.php?page=rzv-ratings' )
+			/* translators: 1: stars as ★/☆ characters, 2: service name. */
+			sprintf( __( 'New rating %1$s – %2$s', 'rezervacie' ), str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ), $b['service_name'] ),
+			$b['customer_name'] . ' · ' . $b['service_name'] . ' · ' . $b['worker_name'] . "\n\n" . ( $comment ?: __( '(no comment)', 'rezervacie' ) ) . "\n\n" . admin_url( 'admin.php?page=rzv-ratings' )
 		);
 		do_action( 'rezervacie_rating_saved', $r, $b );
 		return $r;
@@ -205,7 +213,7 @@ class Ratings {
 				$err = $res->get_error_message();
 			} else {
 				$done = $res;
-				$msg  = 'Ďakujeme za hodnotenie!';
+				$msg  = __( 'Thank you for your rating!', 'rezervacie' );
 			}
 		}
 		$s   = Settings::all();
@@ -215,8 +223,9 @@ class Ratings {
 		header( 'Content-Type: text/html; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
 		?><!doctype html>
-<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?php echo esc_html( 'Hodnotenie – ' . $s['business_name'] ); ?></title>
+<html lang="<?php echo esc_attr( str_replace( '_', '-', I18n::current() ) ); ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+		<?php /* translators: %s: business name. */ ?>
+<title><?php echo esc_html( sprintf( __( 'Rating – %s', 'rezervacie' ), $s['business_name'] ) ); ?></title>
 <style>
 :root{--c:<?php echo esc_attr( $s['color_primary'] ); ?>}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f5;color:#222;padding:32px 16px}
@@ -233,31 +242,33 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 .given{font-size:30px;color:#f5a623;letter-spacing:4px}
 </style></head><body><div class="box">
 <h1><?php echo esc_html( $s['business_name'] ); ?></h1>
-<p><?php echo esc_html( $b['service_name'] . ' · ' . wp_date( 'j. n. Y', Db::ts( $b['start_at'] ), Db::tz() ) . ( $b['worker_name'] ? ' · ' . $b['worker_name'] : '' ) ); ?></p>
+<p><?php echo esc_html( $b['service_name'] . ' · ' . wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), Db::ts( $b['start_at'] ), Db::tz() ) . ( $b['worker_name'] ? ' · ' . $b['worker_name'] : '' ) ); ?></p>
 		<?php if ( $done ) : ?>
 	<div class="ok">✓</div>
-	<p><strong><?php echo esc_html( $msg ?: 'Túto návštevu ste už hodnotili. Ďakujeme!' ); ?></strong></p>
+	<p><strong><?php echo esc_html( $msg ?: __( 'You have already rated this visit. Thank you!', 'rezervacie' ) ); ?></strong></p>
 	<div class="given"><?php echo esc_html( str_repeat( '★', (int) $done['stars'] ) . str_repeat( '☆', 5 - (int) $done['stars'] ) ); ?></div>
 			<?php if ( $ext ) : ?>
-	<p>Pomôžete nám aj verejnou recenziou? Veľmi si to ceníme.</p>
-	<a class="btn" href="<?php echo esc_url( $s['ratings_external_url'] ); ?>" rel="noopener" target="_blank"><?php echo esc_html( 'Ohodnotiť na ' . $s['ratings_external_name'] ); ?></a>
+	<p><?php esc_html_e( 'Would you also help us with a public review? We really appreciate it.', 'rezervacie' ); ?></p>
+				<?php /* translators: %s: name of the external review site. */ ?>
+	<a class="btn" href="<?php echo esc_url( $s['ratings_external_url'] ); ?>" rel="noopener" target="_blank"><?php echo esc_html( sprintf( __( 'Rate us on %s', 'rezervacie' ), $s['ratings_external_name'] ) ); ?></a>
 	<?php endif; ?>
-	<p><a href="<?php echo esc_url( Settings::booking_url() ); ?>">Nová rezervácia</a></p>
+	<p><a href="<?php echo esc_url( Settings::booking_url() ); ?>"><?php esc_html_e( 'New booking', 'rezervacie' ); ?></a></p>
 		<?php else : ?>
-	<p>Ako ste boli spokojní?</p>
+	<p><?php esc_html_e( 'How satisfied were you?', 'rezervacie' ); ?></p>
 			<?php
 			if ( $err ) :
 				?>
 				<div class="err"><?php echo esc_html( $err ); ?></div><?php endif; ?>
 	<form method="post">
-	<div class="stars" role="radiogroup" aria-label="Počet hviezdičiek">
+	<div class="stars" role="radiogroup" aria-label="<?php esc_attr_e( 'Number of stars', 'rezervacie' ); ?>">
 				<?php for ( $i = 5; $i >= 1; $i-- ) : ?>
 		<input type="radio" id="s<?php echo absint( $i ); ?>" name="stars" value="<?php echo absint( $i ); ?>" required>
-		<label for="s<?php echo absint( $i ); ?>" title="<?php echo absint( $i ); ?> z 5">★</label>
+					<?php /* translators: %d: number of stars (1-5). */ ?>
+		<label for="s<?php echo absint( $i ); ?>" title="<?php echo esc_attr( sprintf( __( '%d out of 5', 'rezervacie' ), $i ) ); ?>">★</label>
 		<?php endfor; ?>
 	</div>
-	<textarea name="comment" maxlength="2000" placeholder="Čo sa vám páčilo, čo môžeme zlepšiť? (nepovinné)"></textarea>
-	<button class="btn" type="submit">Odoslať hodnotenie</button>
+	<textarea name="comment" maxlength="2000" placeholder="<?php esc_attr_e( 'What did you like, what could we improve? (optional)', 'rezervacie' ); ?>"></textarea>
+	<button class="btn" type="submit"><?php esc_html_e( 'Submit rating', 'rezervacie' ); ?></button>
 	</form>
 		<?php endif; ?>
 </div></body></html>
@@ -311,12 +322,13 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 		wp_enqueue_style( 'rzv-widget', REZERVACIE_URL . 'assets/widget.css', array(), REZERVACIE_VERSION );
 		$h  = '<div class="rzv-ratings" style="--rzv-primary:' . esc_attr( Settings::get( 'color_primary' ) ) . '">';
 		$h .= '<div class="rzv-ratings__sum"><span class="rzv-ratings__avg">' . esc_html( number_format_i18n( $sum['avg'], 1 ) ) . '</span> '
-			. self::stars_html( (int) round( $sum['avg'] ) ) . ' <span class="rzv-muted">(' . (int) $sum['count'] . ' hodnotení)</span></div>';
+			/* translators: %d: number of reviews. */
+			. self::stars_html( (int) round( $sum['avg'] ) ) . ' <span class="rzv-muted">(' . esc_html( sprintf( _n( '%d review', '%d reviews', $sum['count'], 'rezervacie' ), $sum['count'] ) ) . ')</span></div>';
 		foreach ( $rows as $r ) {
 			$name = trim( $r['first_name'] . ' ' . mb_substr( (string) $r['last_name'], 0, 1 ) . ( $r['last_name'] ? '.' : '' ) );
 			$h   .= '<div class="rzv-rating">' . self::stars_html( (int) $r['stars'] )
 				. ( $r['comment'] ? '<p>' . nl2br( esc_html( $r['comment'] ) ) . '</p>' : '' )
-				. '<small class="rzv-muted">' . esc_html( $name . ' · ' . $r['service_name'] . ' · ' . wp_date( 'j. n. Y', Db::ts( $r['created_at'] ), Db::tz() ) ) . '</small>'
+				. '<small class="rzv-muted">' . esc_html( $name . ' · ' . $r['service_name'] . ' · ' . wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), Db::ts( $r['created_at'] ), Db::tz() ) ) . '</small>'
 				. ( $r['reply'] ? '<div class="rzv-rating__reply"><strong>' . esc_html( Settings::get( 'business_name' ) ) . ':</strong> ' . nl2br( esc_html( $r['reply'] ) ) . '</div>' : '' )
 				. '</div>';
 		}
@@ -343,6 +355,7 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 	 * @return string HTML hviezdičiek.
 	 */
 	public static function stars_html( int $n ): string {
-		return '<span class="rzv-stars" aria-label="' . $n . ' z 5">' . str_repeat( '★', $n ) . '<span class="rzv-stars__off">' . str_repeat( '★', 5 - $n ) . '</span></span>';
+		// translators: %d: number of stars (0-5).
+		return '<span class="rzv-stars" aria-label="' . esc_attr( sprintf( __( '%d out of 5', 'rezervacie' ), $n ) ) . '">' . str_repeat( '★', $n ) . '<span class="rzv-stars__off">' . str_repeat( '★', 5 - $n ) . '</span></span>';
 	}
 }

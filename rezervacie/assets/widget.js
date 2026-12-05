@@ -38,14 +38,17 @@
     var headers = { 'Accept': 'application/json' };
     if (opts.body) headers['Content-Type'] = 'application/json';
     if (this.cfg.nonce) headers['X-WP-Nonce'] = this.cfg.nonce;
-    return fetch(this.cfg.api + path, {
+    var url = this.cfg.api + path;
+    // Jazyk stránky: odpovede a e-maily zákazníkovi prídu v ňom.
+    if (this.cfg.locale) url += (url.indexOf('?') < 0 ? '?' : '&') + 'lang=' + encodeURIComponent(this.cfg.locale);
+    return fetch(url, {
       method: opts.method || 'GET',
       headers: headers,
       credentials: 'same-origin',
       body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.message || 'HTTP ' + r.status);
+        if (!r.ok) { var err = new Error(j.message || 'HTTP ' + r.status); err.code = j.code || ''; throw err; }
         return j;
       });
     });
@@ -161,7 +164,7 @@
       list.appendChild(h('label', { class: 'rzv-check' }, [marketing, h('span', null, [c.marketing_label || t.marketing, more ? ' ' : null, more])]));
       if (detail) list.appendChild(detail);
     }
-    var termsRow = h('label', { class: 'rzv-check rzv-check--required' }, [terms, h('span', null, [t.termsPre + ' ', self.docLink(t.termsLink, c.terms_url || st.terms_url, c.terms_text, 'Všeobecné obchodné podmienky'), ' ', h('em', { class: 'rzv-req', text: t.required })])]);
+    var termsRow = h('label', { class: 'rzv-check rzv-check--required' }, [terms, h('span', null, [t.termsPre + ' ', self.docLink(t.termsLink, c.terms_url || st.terms_url, c.terms_text, t.termsDocTitle), ' ', h('em', { class: 'rzv-req', text: t.required })])]);
     var termsErr = h('p', { class: 'rzv-consents__error', role: 'alert', hidden: true, text: t.termsMissing });
     terms.addEventListener('change', function () { if (terms.checked) { termsRow.classList.remove('is-missing'); termsErr.hidden = true; } });
     list.appendChild(termsRow);
@@ -656,7 +659,7 @@
       }).catch(function (err) {
         submit.disabled = false; submit.classList.remove('is-busy');
         self.msg(form, err.message, true);
-        if (/voľný/.test(err.message)) { s.time = ''; s.times = null; setTimeout(function () { self.render(); }, 1500); }
+        if (err.code === 'rzv_taken') { s.time = ''; s.times = null; setTimeout(function () { self.render(); }, 1500); }
       });
     });
 
@@ -692,13 +695,14 @@
   };
 
   Widget.prototype.bookingCard = function (b) {
+    var t = this.t;
     return h('dl', { class: 'rzv-card' }, [
-      h('dt', { text: 'Služba' }), h('dd', { text: b.service + (b.addons && b.addons.length ? ' + ' + b.addons.join(', ') : '') }),
-      h('dt', { text: 'Termín' }), h('dd', { text: b.date + ', ' + b.time + ' – ' + b.end }),
-      h('dt', { text: 'Pracovník' }), h('dd', { text: b.worker }),
-      h('dt', { text: 'Cena' }), h('dd', {}, [b.price].concat((b.discounts || []).map(function (x) { return h('small', { class: 'rzv-block', text: x }); }))),
-      b.paid ? h('dt', { text: 'Zaplatené' }) : null, b.paid ? h('dd', { text: b.paid + (b.due ? ' (zostáva ' + b.due + ')' : '') }) : null,
-      h('dt', { text: 'Stav' }), h('dd', { text: b.status_label })
+      h('dt', { text: t.stage1 }), h('dd', { text: b.service + (b.addons && b.addons.length ? ' + ' + b.addons.join(', ') : '') }),
+      h('dt', { text: t.stage2 }), h('dd', { text: b.date + ', ' + b.time + ' – ' + b.end }),
+      h('dt', { text: t.workerLabel }), h('dd', { text: b.worker }),
+      h('dt', { text: t.price }), h('dd', {}, [b.price].concat((b.discounts || []).map(function (x) { return h('small', { class: 'rzv-block', text: x }); }))),
+      b.paid ? h('dt', { text: t.paidLabel }) : null, b.paid ? h('dd', { text: b.paid + (b.due ? ' ' + t.dueRemaining.replace('%s', b.due) : '') }) : null,
+      h('dt', { text: t.status }), h('dd', { text: b.status_label })
     ]);
   };
 
@@ -712,7 +716,7 @@
         h('h3', { text: t.yourBooking }), self.bookingCard(r.booking),
         r.payment ? self.paymentEl(r.payment) : null,
         r.loyalty ? h('p', { class: 'rzv-loyalty', text: r.loyalty }) : null,
-        r.rate_url ? h('a', { class: 'rzv-btn', href: r.rate_url, text: '★ Ohodnotiť návštevu' }) : null
+        r.rate_url ? h('a', { class: 'rzv-btn', href: r.rate_url, text: '★ ' + t.rateVisit }) : null
       ]);
       var extra = h('div', { class: 'rzv-done__extra' });
       box.appendChild(extra);
@@ -746,9 +750,9 @@
         qr,
         h('dl', { class: 'rzv-card rzv-card--small' }, [
           h('dt', { text: 'IBAN' }), h('dd', { text: p.iban }),
-          h('dt', { text: 'Suma' }), h('dd', { text: p.amount_label }),
-          h('dt', { text: 'VS' }), h('dd', { text: p.vs }),
-          h('dt', { text: 'Príjemca' }), h('dd', { text: p.beneficiary || '' })
+          h('dt', { text: t.amountLabel }), h('dd', { text: p.amount_label }),
+          h('dt', { text: t.refLabel }), h('dd', { text: p.vs }),
+          h('dt', { text: t.beneficiaryLabel }), h('dd', { text: p.beneficiary || '' })
         ]),
         h('p', { class: 'rzv-small', text: t.payQrHint })
       ]));
@@ -794,10 +798,10 @@
     ]));
     form.appendChild(h('h4', { text: t.buyer }));
     form.appendChild(h('div', { class: 'rzv-grid' }, [
-      h('label', { class: 'rzv-field' }, [h('span', { text: t.firstName + ' a ' + t.lastName.toLowerCase() + ' *' }), h('input', { name: 'buyer_name', required: true, autocomplete: 'name' })]),
+      h('label', { class: 'rzv-field' }, [h('span', { text: t.buyerName + ' *' }), h('input', { name: 'buyer_name', required: true, autocomplete: 'name' })]),
       h('label', { class: 'rzv-field' }, [h('span', { text: t.email + ' *' }), h('input', { name: 'buyer_email', type: 'email', required: true, autocomplete: 'email' })]),
       h('label', { class: 'rzv-field' }, [h('span', { text: t.phone }), h('input', { name: 'buyer_phone', type: 'tel', autocomplete: 'tel' })]),
-      d.coupons ? h('label', { class: 'rzv-field' }, [h('span', { text: 'Zľavový kód' }), h('input', { name: 'coupon', autocomplete: 'off' })]) : null
+      d.coupons ? h('label', { class: 'rzv-field' }, [h('span', { text: t.couponLabel }), h('input', { name: 'coupon', autocomplete: 'off' })]) : null
     ]));
     var termsLabel = d.terms_url ? h('a', { href: d.terms_url, target: '_blank', rel: 'noopener', text: t.terms }) : t.terms;
     form.appendChild(h('label', { class: 'rzv-check' }, [h('input', { type: 'checkbox', name: 'terms', required: true }), ' ', termsLabel, ' *']));

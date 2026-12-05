@@ -14,21 +14,35 @@ defined( 'ABSPATH' ) || exit;
  */
 class Payments {
 
-	const METHODS  = array(
-		'pending'  => 'Nezaplatené',
-		'stripe'   => 'Online kartou',
-		'transfer' => 'Prevod / QR',
-		'cash'     => 'Hotovosť',
-		'card'     => 'Karta na prevádzke',
-		'voucher'  => 'Poukážka',
-		'other'    => 'Iné',
-	);
-	const STATUSES = array(
-		'pending'   => 'Čaká',
-		'paid'      => 'Zaplatené',
-		'cancelled' => 'Zrušené',
-		'refunded'  => 'Vrátené',
-	);
+	/**
+	 * Popisy hodnôt (METHODS) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function methods(): array {
+		return array(
+			'pending'  => _x( 'Unpaid', 'payment method', 'rezervacie' ),
+			'stripe'   => __( 'Online by card', 'rezervacie' ),
+			'transfer' => __( 'Bank transfer / QR', 'rezervacie' ),
+			'cash'     => __( 'Cash', 'rezervacie' ),
+			'card'     => __( 'Card on site', 'rezervacie' ),
+			'voucher'  => __( 'Voucher', 'rezervacie' ),
+			'other'    => __( 'Other', 'rezervacie' ),
+		);
+	}
+	/**
+	 * Popisy hodnôt (STATUSES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function statuses(): array {
+		return array(
+			'pending'   => _x( 'Pending', 'payment status', 'rezervacie' ),
+			'paid'      => __( 'Paid', 'rezervacie' ),
+			'cancelled' => _x( 'Cancelled', 'payment status', 'rezervacie' ),
+			'refunded'  => __( 'Refunded', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Vytvorí platbu a ak je rovno zaplatená, spracuje následky.
@@ -41,7 +55,7 @@ class Payments {
 		$row = array(
 			'booking_id'   => ! empty( $d['booking_id'] ) ? (int) $d['booking_id'] : null,
 			'voucher_id'   => ! empty( $d['voucher_id'] ) ? (int) $d['voucher_id'] : null,
-			'method'       => isset( self::METHODS[ $d['method'] ?? '' ] ) ? $d['method'] : 'other',
+			'method'       => isset( self::methods()[ $d['method'] ?? '' ] ) ? $d['method'] : 'other',
 			'amount'       => round( (float) ( $d['amount'] ?? 0 ), 2 ),
 			'status'       => $d['status'] ?? 'pending',
 			'reference'    => $d['reference'] ?? null,
@@ -119,7 +133,7 @@ class Payments {
 			'status'  => 'paid',
 			'paid_at' => Db::now(),
 		);
-		if ( $method && isset( self::METHODS[ $method ] ) ) {
+		if ( $method && isset( self::methods()[ $method ] ) ) {
 			$upd['method'] = $method;
 		}
 		if ( $provider_ref ) {
@@ -197,7 +211,8 @@ class Payments {
 		foreach ( self::for_voucher( $voucher_id ) as $p ) {
 			if ( 'pending' === $p['status'] ) {
 				$v = Vouchers::get( $voucher_id );
-				return self::instructions( $p, 'Poukazka ' . ( $v['code'] ?? '' ), null );
+				/* translators: %s: voucher code. Bank payment note - keep short and ASCII-safe. */
+				return self::instructions( $p, sprintf( _x( 'Voucher %s', 'payment note', 'rezervacie' ), $v['code'] ?? '' ), null );
 			}
 		}
 		return null;
@@ -273,7 +288,8 @@ class Payments {
 		}
 		$qr_days  = (int) Settings::get( 'qr_due_days', 0 );
 		$due_date = $qr_days > 0 ? wp_date( 'Y-m-d', time() + $qr_days * DAY_IN_SECONDS ) : substr( $b['start_at'], 0, 10 );
-		return self::instructions( $pending, 'Rezervacia ' . $b['id'] . ' ' . $b['service_name'], $due_date );
+		/* translators: %1$d: booking ID, %2$s: service name. Bank payment note - keep short and ASCII-safe. */
+		return self::instructions( $pending, sprintf( _x( 'Booking %1$d %2$s', 'payment note', 'rezervacie' ), $b['id'], $b['service_name'] ), $due_date );
 	}
 
 	/**
@@ -334,7 +350,8 @@ class Payments {
 			);
 		}
 		if ( ! empty( $ins['online_url'] ) ) {
-			$lines[] = 'Zaplatiť kartou online: ' . $ins['online_url'];
+			/* translators: %s: payment link URL. */
+			$lines[] = sprintf( __( 'Pay by card online: %s', 'rezervacie' ), $ins['online_url'] );
 		}
 		return implode( "\n\n", $lines );
 	}

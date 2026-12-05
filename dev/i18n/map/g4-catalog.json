@@ -1,0 +1,711 @@
+[
+ {
+  "msgid": "Services and categories",
+  "sk": "Služby a kategórie"
+ },
+ {
+  "msgid": "Check – what is missing",
+  "sk": "Kontrola – čo chýba"
+ },
+ {
+  "msgid": "Check",
+  "sk": "Kontrola"
+ },
+ {
+  "msgid": "Price list connection",
+  "sk": "Prepojenie s cenníkom"
+ },
+ {
+  "msgid": "Import and export",
+  "sk": "Import a export"
+ },
+ {
+  "msgid": "Linked to price list, row %d",
+  "sk": "Prepojené s cenníkom, riadok č. %d"
+ },
+ {
+  "msgid": "price list",
+  "sk": "cenník"
+ },
+ {
+  "msgid": "A change to the name, price, or duration also writes to the price list on the site.",
+  "sk": "Zmena názvu, ceny alebo trvania sa zapíše aj do cenníka na webe."
+ },
+ {
+  "msgid": "The connection to the price list is off.",
+  "sk": "Prepojenie s cenníkom je vypnuté."
+ },
+ {
+  "msgid": "The name and price come from the price list. Change them there. Add the duration here while it is missing from the price list.",
+  "sk": "Názov a cena sa preberajú z cenníka. Zmeňte ich tam. Trvanie doplníte tu, kým v cenníku chýba."
+ },
+ {
+  "msgid": "row %d",
+  "sk": "riadok č. %d"
+ },
+ {
+  "msgid": "%1$s, price in price list: \"%2$s\"",
+  "sk": "%1$s, cena v cenníku: „%2$s“"
+ },
+ {
+  "msgid": "Unlink from the price list? The record stays as its own and stops updating.",
+  "sk": "Odpojiť od cenníka? Záznam ostane ako vlastný a prestane sa aktualizovať."
+ },
+ {
+  "msgid": "Linked to price list",
+  "sk": "Prepojené s cenníkom"
+ },
+ {
+  "msgid": "Unlink",
+  "sk": "Odpojiť"
+ },
+ {
+  "msgid": "(inactive)",
+  "sk": "(neaktívna)"
+ },
+ {
+  "msgid": "– whole category",
+  "sk": "– celá kategória"
+ },
+ {
+  "msgid": "No category",
+  "sk": "Bez kategórie"
+ },
+ {
+  "msgid": "Editing services needs JavaScript.",
+  "sk": "Na úpravu služieb je potrebný JavaScript."
+ },
+ {
+  "msgid": "Loading services…",
+  "sk": "Načítavam služby…"
+ },
+ {
+  "msgid": "Service",
+  "sk": "Služba"
+ },
+ {
+  "msgid": "Add-on",
+  "sk": "Doplnok"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Question",
+  "sk": "Otázka"
+ },
+ {
+  "msgid": "Category",
+  "sk": "Kategória"
+ },
+ {
+  "msgid": "Price list",
+  "sk": "Cenník"
+ },
+ {
+  "msgid": "Setting",
+  "sk": "Nastavenie"
+ },
+ {
+  "msgid": "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here.",
+  "sk": "Systém priebežne kontroluje služby, prenájmy, doplnky, otázky, pracovníkov a prepojenie s cenníkom. Chýbajúce trvanie alebo cenu doplníte priamo tu."
+ },
+ {
+  "msgid": "Everything is fine. Nothing is missing.",
+  "sk": "Všetko je v poriadku. Nič nechýba."
+ },
+ {
+  "msgid": "Fix",
+  "sk": "Doplniť"
+ },
+ {
+  "msgid": "Name",
+  "sk": "Názov"
+ },
+ {
+  "msgid": "Problem",
+  "sk": "Problém"
+ },
+ {
+  "msgid": "What",
+  "sk": "Čo"
+ },
+ {
+  "msgid": "Save",
+  "sk": "Uložiť"
+ },
+ {
+  "msgid": "Add to price list",
+  "sk": "Pridať do cenníka"
+ },
+ {
+  "msgid": "Open",
+  "sk": "Otvoriť"
+ },
+ {
+  "msgid": "The Listino plugin is not active on this site. Add services and categories manually in %s.",
+  "sk": "Plugin Listino nie je na tomto webe aktívny. Služby a kategórie zadajte ručne v %s."
+ },
+ {
+  "msgid": "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later.",
+  "sk": "Listino (BS Cenník) je staršej verzie. Nemá stĺpec „Trvanie“ ani spätný zápis. Aktualizujte ho na verziu 2.3 alebo novšiu."
+ },
+ {
+  "msgid": "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them.",
+  "sk": "Kategórie, služby, ceny a trvanie sa dajú preberať z cenníka na webe. %s ukáže, čo chýba: trvanie, cena ako číslo alebo pracovník. Doplníte to tu. Vlastné služby mimo cenníka môžete pridávať ďalej. Synchronizácia sa ich nedotkne."
+ },
+ {
+  "msgid": "Enabled",
+  "sk": "Zapnuté"
+ },
+ {
+  "msgid": "Take from price list",
+  "sk": "Preberať z cenníka"
+ },
+ {
+  "msgid": "Direction",
+  "sk": "Smer"
+ },
+ {
+  "msgid": "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended.",
+  "sk": "Obojsmerne. Zmena názvu, ceny alebo trvania v rezerváciách sa zapíše aj do cenníka. Odporúčané."
+ },
+ {
+  "msgid": "From price list to bookings only. You cannot change the name and price of linked services here.",
+  "sk": "Len z cenníka do rezervácií. Názov a cenu prepojených služieb tu nemožno meniť."
+ },
+ {
+  "msgid": "New rows",
+  "sk": "Nové riadky"
+ },
+ {
+  "msgid": "Take new price list rows as services right away",
+  "sk": "Nové riadky cenníka hneď preberať ako služby"
+ },
+ {
+  "msgid": "While they have no duration or staff member, customers do not see them. Check flags them.",
+  "sk": "Kým nemajú trvanie alebo pracovníka, zákazník ich nevidí. Kontrola na ne upozorní."
+ },
+ {
+  "msgid": "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher.",
+  "sk": "Režim určíte pre celú skupinu. Riadok vynecháte odškrtnutím v zozname „riadky“. V cenníku ostane, v rezerváciách sa nezobrazí, napríklad darčeková poukážka."
+ },
+ {
+  "msgid": "What to take from the price list",
+  "sk": "Čo sa má preberať z cenníka"
+ },
+ {
+  "msgid": "Price list category / subcategory",
+  "sk": "Kategória / podkategória cenníka"
+ },
+ {
+  "msgid": "Rows",
+  "sk": "Riadkov"
+ },
+ {
+  "msgid": "Take as",
+  "sk": "Preberať ako"
+ },
+ {
+  "msgid": "rows",
+  "sk": "riadky"
+ },
+ {
+  "msgid": ", skipped: %d",
+  "sk": ", vynechané: %d"
+ },
+ {
+  "msgid": "as category (%s)",
+  "sk": "ako kategória (%s)"
+ },
+ {
+  "msgid": "Save and sync",
+  "sk": "Uložiť a synchronizovať"
+ },
+ {
+  "msgid": "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d.",
+  "sk": "Posledná synchronizácia: %1$s. Nové služby: %2$d. Nové doplnky: %3$d. Nové kategórie: %4$d. Aktualizované: %5$d. Zapísané do cenníka: %6$d."
+ },
+ {
+  "msgid": "Sync now",
+  "sk": "Synchronizovať teraz"
+ },
+ {
+  "msgid": "Open price list",
+  "sk": "Otvoriť cenník"
+ },
+ {
+  "msgid": "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings.",
+  "sk": "Synchronizované. Nové služby: %1$d. Nové doplnky: %2$d. Aktualizované: %3$d. Odstránené: %4$d. Kontrola našla %5$d chýb a %6$d upozornení."
+ },
+ {
+  "msgid": "Insufficient permissions.",
+  "sk": "Nedostatočné oprávnenia."
+ },
+ {
+  "msgid": "Saved. Taking from the price list is off. Existing services stay. They no longer update.",
+  "sk": "Uložené. Preberanie z cenníka je vypnuté. Existujúce služby ostali. Už sa neaktualizujú."
+ },
+ {
+  "msgid": "Import complete.",
+  "sk": "Import hotový."
+ },
+ {
+  "msgid": "You did not select a file.",
+  "sk": "Nevybrali ste súbor."
+ },
+ {
+  "msgid": "The file is not a booking catalog export.",
+  "sk": "Súbor nie je export katalógu rezervácií."
+ },
+ {
+  "msgid": "Export categories, services, and settings",
+  "sk": "Export kategórií, služieb a nastavení"
+ },
+ {
+  "msgid": "Full export (JSON)",
+  "sk": "Úplný export (JSON)"
+ },
+ {
+  "msgid": "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site.",
+  "sk": "kategórie, služby, prenájmy, doplnky, otázky, miestnosti a prístroje, so všetkými väzbami (kto čo robí a ktoré doplnky a otázky patria ku ktorej službe). Slúži ako záloha alebo na prenos na iný web."
+ },
+ {
+  "msgid": "Download JSON",
+  "sk": "Stiahnuť JSON"
+ },
+ {
+  "msgid": "Service table (CSV for Excel)",
+  "sk": "Tabuľka služieb (CSV pre Excel)"
+ },
+ {
+  "msgid": "an overview: category, name, duration, price, staff members, add-ons, status.",
+  "sk": "prehľad: kategória, názov, trvanie, cena, pracovníci, doplnky, stav."
+ },
+ {
+  "msgid": "Download CSV",
+  "sk": "Stiahnuť CSV"
+ },
+ {
+  "msgid": "Import (JSON)",
+  "sk": "Import (JSON)"
+ },
+ {
+  "msgid": "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change.",
+  "sk": "Importuje úplný export. Záznamy s rovnakým ID prepíše. Nové pridá. Nič nezmaže. Rezervácie a zákazníci sa nemenia."
+ },
+ {
+  "msgid": "Import the catalog? This overwrites records with the same ID.",
+  "sk": "Importovať katalóg? Záznamy s rovnakým ID prepíše."
+ },
+ {
+  "msgid": "Import",
+  "sk": "Importovať"
+ },
+ {
+  "msgid": "Customers, export CSV",
+  "sk": "Zákazníci, export CSV"
+ },
+ {
+  "msgid": "Booking list, export",
+  "sk": "Zoznam rezervácií, export"
+ },
+ {
+  "msgid": "Customers: %1$s. Bookings: %2$s.",
+  "sk": "Zákazníci: %1$s. Rezervácie: %2$s."
+ },
+ {
+  "msgid": "Price list, tools",
+  "sk": "Cenník, nástroje"
+ },
+ {
+  "msgid": "Price list: %s.",
+  "sk": "Cenník: %s."
+ },
+ {
+  "msgid": "Other exports",
+  "sk": "Ďalšie exporty"
+ },
+ {
+  "msgid": "Type",
+  "sk": "Druh"
+ },
+ {
+  "msgid": "Subcategory",
+  "sk": "Podkategória"
+ },
+ {
+  "msgid": "Description",
+  "sk": "Popis"
+ },
+ {
+  "msgid": "Duration (min)",
+  "sk": "Trvanie (min)"
+ },
+ {
+  "msgid": "Before (min)",
+  "sk": "Pred (min)"
+ },
+ {
+  "msgid": "After (min)",
+  "sk": "Po (min)"
+ },
+ {
+  "msgid": "Price",
+  "sk": "Cena"
+ },
+ {
+  "msgid": "Price from",
+  "sk": "Cena od"
+ },
+ {
+  "msgid": "Deposit",
+  "sk": "Záloha"
+ },
+ {
+  "msgid": "Capacity",
+  "sk": "Kapacita"
+ },
+ {
+  "msgid": "Staff members",
+  "sk": "Pracovníci"
+ },
+ {
+  "msgid": "Add-ons",
+  "sk": "Doplnky"
+ },
+ {
+  "msgid": "Rooms / equipment",
+  "sk": "Miestnosti / prístroje"
+ },
+ {
+  "msgid": "Questions",
+  "sk": "Otázky"
+ },
+ {
+  "msgid": "Auto-confirm",
+  "sk": "Autom. potvrdenie"
+ },
+ {
+  "msgid": "In form",
+  "sk": "Vo formulári"
+ },
+ {
+  "msgid": "Active",
+  "sk": "Aktívna"
+ },
+ {
+  "msgid": "Source",
+  "sk": "Zdroj"
+ },
+ {
+  "msgid": "Price list row",
+  "sk": "Riadok cenníka"
+ },
+ {
+  "msgid": "rental",
+  "sk": "prenájom"
+ },
+ {
+  "msgid": "service",
+  "sk": "služba"
+ },
+ {
+  "msgid": "yes",
+  "sk": "áno"
+ },
+ {
+  "msgid": "no",
+  "sk": "nie"
+ },
+ {
+  "msgid": "custom",
+  "sk": "vlastná"
+ },
+ {
+  "msgid": "service",
+  "msgctxt": "item being deleted",
+  "sk": "službu"
+ },
+ {
+  "msgid": "subcategory",
+  "sk": "podkategóriu",
+  "msgctxt": "item being deleted"
+ },
+ {
+  "msgid": "category",
+  "sk": "kategóriu",
+  "msgctxt": "item being deleted"
+ },
+ {
+  "msgid": "You have unsaved changes",
+  "sk": "Máte neuložené zmeny"
+ },
+ {
+  "msgid": "Everything is saved",
+  "sk": "Všetko je uložené"
+ },
+ {
+  "msgid": "Close",
+  "sk": "Zavrieť"
+ },
+ {
+  "msgid": "Move (drag and drop)",
+  "sk": "Presunúť (chyťte a ťahajte)"
+ },
+ {
+  "msgid": "Service name",
+  "sk": "Názov služby"
+ },
+ {
+  "msgid": "The name is taken from the price list. Change it there.",
+  "sk": "Názov sa preberá z cenníka. Zmeňte ho tam."
+ },
+ {
+  "msgid": "- price in price list: %s",
+  "sk": "- cena v cenníku: %s"
+ },
+ {
+  "msgid": "Rental without a staff member",
+  "sk": "Prenájom bez pracovníka"
+ },
+ {
+  "msgid": "cannot be booked",
+  "sk": "nedá sa rezervovať"
+ },
+ {
+  "msgid": "to complete",
+  "sk": "doplniť"
+ },
+ {
+  "msgid": "Duration in minutes",
+  "sk": "Trvanie v minútach"
+ },
+ {
+  "msgid": "Buffer after the service in minutes",
+  "sk": "Rezerva po službe v minútach"
+ },
+ {
+  "msgid": "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it.",
+  "sk": "Čas po službe (upratanie, príprava). Zákazník ho nevidí. Ďalší termín sa ponúkne až po ňom."
+ },
+ {
+  "msgid": "The price is taken from the price list.",
+  "sk": "Cena sa preberá z cenníka."
+ },
+ {
+  "msgid": "Price \"from\"",
+  "sk": "Cena „od“"
+ },
+ {
+  "msgid": "Active - can be booked",
+  "sk": "Aktívna – dá sa rezervovať"
+ },
+ {
+  "msgid": "Details: staff members, add-ons, questions, breaks, deposit...",
+  "sk": "Podrobnosti: pracovníci, doplnky, otázky, prestávky, záloha…"
+ },
+ {
+  "msgid": "Delete service",
+  "sk": "Zmazať službu"
+ },
+ {
+  "msgid": "Move subcategory",
+  "sk": "Presunúť podkategóriu"
+ },
+ {
+  "msgid": "Subcategory name",
+  "sk": "Názov podkategórie"
+ },
+ {
+  "msgid": "Subcategory from the price list",
+  "sk": "Podkategória z cenníka"
+ },
+ {
+  "msgid": "Delete subcategory",
+  "sk": "Zmazať podkategóriu"
+ },
+ {
+  "msgid": "Add service",
+  "sk": "Pridať službu"
+ },
+ {
+  "msgid": "Move category",
+  "sk": "Presunúť kategóriu"
+ },
+ {
+  "msgid": "Expand / collapse",
+  "sk": "Rozbaliť / zbaliť"
+ },
+ {
+  "msgid": "Category name, e.g. Skin treatment",
+  "sk": "Názov kategórie, napr. Ošetrenie pleti"
+ },
+ {
+  "msgid": "Category name",
+  "sk": "Názov kategórie"
+ },
+ {
+  "msgid": "Category from the price list",
+  "sk": "Kategória z cenníka"
+ },
+ {
+  "msgid": "Show category in the online form",
+  "sk": "Zobraziť kategóriu v online formulári"
+ },
+ {
+  "msgid": "in form",
+  "sk": "vo formulári"
+ },
+ {
+  "msgid": "Delete entire category",
+  "sk": "Zmazať celú kategóriu"
+ },
+ {
+  "msgid": "Add subcategory",
+  "sk": "Pridať podkategóriu"
+ },
+ {
+  "msgid": ", together with %d services",
+  "sk": ", aj s %d službami"
+ },
+ {
+  "msgid": "Delete %1$s \"%2$s\"%3$s?\n\nServices that already have bookings or come from the price list will not be deleted. They will only be deactivated.",
+  "sk": "Zmazať %1$s „%2$s“%3$s?\n\nSlužby, ktoré už majú rezervácie alebo sú z cenníka, sa nezmažú. Len sa deaktivujú."
+ },
+ {
+  "msgid": "Deleted: %s. Final only after saving.",
+  "sk": "Zmazané: %s. Definitívne až po uložení."
+ },
+ {
+  "msgid": "Undo",
+  "sk": "Späť"
+ },
+ {
+  "msgid": "%d service",
+  "msgid_plural": "%d services",
+  "sk": [
+   "%d služba",
+   "%d služby",
+   "%d služieb"
+  ]
+ },
+ {
+  "msgid": "%d to complete",
+  "sk": "%d na doplnenie"
+ },
+ {
+  "msgid": "Nothing to save. Everything is up to date.",
+  "sk": "Nie je čo uložiť. Všetko je aktuálne."
+ },
+ {
+  "msgid": "Saving…",
+  "sk": "Ukladám…"
+ },
+ {
+  "msgid": "Saved.",
+  "sk": "Uložené."
+ },
+ {
+  "msgid": "Save changes",
+  "sk": "Uložiť zmeny"
+ },
+ {
+  "msgid": "Could not save: %s",
+  "sk": "Neuložilo sa: %s"
+ },
+ {
+  "msgid": "unknown error",
+  "sk": "neznáma chyba"
+ },
+ {
+  "msgid": "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service.",
+  "sk": "Všetky kategórie a služby na jednom mieste. Píšte priamo do riadkov, Enter pridá ďalší riadok, poradie zmeníte ťahaním. Pracovníkov, doplnky, otázky a ďalšie podrobnosti nastavíte cez ozubené koliesko pri službe."
+ },
+ {
+  "msgid": "Services marked",
+  "sk": "Služby označené"
+ },
+ {
+  "msgid": "are taken from the price list",
+  "sk": "sa preberajú z cenníka"
+ },
+ {
+  "msgid": "- a change to the name, price, or duration also writes to the price list there.",
+  "sk": "- zmena názvu, ceny alebo trvania sa zapíše aj tam."
+ },
+ {
+  "msgid": "- change the name and price in the price list.",
+  "sk": "- názov a cenu meňte v cenníku."
+ },
+ {
+  "msgid": "Connection settings",
+  "sk": "Nastavenie prepojenia"
+ },
+ {
+  "msgid": "Services can be taken from the price list on the site ->",
+  "sk": "Služby sa dajú prebrať z cenníka na webe →"
+ },
+ {
+  "msgid": "Something is missing:",
+  "sk": "Niečo chýba:"
+ },
+ {
+  "msgid": "%d service cannot be booked",
+  "msgid_plural": "%d services cannot be booked",
+  "sk": [
+   "%d služba sa nedá rezervovať",
+   "%d služby sa nedajú rezervovať",
+   "%d služieb sa nedá rezervovať"
+  ]
+ },
+ {
+  "msgid": "%d to check",
+  "sk": "%d na skontrolovanie"
+ },
+ {
+  "msgid": "Show what needs completing",
+  "sk": "Zobraziť, čo treba doplniť"
+ },
+ {
+  "msgid": "Search for a service…",
+  "sk": "Hľadať službu…"
+ },
+ {
+  "msgid": "only to complete",
+  "sk": "len na doplnenie"
+ },
+ {
+  "msgid": "Expand all",
+  "sk": "Rozbaliť všetko"
+ },
+ {
+  "msgid": "Collapse all",
+  "sk": "Zbaliť všetko"
+ },
+ {
+  "msgid": "Export",
+  "sk": "Export"
+ },
+ {
+  "msgid": "+ after (min)",
+  "sk": "+ po (min)"
+ },
+ {
+  "msgid": "Price (%s)",
+  "sk": "Cena (%s)"
+ },
+ {
+  "msgid": "Add category",
+  "sk": "Pridať kategóriu"
+ },
+ {
+  "msgid": "Discard all unsaved changes?",
+  "sk": "Zahodiť všetky neuložené zmeny?"
+ },
+ {
+  "msgid": "Discard changes",
+  "sk": "Zahodiť zmeny"
+ }
+]

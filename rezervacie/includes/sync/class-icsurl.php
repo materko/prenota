@@ -34,14 +34,14 @@ class Icsurl extends Provider {
 	public function list_events( int $from, int $to ): array {
 		$url = preg_replace( '#^webcal://#i', 'https://', (string) ( $this->config['url'] ?? '' ) );
 		if ( ! $url ) {
-			throw new \RuntimeException( 'Chýba adresa odberu.' );
+			throw new \RuntimeException( __( 'The subscription feed address is missing.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		$res = $this->request( 'GET', $url, array( 'headers' => array( 'Accept' => 'text/calendar' ) ) );
 		if ( 200 !== $res['code'] ) {
-			$this->fail( 'Čítanie odberu', $res );
+			$this->fail( __( 'Reading the subscription feed', 'rezervacie' ), $res );
 		}
 		if ( false === stripos( $res['body'], 'BEGIN:VCALENDAR' ) ) {
-			throw new \RuntimeException( 'Adresa nevracia kalendár vo formáte iCalendar.' );
+			throw new \RuntimeException( __( 'The address does not return a calendar in iCalendar format.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		$out = array();
 		foreach ( Ical::parse( $res['body'], $from, $to ) as $e ) {

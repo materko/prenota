@@ -1,0 +1,356 @@
+[
+ {
+  "msgid": "Monday",
+  "sk": "Pondelok"
+ },
+ {
+  "msgid": "Tuesday",
+  "sk": "Utorok"
+ },
+ {
+  "msgid": "Wednesday",
+  "sk": "Streda"
+ },
+ {
+  "msgid": "Thursday",
+  "sk": "Štvrtok"
+ },
+ {
+  "msgid": "Friday",
+  "sk": "Piatok"
+ },
+ {
+  "msgid": "Saturday",
+  "sk": "Sobota"
+ },
+ {
+  "msgid": "Sunday",
+  "sk": "Nedeľa"
+ },
+ {
+  "msgid": "Only for selected services and rentals",
+  "sk": "Len pri vybraných službách a prenájmoch"
+ },
+ {
+  "msgid": "For all services",
+  "sk": "Pri všetkých službách"
+ },
+ {
+  "msgid": "For all rentals",
+  "sk": "Pri všetkých prenájmoch"
+ },
+ {
+  "msgid": "For everything (services and rentals)",
+  "sk": "Pri všetkom (služby aj prenájmy)"
+ },
+ {
+  "msgid": "Awaiting payment",
+  "sk": "Čaká na platbu"
+ },
+ {
+  "msgid": "Awaiting confirmation",
+  "sk": "Čaká na potvrdenie"
+ },
+ {
+  "msgid": "Confirmed",
+  "sk": "Potvrdená"
+ },
+ {
+  "msgid": "Completed",
+  "sk": "Zrealizovaná"
+ },
+ {
+  "msgid": "No-show",
+  "sk": "Neprišiel"
+ },
+ {
+  "msgid": "Cancelled",
+  "sk": "Zrušená",
+  "msgctxt": "booking status"
+ },
+ {
+  "msgid": "Services",
+  "sk": "Služby"
+ },
+ {
+  "msgid": "Add-on services",
+  "sk": "Doplnkové služby"
+ },
+ {
+  "msgid": "Rentals",
+  "sk": "Prenájmy"
+ },
+ {
+  "msgid": "Do not import",
+  "sk": "Nepreberať"
+ },
+ {
+  "msgid": "Percentage",
+  "sk": "Percentá"
+ },
+ {
+  "msgid": "Fixed amount",
+  "sk": "Pevná suma"
+ },
+ {
+  "msgid": "Bookings and vouchers",
+  "sk": "Rezervácie aj poukážky"
+ },
+ {
+  "msgid": "Bookings only",
+  "sk": "Len rezervácie"
+ },
+ {
+  "msgid": "Vouchers only",
+  "sk": "Len poukážky"
+ },
+ {
+  "msgid": "Short text",
+  "sk": "Krátky text"
+ },
+ {
+  "msgid": "Long text",
+  "sk": "Dlhý text"
+ },
+ {
+  "msgid": "Number",
+  "sk": "Číslo"
+ },
+ {
+  "msgid": "Date",
+  "sk": "Dátum"
+ },
+ {
+  "msgid": "Choice from options (drop-down list)",
+  "sk": "Výber z možností (rozbaľovací zoznam)"
+ },
+ {
+  "msgid": "One option (radio buttons)",
+  "sk": "Jedna možnosť (prepínač)"
+ },
+ {
+  "msgid": "Several options (checkboxes)",
+  "sk": "Viac možností (zaškrtávacie)"
+ },
+ {
+  "msgid": "Yes / No",
+  "sk": "Áno / Nie"
+ },
+ {
+  "msgid": "Confirmation by ticking (required check)",
+  "sk": "Potvrdenie zaškrtnutím (overovacia)"
+ },
+ {
+  "msgid": "For everything (services and rentals)",
+  "sk": "Pri všetkom (služby aj prenájmy)"
+ },
+ {
+  "msgid": "For all services",
+  "sk": "Pri všetkých službách"
+ },
+ {
+  "msgid": "For all rentals",
+  "sk": "Pri všetkých prenájmoch"
+ },
+ {
+  "msgid": "Only for selected services and rentals",
+  "sk": "Len pri vybraných službách a prenájmoch"
+ },
+ {
+  "msgid": "Booking is not possible",
+  "sk": "Nedá sa rezervovať"
+ },
+ {
+  "msgid": "Needs completing / checking",
+  "sk": "Treba doplniť / skontrolovať"
+ },
+ {
+  "msgid": "Recommendation",
+  "sk": "Odporúčanie"
+ },
+ {
+  "msgid": "Unpaid",
+  "sk": "Nezaplatené",
+  "msgctxt": "payment method"
+ },
+ {
+  "msgid": "Online by card",
+  "sk": "Online kartou"
+ },
+ {
+  "msgid": "Bank transfer / QR",
+  "sk": "Prevod / QR"
+ },
+ {
+  "msgid": "Cash",
+  "sk": "Hotovosť"
+ },
+ {
+  "msgid": "Card on site",
+  "sk": "Karta na prevádzke"
+ },
+ {
+  "msgid": "Voucher",
+  "sk": "Poukážka"
+ },
+ {
+  "msgid": "Other",
+  "sk": "Iné"
+ },
+ {
+  "msgid": "Pending",
+  "sk": "Čaká",
+  "msgctxt": "payment status"
+ },
+ {
+  "msgid": "Paid",
+  "sk": "Zaplatené"
+ },
+ {
+  "msgid": "Cancelled",
+  "sk": "Zrušené",
+  "msgctxt": "payment status"
+ },
+ {
+  "msgid": "Refunded",
+  "sk": "Vrátené"
+ },
+ {
+  "msgid": "Awaiting approval",
+  "sk": "Čaká na schválenie"
+ },
+ {
+  "msgid": "Published",
+  "sk": "Zverejnené"
+ },
+ {
+  "msgid": "Hidden",
+  "sk": "Skryté"
+ },
+ {
+  "msgid": "Does all services (including new ones)",
+  "sk": "Robí všetky služby (aj nové)"
+ },
+ {
+  "msgid": "Does only selected categories and services",
+  "sk": "Robí len vybrané kategórie a služby"
+ },
+ {
+  "msgid": "Does everything except the selected ones",
+  "sk": "Robí všetko okrem vybraných"
+ },
+ {
+  "msgid": "Manually – tick individual services",
+  "sk": "Ručne – zaškrtnúť jednotlivé služby"
+ },
+ {
+  "msgid": "Value (amount)",
+  "sk": "Hodnotová (suma)"
+ },
+ {
+  "msgid": "For a service",
+  "sk": "Na službu"
+ },
+ {
+  "msgid": "Pass (number of visits)",
+  "sk": "Permanentka (počet vstupov)"
+ },
+ {
+  "msgid": "Unpaid",
+  "sk": "Nezaplatená",
+  "msgctxt": "voucher status"
+ },
+ {
+  "msgid": "Active",
+  "sk": "Aktívna"
+ },
+ {
+  "msgid": "Used up",
+  "sk": "Vyčerpaná"
+ },
+ {
+  "msgid": "Expired",
+  "sk": "Expirovaná"
+ },
+ {
+  "msgid": "Cancelled",
+  "sk": "Zrušená",
+  "msgctxt": "voucher status"
+ },
+ {
+  "msgid": "Customer's first name",
+  "sk": "Krstné meno zákazníka"
+ },
+ {
+  "msgid": "Customer's last name",
+  "sk": "Priezvisko zákazníka"
+ },
+ {
+  "msgid": "Service name",
+  "sk": "Názov služby"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Date",
+  "sk": "Dátum"
+ },
+ {
+  "msgid": "Start time",
+  "sk": "Čas začiatku"
+ },
+ {
+  "msgid": "Duration in minutes",
+  "sk": "Trvanie v minútach"
+ },
+ {
+  "msgid": "Price",
+  "sk": "Cena"
+ },
+ {
+  "msgid": "Booking summary",
+  "sk": "Zhrnutie rezervácie"
+ },
+ {
+  "msgid": "Link to manage / cancel",
+  "sk": "Odkaz na správu / zrušenie"
+ },
+ {
+  "msgid": "Business name and contact",
+  "sk": "Názov a kontakt prevádzky"
+ },
+ {
+  "msgid": "Link to the booking form",
+  "sk": "Odkaz na rezervačný formulár"
+ },
+ {
+  "msgid": "Payment details (QR / online), if anything is due",
+  "sk": "Platobné údaje (QR / online), ak je čo platiť"
+ },
+ {
+  "msgid": "Voucher code (voucher e-mails)",
+  "sk": "Kód poukážky (e-maily poukážok)"
+ },
+ {
+  "msgid": "Voucher name",
+  "sk": "Názov poukážky"
+ },
+ {
+  "msgid": "Voucher validity",
+  "sk": "Platnosť poukážky"
+ },
+ {
+  "msgid": "Online booking system – services, staff, rentals, booking form, calendar, e-mails, cancellations, waitlist, discount codes, vouchers and passes, QR and online payments, reviews, loyalty program, statistics, calendar sync (Google, CalDAV, .ics).",
+  "sk": "Online rezervačný systém – služby, pracovníci, prenájmy, online formulár, kalendár, e-maily, storno, čakacia listina, zľavové kódy, poukážky a permanentky, QR a online platby, hodnotenia, vernostný program, štatistiky, synchronizácia s kalendármi (Google, CalDAV, .ics)."
+ },
+ {
+  "msgid": "Prenota",
+  "sk": "Prenota"
+ },
+ {
+  "msgid": "Parmigiana",
+  "sk": "Parmigiana"
+ }
+]

@@ -14,12 +14,19 @@ defined( 'ABSPATH' ) || exit;
  */
 class Addons {
 
-	const APPLIES = array(
-		'selected' => 'Len pri vybraných službách a prenájmoch',
-		'service'  => 'Pri všetkých službách',
-		'rental'   => 'Pri všetkých prenájmoch',
-		'all'      => 'Pri všetkom (služby aj prenájmy)',
-	);
+	/**
+	 * Popisy hodnôt (APPLIES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function applies(): array {
+		return array(
+			'selected' => __( 'Only for selected services and rentals', 'rezervacie' ),
+			'service'  => __( 'For all services', 'rezervacie' ),
+			'rental'   => __( 'For all rentals', 'rezervacie' ),
+			'all'      => __( 'For everything (services and rentals)', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Mapa služba => ID doplnkov (priradené + podľa rozsahu). Len aktívne doplnky.

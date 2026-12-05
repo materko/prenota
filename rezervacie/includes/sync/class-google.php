@@ -67,7 +67,7 @@ class Google extends Provider {
 			)
 		);
 		if ( empty( $data['refresh_token'] ) ) {
-			throw new \RuntimeException( 'Google nevrátil obnovovací token. Odoberte aplikácii prístup v účte Google a pripojte ju znova.' );
+			throw new \RuntimeException( __( 'Google did not return a refresh token. Remove the app\'s access in your Google account, then connect it again.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		return array(
 			'refresh_token' => Secrets::encrypt( (string) $data['refresh_token'] ),
@@ -86,7 +86,7 @@ class Google extends Provider {
 	public function calendars(): array {
 		$res = $this->api( 'GET', '/users/me/calendarList', array( 'minAccessRole' => 'writer' ) );
 		if ( 200 !== $res['code'] ) {
-			$this->fail( 'Čítanie zoznamu kalendárov', $res );
+			$this->fail( __( 'Reading the calendar list', 'rezervacie' ), $res );
 		}
 		$out = array();
 		foreach ( (array) ( self::json( $res )['items'] ?? array() ) as $c ) {
@@ -118,7 +118,7 @@ class Google extends Provider {
 		for ( $page = 0; $page < 20; $page++ ) {
 			$res = $this->api( 'GET', $this->events_path(), $query );
 			if ( 200 !== $res['code'] ) {
-				$this->fail( 'Čítanie kalendára', $res );
+				$this->fail( __( 'Reading the calendar', 'rezervacie' ), $res );
 			}
 			$data = self::json( $res );
 			foreach ( (array) ( $data['items'] ?? array() ) as $item ) {
@@ -157,16 +157,16 @@ class Google extends Provider {
 				return (string) ( self::json( $res )['id'] ?? $remote_id );
 			}
 			if ( ! in_array( $res['code'], array( 404, 410 ), true ) ) {
-				$this->fail( 'Úprava udalosti', $res );
+				$this->fail( __( 'Editing the event', 'rezervacie' ), $res );
 			}
 		}
 		$res = $this->api( 'POST', $this->events_path(), array(), $body );
 		if ( 200 !== $res['code'] ) {
-			$this->fail( 'Vytvorenie udalosti', $res );
+			$this->fail( __( 'Creating the event', 'rezervacie' ), $res );
 		}
 		$id = (string) ( self::json( $res )['id'] ?? '' );
 		if ( '' === $id ) {
-			throw new \RuntimeException( 'Google nevrátil ID udalosti.' );
+			throw new \RuntimeException( __( 'Google did not return an event ID.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		return $id;
 	}
@@ -180,7 +180,7 @@ class Google extends Provider {
 	public function delete( string $remote_id ): void {
 		$res = $this->api( 'DELETE', $this->events_path() . '/' . rawurlencode( $remote_id ) );
 		if ( ! in_array( $res['code'], array( 200, 204, 404, 410 ), true ) ) {
-			$this->fail( 'Zmazanie udalosti', $res );
+			$this->fail( __( 'Deleting the event', 'rezervacie' ), $res );
 		}
 	}
 
@@ -197,7 +197,7 @@ class Google extends Provider {
 			return false;
 		}
 		if ( 200 !== $res['code'] ) {
-			$this->fail( 'Overenie udalosti', $res );
+			$this->fail( __( 'Checking the event', 'rezervacie' ), $res );
 		}
 		return 'cancelled' !== ( self::json( $res )['status'] ?? '' );
 	}
@@ -275,7 +275,7 @@ class Google extends Provider {
 		}
 		$refresh = Secrets::decrypt( (string) ( $this->config['refresh_token'] ?? '' ) );
 		if ( '' === $refresh ) {
-			throw new \RuntimeException( 'Kalendár Google nie je pripojený – pripojte účet znova.' );
+			throw new \RuntimeException( __( 'Google Calendar is not connected – connect the account again.', 'rezervacie' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escapuje sa pri výpise.
 		}
 		$data                         = self::token_request(
 			array(
@@ -312,12 +312,28 @@ class Google extends Provider {
 			)
 		);
 		if ( is_wp_error( $res ) ) {
-			throw new \RuntimeException( esc_html( 'Spojenie s Google zlyhalo: ' . $res->get_error_message() ) );
+			throw new \RuntimeException(
+				esc_html(
+					sprintf(
+						/* translators: %s: connection error message. */
+						__( 'Connection to Google failed: %s', 'rezervacie' ),
+						$res->get_error_message()
+					)
+				)
+			);
 		}
 		$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		if ( 200 !== (int) wp_remote_retrieve_response_code( $res ) || empty( $data['access_token'] ) ) {
 			$why = is_array( $data ) ? (string) ( $data['error_description'] ?? $data['error'] ?? '' ) : '';
-			throw new \RuntimeException( esc_html( 'Google odmietol prihlásenie: ' . ( '' !== $why ? $why : 'neznáma chyba' ) ) );
+			throw new \RuntimeException(
+				esc_html(
+					sprintf(
+						/* translators: %s: reason Google gave for refusing the login, or "unknown error". */
+						__( 'Google refused the login: %s', 'rezervacie' ),
+						'' !== $why ? $why : __( 'unknown error', 'rezervacie' )
+					)
+				)
+			);
 		}
 		return $data;
 	}

@@ -15,26 +15,31 @@ defined( 'ABSPATH' ) || exit;
 class Mailer {
 
 	/**
-	 * Zástupné symboly šablón e-mailov a ich popis.
+	 * Zástupné symboly šablón e-mailov a ich popis v jazyku používateľa.
+	 * Názvy symbolov ostávajú rovnaké vo všetkých jazykoch (uložené šablóny ich používajú).
+	 *
+	 * @return array<string,string>
 	 */
-	const PLACEHOLDERS = array(
-		'{meno}'       => 'Krstné meno zákazníka',
-		'{priezvisko}' => 'Priezvisko zákazníka',
-		'{sluzba}'     => 'Názov služby',
-		'{pracovnik}'  => 'Pracovník',
-		'{datum}'      => 'Dátum (d. m. Y)',
-		'{cas}'        => 'Čas začiatku',
-		'{trvanie}'    => 'Trvanie v minútach',
-		'{cena}'       => 'Cena',
-		'{detail}'     => 'Zhrnutie rezervácie',
-		'{odkaz}'      => 'Odkaz na správu / zrušenie',
-		'{prevadzka}'  => 'Názov a kontakt prevádzky',
-		'{rezervacia}' => 'Odkaz na rezervačný formulár',
-		'{platba}'     => 'Platobné údaje (QR / online), ak je čo platiť',
-		'{kod}'        => 'Kód poukážky (e-maily poukážok)',
-		'{poukazka}'   => 'Názov poukážky',
-		'{platnost}'   => 'Platnosť poukážky',
-	);
+	public static function placeholders(): array {
+		return array(
+			'{meno}'       => __( 'Customer\'s first name', 'rezervacie' ),
+			'{priezvisko}' => __( 'Customer\'s last name', 'rezervacie' ),
+			'{sluzba}'     => __( 'Service name', 'rezervacie' ),
+			'{pracovnik}'  => __( 'Staff member', 'rezervacie' ),
+			'{datum}'      => __( 'Date', 'rezervacie' ),
+			'{cas}'        => __( 'Start time', 'rezervacie' ),
+			'{trvanie}'    => __( 'Duration in minutes', 'rezervacie' ),
+			'{cena}'       => __( 'Price', 'rezervacie' ),
+			'{detail}'     => __( 'Booking summary', 'rezervacie' ),
+			'{odkaz}'      => __( 'Link to manage / cancel', 'rezervacie' ),
+			'{prevadzka}'  => __( 'Business name and contact', 'rezervacie' ),
+			'{rezervacia}' => __( 'Link to the booking form', 'rezervacie' ),
+			'{platba}'     => __( 'Payment details (QR / online), if anything is due', 'rezervacie' ),
+			'{kod}'        => __( 'Voucher code (voucher e-mails)', 'rezervacie' ),
+			'{poukazka}'   => __( 'Voucher name', 'rezervacie' ),
+			'{platnost}'   => __( 'Voucher validity', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Odošle zákazníkovi e-mail o rezervácii podľa šablóny (typy: pending, confirmed, cancelled, changed, reminder).
@@ -47,6 +52,21 @@ class Mailer {
 		if ( ! $b['email'] ) {
 			return false;
 		}
+		$ok = I18n::with( $b['locale'] ?? '', fn() => self::booking_mail( $b, $type ) );
+		if ( in_array( $type, array( 'confirmed', 'pending', 'changed', 'cancelled' ), true ) ) {
+			self::worker_notice( $b, $type );
+		}
+		return $ok;
+	}
+
+	/**
+	 * Zostaví a odošle e-mail o rezervácii v aktuálnom jazyku textov pluginu.
+	 *
+	 * @param array<string,mixed> $b    Riadok rezervácie.
+	 * @param string              $type Typ e-mailu.
+	 * @return bool True, ak bol e-mail odoslaný.
+	 */
+	private static function booking_mail( array $b, string $type ): bool {
 		$subject = Settings::get( "tpl_{$type}_subject", '' );
 		$body    = Settings::get( "tpl_{$type}_body", '' );
 		if ( ! $subject || ! $body ) {
@@ -64,9 +84,6 @@ class Mailer {
 		foreach ( $attach as $f ) {
 			wp_delete_file( $f );
 		}
-		if ( in_array( $type, array( 'confirmed', 'pending', 'changed', 'cancelled' ), true ) ) {
-			self::worker_notice( $b, $type );
-		}
 		return $ok;
 	}
 
@@ -76,10 +93,20 @@ class Mailer {
 	 * @param array<string,mixed> $b Riadok rezervácie.
 	 */
 	public static function admin_new( array $b ): void {
-		$label = 'pending' === $b['status'] ? 'Nová rezervácia (čaká na potvrdenie)' : 'Nová rezervácia';
-		$body  = self::detail( $b ) . "\n\nZákazník: {$b['customer_name']}\nE-mail: {$b['email']}\nTelefón: {$b['phone']}"
-			. ( $b['note'] ? "\nPoznámka: {$b['note']}" : '' )
-			. "\n\nAdministrácia: " . admin_url( 'admin.php?page=rzv-bookings&edit=' . $b['id'] );
+		$label = 'pending' === $b['status'] ? __( 'New booking (awaiting confirmation)', 'rezervacie' ) : __( 'New booking', 'rezervacie' );
+		$body  = self::detail( $b );
+		// translators: %s: customer name.
+		$body .= "\n\n" . sprintf( __( 'Customer: %s', 'rezervacie' ), $b['customer_name'] );
+		// translators: %s: e-mail address.
+		$body .= "\n" . sprintf( __( 'E-mail: %s', 'rezervacie' ), $b['email'] );
+		// translators: %s: phone number.
+		$body .= "\n" . sprintf( __( 'Phone: %s', 'rezervacie' ), $b['phone'] );
+		if ( $b['note'] ) {
+			// translators: %s: note text.
+			$body .= "\n" . sprintf( __( 'Note: %s', 'rezervacie' ), $b['note'] );
+		}
+		// translators: %s: admin URL.
+		$body .= "\n\n" . sprintf( __( 'Administration: %s', 'rezervacie' ), admin_url( 'admin.php?page=rzv-bookings&edit=' . $b['id'] ) );
 		self::admin_text( $label . ' – ' . $b['service_name'] . ' ' . self::date( $b['start_at'] ), $body );
 	}
 
@@ -90,8 +117,10 @@ class Mailer {
 	 */
 	public static function admin_cancelled( array $b ): void {
 		self::admin_text(
-			'Zákazník zrušil rezerváciu – ' . $b['service_name'] . ' ' . self::date( $b['start_at'] ),
-			self::detail( $b ) . "\n\nZákazník: {$b['customer_name']} {$b['phone']}"
+			/* translators: 1: service name, 2: date and time. */
+			sprintf( __( 'Customer cancelled the booking – %1$s %2$s', 'rezervacie' ), $b['service_name'], self::date( $b['start_at'] ) ),
+			// translators: 1: customer name, 2: phone number.
+			self::detail( $b ) . "\n\n" . sprintf( __( 'Customer: %1$s %2$s', 'rezervacie' ), $b['customer_name'], $b['phone'] )
 		);
 	}
 
@@ -120,11 +149,23 @@ class Mailer {
 	 * @param string[]            $times Zoznam voľných časov.
 	 */
 	public static function waitlist( array $c, array $svc, string $date, array $times ): void {
+		I18n::with( $c['locale'] ?? '', fn() => self::waitlist_mail( $c, $svc, $date, $times ) );
+	}
+
+	/**
+	 * Zostaví a odošle e-mail čakacej listiny v aktuálnom jazyku textov pluginu.
+	 *
+	 * @param array<string,mixed> $c     Riadok zákazníka.
+	 * @param array<string,mixed> $svc   Riadok služby.
+	 * @param string              $date  Dátum (Y-m-d).
+	 * @param string[]            $times Zoznam voľných časov.
+	 */
+	private static function waitlist_mail( array $c, array $svc, string $date, array $times ): void {
 		$vars = array(
 			'{meno}'       => $c['first_name'],
 			'{priezvisko}' => $c['last_name'],
 			'{sluzba}'     => $svc['name'],
-			'{datum}'      => wp_date( 'j. n. Y', Db::ts( $date . ' 12:00:00' ), Db::tz() ),
+			'{datum}'      => wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), Db::ts( $date . ' 12:00:00' ), Db::tz() ),
 			'{cas}'        => implode( ', ', array_slice( $times, 0, 8 ) ),
 			'{rezervacia}' => Settings::booking_url(),
 			'{prevadzka}'  => self::business(),
@@ -144,15 +185,21 @@ class Mailer {
 			return;
 		}
 		$labels = array(
-			'pending'   => 'Nová rezervácia',
-			'confirmed' => 'Potvrdená rezervácia',
-			'changed'   => 'Zmenená rezervácia',
-			'cancelled' => 'Zrušená rezervácia',
+			'pending'   => __( 'New booking', 'rezervacie' ),
+			'confirmed' => __( 'Confirmed booking', 'rezervacie' ),
+			'changed'   => __( 'Changed booking', 'rezervacie' ),
+			'cancelled' => __( 'Cancelled booking', 'rezervacie' ),
 		);
+		// translators: 1: customer name, 2: phone number.
+		$body = self::detail( $b ) . "\n\n" . sprintf( __( 'Customer: %1$s %2$s', 'rezervacie' ), $b['customer_name'], $b['phone'] );
+		if ( $b['note'] ) {
+			// translators: %s: note text.
+			$body .= "\n" . sprintf( __( 'Note: %s', 'rezervacie' ), $b['note'] );
+		}
 		self::send(
 			$w['email'],
-			( $labels[ $type ] ?? 'Rezervácia' ) . ' – ' . $b['service_name'] . ' ' . self::date( $b['start_at'] ),
-			self::detail( $b ) . "\n\nZákazník: {$b['customer_name']} {$b['phone']}" . ( $b['note'] ? "\nPoznámka: {$b['note']}" : '' )
+			( $labels[ $type ] ?? __( 'Booking', 'rezervacie' ) ) . ' – ' . $b['service_name'] . ' ' . self::date( $b['start_at'] ),
+			$body
 		);
 	}
 
@@ -169,7 +216,7 @@ class Mailer {
 			'{priezvisko}' => $b['last_name'],
 			'{sluzba}'     => $b['service_name'],
 			'{pracovnik}'  => $b['worker_name'],
-			'{datum}'      => wp_date( 'j. n. Y', $ts, Db::tz() ),
+			'{datum}'      => wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), $ts, Db::tz() ),
 			'{cas}'        => wp_date( 'H:i', $ts, Db::tz() ),
 			'{trvanie}'    => (string) round( ( Db::ts( $b['end_at'] ) - $ts ) / 60 ),
 			'{cena}'       => Settings::money( Pricing::total( $b ) ),
@@ -188,13 +235,13 @@ class Mailer {
 	 */
 	public static function voucher_order( array $v ): void {
 		$ins = Payments::pending_for_voucher( (int) $v['id'] );
+		// translators: %s: voucher URL.
 		self::voucher_mail(
 			$v,
 			'tpl_voucher_order',
 			array(
-				'{platba}' => Payments::email_text( $ins ) . '
-
-Poukážka a platba: ' . Vouchers::url( $v ),
+				/* translators: %s: link to the voucher and payment. */
+				'{platba}' => Payments::email_text( $ins ) . "\n\n" . sprintf( __( 'Voucher and payment: %s', 'rezervacie' ), Vouchers::url( $v ) ),
 			)
 		);
 	}
@@ -219,6 +266,17 @@ Poukážka a platba: ' . Vouchers::url( $v ),
 		if ( ! is_email( $v['buyer_email'] ) ) {
 			return;
 		}
+		I18n::with( $v['locale'] ?? '', fn() => self::voucher_send( $v, $tpl, $extra ) );
+	}
+
+	/**
+	 * Odošle e-mail poukážky v aktuálnom jazyku textov pluginu.
+	 *
+	 * @param array<string,mixed>  $v     Riadok poukážky.
+	 * @param string               $tpl   Predpona kľúčov šablóny.
+	 * @param array<string,string> $extra Doplnkové hodnoty symbolov.
+	 */
+	private static function voucher_send( array $v, string $tpl, array $extra ): void {
 		$first = explode( ' ', trim( (string) $v['buyer_name'] ) )[0] ?? '';
 		$vars  = $extra + array(
 			'{meno}'      => $first,
@@ -242,26 +300,34 @@ Poukážka a platba: ' . Vouchers::url( $v ),
 	public static function detail( array $b ): string {
 		$ts    = Db::ts( $b['start_at'] );
 		$lines = array(
-			'Služba: ' . $b['service_name'],
-			'Termín: ' . wp_date( 'l j. n. Y, H:i', $ts, Db::tz() ) . ' – ' . wp_date( 'H:i', Db::ts( $b['end_at'] ), Db::tz() ),
+			/* translators: 1: service name. */
+			sprintf( __( 'Service: %s', 'rezervacie' ), $b['service_name'] ),
+			// translators: 1: start date and time, 2: end time.
+			sprintf( __( 'Appointment: %1$s – %2$s', 'rezervacie' ), wp_date( _x( 'l n/j/Y, H:i', 'day name and date and time format', 'rezervacie' ), $ts, Db::tz() ), wp_date( 'H:i', Db::ts( $b['end_at'] ), Db::tz() ) ),
 		);
 		if ( $b['worker_name'] ) {
-			$lines[] = 'Pracovník: ' . $b['worker_name'];
+			// translators: %s: staff member name.
+			$lines[] = sprintf( __( 'Staff member: %s', 'rezervacie' ), $b['worker_name'] );
 		}
 		foreach ( $b['addons_list'] as $a ) {
 			$lines[] = '+ ' . $a['name'];
 		}
 		if ( (float) $b['price'] > 0 ) {
 			if ( (float) $b['discount'] > 0 ) {
-				$why     = implode( ', ', array_filter( array( $b['coupon_code'], $b['loyalty_level'] ? 'vernostná ' . $b['loyalty_level'] : '' ) ) );
-				$lines[] = 'Zľava' . ( $why ? ' (' . $why . ')' : '' ) . ': −' . Settings::money( $b['discount'] );
+				// translators: %s: loyalty level name.
+				$why = implode( ', ', array_filter( array( $b['coupon_code'], $b['loyalty_level'] ? sprintf( __( 'loyalty %s', 'rezervacie' ), $b['loyalty_level'] ) : '' ) ) );
+				// translators: 1: discount reason, 2: discount amount.
+				$lines[] = $why ? sprintf( __( 'Discount (%1$s): −%2$s', 'rezervacie' ), $why, Settings::money( $b['discount'] ) ) : sprintf( __( 'Discount: −%s', 'rezervacie' ), Settings::money( $b['discount'] ) );
 			}
 			if ( (float) $b['voucher_amount'] > 0 ) {
-				$lines[] = 'Uhradené poukážkou: −' . Settings::money( $b['voucher_amount'] );
+				// translators: %s: paid amount.
+				$lines[] = sprintf( __( 'Paid with voucher: −%s', 'rezervacie' ), Settings::money( $b['voucher_amount'] ) );
 			}
-			$lines[] = 'Cena: ' . Settings::money( Pricing::total( $b ) );
+			// translators: %s: total price.
+			$lines[] = sprintf( __( 'Price: %s', 'rezervacie' ), Settings::money( Pricing::total( $b ) ) );
 			if ( (float) $b['paid'] > 0 ) {
-				$lines[] = 'Zaplatené: ' . Settings::money( $b['paid'] ) . ', zostáva: ' . Settings::money( Pricing::due( $b ) );
+				// translators: 1: amount paid, 2: amount still due.
+				$lines[] = sprintf( __( 'Paid: %1$s, remaining: %2$s', 'rezervacie' ), Settings::money( $b['paid'] ), Settings::money( Pricing::due( $b ) ) );
 			}
 		}
 		foreach ( $b['answers_list'] as $a ) {
@@ -299,7 +365,7 @@ Poukážka a platba: ' . Vouchers::url( $v ),
 	 * @return string Formátovaný dátum a čas.
 	 */
 	public static function date( string $dt ): string {
-		return wp_date( 'j. n. Y H:i', Db::ts( $dt ), Db::tz() );
+		return wp_date( _x( 'n/j/Y H:i', 'date and time format', 'rezervacie' ), Db::ts( $dt ), Db::tz() );
 	}
 
 	/**

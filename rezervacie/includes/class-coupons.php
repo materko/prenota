@@ -14,15 +14,29 @@ defined( 'ABSPATH' ) || exit;
  */
 class Coupons {
 
-	const TYPES  = array(
-		'percent' => 'Percentá',
-		'fixed'   => 'Pevná suma',
-	);
-	const SCOPES = array(
-		'all'      => 'Rezervácie aj poukážky',
-		'bookings' => 'Len rezervácie',
-		'vouchers' => 'Len poukážky',
-	);
+	/**
+	 * Popisy hodnôt (TYPES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function types(): array {
+		return array(
+			'percent' => __( 'Percentage', 'rezervacie' ),
+			'fixed'   => __( 'Fixed amount', 'rezervacie' ),
+		);
+	}
+	/**
+	 * Popisy hodnôt (SCOPES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function scopes(): array {
+		return array(
+			'all'      => __( 'Bookings and vouchers', 'rezervacie' ),
+			'bookings' => __( 'Bookings only', 'rezervacie' ),
+			'vouchers' => __( 'Vouchers only', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Nájde zľavový kód podľa (normalizovaného) kódu.
@@ -64,24 +78,25 @@ class Coupons {
 		global $wpdb;
 		$today = wp_date( 'Y-m-d' );
 		if ( ! $c['active'] ) {
-			return new \WP_Error( 'rzv_coupon', 'Zľavový kód nie je platný.' );
+			return new \WP_Error( 'rzv_coupon', __( 'Discount code is not valid.', 'rezervacie' ) );
 		}
 		if ( 'all' !== $c['scope'] && $c['scope'] !== $scope ) {
-			return new \WP_Error( 'rzv_coupon', 'bookings' === $scope ? 'Tento kód platí len pre nákup poukážok.' : 'Tento kód platí len pre rezervácie.' );
+			return new \WP_Error( 'rzv_coupon', 'bookings' === $scope ? __( 'This code is valid only for buying vouchers.', 'rezervacie' ) : __( 'This code is valid only for bookings.', 'rezervacie' ) );
 		}
 		if ( ( $c['valid_from'] && $today < $c['valid_from'] ) || ( $c['valid_to'] && $today > $c['valid_to'] ) ) {
-			return new \WP_Error( 'rzv_coupon', 'Platnosť zľavového kódu vypršala.' );
+			return new \WP_Error( 'rzv_coupon', __( 'The discount code has expired.', 'rezervacie' ) );
 		}
 		if ( null !== $c['max_uses'] && '' !== $c['max_uses'] && (int) $c['uses'] >= (int) $c['max_uses'] ) {
-			return new \WP_Error( 'rzv_coupon', 'Zľavový kód už bol vyčerpaný.' );
+			return new \WP_Error( 'rzv_coupon', __( 'The discount code has already been used up.', 'rezervacie' ) );
 		}
 		if ( (float) $c['min_amount'] > 0 && $amount < (float) $c['min_amount'] ) {
-			return new \WP_Error( 'rzv_coupon', sprintf( 'Zľavový kód platí od sumy %s.', Settings::money( $c['min_amount'] ) ) );
+			/* translators: %s: minimum amount. */
+			return new \WP_Error( 'rzv_coupon', sprintf( __( 'The discount code is valid from an amount of %s.', 'rezervacie' ), Settings::money( $c['min_amount'] ) ) );
 		}
 		if ( 'bookings' === $scope && $service_id ) {
 			$services = Db::pivot( 'coupon_service', 'coupon_id', (int) $c['id'], 'service_id' );
 			if ( $services && ! in_array( $service_id, $services, true ) ) {
-				return new \WP_Error( 'rzv_coupon', 'Zľavový kód neplatí pre zvolenú službu.' );
+				return new \WP_Error( 'rzv_coupon', __( 'The discount code is not valid for the selected service.', 'rezervacie' ) );
 			}
 		}
 		if ( null !== $c['per_customer'] && '' !== $c['per_customer'] && (int) $c['per_customer'] > 0 && $email ) {
@@ -104,7 +119,7 @@ class Coupons {
 				)
 			);
 			if ( $used >= (int) $c['per_customer'] ) {
-				return new \WP_Error( 'rzv_coupon', 'Tento zľavový kód ste už použili.' );
+				return new \WP_Error( 'rzv_coupon', __( 'You have already used this discount code.', 'rezervacie' ) );
 			}
 		}
 		$d = 'percent' === $c['type'] ? $amount * (float) $c['value'] / 100 : (float) $c['value'];

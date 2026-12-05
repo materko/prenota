@@ -58,8 +58,10 @@ class Feed {
 		nocache_headers();
 		header( 'Content-Type: text/calendar; charset=utf-8' );
 		header( 'Content-Disposition: inline; filename="rezervacie.ics"' );
+		/* translators: %s: business (and, if set, staff member) name used as the calendar title. */
+		$calendar_title = sprintf( __( '%s – bookings', 'rezervacie' ), $name );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/calendar, hodnoty escapuje Ical::build() podľa RFC 5545.
-		echo Ical::build( $events, $name . ' – rezervácie' );
+		echo Ical::build( $events, $calendar_title );
 		exit;
 	}
 }

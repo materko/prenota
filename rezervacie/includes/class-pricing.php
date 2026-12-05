@@ -27,7 +27,7 @@ class Pricing {
 	public static function quote( int $service_id, array $addon_ids, array $codes, string $email = '', bool $admin = false ) {
 		$svc = Db::row( 'services', $service_id );
 		if ( ! $svc ) {
-			return new \WP_Error( 'rzv_input', 'Neplatná služba.' );
+			return new \WP_Error( 'rzv_input', __( 'Invalid service.', 'rezervacie' ) );
 		}
 		$addons        = Booking::addon_rows( $service_id, array_map( 'intval', $addon_ids ) );
 		$service_price = (float) $svc['price'];
@@ -52,7 +52,7 @@ class Pricing {
 			$c = Coupons::find( $code );
 			if ( $c ) {
 				if ( $q['coupon'] ) {
-					return new \WP_Error( 'rzv_coupon', 'Použiť sa dá len jeden zľavový kód.' );
+					return new \WP_Error( 'rzv_coupon', __( 'Only one discount code can be used.', 'rezervacie' ) );
 				}
 				$d = Coupons::discount( $c, 'bookings', $base, $service_id, $email );
 				if ( is_wp_error( $d ) ) {
@@ -63,7 +63,8 @@ class Pricing {
 				$q['applied'][] = array(
 					'code'   => $c['code'],
 					'kind'   => 'coupon',
-					'label'  => 'Zľava ' . Coupons::label( $c ),
+					/* translators: %s: coupon label, e.g. "10 %". */
+					'label'  => sprintf( __( 'Discount %s', 'rezervacie' ), Coupons::label( $c ) ),
 					'amount' => $d,
 				);
 				continue;
@@ -71,12 +72,13 @@ class Pricing {
 			$v = Vouchers::find( $code );
 			if ( $v ) {
 				if ( $q['voucher'] ) {
-					return new \WP_Error( 'rzv_voucher', 'Použiť sa dá len jedna poukážka.' );
+					return new \WP_Error( 'rzv_voucher', __( 'Only one voucher can be used.', 'rezervacie' ) );
 				}
 				$q['voucher'] = $v;
 				continue;
 			}
-			return new \WP_Error( 'rzv_code', sprintf( 'Kód %s neexistuje.', $code ) );
+			/* translators: %s: code entered by the customer. */
+			return new \WP_Error( 'rzv_code', sprintf( __( 'Code %s does not exist.', 'rezervacie' ), $code ) );
 		}
 
 		// Vernostná zľava (bez kódu, alebo spolu s kódom ak je to povolené).
@@ -90,7 +92,8 @@ class Pricing {
 					$q['applied'][]     = array(
 						'code'   => '',
 						'kind'   => 'loyalty',
-						'label'  => 'Vernostná zľava ' . $l['name'] . ' ' . Loyalty::num( $l['discount'] ) . ' %',
+						/* translators: %1$s: loyalty level name, %2$s: discount percentage. */
+						'label'  => sprintf( __( 'Loyalty discount %1$s %2$s %%', 'rezervacie' ), $l['name'], Loyalty::num( $l['discount'] ) ),
 						'amount' => $ld,
 					);
 				}
@@ -108,7 +111,8 @@ class Pricing {
 			$q['applied'][]       = array(
 				'code'   => $v['code'],
 				'kind'   => 'voucher',
-				'label'  => 'Poukážka ' . $v['name'],
+				/* translators: %s: voucher name. */
+				'label'  => sprintf( __( 'Voucher %s', 'rezervacie' ), $v['name'] ),
 				'amount' => $r['amount'],
 			);
 			$q['voucher']         = array(
@@ -148,7 +152,8 @@ class Pricing {
 			Coupons::count_use( $q['coupon'] );
 		}
 		if ( ! empty( $q['voucher'] ) && ( $q['voucher_amount'] > 0 || $q['voucher_entries'] > 0 ) ) {
-			Vouchers::redeem( (int) $q['voucher']['id'], (int) $b['id'], (float) $q['voucher_amount'], (int) $q['voucher_entries'], 'Rezervácia #' . $b['id'] );
+			/* translators: %d: booking ID. */
+			Vouchers::redeem( (int) $q['voucher']['id'], (int) $b['id'], (float) $q['voucher_amount'], (int) $q['voucher_entries'], sprintf( __( 'Booking #%d', 'rezervacie' ), $b['id'] ) );
 		}
 	}
 

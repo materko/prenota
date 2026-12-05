@@ -52,6 +52,8 @@ class Install {
 			if ( $from < 5 ) {
 				self::migrate_v5();
 			}
+			// DB v7: preklady. Nezmenené slovenské texty v nastaveniach sa odstránia a prekladajú.
+			// ensure_defaults() vyššie to už urobilo; stĺpce locale pridal create_tables().
 			update_option( 'rzv_db_version', REZERVACIE_DB_VERSION );
 		}
 	}
@@ -69,7 +71,7 @@ class Install {
 		if ( ! get_role( 'rzv_worker' ) ) {
 			add_role(
 				'rzv_worker',
-				'Pracovník (rezervácie)',
+				__( 'Staff member (bookings)', 'rezervacie' ),
 				array(
 					'read'       => true,
 					'rzv_worker' => true,
@@ -89,9 +91,9 @@ class Install {
 		$wpdb->query( $wpdb->prepare( "UPDATE %i SET applies = 'selected' WHERE all_services = 0", Db::t( 'fields' ) ) );
 		if ( ! (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', Db::t( 'tags' ) ) ) ) {
 			foreach ( array(
-				array( 'VIP', '#b8860b', 0, 'Stály alebo významný zákazník.' ),
-				array( 'Zábudlivý', '#d9534f', 1, 'Zabúda na termíny – oplatí sa pripomenúť telefonicky.' ),
-				array( 'Alergia', '#7b1fa2', 1, 'Pozor na alergie / kontraindikácie – pozri poznámku.' ),
+				array( __( 'VIP', 'rezervacie' ), '#b8860b', 0, __( 'Regular or important customer.', 'rezervacie' ) ),
+				array( __( 'Forgetful', 'rezervacie' ), '#d9534f', 1, __( 'Forgets appointments - worth a reminder call.', 'rezervacie' ) ),
+				array( __( 'Allergy', 'rezervacie' ), '#7b1fa2', 1, __( 'Watch for allergies / contraindications - see note.', 'rezervacie' ) ),
 			) as $i => $t ) {
 				$wpdb->insert(
 					Db::t( 'tags' ),
@@ -122,7 +124,7 @@ class Install {
 		}
 		$id = wp_insert_post(
 			array(
-				'post_title'   => 'Darčekové poukážky',
+				'post_title'   => __( 'Gift vouchers', 'rezervacie' ),
 				'post_name'    => 'poukazky',
 				// Na webe, ktorý už stránku s poukážkami má, novú nezverejňovať.
 				'post_status'  => get_page_by_path( 'poukazky' ) || get_page_by_path( 'darcekove-poukazky' ) ? 'draft' : 'publish',
@@ -145,7 +147,7 @@ class Install {
 		}
 		$id = wp_insert_post(
 			array(
-				'post_title'   => 'Rezervácia',
+				'post_title'   => __( 'Booking', 'rezervacie' ),
 				'post_name'    => 'rezervacia',
 				// Ak už web stránku „rezervacia“ má (napr. so starým systémom), novú nezverejňovať.
 				'post_status'  => get_page_by_path( 'rezervacia' ) ? 'draft' : 'publish',
@@ -338,6 +340,7 @@ class Install {
             marketing TINYINT(1) NOT NULL DEFAULT 0,
             marketing_at DATETIME NULL,
             blocked TINYINT(1) NOT NULL DEFAULT 0,
+            locale VARCHAR(20) NULL,
             created_at DATETIME NOT NULL,
             PRIMARY KEY  (id),
             KEY email (email),
@@ -461,6 +464,7 @@ class Install {
             status VARCHAR(20) NOT NULL DEFAULT 'unpaid',
             valid_to DATE NULL,
             source VARCHAR(20) NOT NULL DEFAULT 'web',
+            locale VARCHAR(20) NULL,
             created_at DATETIME NOT NULL,
             activated_at DATETIME NULL,
             PRIMARY KEY  (id),

@@ -17,18 +17,32 @@ defined( 'ABSPATH' ) || exit;
  */
 class Vouchers {
 
-	const KINDS    = array(
-		'value'   => 'Hodnotová (suma)',
-		'service' => 'Na službu',
-		'pass'    => 'Permanentka (počet vstupov)',
-	);
-	const STATUSES = array(
-		'unpaid'    => 'Nezaplatená',
-		'active'    => 'Aktívna',
-		'used'      => 'Vyčerpaná',
-		'expired'   => 'Expirovaná',
-		'cancelled' => 'Zrušená',
-	);
+	/**
+	 * Popisy hodnôt (KINDS) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function kinds(): array {
+		return array(
+			'value'   => __( 'Value (amount)', 'rezervacie' ),
+			'service' => __( 'For a service', 'rezervacie' ),
+			'pass'    => __( 'Pass (number of visits)', 'rezervacie' ),
+		);
+	}
+	/**
+	 * Popisy hodnôt (STATUSES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function statuses(): array {
+		return array(
+			'unpaid'    => _x( 'Unpaid', 'voucher status', 'rezervacie' ),
+			'active'    => __( 'Active', 'rezervacie' ),
+			'used'      => __( 'Used up', 'rezervacie' ),
+			'expired'   => __( 'Expired', 'rezervacie' ),
+			'cancelled' => _x( 'Cancelled', 'voucher status', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Nájde poukážku podľa kódu.
@@ -72,17 +86,19 @@ class Vouchers {
 	 */
 	public static function check_for_booking( array $v, int $service_id, float $service_price, float $remaining ) {
 		if ( 'unpaid' === $v['status'] ) {
-			return new \WP_Error( 'rzv_voucher', 'Poukážka ešte nebola zaplatená.' );
+			return new \WP_Error( 'rzv_voucher', __( 'The voucher has not been paid yet.', 'rezervacie' ) );
 		}
 		if ( 'active' !== $v['status'] ) {
-			return new \WP_Error( 'rzv_voucher', 'Poukážka už nie je platná (' . ( self::STATUSES[ $v['status'] ] ?? $v['status'] ) . ').' );
+			// translators: %s: voucher status.
+			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher is no longer valid (%s).', 'rezervacie' ), self::statuses()[ $v['status'] ] ?? $v['status'] ) );
 		}
 		if ( $v['valid_to'] && wp_date( 'Y-m-d' ) > $v['valid_to'] ) {
-			return new \WP_Error( 'rzv_voucher', 'Platnosť poukážky vypršala ' . self::date( $v['valid_to'] ) . '.' );
+			// translators: %s: expiry date.
+			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher expired on %s.', 'rezervacie' ), self::date( $v['valid_to'] ) ) );
 		}
 		if ( 'value' === $v['kind'] ) {
 			if ( (float) $v['balance'] <= 0 ) {
-				return new \WP_Error( 'rzv_voucher', 'Poukážka je vyčerpaná.' );
+				return new \WP_Error( 'rzv_voucher', __( 'The voucher has been used up.', 'rezervacie' ) );
 			}
 			return array(
 				'amount'  => round( min( (float) $v['balance'], $remaining ), 2 ),
@@ -91,10 +107,11 @@ class Vouchers {
 		}
 		if ( (int) $v['service_id'] !== $service_id ) {
 			$s = Db::row( 'services', (int) $v['service_id'] );
-			return new \WP_Error( 'rzv_voucher', 'Poukážka platí len na službu: ' . ( $s['name'] ?? '?' ) . '.' );
+			// translators: %s: service name.
+			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher is valid only for the service: %s.', 'rezervacie' ), $s['name'] ?? '?' ) );
 		}
 		if ( (int) $v['entries_left'] <= 0 ) {
-			return new \WP_Error( 'rzv_voucher', 'Poukážka je vyčerpaná.' );
+			return new \WP_Error( 'rzv_voucher', __( 'The voucher has been used up.', 'rezervacie' ) );
 		}
 		return array(
 			'amount'  => round( min( $service_price, $remaining ), 2 ),
@@ -159,12 +176,12 @@ class Vouchers {
 	public static function order( array $d ) {
 		$type = Db::row( 'voucher_types', (int) ( $d['type_id'] ?? 0 ) );
 		if ( ! $type || ! $type['active'] || ! $type['sell_online'] ) {
-			return new \WP_Error( 'rzv_input', 'Poukážka nie je v ponuke.' );
+			return new \WP_Error( 'rzv_input', __( 'This voucher is not available.', 'rezervacie' ) );
 		}
 		$name  = sanitize_text_field( $d['buyer_name'] ?? '' );
 		$email = sanitize_email( $d['buyer_email'] ?? '' );
 		if ( '' === $name || ! is_email( $email ) ) {
-			return new \WP_Error( 'rzv_input', 'Zadajte meno a platný e-mail.' );
+			return new \WP_Error( 'rzv_input', __( 'Enter a name and a valid e-mail address.', 'rezervacie' ) );
 		}
 		$price       = (float) $type['price'];
 		$discount    = 0.0;
@@ -172,7 +189,7 @@ class Vouchers {
 		if ( ! empty( $d['coupon'] ) ) {
 			$c = Coupons::find( (string) $d['coupon'] );
 			if ( ! $c ) {
-				return new \WP_Error( 'rzv_coupon', 'Zľavový kód neexistuje.' );
+				return new \WP_Error( 'rzv_coupon', __( 'This discount code does not exist.', 'rezervacie' ) );
 			}
 			$disc = Coupons::discount( $c, 'vouchers', $price, 0, $email );
 			if ( is_wp_error( $disc ) ) {
@@ -214,7 +231,8 @@ class Vouchers {
 		$v = self::get( (int) $v['id'] );
 		Mailer::voucher_order( $v );
 		Mailer::admin_text(
-			'Objednávka poukážky ' . $v['code'],
+			/* translators: %s: voucher code. */
+			sprintf( __( 'Voucher order %s', 'rezervacie' ), $v['code'] ),
 			$v['name'] . ' – ' . Settings::money( $to_pay ) . "\n" . $name . ' ' . $email
 			. "\n\n" . admin_url( 'admin.php?page=rzv-vouchers&edit=' . $v['id'] )
 		);
@@ -241,6 +259,7 @@ class Vouchers {
 			'balance'       => 'value' === $type['kind'] ? (float) $type['value'] : 0,
 			'entries_total' => 'pass' === $type['kind'] ? max( 1, (int) $type['entries'] ) : ( 'service' === $type['kind'] ? 1 : 0 ),
 			'price'         => (float) $type['price'],
+			'locale'        => I18n::current(),
 			'created_at'    => Db::now(),
 		);
 		$row['entries_left'] = $row['entries_total'];
@@ -330,7 +349,7 @@ class Vouchers {
 			return Settings::money( $v['initial_value'] );
 		}
 		$s    = Db::row( 'services', (int) $v['service_id'] );
-		$name = $s['name'] ?? 'služba';
+		$name = $s['name'] ?? __( 'service', 'rezervacie' );
 		return 'pass' === $v['kind'] ? $v['entries_total'] . '× ' . $name : $name;
 	}
 
@@ -341,7 +360,8 @@ class Vouchers {
 	 * @return string Popis zostatku.
 	 */
 	public static function remaining_label( array $v ): string {
-		return 'value' === $v['kind'] ? Settings::money( $v['balance'] ) : (int) $v['entries_left'] . ' / ' . (int) $v['entries_total'] . ' vstupov';
+		// translators: 1: entries left, 2: total entries.
+		return 'value' === $v['kind'] ? Settings::money( $v['balance'] ) : sprintf( __( '%1$d / %2$d entries', 'rezervacie' ), (int) $v['entries_left'], (int) $v['entries_total'] );
 	}
 
 	/**
@@ -351,7 +371,7 @@ class Vouchers {
 	 * @return string Formátovaný dátum.
 	 */
 	public static function date( ?string $d ): string {
-		return $d ? wp_date( 'j. n. Y', Db::ts( $d . ' 12:00:00' ), Db::tz() ) : '—';
+		return $d ? wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), Db::ts( $d . ' 12:00:00' ), Db::tz() ) : '—';
 	}
 
 	/**
@@ -398,8 +418,9 @@ class Vouchers {
 		header( 'Content-Type: text/html; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
 		?><!doctype html>
-<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?php echo esc_html( 'Poukážka ' . $v['code'] . ' – ' . $s['business_name'] ); ?></title>
+<html lang="<?php echo esc_attr( str_replace( '_', '-', I18n::current() ) ); ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+		<?php /* translators: 1: voucher code, 2: business name. */ ?>
+<title><?php echo esc_html( sprintf( __( 'Voucher %1$s – %2$s', 'rezervacie' ), $v['code'], $s['business_name'] ) ); ?></title>
 <style>
 :root{--c:<?php echo esc_attr( $color ); ?>}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f3f3;color:#222;padding:24px 16px}
@@ -421,12 +442,13 @@ class Vouchers {
 		<?php if ( ! $active ) : ?>
 <div class="card" style="margin-bottom:16px"><div class="body"><div class="warn">
 			<?php
-			echo esc_html( 'unpaid' === $v['status'] ? 'Poukážka čaká na zaplatenie. Po pripísaní platby bude aktívna a pošleme vám ju e-mailom.' : 'Poukážka nie je aktívna: ' . ( self::STATUSES[ $v['status'] ] ?? $v['status'] ) . '.' );
+			// translators: %s: voucher status.
+			echo esc_html( 'unpaid' === $v['status'] ? __( 'The voucher is awaiting payment. Once the payment is received, it will become active and we will e-mail it to you.', 'rezervacie' ) : sprintf( __( 'The voucher is not active: %s.', 'rezervacie' ), self::statuses()[ $v['status'] ] ?? $v['status'] ) );
 			?>
 </div></div></div>
 <?php endif; ?>
 <div class="card">
-	<div class="top"><h1>Darčeková poukážka</h1><p><?php echo esc_html( $s['business_name'] ); ?></p></div>
+	<div class="top"><h1><?php esc_html_e( 'Gift voucher', 'rezervacie' ); ?></h1><p><?php echo esc_html( $s['business_name'] ); ?></p></div>
 		<?php
 		if ( $image ) :
 			?>
@@ -435,7 +457,7 @@ class Vouchers {
 		<?php
 		if ( $v['recipient'] ) :
 			?>
-			<div>Pre: <strong><?php echo esc_html( $v['recipient'] ); ?></strong></div><?php endif; ?>
+			<div><?php esc_html_e( 'To:', 'rezervacie' ); ?> <strong><?php echo esc_html( $v['recipient'] ); ?></strong></div><?php endif; ?>
 	<div><strong><?php echo esc_html( $v['name'] ); ?></strong></div>
 	<div class="value"><?php echo esc_html( self::value_label( $v ) ); ?></div>
 		<?php
@@ -451,29 +473,30 @@ class Vouchers {
 		<?php
 		if ( $active ) :
 			?>
-			<dt>Platnosť do</dt><dd><?php echo esc_html( self::date( $v['valid_to'] ) ); ?></dd>
+			<dt><?php esc_html_e( 'Valid until', 'rezervacie' ); ?></dt><dd><?php echo esc_html( self::date( $v['valid_to'] ) ); ?></dd>
 			<?php
 			if ( 'service' !== $v['kind'] ) :
 				?>
-				<dt>Zostáva</dt><dd><?php echo esc_html( self::remaining_label( $v ) ); ?></dd>
+				<dt><?php esc_html_e( 'Remaining', 'rezervacie' ); ?></dt><dd><?php echo esc_html( self::remaining_label( $v ) ); ?></dd>
 				<?php
 				endif;
 endif;
 		?>
-		<dt>Rezervácia</dt><dd><?php echo esc_html( Settings::booking_url() ); ?></dd>
+		<dt><?php esc_html_e( 'Booking', 'rezervacie' ); ?></dt><dd><?php echo esc_html( Settings::booking_url() ); ?></dd>
 	</dl>
 	</div>
 	<div class="foot"><?php echo esc_html( trim( $s['voucher_terms'] . "\n" . Mailer::business() ) ); ?></div>
 </div>
 		<?php if ( $pay ) : ?>
 <div class="pay noprint" id="rzv-pay" data-qr="<?php echo esc_attr( $pay['qr'] ?? '' ); ?>">
-	<h2 style="margin-top:0">Platba <?php echo esc_html( Settings::money( $pay['amount'] ) ); ?></h2>
+			<?php /* translators: %s: payment amount. */ ?>
+	<h2 style="margin-top:0"><?php echo esc_html( sprintf( __( 'Payment %s', 'rezervacie' ), Settings::money( $pay['amount'] ) ) ); ?></h2>
 			<?php
 			if ( ! empty( $pay['online_url'] ) ) :
 				?>
-				<p><a class="btn" href="<?php echo esc_url( $pay['online_url'] ); ?>">Zaplatiť kartou online</a></p><?php endif; ?>
+				<p><a class="btn" href="<?php echo esc_url( $pay['online_url'] ); ?>"><?php esc_html_e( 'Pay by card online', 'rezervacie' ); ?></a></p><?php endif; ?>
 			<?php if ( ! empty( $pay['qr'] ) ) : ?>
-	<p>Prevodom / QR platbou:<br>IBAN: <strong><?php echo esc_html( $pay['iban'] ); ?></strong><br>Variabilný symbol: <strong><?php echo esc_html( $pay['vs'] ); ?></strong></p>
+	<p><?php esc_html_e( 'By bank transfer / QR payment:', 'rezervacie' ); ?><br>IBAN: <strong><?php echo esc_html( $pay['iban'] ); ?></strong><br><?php esc_html_e( 'Variable symbol:', 'rezervacie' ); ?> <strong><?php echo esc_html( $pay['vs'] ); ?></strong></p>
 	<div id="rzv-qr" style="width:220px"></div>
 	<?php // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- samostatná tlačová stránka mimo šablóny témy, wp_enqueue_script tu nie je k dispozícii. ?>
 	<script src="<?php echo esc_url( REZERVACIE_URL . 'assets/vendor/qrcode.js?ver=' . REZERVACIE_VERSION ); ?>"></script>
@@ -484,7 +507,7 @@ endif;
 		<?php
 		if ( $active ) :
 			?>
-			<div class="center noprint"><button class="btn" onclick="window.print()">Vytlačiť / uložiť ako PDF</button></div><?php endif; ?>
+			<div class="center noprint"><button class="btn" onclick="window.print()"><?php esc_html_e( 'Print / save as PDF', 'rezervacie' ); ?></button></div><?php endif; ?>
 </body></html>
 		<?php
 	}

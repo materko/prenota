@@ -24,7 +24,7 @@ class Customers {
 	public static function validate( array $d, bool $admin ) {
 		if ( $admin && ! empty( $d['customer_id'] ) ) {
 			$c = Db::row( 'customers', (int) $d['customer_id'] );
-			return $c ?: new \WP_Error( 'rzv_input', 'Zákazník neexistuje.' );
+			return $c ?: new \WP_Error( 'rzv_input', __( 'Customer does not exist.', 'rezervacie' ) );
 		}
 		$c = array(
 			'first_name' => sanitize_text_field( $d['first_name'] ?? '' ),
@@ -34,14 +34,14 @@ class Customers {
 			'marketing'  => ! empty( $d['marketing'] ) ? 1 : 0,
 		);
 		if ( '' === $c['first_name'] || ( '' === $c['last_name'] && ! $admin ) ) {
-			return new \WP_Error( 'rzv_input', 'Zadajte meno a priezvisko.' );
+			return new \WP_Error( 'rzv_input', __( 'Enter your first and last name.', 'rezervacie' ) );
 		}
 		if ( ! $admin ) {
 			if ( ! is_email( $c['email'] ) ) {
-				return new \WP_Error( 'rzv_input', 'Zadajte platný e-mail.' );
+				return new \WP_Error( 'rzv_input', __( 'Enter a valid email address.', 'rezervacie' ) );
 			}
 			if ( Settings::get( 'require_phone' ) && strlen( preg_replace( '/\D/', '', $c['phone'] ) ) < 9 ) {
-				return new \WP_Error( 'rzv_input', 'Zadajte platné telefónne číslo.' );
+				return new \WP_Error( 'rzv_input', __( 'Enter a valid phone number.', 'rezervacie' ) );
 			}
 		}
 		$existing = self::find( $c['email'], $c['phone'] );
@@ -87,6 +87,11 @@ class Customers {
 		global $wpdb;
 		$t    = Db::t( 'customers' );
 		$data = array_intersect_key( $c, array_flip( array( 'first_name', 'last_name', 'email', 'phone' ) ) );
+		// Jazyk e-mailov: pri rezervácii zákazníkom jazyk formulára, pri zápise v administrácii jazyk webu (len pri novom zákazníkovi).
+		$public = ! current_user_can( 'rzv_manage' ) && ! Access::is_worker();
+		if ( $public ) {
+			$data['locale'] = I18n::current();
+		}
 		if ( ! empty( $c['id'] ) ) {
 			$data = array_filter( $data, fn( $v ) => '' !== $v );
 			if ( ! empty( $c['marketing'] ) ) {
@@ -99,6 +104,7 @@ class Customers {
 			}
 			return (int) $c['id'];
 		}
+		$data['locale']   ??= get_locale();
 		$data['marketing']  = (int) ( $c['marketing'] ?? 0 );
 		$data['created_at'] = Db::now();
 		if ( $data['marketing'] ) {

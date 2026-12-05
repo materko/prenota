@@ -23,13 +23,13 @@ class Waitlist {
 	public static function add( array $d ) {
 		global $wpdb;
 		if ( ! Settings::get( 'waitlist' ) ) {
-			return new \WP_Error( 'rzv_off', 'Čakacia listina nie je zapnutá.' );
+			return new \WP_Error( 'rzv_off', __( 'The waitlist is not enabled.', 'rezervacie' ) );
 		}
 		$service_id = (int) ( $d['service_id'] ?? 0 );
 		$date       = (string) ( $d['date'] ?? '' );
 		$svc        = Db::row( 'services', $service_id );
 		if ( ! $svc || ! $svc['active'] || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) || $date < wp_date( 'Y-m-d' ) ) {
-			return new \WP_Error( 'rzv_input', 'Neplatná služba alebo dátum.' );
+			return new \WP_Error( 'rzv_input', __( 'Invalid service or date.', 'rezervacie' ) );
 		}
 		$c = Customers::validate( $d, false );
 		if ( is_wp_error( $c ) ) {
@@ -51,7 +51,8 @@ class Waitlist {
 				'created_at'  => Db::now(),
 			)
 		);
-		Mailer::admin_text( 'Nový náhradník – ' . $svc['name'] . ' ' . $date, trim( $c['first_name'] . ' ' . $c['last_name'] ) . "\n" . $c['email'] . ' ' . $c['phone'] );
+		/* translators: %1$s: service name, %2$s: date. */
+		Mailer::admin_text( sprintf( __( 'New waitlist entry - %1$s %2$s', 'rezervacie' ), $svc['name'], $date ), trim( $c['first_name'] . ' ' . $c['last_name'] ) . "\n" . $c['email'] . ' ' . $c['phone'] );
 		return (int) $wpdb->insert_id;
 	}
 

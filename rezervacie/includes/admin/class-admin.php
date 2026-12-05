@@ -74,25 +74,29 @@ class Admin {
 
 		$defs['rzv-services'] = array(
 			'table'       => 'services',
-			'title'       => 'Služby',
-			'singular'    => 'služba',
+			'title'       => __( 'Services', 'rezervacie' ),
+			'singular'    => __( 'service', 'rezervacie' ),
 			'order'       => 'priority DESC, name ASC',
 			'search'      => array( 'name' ),
 			'where'       => "kind = 'service'",
-			'intro'       => 'Rýchle zadávanie a poradie: <a href="admin.php?page=rzv-catalog">Služby a kategórie</a>. Tu sú podrobné nastavenia jednej služby.',
+			'intro'       => sprintf(
+				/* translators: %s: link to the Services & categories page */
+				__( 'Quick entry and ordering: %s. This is where you configure the details of a single service.', 'rezervacie' ),
+				'<a href="admin.php?page=rzv-catalog">' . __( 'Services & categories', 'rezervacie' ) . '</a>'
+			),
 			'before_save' => function ( $data, $id ) {
 				$data['kind'] = 'service';
 				return Catalog::guard_linked( 'services', $data, (int) $id ); },
 			'after_save'  => fn( $id ) => Catalog::saved( 'services', (int) $id ),
 			'columns'     => array(
-				'name'         => array( 'Názov', fn( $r ) => esc_html( $r['name'] ) . Catalog::source_badge( $r ) ),
-				'category_id'  => array( 'Kategória', fn( $r ) => esc_html( self::opts( 'categories' )[ $r['category_id'] ] ?? '—' ) ),
-				'duration'     => array( 'Trvanie', fn( $r ) => (int) $r['duration'] ? (int) $r['duration'] . ' min' : '<span style="color:#b32d2e">chýba</span>' ),
-				'price'        => array( 'Cena', fn( $r ) => ( $r['price_from'] ? 'od ' : '' ) . esc_html( Settings::money( $r['price'] ) ) ),
-				'capacity'     => 'Kapacita',
-				'workers'      => array( 'Pracovníci', fn( $r ) => esc_html( implode( ', ', array_intersect_key( self::opts( 'workers' ), array_flip( Db::pivot( 'service_worker', 'service_id', (int) $r['id'], 'worker_id' ) ) ) ) ) ?: '<span style="color:#b32d2e">žiadny – nedá sa rezervovať</span>' ),
-				'auto_confirm' => array( 'Autom. potvrdenie', $yes( 'auto_confirm' ) ),
-				'active'       => array( 'Aktívna', $yes( 'active' ) ),
+				'name'         => array( __( 'Name', 'rezervacie' ), fn( $r ) => esc_html( $r['name'] ) . Catalog::source_badge( $r ) ),
+				'category_id'  => array( __( 'Category', 'rezervacie' ), fn( $r ) => esc_html( self::opts( 'categories' )[ $r['category_id'] ] ?? '—' ) ),
+				'duration'     => array( __( 'Duration', 'rezervacie' ), fn( $r ) => (int) $r['duration'] ? (int) $r['duration'] . ' min' : '<span style="color:#b32d2e">' . esc_html__( 'missing', 'rezervacie' ) . '</span>' ),
+				'price'        => array( __( 'Price', 'rezervacie' ), fn( $r ) => ( $r['price_from'] ? __( 'from', 'rezervacie' ) . ' ' : '' ) . esc_html( Settings::money( $r['price'] ) ) ),
+				'capacity'     => __( 'Capacity', 'rezervacie' ),
+				'workers'      => array( __( 'Staff', 'rezervacie' ), fn( $r ) => esc_html( implode( ', ', array_intersect_key( self::opts( 'workers' ), array_flip( Db::pivot( 'service_worker', 'service_id', (int) $r['id'], 'worker_id' ) ) ) ) ) ?: '<span style="color:#b32d2e">' . esc_html__( 'none – cannot be booked', 'rezervacie' ) . '</span>' ),
+				'auto_confirm' => array( __( 'Auto-confirm', 'rezervacie' ), $yes( 'auto_confirm' ) ),
+				'active'       => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
 			),
 			'fields'      => array(
 				array(
@@ -102,25 +106,25 @@ class Admin {
 				),
 				array(
 					'key'      => 'name',
-					'label'    => 'Názov',
+					'label'    => __( 'Name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'      => 'category_id',
-					'label'    => 'Kategória',
+					'label'    => __( 'Category', 'rezervacie' ),
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => Catalog::category_options(),
 				),
 				array(
 					'key'   => 'description',
-					'label' => 'Popis',
+					'label' => __( 'Description', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 3,
 				),
 				array(
 					'key'     => 'duration',
-					'label'   => 'Trvanie',
+					'label'   => __( 'Duration', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 60,
 					'min'     => 0,
@@ -129,111 +133,111 @@ class Admin {
 				),
 				array(
 					'key'     => 'buffer_before',
-					'label'   => 'Prestávka pred',
+					'label'   => __( 'Buffer before', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 					'min'     => 0,
 					'step'    => 5,
 					'suffix'  => 'min',
-					'help'    => 'Príprava – v tomto čase nemôže mať pracovník inú rezerváciu.',
+					'help'    => __( 'Preparation time – the staff member cannot have another booking during this time.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'buffer_after',
-					'label'   => 'Prestávka po',
+					'label'   => __( 'Buffer after', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 					'min'     => 0,
 					'step'    => 5,
 					'suffix'  => 'min',
-					'help'    => 'Upratanie / dezinfekcia po službe.',
+					'help'    => __( 'Cleaning / disinfection after the service.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'price',
-					'label'   => 'Cena',
+					'label'   => __( 'Price', 'rezervacie' ),
 					'type'    => 'money',
 					'default' => 0,
 				),
 				array(
 					'key'      => 'price_from',
-					'label'    => 'Cena „od“',
+					'label'    => __( '"From" price', 'rezervacie' ),
 					'type'     => 'checkbox',
-					'cb_label' => 'Zobrazovať ako „od …“ (konečná cena sa určí na mieste)',
+					'cb_label' => __( 'Show as "from …" (final price determined on site)', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'deposit',
-					'label'   => 'Požadovaná platba vopred',
+					'label'   => __( 'Deposit required', 'rezervacie' ),
 					'type'    => 'money',
 					'default' => 0,
-					'help'    => 'Záloha pri online rezervácii (použije modul platieb).',
+					'help'    => __( 'Deposit for online bookings (uses the payments module).', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'capacity',
-					'label'   => 'Kapacita',
+					'label'   => __( 'Capacity', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 1,
 					'min'     => 1,
-					'help'    => 'Koľko zákazníkov naraz (skupinové lekcie, kurzy). 1 = individuálna služba.',
+					'help'    => __( 'How many customers at once (group lessons, courses). 1 = individual service.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'workers',
-					'label'   => 'Pracovníci',
+					'label'   => __( 'Staff', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'workers' ),
 					'pivot'   => array( 'service_worker', 'service_id', 'worker_id' ),
-					'help'    => 'Platí pre pracovníkov s ručným výberom služieb. Ostatným sa služby prideľujú podľa pravidla „Čo robí“ v karte pracovníka.',
+					'help'    => __( 'Applies to staff members with manually selected services. Others are assigned services based on the "What they do" rule on their profile.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'addons',
-					'label'   => 'Doplnkové služby',
+					'label'   => __( 'Add-ons', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'addons' ),
 					'pivot'   => array( 'service_addon', 'service_id', 'addon_id' ),
-					'help'    => 'Doplnky s rozsahom „pri všetkých službách“ sa ponúknu aj bez zaškrtnutia.',
+					'help'    => __( 'Add-ons scoped to "all services" are offered even without being checked.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'resources',
-					'label'   => 'Miestnosti / prístroje',
+					'label'   => __( 'Rooms / equipment', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'resources' ),
 					'pivot'   => array( 'service_resource', 'service_id', 'resource_id' ),
-					'help'    => 'Služba obsadí jednu jednotku každého zvoleného zdroja.',
+					'help'    => __( 'The service occupies one unit of each selected resource.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'fields',
-					'label'   => 'Otázky vo formulári',
+					'label'   => __( 'Form questions', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'fields', 'label', "applies = 'selected'" ),
 					'pivot'   => array( 'service_field', 'service_id', 'field_id' ),
-					'help'    => 'Otázky s rozsahom „pri všetkých službách“ sa zobrazia vždy.',
+					'help'    => __( 'Questions scoped to "all services" are always shown.', 'rezervacie' ),
 				),
 				array(
 					'key'      => 'auto_confirm',
-					'label'    => 'Automatické potvrdenie',
+					'label'    => __( 'Automatic confirmation', 'rezervacie' ),
 					'type'     => 'checkbox',
 					'default'  => 1,
-					'cb_label' => 'Rezervácia sa potvrdí hneď (inak čaká na schválenie)',
+					'cb_label' => __( 'The booking is confirmed immediately (otherwise it awaits approval)', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'color',
-					'label' => 'Farba v kalendári',
+					'label' => __( 'Calendar color', 'rezervacie' ),
 					'type'  => 'color',
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita (poradie)',
+					'label'   => __( 'Priority (order)', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
-					'help'    => 'Vyššie číslo = vyššie v zozname.',
+					'help'    => __( 'Higher number = higher in the list.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'visible',
-					'label'   => 'Zobraziť v online formulári',
+					'label'   => __( 'Show in online form', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
 				array(
 					'key'     => 'active',
-					'label'   => 'Aktívna',
+					'label'   => __( 'Active', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -242,47 +246,51 @@ class Admin {
 
 		$defs['rzv-categories'] = array(
 			'table'       => 'categories',
-			'title'       => 'Kategórie',
-			'singular'    => 'kategória',
+			'title'       => __( 'Categories', 'rezervacie' ),
+			'singular'    => __( 'category', 'rezervacie' ),
 			'order'       => 'priority DESC, name ASC',
-			'intro'       => 'Poradie a rýchle úpravy: <a href="admin.php?page=rzv-catalog">Služby a kategórie</a>.',
+			'intro'       => sprintf(
+				/* translators: %s: link to the Services & categories page */
+				__( 'Order and quick edits: %s.', 'rezervacie' ),
+				'<a href="admin.php?page=rzv-catalog">' . __( 'Services & categories', 'rezervacie' ) . '</a>'
+			),
 			'after_save'  => fn() => Catalog::saved( 'categories', 0 ),
 			'columns'     => array(
-				'name'      => array( 'Názov', fn( $r ) => ( $r['parent_id'] ? '— ' : '' ) . esc_html( $r['name'] ) . ( $r['cennik_ref'] ? ' <span class="rzv-src" title="Prepojené s cenníkom">cenník</span>' : '' ) ),
-				'parent_id' => array( 'Nadradená', fn( $r ) => esc_html( $r['parent_id'] ? ( self::opts( 'categories' )[ $r['parent_id'] ] ?? '?' ) : '—' ) ),
-				'priority'  => 'Priorita',
-				'visible'   => array( 'Zobraziť vo formulári', $yes( 'visible' ) ),
-				'services'  => array( 'Služby', fn( $r ) => esc_html( implode( ', ', array_column( Db::all( 'services', 'category_id = ' . (int) $r['id'] ), 'name' ) ) ) ),
+				'name'      => array( __( 'Name', 'rezervacie' ), fn( $r ) => ( $r['parent_id'] ? '— ' : '' ) . esc_html( $r['name'] ) . ( $r['cennik_ref'] ? sprintf( ' <span class="rzv-src" title="%s">%s</span>', esc_attr__( 'Linked to the price list', 'rezervacie' ), esc_html__( 'price list', 'rezervacie' ) ) : '' ) ),
+				'parent_id' => array( __( 'Parent', 'rezervacie' ), fn( $r ) => esc_html( $r['parent_id'] ? ( self::opts( 'categories' )[ $r['parent_id'] ] ?? '?' ) : '—' ) ),
+				'priority'  => __( 'Priority', 'rezervacie' ),
+				'visible'   => array( __( 'Show in form', 'rezervacie' ), $yes( 'visible' ) ),
+				'services'  => array( __( 'Services', 'rezervacie' ), fn( $r ) => esc_html( implode( ', ', array_column( Db::all( 'services', 'category_id = ' . (int) $r['id'] ), 'name' ) ) ) ),
 			),
 			'fields'      => array(
 				array(
 					'key'      => 'name',
-					'label'    => 'Názov',
+					'label'    => __( 'Name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'      => 'parent_id',
-					'label'    => 'Nadradená kategória',
+					'label'    => __( 'Parent category', 'rezervacie' ),
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => self::opts( 'categories', 'name', 'parent_id IS NULL OR parent_id = 0' ),
-					'help'     => 'Prázdne = hlavná kategória. Vyplnené = podkategória (vo formulári sa zobrazí ako nadpis skupiny služieb).',
+					'help'     => __( 'Empty = main category. Filled in = subcategory (shown in the form as a group heading for services).', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'description',
-					'label' => 'Popis',
+					'label' => __( 'Description', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 2,
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita',
+					'label'   => __( 'Priority', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 				),
 				array(
 					'key'     => 'visible',
-					'label'   => 'Zobraziť v online formulári',
+					'label'   => __( 'Show in online form', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -295,60 +303,60 @@ class Admin {
 
 		$defs['rzv-workers'] = array(
 			'table'      => 'workers',
-			'title'      => 'Pracovníci',
-			'singular'   => 'pracovník',
+			'title'      => __( 'Staff', 'rezervacie' ),
+			'singular'   => __( 'staff member', 'rezervacie' ),
 			'order'      => 'priority DESC, name ASC',
 			'search'     => array( 'name', 'email', 'phone' ),
 			'columns'    => array(
-				'name'     => 'Meno',
-				'email'    => 'E-mail',
-				'phone'    => 'Telefón',
-				'services' => array( 'Čo robí', fn( $r ) => esc_html( Skills::describe( $r ) ) ),
-				'hours'    => array( 'Pracovný čas', fn( $r ) => ! empty( json_decode( (string) $r['hours'], true )['custom'] ) ? 'vlastný' : 'prevádzky' ),
-				'active'   => array( 'Aktívny', $yes( 'active' ) ),
+				'name'     => __( 'Name', 'rezervacie' ),
+				'email'    => __( 'Email', 'rezervacie' ),
+				'phone'    => __( 'Phone', 'rezervacie' ),
+				'services' => array( __( 'What they do', 'rezervacie' ), fn( $r ) => esc_html( Skills::describe( $r ) ) ),
+				'hours'    => array( __( 'Working hours', 'rezervacie' ), fn( $r ) => ! empty( json_decode( (string) $r['hours'], true )['custom'] ) ? __( 'custom', 'rezervacie' ) : __( 'business', 'rezervacie' ) ),
+				'active'   => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
 			),
 			'fields'     => array(
 				array(
 					'key'      => 'name',
-					'label'    => 'Meno a priezvisko',
+					'label'    => __( 'Full name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'   => 'email',
-					'label' => 'E-mail',
+					'label' => __( 'Email', 'rezervacie' ),
 					'type'  => 'email',
 				),
 				array(
 					'key'   => 'phone',
-					'label' => 'Telefón',
+					'label' => __( 'Phone', 'rezervacie' ),
 					'type'  => 'tel',
 				),
 				array(
 					'key'   => 'description',
-					'label' => 'Popis (zobrazí sa zákazníkom)',
+					'label' => __( 'Description (shown to customers)', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 2,
 				),
 				array(
 					'key'   => 'photo',
-					'label' => 'Fotka',
+					'label' => __( 'Photo', 'rezervacie' ),
 					'type'  => 'media',
 				),
 				array(
 					'key'      => 'user_id',
-					'label'    => 'WP používateľ',
+					'label'    => __( 'WordPress user', 'rezervacie' ),
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => self::users(),
-					'help'     => 'Používateľ s rolou „Pracovník (rezervácie)“ uvidí po prihlásení len svoj kalendár a svoje rezervácie.',
+					'help'     => __( 'A user with the "Staff member (bookings)" role sees only their own calendar and bookings after logging in.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'skill_mode',
-					'label'   => 'Čo robí',
+					'label'   => __( 'What they do', 'rezervacie' ),
 					'type'    => 'select',
-					'options' => Skills::MODES,
+					'options' => Skills::modes(),
 					'default' => 'all',
-					'help'    => '„Len vybrané“ = whitelist, „všetko okrem“ = blacklist. Zaškrtnutá kategória platí aj pre služby, ktoré do nej pribudnú neskôr (napr. z cenníka).',
+					'help'    => __( '"Only selected" = whitelist, "Everything except" = blacklist. A checked category also applies to services added to it later (e.g. from the price list).', 'rezervacie' ),
 				),
 				array(
 					'key'  => 'rules',
@@ -357,43 +365,43 @@ class Admin {
 				),
 				array(
 					'key'     => 'services',
-					'label'   => 'Služby (ručný výber)',
+					'label'   => __( 'Services (manual selection)', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'services', 'name', "kind = 'service'" ),
 					'pivot'   => array( 'service_worker', 'worker_id', 'service_id' ),
 				),
 				array(
 					'key'   => 'hours',
-					'label' => 'Pracovný čas',
+					'label' => __( 'Working hours', 'rezervacie' ),
 					'type'  => 'hours',
 				),
 				array(
 					'key'   => 'color',
-					'label' => 'Farba v kalendári',
+					'label' => __( 'Calendar color', 'rezervacie' ),
 					'type'  => 'color',
 				),
 				array(
 					'key'     => 'notify',
-					'label'   => 'E-mail pri novej rezervácii',
+					'label'   => __( 'Email on new booking', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita',
+					'label'   => __( 'Priority', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
-					'help'    => 'Pri voľbe "ktokoľvek" dostane rezerváciu pracovník s vyššou prioritou.',
+					'help'    => __( 'When "anyone" is selected, the booking goes to the staff member with higher priority.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'visible',
-					'label'   => 'Zobraziť v online formulári',
+					'label'   => __( 'Show in online form', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
 				array(
 					'key'     => 'active',
-					'label'   => 'Aktívny',
+					'label'   => __( 'Active', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -407,18 +415,18 @@ class Admin {
 
 		$defs['rzv-addons'] = array(
 			'table'       => 'addons',
-			'title'       => 'Doplnkové služby',
-			'singular'    => 'doplnková služba',
+			'title'       => __( 'Add-ons', 'rezervacie' ),
+			'singular'    => __( 'add-on', 'rezervacie' ),
 			'order'       => 'priority DESC, name ASC',
-			'intro'       => 'Doplnky si zákazník pridá k hlavnej službe alebo prenájmu (predĺžia trvanie a zvýšia cenu). Môžu platiť pre všetky služby, všetky prenájmy, alebo len pre vybrané.',
+			'intro'       => __( 'Customers add add-ons to the main service or rental (they extend the duration and increase the price). They can apply to all services, all rentals, or only selected ones.', 'rezervacie' ),
 			'before_save' => fn( $data, $id ) => Catalog::guard_linked( 'addons', $data, (int) $id ),
 			'after_save'  => fn( $id ) => Catalog::saved( 'addons', (int) $id ),
 			'columns'     => array(
-				'name'     => array( 'Názov', fn( $r ) => esc_html( $r['name'] ) . Catalog::source_badge( $r ) ),
-				'duration' => array( 'Trvanie', fn( $r ) => '+' . (int) $r['duration'] . ' min' ),
-				'price'    => array( 'Cena', $money( 'price' ) ),
-				'applies'  => array( 'Ponúka sa', fn( $r ) => esc_html( 'selected' === $r['applies'] ? implode( ', ', array_intersect_key( self::opts( 'services' ), array_flip( Db::pivot( 'service_addon', 'addon_id', (int) $r['id'], 'service_id' ) ) ) ) ?: '— nikde —' : Addons::APPLIES[ $r['applies'] ] ?? $r['applies'] ) ),
-				'active'   => array( 'Aktívna', $yes( 'active' ) ),
+				'name'     => array( __( 'Name', 'rezervacie' ), fn( $r ) => esc_html( $r['name'] ) . Catalog::source_badge( $r ) ),
+				'duration' => array( __( 'Duration', 'rezervacie' ), fn( $r ) => '+' . (int) $r['duration'] . ' min' ),
+				'price'    => array( __( 'Price', 'rezervacie' ), $money( 'price' ) ),
+				'applies'  => array( __( 'Offered', 'rezervacie' ), fn( $r ) => esc_html( 'selected' === $r['applies'] ? implode( ', ', array_intersect_key( self::opts( 'services' ), array_flip( Db::pivot( 'service_addon', 'addon_id', (int) $r['id'], 'service_id' ) ) ) ) ?: __( '— nowhere —', 'rezervacie' ) : Addons::applies()[ $r['applies'] ] ?? $r['applies'] ) ),
+				'active'   => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
 			),
 			'fields'      => array(
 				array(
@@ -428,25 +436,25 @@ class Admin {
 				),
 				array(
 					'key'      => 'name',
-					'label'    => 'Názov',
+					'label'    => __( 'Name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'   => 'description',
-					'label' => 'Popis',
+					'label' => __( 'Description', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 2,
 				),
 				array(
 					'key'     => 'applies',
-					'label'   => 'Ponúka sa',
+					'label'   => __( 'Offered', 'rezervacie' ),
 					'type'    => 'select',
-					'options' => Addons::APPLIES,
+					'options' => Addons::applies(),
 					'default' => 'selected',
 				),
 				array(
 					'key'     => 'duration',
-					'label'   => 'Predĺženie',
+					'label'   => __( 'Extension', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 					'min'     => 0,
@@ -455,26 +463,26 @@ class Admin {
 				),
 				array(
 					'key'     => 'price',
-					'label'   => 'Cena',
+					'label'   => __( 'Price', 'rezervacie' ),
 					'type'    => 'money',
 					'default' => 0,
 				),
 				array(
 					'key'     => 'services',
-					'label'   => 'Vybrané služby a prenájmy',
+					'label'   => __( 'Selected services and rentals', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'services' ),
 					'pivot'   => array( 'service_addon', 'addon_id', 'service_id' ),
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita',
+					'label'   => __( 'Priority', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 				),
 				array(
 					'key'     => 'active',
-					'label'   => 'Aktívna',
+					'label'   => __( 'Active', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -483,39 +491,39 @@ class Admin {
 
 		$defs['rzv-resources'] = array(
 			'table'    => 'resources',
-			'title'    => 'Miestnosti, prístroje a predmety prenájmu',
-			'singular' => 'miestnosť / prístroj / predmet',
+			'title'    => __( 'Rooms, equipment and rental items', 'rezervacie' ),
+			'singular' => __( 'room / equipment / item', 'rezervacie' ),
 			'order'    => 'name ASC',
-			'intro'    => 'Blokácia služieb: ak dve služby používajú ten istý prístroj (napr. 1 laser), nedajú sa rezervovať naraz, ani keď ich robia rôzni pracovníci.',
+			'intro'    => __( 'Service blocking: if two services use the same piece of equipment (e.g. 1 laser), they cannot be booked at the same time, even with different staff members.', 'rezervacie' ),
 			'columns'  => array(
-				'name'     => 'Názov',
-				'quantity' => 'Počet kusov',
-				'services' => array( 'Služby', fn( $r ) => esc_html( implode( ', ', array_intersect_key( self::opts( 'services' ), array_flip( Db::pivot( 'service_resource', 'resource_id', (int) $r['id'], 'service_id' ) ) ) ) ) ),
-				'active'   => array( 'Aktívna', $yes( 'active' ) ),
+				'name'     => __( 'Name', 'rezervacie' ),
+				'quantity' => __( 'Quantity', 'rezervacie' ),
+				'services' => array( __( 'Services', 'rezervacie' ), fn( $r ) => esc_html( implode( ', ', array_intersect_key( self::opts( 'services' ), array_flip( Db::pivot( 'service_resource', 'resource_id', (int) $r['id'], 'service_id' ) ) ) ) ) ),
+				'active'   => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
 			),
 			'fields'   => array(
 				array(
 					'key'      => 'name',
-					'label'    => 'Názov',
+					'label'    => __( 'Name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'     => 'quantity',
-					'label'   => 'Počet kusov',
+					'label'   => __( 'Quantity', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 1,
 					'min'     => 1,
 				),
 				array(
 					'key'     => 'services',
-					'label'   => 'Služby',
+					'label'   => __( 'Services', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'services' ),
 					'pivot'   => array( 'service_resource', 'resource_id', 'service_id' ),
 				),
 				array(
 					'key'     => 'active',
-					'label'   => 'Aktívna',
+					'label'   => __( 'Active', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -524,84 +532,88 @@ class Admin {
 
 		$defs['rzv-fields'] = array(
 			'table'       => 'fields',
-			'title'       => 'Otázky vo formulári',
-			'singular'    => 'otázka',
+			'title'       => __( 'Form questions', 'rezervacie' ),
+			'singular'    => __( 'question', 'rezervacie' ),
 			'order'       => 'priority DESC, id ASC',
-			'intro'       => 'Otázky, ktoré zákazník vyplní pri rezervácii služby alebo prenájmu: otvorené (text, číslo, dátum), výberové (zoznam, prepínač, zaškrtávacie, áno/nie) a overovacie – potvrdenie zaškrtnutím, alebo výberová otázka s požadovanou odpoveďou (pri inej odpovedi sa rezervácia nedokončí a zákazník uvidí vašu správu).',
+			'intro'       => __( 'Questions the customer fills in when booking a service or rental: open-ended (text, number, date), choice-based (list, radio, checkbox, yes/no), and verification questions – confirmation via checkbox, or a choice question with a required answer (a different answer stops the booking and shows the customer your message).', 'rezervacie' ),
 			'before_save' => function ( $data ) {
 				$data['all_services'] = 'selected' === $data['applies'] ? 0 : 1;
 				return $data;
 			},
 			'columns'     => array(
-				'label'    => 'Otázka',
-				'type'     => array( 'Typ', fn( $r ) => esc_html( Fields::TYPES[ $r['type'] ] ?? $r['type'] ) . ( '' !== (string) $r['expect'] || 'confirm' === $r['type'] ? ' <span class="rzv-src rzv-src--verify">overovacia</span>' : '' ) ),
-				'required' => array( 'Povinná', fn( $r ) => $r['required'] || 'confirm' === $r['type'] ? '✓' : '—' ),
-				'applies'  => array( 'Zobrazí sa', fn( $r ) => esc_html( Fields::APPLIES[ $r['applies'] ] ?? $r['applies'] ) ),
-				'active'   => array( 'Aktívna', $yes( 'active' ) ),
+				'label'    => __( 'Question', 'rezervacie' ),
+				'type'     => array( __( 'Type', 'rezervacie' ), fn( $r ) => esc_html( Fields::types()[ $r['type'] ] ?? $r['type'] ) . ( '' !== (string) $r['expect'] || 'confirm' === $r['type'] ? sprintf( ' <span class="rzv-src rzv-src--verify">%s</span>', esc_html__( 'verification', 'rezervacie' ) ) : '' ) ),
+				'required' => array( __( 'Required', 'rezervacie' ), fn( $r ) => $r['required'] || 'confirm' === $r['type'] ? '✓' : '—' ),
+				'applies'  => array( __( 'Shown', 'rezervacie' ), fn( $r ) => esc_html( Fields::applies()[ $r['applies'] ] ?? $r['applies'] ) ),
+				'active'   => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
 			),
 			'fields'      => array(
 				array(
 					'key'      => 'label',
-					'label'    => 'Otázka',
+					'label'    => __( 'Question', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'     => 'type',
-					'label'   => 'Typ',
+					'label'   => __( 'Type', 'rezervacie' ),
 					'type'    => 'select',
-					'options' => Fields::TYPES,
+					'options' => Fields::types(),
 				),
 				array(
 					'key'   => 'options',
-					'label' => 'Možnosti',
+					'label' => __( 'Options', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 4,
-					'help'  => 'Pri výberových otázkach – jedna možnosť na riadok.',
+					'help'  => __( 'For choice-based questions – one option per line.', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'help',
-					'label' => 'Vysvetlivka',
-					'help'  => 'Malý text pod otázkou (nepovinné).',
+					'label' => __( 'Explanation', 'rezervacie' ),
+					'help'  => __( 'Small text below the question (optional).', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'required',
-					'label' => 'Povinná',
+					'label' => __( 'Required', 'rezervacie' ),
 					'type'  => 'checkbox',
-					'help'  => 'Typ „Potvrdenie zaškrtnutím“ je povinný vždy.',
+					'help'  => __( 'The "Checkbox confirmation" type is always required.', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'expect',
-					'label' => 'Požadovaná odpoveď (overenie)',
-					'help'  => 'Nepovinné, pre typy výber / prepínač / áno-nie. Napíšte presne jednu z možností (napr. <code>Nie</code>). Pri inej odpovedi sa online rezervácia nedokončí.',
+					'label' => __( 'Required answer (verification)', 'rezervacie' ),
+					'help'  => sprintf(
+						/* translators: %s: example answer formatted as code, illustrating the required-answer format */
+						__( 'Optional, for choice / radio / yes-no types. Enter exactly one of the options (e.g. %s). A different answer stops the online booking.', 'rezervacie' ),
+						'<code>' . __( 'No', 'rezervacie' ) . '</code>'
+					),
 				),
 				array(
 					'key'   => 'fail_message',
-					'label' => 'Správa pri nesprávnej odpovedi',
-					'help'  => 'Napr. „Pri tehotenstve ošetrenie nevykonávame. Zavolajte nám, poradíme inú procedúru.“',
+					'label' => __( 'Message for incorrect answer', 'rezervacie' ),
+					'help'  => __( 'For example: "We don\'t perform this treatment during pregnancy. Please call us and we\'ll suggest another option."', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'applies',
-					'label'   => 'Zobrazí sa',
+					'label'   => __( 'Shown', 'rezervacie' ),
 					'type'    => 'select',
-					'options' => Fields::APPLIES,
+					'options' => Fields::applies(),
 					'default' => 'all',
 				),
 				array(
 					'key'     => 'services',
-					'label'   => 'Vybrané služby a prenájmy',
+					'label'   => __( 'Selected services and rentals', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => self::opts( 'services' ),
 					'pivot'   => array( 'service_field', 'field_id', 'service_id' ),
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita',
+					'label'   => __( 'Priority', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 				),
 				array(
 					'key'     => 'active',
-					'label'   => 'Aktívna',
+					'label'   => __( 'Active', 'rezervacie' ),
 					'type'    => 'checkbox',
 					'default' => 1,
 				),
@@ -610,66 +622,75 @@ class Admin {
 
 		$defs['rzv-blocked'] = array(
 			'table'       => 'blocked',
-			'title'       => 'Blokované časy',
-			'singular'    => 'blokovaný čas',
+			'title'       => __( 'Blocked times', 'rezervacie' ),
+			'singular'    => __( 'blocked time', 'rezervacie' ),
 			'order'       => 'start_at DESC',
 			'where'       => '(end_at >= NOW() - INTERVAL 30 DAY OR repeat_weekly = 1)',
-			'intro'       => 'Dovolenky, sviatky, obedy, školenia. Bez pracovníka = blokuje celú prevádzku. Týždenné opakovanie zopakuje časový úsek každý týždeň v rovnaký deň.',
+			'intro'       => __( 'Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day.', 'rezervacie' ),
 			'columns'     => array(
-				'start_at'      => array( 'Od', fn( $r ) => esc_html( \Rezervacie\Mailer::date( $r['start_at'] ) ) ),
-				'end_at'        => array( 'Do', fn( $r ) => esc_html( \Rezervacie\Mailer::date( $r['end_at'] ) ) ),
-				'worker_id'     => array( 'Pracovník', fn( $r ) => esc_html( $r['worker_id'] ? ( self::opts( 'workers' )[ $r['worker_id'] ] ?? '?' ) : 'Celá prevádzka' ) ),
-				'resource_id'   => array( 'Miestnosť/prístroj', fn( $r ) => esc_html( $r['resource_id'] ? ( self::opts( 'resources' )[ $r['resource_id'] ] ?? '?' ) : '—' ) ),
-				'repeat_weekly' => array( 'Opakovanie', fn( $r ) => $r['repeat_weekly'] ? 'každý týždeň' . ( $r['repeat_until'] ? ' do ' . esc_html( $r['repeat_until'] ) : '' ) : '—' ),
-				'note'          => 'Poznámka',
+				'start_at'      => array( __( 'From', 'rezervacie' ), fn( $r ) => esc_html( \Rezervacie\Mailer::date( $r['start_at'] ) ) ),
+				'end_at'        => array( __( 'To', 'rezervacie' ), fn( $r ) => esc_html( \Rezervacie\Mailer::date( $r['end_at'] ) ) ),
+				'worker_id'     => array( __( 'Staff member', 'rezervacie' ), fn( $r ) => esc_html( $r['worker_id'] ? ( self::opts( 'workers' )[ $r['worker_id'] ] ?? '?' ) : __( 'Whole business', 'rezervacie' ) ) ),
+				'resource_id'   => array( __( 'Room/equipment', 'rezervacie' ), fn( $r ) => esc_html( $r['resource_id'] ? ( self::opts( 'resources' )[ $r['resource_id'] ] ?? '?' ) : '—' ) ),
+				'repeat_weekly' => array(
+					__( 'Repeat', 'rezervacie' ),
+					fn( $r ) => $r['repeat_weekly']
+						? __( 'every week', 'rezervacie' ) . ( $r['repeat_until'] ? ' ' . sprintf(
+							/* translators: %s: date when the weekly repeat ends */
+							__( 'until %s', 'rezervacie' ),
+							esc_html( $r['repeat_until'] )
+						) : '' )
+						: '—',
+				),
+				'note'          => __( 'Note', 'rezervacie' ),
 			),
 			'fields'      => array(
 				array(
 					'key'      => 'worker_id',
-					'label'    => 'Pracovník',
+					'label'    => __( 'Staff member', 'rezervacie' ),
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => self::opts( 'workers' ),
-					'help'     => 'Prázdne = celá prevádzka.',
+					'help'     => __( 'Empty = whole business.', 'rezervacie' ),
 				),
 				array(
 					'key'      => 'resource_id',
-					'label'    => 'Miestnosť / prístroj',
+					'label'    => __( 'Room / equipment', 'rezervacie' ),
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => self::opts( 'resources' ),
-					'help'     => 'Napr. servis prístroja – zablokuje len služby, ktoré ho používajú.',
+					'help'     => __( 'E.g. equipment servicing – blocks only the services that use it.', 'rezervacie' ),
 				),
 				array(
 					'key'      => 'start_at',
-					'label'    => 'Od',
+					'label'    => __( 'From', 'rezervacie' ),
 					'type'     => 'datetime',
 					'required' => true,
 				),
 				array(
 					'key'      => 'end_at',
-					'label'    => 'Do',
+					'label'    => __( 'To', 'rezervacie' ),
 					'type'     => 'datetime',
 					'required' => true,
 				),
 				array(
 					'key'   => 'repeat_weekly',
-					'label' => 'Opakovať každý týždeň',
+					'label' => __( 'Repeat every week', 'rezervacie' ),
 					'type'  => 'checkbox',
 				),
 				array(
 					'key'   => 'repeat_until',
-					'label' => 'Opakovať do',
+					'label' => __( 'Repeat until', 'rezervacie' ),
 					'type'  => 'date',
 				),
 				array(
 					'key'   => 'note',
-					'label' => 'Poznámka',
+					'label' => __( 'Note', 'rezervacie' ),
 				),
 			),
 			'before_save' => function ( $data ) {
 				if ( ! $data['start_at'] || ! $data['end_at'] || $data['end_at'] <= $data['start_at'] ) {
-					return new \WP_Error( 'rzv', 'Koniec musí byť po začiatku.' );
+					return new \WP_Error( 'rzv', __( 'The end must be after the start.', 'rezervacie' ) );
 				}
 				if ( '' === $data['resource_id'] || null === $data['resource_id'] ) {
 					$data['resource_id'] = null; }
@@ -681,67 +702,75 @@ class Admin {
 
 		$defs['rzv-customers'] = array(
 			'table'       => 'customers',
-			'title'       => 'Zákazníci',
-			'singular'    => 'zákazník',
+			'title'       => __( 'Customers', 'rezervacie' ),
+			'singular'    => __( 'customer', 'rezervacie' ),
 			'order'       => 'last_name ASC, first_name ASC',
 			'search'      => array( 'first_name', 'last_name', 'email', 'phone' ),
-			'header_html' => fn() => ' <a class="page-title-action" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=rzv_export&what=customers' ), 'rzv_export' ) ) . '">Export CSV</a>',
+			'header_html' => fn() => ' <a class="page-title-action" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=rzv_export&what=customers' ), 'rzv_export' ) ) . '">' . esc_html__( 'Export CSV', 'rezervacie' ) . '</a>',
 			'columns'     => array(
-				'name'      => array( 'Meno', fn( $r ) => esc_html( trim( $r['first_name'] . ' ' . $r['last_name'] ) ) . ( $r['blocked'] ? ' <span class="rzv-badge rzv-badge--cancelled">blokovaný</span>' : '' ) ),
-				'email'     => 'E-mail',
-				'phone'     => 'Telefón',
-				'tags'      => array( 'Štítky', fn( $r ) => Tags::badges( Tags::for_customer( (int) $r['id'] ) ) ),
+				'name'      => array( __( 'Name', 'rezervacie' ), fn( $r ) => esc_html( trim( $r['first_name'] . ' ' . $r['last_name'] ) ) . ( $r['blocked'] ? sprintf( ' <span class="rzv-badge rzv-badge--cancelled">%s</span>', esc_html__( 'blocked', 'rezervacie' ) ) : '' ) ),
+				'email'     => __( 'Email', 'rezervacie' ),
+				'phone'     => __( 'Phone', 'rezervacie' ),
+				'tags'      => array( __( 'Tags', 'rezervacie' ), fn( $r ) => Tags::badges( Tags::for_customer( (int) $r['id'] ) ) ),
 				'visits'    => array(
-					'Rezervácie',
+					__( 'Bookings', 'rezervacie' ),
 					function ( $r ) {
 								$s = Customers::stats( (int) $r['id'] );
-								return (int) $s['total'] . ( $s['no_show'] ? ' <span class="rzv-badge rzv-badge--no_show">' . (int) $s['no_show'] . '× neprišiel</span>' : '' ); },
+								return (int) $s['total'] . ( $s['no_show'] ? ' <span class="rzv-badge rzv-badge--no_show">' . sprintf(
+									/* translators: %d: number of no-shows */
+									esc_html__( '%d× no-show', 'rezervacie' ),
+									(int) $s['no_show']
+								) . '</span>' : '' ); },
 				),
-				'marketing' => array( 'Marketing', $yes( 'marketing' ) ),
+				'marketing' => array( __( 'Marketing', 'rezervacie' ), $yes( 'marketing' ) ),
 			),
-			'row_actions' => fn( $r ) => '<a class="button button-small" href="' . esc_url( admin_url( 'admin.php?page=rzv-bookings&customer_id=' . $r['id'] . '&from=2000-01-01' ) ) . '">História</a> ',
+			'row_actions' => fn( $r ) => '<a class="button button-small" href="' . esc_url( admin_url( 'admin.php?page=rzv-bookings&customer_id=' . $r['id'] . '&from=2000-01-01' ) ) . '">' . esc_html__( 'History', 'rezervacie' ) . '</a> ',
 			'fields'      => array(
 				array(
 					'key'      => 'first_name',
-					'label'    => 'Meno',
+					'label'    => __( 'First name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'   => 'last_name',
-					'label' => 'Priezvisko',
+					'label' => __( 'Last name', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'email',
-					'label' => 'E-mail',
+					'label' => __( 'Email', 'rezervacie' ),
 					'type'  => 'email',
 				),
 				array(
 					'key'   => 'phone',
-					'label' => 'Telefón',
+					'label' => __( 'Phone', 'rezervacie' ),
 					'type'  => 'tel',
 				),
 				array(
 					'key'     => 'tag_ids',
-					'label'   => 'Štítky',
+					'label'   => __( 'Tags', 'rezervacie' ),
 					'type'    => 'multi',
 					'options' => fn() => array_column( Tags::all(), 'name', 'id' ),
 					'pivot'   => array( 'customer_tag', 'customer_id', 'tag_id' ),
-					'help'    => 'Zoznam štítkov upravíte v <a href="admin.php?page=rzv-tags">Rezervácie → Štítky zákazníkov</a>.',
+					'help'    => sprintf(
+						/* translators: %s: link to the Customer tags page */
+						__( 'Manage the list of tags on %s.', 'rezervacie' ),
+						'<a href="admin.php?page=rzv-tags">' . __( 'Bookings → Customer tags', 'rezervacie' ) . '</a>'
+					),
 				),
 				array(
 					'key'   => 'note',
-					'label' => 'Interná poznámka',
+					'label' => __( 'Internal note', 'rezervacie' ),
 					'type'  => 'textarea',
 					'rows'  => 3,
 				),
 				array(
 					'key'   => 'marketing',
-					'label' => 'Súhlas s marketingom',
+					'label' => __( 'Marketing consent', 'rezervacie' ),
 					'type'  => 'checkbox',
 				),
 				array(
 					'key'   => 'blocked',
-					'label' => 'Blokovať online rezervácie',
+					'label' => __( 'Block online bookings', 'rezervacie' ),
 					'type'  => 'checkbox',
 				),
 				array(
@@ -752,7 +781,8 @@ class Admin {
 							return ''; }
 						$s = Customers::stats( (int) $row['id'] );
 						return sprintf(
-							'<p><strong>Rezervácie:</strong> %d · zrealizované %d · neprišiel %d · zrušené %d · tržba %s · posledná %s</p>',
+							/* translators: 1: total bookings 2: completed count 3: no-show count 4: cancelled count 5: revenue amount 6: last visit date */
+							__( '<p><strong>Bookings:</strong> %1$d · completed %2$d · no-show %3$d · cancelled %4$d · revenue %5$s · last visit %6$s</p>', 'rezervacie' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings -- jeden blok s hodnotami.
 							$s['total'],
 							$s['completed'],
 							$s['no_show'],
@@ -760,7 +790,11 @@ class Admin {
 							esc_html( Settings::money( $s['revenue'] ?? 0 ) ),
 							esc_html( $s['last_visit'] ? \Rezervacie\Mailer::date( $s['last_visit'] ) : '—' )
 						)
-							. ( \Rezervacie\Loyalty::enabled() ? '<p><strong>Vernostný program:</strong> ' . esc_html( \Rezervacie\Loyalty::describe( \Rezervacie\Loyalty::for_customer( (int) $row['id'] ) ) ) . '</p>' : '' );
+							. ( \Rezervacie\Loyalty::enabled() ? sprintf(
+								/* translators: %s: loyalty program description */
+								__( '<p><strong>Loyalty program:</strong> %s</p>', 'rezervacie' ), // phpcs:ignore WordPress.WP.I18n.NoHtmlWrappedStrings -- jeden blok s hodnotami.
+								esc_html( \Rezervacie\Loyalty::describe( \Rezervacie\Loyalty::for_customer( (int) $row['id'] ) ) )
+							) : '' );
 					},
 				),
 			),
@@ -774,10 +808,10 @@ class Admin {
 
 		$defs['rzv-tags'] = array(
 			'table'        => 'tags',
-			'title'        => 'Štítky zákazníkov',
-			'singular'     => 'štítok',
+			'title'        => __( 'Customer tags', 'rezervacie' ),
+			'singular'     => __( 'tag', 'rezervacie' ),
 			'order'        => 'priority DESC, name ASC',
-			'intro'        => 'Štítky si priradíte v karte zákazníka (VIP, zábudlivý, alergia…). Zobrazujú sa v kalendári a pri rezervácii; štítok s upozornením je zvýraznený.',
+			'intro'        => __( 'Assign tags on the customer\'s profile (VIP, forgetful, allergy…). They appear in the calendar and when booking; a tag with an alert is highlighted.', 'rezervacie' ),
 			'after_save'   => fn() => Tags::flush(),
 			'after_delete' => function ( $id ) {
 				global $wpdb;
@@ -785,7 +819,7 @@ class Admin {
 			},
 			'columns'      => array(
 				'name'  => array(
-					'Štítok',
+					__( 'Tag', 'rezervacie' ),
 					fn( $r ) => Tags::badges(
 						array(
 							Tags::all()[ (int) $r['id'] ] ?? array(
@@ -797,35 +831,35 @@ class Admin {
 						)
 					),
 				),
-				'note'  => 'Poznámka',
-				'alert' => array( 'Upozornenie', $yes( 'alert' ) ),
-				'count' => array( 'Zákazníkov', fn( $r ) => count( Db::pivot( 'customer_tag', 'tag_id', (int) $r['id'], 'customer_id' ) ) ),
+				'note'  => __( 'Note', 'rezervacie' ),
+				'alert' => array( __( 'Alert', 'rezervacie' ), $yes( 'alert' ) ),
+				'count' => array( __( 'Customers', 'rezervacie' ), fn( $r ) => count( Db::pivot( 'customer_tag', 'tag_id', (int) $r['id'], 'customer_id' ) ) ),
 			),
 			'fields'       => array(
 				array(
 					'key'      => 'name',
-					'label'    => 'Názov',
+					'label'    => __( 'Name', 'rezervacie' ),
 					'required' => true,
 				),
 				array(
 					'key'   => 'color',
-					'label' => 'Farba',
+					'label' => __( 'Color', 'rezervacie' ),
 					'type'  => 'color',
 				),
 				array(
 					'key'      => 'alert',
-					'label'    => 'Upozornenie',
+					'label'    => __( 'Alert', 'rezervacie' ),
 					'type'     => 'checkbox',
-					'cb_label' => 'Zvýrazniť pri rezervácii (výstražný štítok)',
+					'cb_label' => __( 'Highlight when booking (warning tag)', 'rezervacie' ),
 				),
 				array(
 					'key'   => 'note',
-					'label' => 'Poznámka',
-					'help'  => 'Čo štítok znamená – zobrazí sa po prejdení myšou.',
+					'label' => __( 'Note', 'rezervacie' ),
+					'help'  => __( 'What the tag means – shown on hover.', 'rezervacie' ),
 				),
 				array(
 					'key'     => 'priority',
-					'label'   => 'Priorita',
+					'label'   => __( 'Priority', 'rezervacie' ),
 					'type'    => 'number',
 					'default' => 0,
 				),
@@ -866,43 +900,43 @@ class Admin {
 		if ( ! Access::manager() ) {
 			if ( Access::is_worker() ) {
 				// Pracovník: len vlastný kalendár, bez ostatných stránok.
-				add_menu_page( 'Môj kalendár', 'Môj kalendár', 'rzv_worker', 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
+				add_menu_page( __( 'My calendar', 'rezervacie' ), __( 'My calendar', 'rezervacie' ), 'rzv_worker', 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
 			}
 			return;
 		}
 		$cap = 'rzv_manage';
-		add_menu_page( 'Rezervácie', 'Rezervácie', $cap, 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
-		add_submenu_page( 'rzv-calendar', 'Kalendár', 'Kalendár', $cap, 'rzv-calendar', array( Calendar::class, 'render' ) );
-		add_submenu_page( 'rzv-calendar', 'Rezervácie', 'Zoznam rezervácií', $cap, 'rzv-bookings', array( Bookings::class, 'render' ) );
+		add_menu_page( __( 'Bookings', 'rezervacie' ), __( 'Bookings', 'rezervacie' ), $cap, 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
+		add_submenu_page( 'rzv-calendar', __( 'Calendar', 'rezervacie' ), __( 'Calendar', 'rezervacie' ), $cap, 'rzv-calendar', array( Calendar::class, 'render' ) );
+		add_submenu_page( 'rzv-calendar', __( 'Bookings', 'rezervacie' ), __( 'All bookings', 'rezervacie' ), $cap, 'rzv-bookings', array( Bookings::class, 'render' ) );
 		Catalog::menu( 'top' );
 
 		$labels = array(
-			'rzv-customers'     => 'Zákazníci',
-			'rzv-tags'          => 'Štítky zákazníkov',
-			'rzv-services'      => 'Služby – podrobnosti',
-			'rzv-categories'    => 'Kategórie – podrobnosti',
-			'rzv-addons'        => 'Doplnkové služby',
-			'rzv-workers'       => 'Pracovníci',
-			'rzv-blocked'       => 'Blokované časy',
-			'rzv-resources'     => 'Miestnosti, prístroje, predmety',
-			'rzv-fields'        => 'Otázky vo formulári',
-			'rzv-rentals'       => 'Prenájmy',
-			'rzv-coupons'       => 'Zľavové kódy',
-			'rzv-voucher-types' => 'Poukážky – ponuka',
-			'rzv-vouchers'      => 'Predané poukážky',
+			'rzv-customers'     => __( 'Customers', 'rezervacie' ),
+			'rzv-tags'          => __( 'Customer tags', 'rezervacie' ),
+			'rzv-services'      => __( 'Services – details', 'rezervacie' ),
+			'rzv-categories'    => __( 'Categories – details', 'rezervacie' ),
+			'rzv-addons'        => __( 'Add-ons', 'rezervacie' ),
+			'rzv-workers'       => __( 'Staff', 'rezervacie' ),
+			'rzv-blocked'       => __( 'Blocked times', 'rezervacie' ),
+			'rzv-resources'     => __( 'Rooms, equipment, items', 'rezervacie' ),
+			'rzv-fields'        => __( 'Form questions', 'rezervacie' ),
+			'rzv-rentals'       => __( 'Rentals', 'rezervacie' ),
+			'rzv-coupons'       => __( 'Discount codes', 'rezervacie' ),
+			'rzv-voucher-types' => __( 'Vouchers – offering', 'rezervacie' ),
+			'rzv-vouchers'      => __( 'Sold vouchers', 'rezervacie' ),
 		);
 		foreach ( self::cruds() as $slug => $crud ) {
 			$hook = add_submenu_page( 'rzv-calendar', $crud->d['title'], $labels[ $slug ] ?? $crud->d['title'], $crud->d['cap'], $slug, array( $crud, 'render' ) );
 			add_action( 'load-' . $hook, array( $crud, 'handle' ) );
 		}
-		add_submenu_page( 'rzv-calendar', 'Čakacia listina', 'Čakacia listina', $cap, 'rzv-waitlist', array( Bookings::class, 'render_waitlist' ) );
-		add_submenu_page( 'rzv-calendar', 'Platby', 'Platby', $cap, 'rzv-payments', array( Commerce::class, 'render_payments' ) );
-		$hook = add_submenu_page( 'rzv-calendar', 'Hodnotenia', 'Hodnotenia', $cap, 'rzv-ratings', array( Extras::class, 'render_ratings' ) );
+		add_submenu_page( 'rzv-calendar', __( 'Waitlist', 'rezervacie' ), __( 'Waitlist', 'rezervacie' ), $cap, 'rzv-waitlist', array( Bookings::class, 'render_waitlist' ) );
+		add_submenu_page( 'rzv-calendar', __( 'Payments', 'rezervacie' ), __( 'Payments', 'rezervacie' ), $cap, 'rzv-payments', array( Commerce::class, 'render_payments' ) );
+		$hook = add_submenu_page( 'rzv-calendar', __( 'Ratings', 'rezervacie' ), __( 'Ratings', 'rezervacie' ), $cap, 'rzv-ratings', array( Extras::class, 'render_ratings' ) );
 		add_action( 'load-' . $hook, array( Extras::class, 'handle_ratings' ) );
-		add_submenu_page( 'rzv-calendar', 'Štatistiky', 'Štatistiky', $cap, 'rzv-stats', array( Stats::class, 'render' ) );
+		add_submenu_page( 'rzv-calendar', __( 'Statistics', 'rezervacie' ), __( 'Statistics', 'rezervacie' ), $cap, 'rzv-stats', array( Stats::class, 'render' ) );
 		Catalog::menu( 'bottom' );
 		do_action( 'rezervacie_admin_menu', 'rzv-calendar' );
-		$hook = add_submenu_page( 'rzv-calendar', 'Nastavenia', 'Nastavenia', 'manage_options', 'rzv-settings', array( SettingsPage::class, 'render' ) );
+		$hook = add_submenu_page( 'rzv-calendar', __( 'Settings', 'rezervacie' ), __( 'Settings', 'rezervacie' ), 'manage_options', 'rzv-settings', array( SettingsPage::class, 'render' ) );
 		add_action( 'load-' . $hook, array( SettingsPage::class, 'save' ) );
 	}
 
@@ -918,8 +952,9 @@ class Admin {
 		}
 		wp_enqueue_style( 'rzv-admin', REZERVACIE_URL . 'assets/admin.css', array(), REZERVACIE_VERSION );
 		wp_enqueue_media();
-		wp_enqueue_script( 'rzv-admin', REZERVACIE_URL . 'assets/admin.js', array(), REZERVACIE_VERSION, true );
-		$workers   = array_map(
+		wp_enqueue_script( 'rzv-admin', REZERVACIE_URL . 'assets/admin.js', array( 'wp-i18n' ), REZERVACIE_VERSION, true );
+		wp_set_script_translations( 'rzv-admin', 'rezervacie', REZERVACIE_DIR . 'languages' );
+		$workers = array_map(
 			fn( $w ) => array(
 				'id'     => (int) $w['id'],
 				'name'   => $w['name'],
@@ -928,7 +963,7 @@ class Admin {
 			),
 			Db::all( 'workers' )
 		);
-		$me        = Access::worker_id();
+		$me      = Access::worker_id();
 		if ( $me > 0 ) {
 			$workers = array_values( array_filter( $workers, fn( $w ) => $w['id'] === $me ) );
 		}
@@ -965,12 +1000,12 @@ class Admin {
 				'workers'  => $workers,
 				'services' => $services,
 				'addons'   => $addons,
-				'statuses' => Booking::STATUSES,
+				'statuses' => Booking::statuses(),
 				'hours'    => Settings::get( 'hours' ),
 				'interval' => (int) Settings::get( 'interval' ),
 				'currency' => Settings::get( 'currency' ),
 				'methods'  => array_diff_key(
-					\Rezervacie\Payments::METHODS,
+					\Rezervacie\Payments::methods(),
 					array(
 						'pending' => 1,
 						'stripe'  => 1,
@@ -988,7 +1023,7 @@ class Admin {
 		$id = absint( wp_unslash( $_GET['id'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce sa overuje hneď nižšie cez check_admin_referer().
 		check_admin_referer( 'rzv_status_' . $id );
 		if ( ! current_user_can( 'rzv_manage' ) ) {
-			wp_die( 'Nedostatočné oprávnenia.' );
+			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
 		}
 		Booking::set_status( $id, sanitize_key( wp_unslash( $_GET['status'] ?? '' ) ), ! empty( $_GET['notify'] ) );
 		wp_safe_redirect( wp_get_referer() ?: admin_url( 'admin.php?page=rzv-bookings' ) );
@@ -1001,7 +1036,7 @@ class Admin {
 	public static function export_csv(): void {
 		check_admin_referer( 'rzv_export' );
 		if ( ! current_user_can( 'rzv_manage' ) ) {
-			wp_die( 'Nedostatočné oprávnenia.' );
+			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
 		}
 		$what = sanitize_key( wp_unslash( $_GET['what'] ?? 'bookings' ) );
 		nocache_headers();
@@ -1010,13 +1045,13 @@ class Admin {
 		$out = fopen( 'php://output', 'w' );
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CSV export sa zapisuje priamo do výstupného prúdu php://output, nie do súboru.
 		if ( 'customers' === $what ) {
-			fputcsv( $out, array( 'ID', 'Meno', 'Priezvisko', 'E-mail', 'Telefón', 'Štítky', 'Marketing', 'Vytvorený' ), ';' );
+			fputcsv( $out, array( __( 'ID', 'rezervacie' ), __( 'First name', 'rezervacie' ), __( 'Last name', 'rezervacie' ), __( 'Email', 'rezervacie' ), __( 'Phone', 'rezervacie' ), __( 'Tags', 'rezervacie' ), __( 'Marketing', 'rezervacie' ), __( 'Created', 'rezervacie' ) ), ';' );
 			foreach ( Db::all( 'customers', '1=1', 'id ASC' ) as $c ) {
-				fputcsv( $out, array( $c['id'], $c['first_name'], $c['last_name'], $c['email'], $c['phone'], implode( ', ', array_column( Tags::for_customer( (int) $c['id'] ), 'name' ) ), $c['marketing'] ? 'áno' : 'nie', $c['created_at'] ), ';' );
+				fputcsv( $out, array( $c['id'], $c['first_name'], $c['last_name'], $c['email'], $c['phone'], implode( ', ', array_column( Tags::for_customer( (int) $c['id'] ), 'name' ) ), $c['marketing'] ? __( 'yes', 'rezervacie' ) : __( 'no', 'rezervacie' ), $c['created_at'] ), ';' );
 			}
 		} else {
 			$f = Bookings::filters();
-			fputcsv( $out, array( 'ID', 'Začiatok', 'Koniec', 'Služba', 'Doplnky', 'Pracovník', 'Zákazník', 'E-mail', 'Telefón', 'Stav', 'Cena', 'Zľava', 'Zaplatené', 'Poznámka', 'Odpovede', 'Zdroj', 'Vytvorená' ), ';' );
+			fputcsv( $out, array( __( 'ID', 'rezervacie' ), __( 'Start', 'rezervacie' ), __( 'End', 'rezervacie' ), __( 'Service', 'rezervacie' ), __( 'Add-ons', 'rezervacie' ), __( 'Staff member', 'rezervacie' ), __( 'Customer', 'rezervacie' ), __( 'Email', 'rezervacie' ), __( 'Phone', 'rezervacie' ), __( 'Status', 'rezervacie' ), __( 'Price', 'rezervacie' ), __( 'Discount', 'rezervacie' ), __( 'Paid', 'rezervacie' ), __( 'Note', 'rezervacie' ), __( 'Answers', 'rezervacie' ), __( 'Source', 'rezervacie' ), __( 'Created', 'rezervacie' ) ), ';' );
 			foreach ( Booking::query( $f ) as $b ) {
 				fputcsv(
 					$out,

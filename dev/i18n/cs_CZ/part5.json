@@ -1,0 +1,1015 @@
+[
+ {
+  "msgid": "Booking does not exist.",
+  "t": "Rezervace neexistuje."
+ },
+ {
+  "msgid": "l, n/j/Y",
+  "msgctxt": "date format",
+  "t": "l j. n. Y"
+ },
+ {
+  "msgid": "Discount %1$s: -%2$s",
+  "t": "Sleva %1$s: −%2$s"
+ },
+ {
+  "msgid": "Voucher: -%s",
+  "t": "Poukaz: −%s"
+ },
+ {
+  "msgid": "Invalid range.",
+  "t": "Neplatný rozsah."
+ },
+ {
+  "msgid": "Does not exist.",
+  "t": "Neexistuje."
+ },
+ {
+  "msgid": "This service is not assigned to you.",
+  "t": "Tuto službu nemáte přiřazenou."
+ },
+ {
+  "msgid": "Invalid time.",
+  "t": "Neplatný čas."
+ },
+ {
+  "msgid": "Too many attempts. Please try again later.",
+  "t": "Příliš mnoho pokusů. Zkuste to prosím později."
+ },
+ {
+  "msgid": "Online payment is not available.",
+  "t": "Online platba není dostupná."
+ },
+ {
+  "msgid": "Payment does not exist.",
+  "t": "Platba neexistuje."
+ },
+ {
+  "msgid": "Booking %d",
+  "msgctxt": "payment note",
+  "t": "Rezervace %d"
+ },
+ {
+  "msgid": "Voucher %d",
+  "msgctxt": "payment note",
+  "t": "Poukaz %d"
+ },
+ {
+  "msgid": "QR payment",
+  "t": "QR platba"
+ },
+ {
+  "msgid": "This payment is already settled. Thank you.",
+  "t": "Tato platba je již uhrazena. Děkujeme."
+ },
+ {
+  "msgid": "This payment is no longer valid.",
+  "t": "Tato platba již není aktuální."
+ },
+ {
+  "msgid": "Beneficiary",
+  "t": "Příjemce"
+ },
+ {
+  "msgid": "Enter an amount.",
+  "t": "Zadejte částku."
+ },
+ {
+  "msgid": "Booking received – awaiting confirmation",
+  "t": "Rezervace přijata – čeká na potvrzení"
+ },
+ {
+  "msgid": "Hello {meno},\n\nthank you for your booking. Your request is awaiting confirmation.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nděkujeme za rezervaci. Vaše žádost čeká na potvrzení.\n\n{detail}\n\nSpravovat / zrušit: {odkaz}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Booking confirmed – {sluzba} {datum} {cas}",
+  "t": "Rezervace potvrzena – {sluzba} {datum} {cas}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nyour booking is confirmed.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nvaše rezervace je potvrzena.\n\n{detail}\n\nSpravovat / zrušit: {odkaz}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Booking cancelled – {sluzba} {datum} {cas}",
+  "t": "Rezervace zrušena – {sluzba} {datum} {cas}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nyour booking has been cancelled.\n\n{detail}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nvaše rezervace byla zrušena.\n\n{detail}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Booking changed – {sluzba} {datum} {cas}",
+  "t": "Změna rezervace – {sluzba} {datum} {cas}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nyour booking has been changed.\n\n{detail}\n\nManage / cancel: {odkaz}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nvaše rezervace byla změněna.\n\n{detail}\n\nSpravovat / zrušit: {odkaz}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Reminder: {sluzba} {datum} at {cas}",
+  "t": "Připomínka: {sluzba} {datum} v {cas}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nthis is a reminder of your booking.\n\n{detail}\n\nIf you cannot make it, please cancel: {odkaz}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\npřipomínáme vaši rezervaci.\n\n{detail}\n\nPokud nemůžete přijít, zrušte ji prosím: {odkaz}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "A time slot opened up – {sluzba} {datum}",
+  "t": "Uvolnil se termín – {sluzba} {datum}"
+ },
+ {
+  "msgid": "Hello {meno},\n\na time slot you were interested in has opened up ({sluzba}, {datum}).\nBook it as soon as possible: {rezervacia}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nuvolnil se termín, o který jste měli zájem ({sluzba}, {datum}).\nRezervujte si ho co nejdříve: {rezervacia}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Payment by bank transfer:\nIBAN: {iban}\nAmount: {suma}\nVariable symbol: {vs}\nQR payment: {qr_odkaz}",
+  "t": "Platba převodem:\nIBAN: {iban}\nČástka: {suma}\nVariabilní symbol: {vs}\nQR platba: {qr_odkaz}"
+ },
+ {
+  "msgid": "Give the gift of an experience – we will e-mail the voucher as soon as it is paid.",
+  "t": "Darujte zážitek – poukaz zašleme e-mailem hned po zaplacení."
+ },
+ {
+  "msgid": "The voucher can be redeemed during online booking by entering the code, or in person at the business.",
+  "t": "Poukaz lze uplatnit při online rezervaci zadáním kódu nebo osobně na provozovně."
+ },
+ {
+  "msgid": "Voucher order {kod}",
+  "t": "Objednávka poukazu {kod}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nthank you for ordering the voucher \"{poukazka}\" ({cena}).\nWe will e-mail it to you once the payment is received.\n\n{platba}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nděkujeme za objednávku poukazu „{poukazka}“ ({cena}).\nPo přijetí platby vám ho zašleme e-mailem.\n\n{platba}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Your gift voucher {kod}",
+  "t": "Váš dárkový poukaz {kod}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nhere is your voucher \"{poukazka}\".\nCode: {kod}\nValid until: {platnost}\n\nYou can print or forward the voucher: {odkaz}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nzasíláme váš poukaz „{poukazka}“.\nKód: {kod}\nPlatnost do: {platnost}\n\nPoukaz si můžete vytisknout nebo přeposlat: {odkaz}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "How satisfied were you? – {sluzba}",
+  "t": "Jak jste byli spokojeni? – {sluzba}"
+ },
+ {
+  "msgid": "Hello {meno},\n\nthank you for your visit. We would appreciate it if you could let us know how satisfied you were – it only takes a few seconds:\n{hodnotenie}\n\n{prevadzka}",
+  "t": "Dobrý den {meno},\n\nděkujeme za návštěvu. Budeme rádi, když nám dáte vědět, jak jste byli spokojeni – zabere to pár sekund:\n{hodnotenie}\n\n{prevadzka}"
+ },
+ {
+  "msgid": "Does all services (including new ones)",
+  "t": "Dělá všechny služby (i nové)"
+ },
+ {
+  "msgid": "Does only selected categories and services",
+  "t": "Dělá jen vybrané kategorie a služby"
+ },
+ {
+  "msgid": "Does everything except the selected ones",
+  "t": "Dělá vše kromě vybraných"
+ },
+ {
+  "msgid": "Manually – tick individual services",
+  "t": "Ručně – zaškrtnout jednotlivé služby"
+ },
+ {
+  "msgid": "everything (%d)",
+  "t": "vše (%d)"
+ },
+ {
+  "msgid": "only selected (%d)",
+  "t": "jen vybrané (%d)"
+ },
+ {
+  "msgid": "everything except selected (%d)",
+  "t": "vše kromě vybraných (%d)"
+ },
+ {
+  "msgid": "manual (%d)",
+  "t": "ručně (%d)"
+ },
+ {
+  "msgid": "Payment has already been processed.",
+  "t": "Platba už byla zpracována."
+ },
+ {
+  "msgid": "Booking is no longer valid.",
+  "t": "Rezervace už není platná."
+ },
+ {
+  "msgid": "n/j/Y H:i",
+  "msgctxt": "date format",
+  "t": "j. n. Y H:i"
+ },
+ {
+  "msgid": "Voucher is no longer available for payment.",
+  "t": "Poukaz už není k zaplacení."
+ },
+ {
+  "msgid": "Invalid signature.",
+  "t": "Neplatný podpis."
+ },
+ {
+  "msgid": "Invalid data.",
+  "t": "Neplatná data."
+ },
+ {
+  "msgid": "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved.",
+  "t": "Služby mezitím změnil někdo jiný (nebo jiné okno, nebo synchronizace s ceníkem). Načtěte stránku znovu – vaše změny se neuložily."
+ },
+ {
+  "msgid": "New subcategory",
+  "t": "Nová podkategorie"
+ },
+ {
+  "msgid": "New category",
+  "t": "Nová kategorie"
+ },
+ {
+  "msgid": "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link.",
+  "t": "„%s“ se už z ceníku nepřebírá (v ceníku zůstává). Vrátit se to dá v Propojení s ceníkem."
+ },
+ {
+  "msgid": "\"%1$s\" was not deleted, only deactivated (%2$s).",
+  "t": "„%1$s“ se nesmazala, jen deaktivovala (%2$s)."
+ },
+ {
+  "msgid": "has bookings",
+  "t": "má rezervace"
+ },
+ {
+  "msgid": "is from the price list",
+  "t": "je z ceníku"
+ },
+ {
+  "msgid": "Changes to %d rows were written to the price list.",
+  "t": "Do ceníku se zapsaly změny %d řádků."
+ },
+ {
+  "msgid": "Value (amount)",
+  "t": "Hodnotový (částka)"
+ },
+ {
+  "msgid": "For a service",
+  "t": "Na službu"
+ },
+ {
+  "msgid": "Pass (number of visits)",
+  "t": "Permanentka (počet vstupů)"
+ },
+ {
+  "msgid": "Unpaid",
+  "msgctxt": "voucher status",
+  "t": "Nezaplacený"
+ },
+ {
+  "msgid": "Used up",
+  "t": "Vyčerpaný"
+ },
+ {
+  "msgid": "Expired",
+  "t": "Expirovaný"
+ },
+ {
+  "msgid": "Cancelled",
+  "msgctxt": "voucher status",
+  "t": "Zrušený"
+ },
+ {
+  "msgid": "The voucher has not been paid yet.",
+  "t": "Poukaz ještě nebyl zaplacen."
+ },
+ {
+  "msgid": "The voucher is no longer valid (%s).",
+  "t": "Poukaz už není platný (%s)."
+ },
+ {
+  "msgid": "The voucher expired on %s.",
+  "t": "Platnost poukazu vypršela %s."
+ },
+ {
+  "msgid": "The voucher has been used up.",
+  "t": "Poukaz je vyčerpaný."
+ },
+ {
+  "msgid": "The voucher is valid only for the service: %s.",
+  "t": "Poukaz platí jen na službu: %s."
+ },
+ {
+  "msgid": "This voucher is not available.",
+  "t": "Poukaz není v nabídce."
+ },
+ {
+  "msgid": "Enter a name and a valid e-mail address.",
+  "t": "Zadejte jméno a platný e-mail."
+ },
+ {
+  "msgid": "This discount code does not exist.",
+  "t": "Slevový kód neexistuje."
+ },
+ {
+  "msgid": "Voucher order %s",
+  "t": "Objednávka poukazu %s"
+ },
+ {
+  "msgid": "%1$d / %2$d entries",
+  "t": "%1$d / %2$d vstupů"
+ },
+ {
+  "msgid": "Voucher %1$s – %2$s",
+  "t": "Poukaz %1$s – %2$s"
+ },
+ {
+  "msgid": "The voucher is awaiting payment. Once the payment is received, it will become active and we will e-mail it to you.",
+  "t": "Poukaz čeká na zaplacení. Po přijetí platby bude aktivní a zašleme vám ho e-mailem."
+ },
+ {
+  "msgid": "The voucher is not active: %s.",
+  "t": "Poukaz není aktivní: %s."
+ },
+ {
+  "msgid": "To:",
+  "t": "Pro:"
+ },
+ {
+  "msgid": "Valid until",
+  "t": "Platnost do"
+ },
+ {
+  "msgid": "Payment %s",
+  "t": "Platba %s"
+ },
+ {
+  "msgid": "Pay by card online",
+  "t": "Zaplatit kartou online"
+ },
+ {
+  "msgid": "By bank transfer / QR payment:",
+  "t": "Převodem / QR platbou:"
+ },
+ {
+  "msgid": "Variable symbol:",
+  "t": "Variabilní symbol:"
+ },
+ {
+  "msgid": "Print / save as PDF",
+  "t": "Vytisknout / uložit jako PDF"
+ },
+ {
+  "msgid": "The waitlist is not enabled.",
+  "t": "Čekací listina není zapnutá."
+ },
+ {
+  "msgid": "Invalid service or date.",
+  "t": "Neplatná služba nebo datum."
+ },
+ {
+  "msgid": "New waitlist entry - %1$s %2$s",
+  "t": "Nový náhradník – %1$s %2$s"
+ },
+ {
+  "msgid": "Reading the calendar",
+  "t": "Čtení kalendáře"
+ },
+ {
+  "msgid": "Writing the event",
+  "t": "Zápis události"
+ },
+ {
+  "msgid": "Deleting the event",
+  "t": "Smazání události"
+ },
+ {
+  "msgid": "Checking the event",
+  "t": "Ověření události"
+ },
+ {
+  "msgid": "Login failed",
+  "t": "Přihlášení se nezdařilo"
+ },
+ {
+  "msgid": "Server did not respond as CalDAV",
+  "t": "Server neodpovídá jako CalDAV"
+ },
+ {
+  "msgid": "The server did not provide a user account – enter the calendar address directly.",
+  "t": "Server neuvedl účet uživatele – zadejte přímo adresu kalendáře."
+ },
+ {
+  "msgid": "Reading the account",
+  "t": "Čtení účtu"
+ },
+ {
+  "msgid": "The server did not provide a calendar folder – enter the calendar address directly.",
+  "t": "Server neuvedl složku kalendářů – zadejte přímo adresu kalendáře."
+ },
+ {
+  "msgid": "Reading the calendar list",
+  "t": "Čtení seznamu kalendářů"
+ },
+ {
+  "msgid": "The calendar address is missing.",
+  "t": "Chybí adresa kalendáře."
+ },
+ {
+  "msgid": "The server returned an invalid response (XML).",
+  "t": "Server vrátil neplatnou odpověď (XML)."
+ },
+ {
+  "msgid": "%s – bookings",
+  "t": "%s – rezervace"
+ },
+ {
+  "msgid": "Google did not return a refresh token. Remove the app's access in your Google account, then connect it again.",
+  "t": "Google nevrátil obnovovací token. Odeberte aplikaci přístup v účtu Google a připojte ji znovu."
+ },
+ {
+  "msgid": "Editing the event",
+  "t": "Úprava události"
+ },
+ {
+  "msgid": "Creating the event",
+  "t": "Vytvoření události"
+ },
+ {
+  "msgid": "Google did not return an event ID.",
+  "t": "Google nevrátil ID události."
+ },
+ {
+  "msgid": "Google Calendar is not connected – connect the account again.",
+  "t": "Kalendář Google není připojen – připojte účet znovu."
+ },
+ {
+  "msgid": "Connection to Google failed: %s",
+  "t": "Spojení s Google se nezdařilo: %s"
+ },
+ {
+  "msgid": "Google refused the login: %s",
+  "t": "Google odmítl přihlášení: %s"
+ },
+ {
+  "msgid": "unknown error",
+  "t": "neznámá chyba"
+ },
+ {
+  "msgid": "The subscription feed address is missing.",
+  "t": "Chybí adresa odběru."
+ },
+ {
+  "msgid": "Reading the subscription feed",
+  "t": "Čtení odběru"
+ },
+ {
+  "msgid": "The address does not return a calendar in iCalendar format.",
+  "t": "Adresa nevrací kalendář ve formátu iCalendar."
+ },
+ {
+  "msgid": "Google Calendar (Gmail)",
+  "t": "Kalendář Google (Gmail)"
+ },
+ {
+  "msgid": "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)",
+  "t": "CalDAV (Nextcloud, iCloud, Fastmail, SOGo…)"
+ },
+ {
+  "msgid": "ICS subscription feed (read-only)",
+  "t": "Odběr adresy .ics (jen čtení)"
+ },
+ {
+  "msgid": "Busy",
+  "t": "Obsazeno"
+ },
+ {
+  "msgid": "Suspiciously many booking events are missing from the calendar (%1$d of %2$d) – changes were not pulled. Check the calendar.",
+  "t": "V kalendáři chybí podezřele mnoho událostí rezervací (%1$d z %2$d) – změny se nepřevezmou. Zkontrolujte kalendář."
+ },
+ {
+  "msgid": "This calendar is write-only – nothing to pull.",
+  "t": "Kalendář se jen zapisuje – není co přebírat."
+ },
+ {
+  "msgid": "Done: %1$d blocked times, %2$d moved bookings, %3$d cancelled bookings.",
+  "t": "Hotovo: blokované časy %1$d, přesunuté rezervace %2$d, zrušené rezervace %3$d."
+ },
+ {
+  "msgid": "Error: %s",
+  "t": "Chyba: %s"
+ },
+ {
+  "msgid": "Email: %s",
+  "t": "E-mail: %s"
+ },
+ {
+  "msgid": "Add-ons: %s",
+  "t": "Doplňky: %s"
+ },
+ {
+  "msgid": "Status: %s",
+  "t": "Stav: %s"
+ },
+ {
+  "msgid": "Booking #%1$d – %2$s",
+  "t": "Rezervace č. %1$d – %2$s"
+ },
+ {
+  "msgid": "Moving booking #%1$d failed: %2$s",
+  "t": "Přesun rezervace č. %1$d se nezdařil: %2$s"
+ },
+ {
+  "msgid": "Connection failed: %s",
+  "t": "Spojení se nezdařilo: %s"
+ },
+ {
+  "msgid": "%1$s: HTTP %2$d %3$s",
+  "t": "%1$s: HTTP %2$d %3$s"
+ },
+ {
+  "msgid": "Every 15 minutes",
+  "t": "Každých 15 minut"
+ },
+ {
+  "msgid": "Sun",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "Ne"
+ },
+ {
+  "msgid": "Mon",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "Po"
+ },
+ {
+  "msgid": "Tue",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "Út"
+ },
+ {
+  "msgid": "Wed",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "St"
+ },
+ {
+  "msgid": "Thu",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "Čt"
+ },
+ {
+  "msgid": "Fri",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "Pá"
+ },
+ {
+  "msgid": "Sat",
+  "msgctxt": "short weekday (admin calendar)",
+  "t": "So"
+ },
+ {
+  "msgid": "Error",
+  "t": "Chyba"
+ },
+ {
+  "msgid": "customer profile",
+  "t": "karta zákazníka"
+ },
+ {
+  "msgid": "Search for an existing customer (name, phone, email)…",
+  "t": "Hledat existujícího zákazníka (jméno, telefon, e-mail)…"
+ },
+ {
+  "msgid": "First name *",
+  "t": "Jméno *"
+ },
+ {
+  "msgid": "Existing customer selected. ",
+  "t": "Vybraný existující zákazník. "
+ },
+ {
+  "msgid": "cancel selection",
+  "t": "zrušit výběr"
+ },
+ {
+  "msgid": "from price list",
+  "t": "podle ceníku"
+ },
+ {
+  "msgid": "— rental without staff member —",
+  "t": "— pronájem bez pracovníka —"
+ },
+ {
+  "msgid": "Loading available times…",
+  "t": "Načítám volné časy…"
+ },
+ {
+  "msgid": "No available slot during business hours (you can enter a time manually).",
+  "t": "V pracovní době není volný termín (čas můžete zadat ručně)."
+ },
+ {
+  "msgid": "Add-ons",
+  "msgctxt": "row label",
+  "t": "Doplňky"
+ },
+ {
+  "msgid": "Date and time",
+  "t": "Datum a čas"
+ },
+ {
+  "msgid": "price list, before discount",
+  "t": "ceník, před slevou"
+ },
+ {
+  "msgid": "discount code or voucher code",
+  "t": "slevový kód nebo kód poukazu"
+ },
+ {
+  "msgid": "Code / voucher",
+  "t": "Kód / poukaz"
+ },
+ {
+  "msgid": "Customer note",
+  "t": "Poznámka zákazníka"
+ },
+ {
+  "msgid": "Created %1$s (%2$s)",
+  "t": "Vytvořena %1$s (%2$s)"
+ },
+ {
+  "msgid": "online",
+  "t": "online"
+ },
+ {
+  "msgid": "admin",
+  "t": "admin"
+ },
+ {
+  "msgid": ", updated %s",
+  "t": ", upravena %s"
+ },
+ {
+  "msgid": "Info",
+  "t": "Info"
+ },
+ {
+  "msgid": "Notify the customer by email",
+  "t": "Upozornit zákazníka e-mailem"
+ },
+ {
+  "msgid": "Allow overlap with another booking / blocked time",
+  "t": "Povolit překrytí s jinou rezervací / blokací"
+ },
+ {
+  "msgid": "Save changes",
+  "t": "Uložit změny"
+ },
+ {
+  "msgid": "Create booking",
+  "t": "Vytvořit rezervaci"
+ },
+ {
+  "msgid": "Cancel this booking? The customer will get an email if notification is checked.",
+  "t": "Zrušit rezervaci? Zákazník dostane e-mail, pokud je zaškrtnuté upozornění."
+ },
+ {
+  "msgid": "Saving…",
+  "t": "Ukládám…"
+ },
+ {
+  "msgid": "Ref",
+  "t": "VS"
+ },
+ {
+  "msgid": "Record payment",
+  "t": "Zapsat platbu"
+ },
+ {
+  "msgid": "Everyone",
+  "t": "Všichni"
+ },
+ {
+  "msgid": "Today",
+  "t": "Dnes"
+ },
+ {
+  "msgid": "cancelled",
+  "t": "zrušené"
+ },
+ {
+  "msgid": "Week",
+  "t": "Týden"
+ },
+ {
+  "msgid": "Blocked",
+  "t": "Blokované"
+ },
+ {
+  "msgid": "business",
+  "msgctxt": "whole business block",
+  "t": "provozovna"
+ },
+ {
+  "msgid": "Remove the blocked time %1$s–%2$s?",
+  "t": "Zrušit blokaci %1$s–%2$s?"
+ },
+ {
+  "msgid": "Block time",
+  "t": "Blokovat čas"
+ },
+ {
+  "msgid": "Reason (lunch, vacation…)",
+  "t": "Důvod (oběd, dovolená…)"
+ },
+ {
+  "msgid": "For",
+  "msgctxt": "block dialog label",
+  "t": "Pro"
+ },
+ {
+  "msgid": "From – to",
+  "t": "Od – do"
+ },
+ {
+  "msgid": "Set up longer or repeating blocked times (vacation, every lunch) in ",
+  "t": "Delší nebo opakované blokace (dovolená, každý oběd) nastavíte v "
+ },
+ {
+  "msgid": "Blocked Times",
+  "t": "Blokovaných časech"
+ },
+ {
+  "msgid": "Block",
+  "t": "Blokovat"
+ },
+ {
+  "msgid": "Select image",
+  "t": "Vybrat obrázek"
+ },
+ {
+  "msgid": "Check what the staff member DOES. They do not do anything else.",
+  "t": "Zaškrtněte, co pracovník DĚLÁ. Všechno ostatní nedělá."
+ },
+ {
+  "msgid": "Check what the staff member DOES NOT do. They do everything else – including services added later.",
+  "t": "Zaškrtněte, co pracovník NEDĚLÁ. Všechno ostatní dělá – i služby, které přibudou později."
+ },
+ {
+  "msgid": "Filled in",
+  "t": "doplněno"
+ },
+ {
+  "msgid": "service",
+  "msgctxt": "item being deleted",
+  "t": "službu"
+ },
+ {
+  "msgid": "subcategory",
+  "msgctxt": "item being deleted",
+  "t": "podkategorii"
+ },
+ {
+  "msgid": "category",
+  "msgctxt": "item being deleted",
+  "t": "kategorii"
+ },
+ {
+  "msgid": "You have unsaved changes",
+  "t": "Máte neuložené změny"
+ },
+ {
+  "msgid": "Everything is saved",
+  "t": "Vše je uloženo"
+ },
+ {
+  "msgid": "Move (drag and drop)",
+  "t": "Přesunout (chytněte a táhněte)"
+ },
+ {
+  "msgid": "The name is taken from the price list. Change it there.",
+  "t": "Název se přebírá z ceníku. Změňte ho tam."
+ },
+ {
+  "msgid": "- price in price list: %s",
+  "t": "- cena v ceníku: %s"
+ },
+ {
+  "msgid": "Rental without a staff member",
+  "t": "Pronájem bez pracovníka"
+ },
+ {
+  "msgid": "cannot be booked",
+  "t": "nelze rezervovat"
+ },
+ {
+  "msgid": "to complete",
+  "t": "doplnit"
+ },
+ {
+  "msgid": "Buffer after the service in minutes",
+  "t": "Rezerva po službě v minutách"
+ },
+ {
+  "msgid": "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it.",
+  "t": "Čas po službě (úklid, příprava). Zákazník ho nevidí. Další termín se nabídne až po něm."
+ },
+ {
+  "msgid": "The price is taken from the price list.",
+  "t": "Cena se přebírá z ceníku."
+ },
+ {
+  "msgid": "Price \"from\"",
+  "t": "Cena „od“"
+ },
+ {
+  "msgid": "Active - can be booked",
+  "t": "Aktivní – lze rezervovat"
+ },
+ {
+  "msgid": "Details: staff members, add-ons, questions, breaks, deposit...",
+  "t": "Podrobnosti: pracovníci, doplňky, otázky, přestávky, záloha…"
+ },
+ {
+  "msgid": "Delete service",
+  "t": "Smazat službu"
+ },
+ {
+  "msgid": "Move subcategory",
+  "t": "Přesunout podkategorii"
+ },
+ {
+  "msgid": "Subcategory name",
+  "t": "Název podkategorie"
+ },
+ {
+  "msgid": "Subcategory from the price list",
+  "t": "Podkategorie z ceníku"
+ },
+ {
+  "msgid": "Delete subcategory",
+  "t": "Smazat podkategorii"
+ },
+ {
+  "msgid": "Add service",
+  "t": "Přidat službu"
+ },
+ {
+  "msgid": "Move category",
+  "t": "Přesunout kategorii"
+ },
+ {
+  "msgid": "Expand / collapse",
+  "t": "Rozbalit / sbalit"
+ },
+ {
+  "msgid": "Category name, e.g. Skin treatment",
+  "t": "Název kategorie, např. Ošetření pleti"
+ },
+ {
+  "msgid": "Category name",
+  "t": "Název kategorie"
+ },
+ {
+  "msgid": "Category from the price list",
+  "t": "Kategorie z ceníku"
+ },
+ {
+  "msgid": "Show category in the online form",
+  "t": "Zobrazit kategorii v online formuláři"
+ },
+ {
+  "msgid": "in form",
+  "t": "ve formuláři"
+ },
+ {
+  "msgid": "Delete entire category",
+  "t": "Smazat celou kategorii"
+ },
+ {
+  "msgid": "Add subcategory",
+  "t": "Přidat podkategorii"
+ },
+ {
+  "msgid": ", together with %d services",
+  "t": ", i s %d službami"
+ },
+ {
+  "msgid": "Delete %1$s \"%2$s\"%3$s?\n\nServices that already have bookings or come from the price list will not be deleted. They will only be deactivated.",
+  "t": "Smazat %1$s „%2$s“%3$s?\n\nSlužby, které už mají rezervace nebo jsou z ceníku, se nesmažou. Jen se deaktivují."
+ },
+ {
+  "msgid": "Deleted: %s. Final only after saving.",
+  "t": "Smazáno: %s. Definitivní až po uložení."
+ },
+ {
+  "msgid": "Undo",
+  "t": "Zpět"
+ },
+ {
+  "msgid": "%d service",
+  "msgid_plural": "%d services",
+  "t": [
+   "%d služba",
+   "%d služby",
+   "%d služeb"
+  ]
+ },
+ {
+  "msgid": "%d to complete",
+  "t": "%d na doplnění"
+ },
+ {
+  "msgid": "Nothing to save. Everything is up to date.",
+  "t": "Není co uložit. Vše je aktuální."
+ },
+ {
+  "msgid": "Could not save: %s",
+  "t": "Nepodařilo se uložit: %s"
+ },
+ {
+  "msgid": "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service.",
+  "t": "Všechny kategorie a služby na jednom místě. Pište přímo do řádků, Enter přidá další řádek, pořadí změníte tažením. Pracovníky, doplňky, otázky a další podrobnosti nastavíte přes ozubené kolečko u služby."
+ },
+ {
+  "msgid": "Services marked",
+  "t": "Služby označené"
+ },
+ {
+  "msgid": "are taken from the price list",
+  "t": "se přebírají z ceníku"
+ },
+ {
+  "msgid": "- a change to the name, price, or duration also writes to the price list there.",
+  "t": "- změna názvu, ceny nebo trvání se zapíše i tam."
+ },
+ {
+  "msgid": "- change the name and price in the price list.",
+  "t": "- název a cenu měňte v ceníku."
+ },
+ {
+  "msgid": "Connection settings",
+  "t": "Nastavení propojení"
+ },
+ {
+  "msgid": "Services can be taken from the price list on the site ->",
+  "t": "Služby lze přebrat z ceníku na webu →"
+ },
+ {
+  "msgid": "Something is missing:",
+  "t": "Něco chybí:"
+ },
+ {
+  "msgid": "%d service cannot be booked",
+  "msgid_plural": "%d services cannot be booked",
+  "t": [
+   "%d služba nelze rezervovat",
+   "%d služby nelze rezervovat",
+   "%d služeb nelze rezervovat"
+  ]
+ },
+ {
+  "msgid": "%d to check",
+  "t": "%d na kontrolu"
+ },
+ {
+  "msgid": "Show what needs completing",
+  "t": "Zobrazit, co je třeba doplnit"
+ },
+ {
+  "msgid": "Search for a service…",
+  "t": "Hledat službu…"
+ },
+ {
+  "msgid": "only to complete",
+  "t": "jen na doplnění"
+ },
+ {
+  "msgid": "Expand all",
+  "t": "Rozbalit vše"
+ },
+ {
+  "msgid": "Collapse all",
+  "t": "Sbalit vše"
+ },
+ {
+  "msgid": "Export",
+  "t": "Export"
+ },
+ {
+  "msgid": "+ after (min)",
+  "t": "+ po (min)"
+ },
+ {
+  "msgid": "Price (%s)",
+  "t": "Cena (%s)"
+ },
+ {
+  "msgid": "Add category",
+  "t": "Přidat kategorii"
+ },
+ {
+  "msgid": "Discard all unsaved changes?",
+  "t": "Zahodit všechny neuložené změny?"
+ },
+ {
+  "msgid": "Discard changes",
+  "t": "Zahodit změny"
+ }
+]

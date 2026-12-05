@@ -37,6 +37,7 @@ final class Plugin {
 		add_action( 'rest_api_init', array( Rest::class, 'register' ) );
 		add_action( 'rzv_cron', array( Mailer::class, 'cron' ) );
 		add_action( 'init', array( Frontend::class, 'init' ) );
+		add_action( 'change_locale', array( Settings::class, 'flush' ) );
 		add_action( 'init', array( Ratings::class, 'init' ) );
 		Sync\Manager::init();
 		Cennik::init();

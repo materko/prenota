@@ -15,24 +15,38 @@ defined( 'ABSPATH' ) || exit;
  */
 class Fields {
 
-	const TYPES = array(
-		'text'     => 'Krátky text',
-		'textarea' => 'Dlhý text',
-		'number'   => 'Číslo',
-		'date'     => 'Dátum',
-		'select'   => 'Výber z možností (rozbaľovací zoznam)',
-		'radio'    => 'Jedna možnosť (prepínač)',
-		'checkbox' => 'Viac možností (zaškrtávacie)',
-		'yesno'    => 'Áno / Nie',
-		'confirm'  => 'Potvrdenie zaškrtnutím (overovacia)',
-	);
+	/**
+	 * Popisy hodnôt (TYPES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function types(): array {
+		return array(
+			'text'     => __( 'Short text', 'rezervacie' ),
+			'textarea' => __( 'Long text', 'rezervacie' ),
+			'number'   => __( 'Number', 'rezervacie' ),
+			'date'     => __( 'Date', 'rezervacie' ),
+			'select'   => __( 'Choice from options (drop-down list)', 'rezervacie' ),
+			'radio'    => __( 'One option (radio buttons)', 'rezervacie' ),
+			'checkbox' => __( 'Several options (checkboxes)', 'rezervacie' ),
+			'yesno'    => __( 'Yes / No', 'rezervacie' ),
+			'confirm'  => __( 'Confirmation by ticking (required check)', 'rezervacie' ),
+		);
+	}
 
-	const APPLIES = array(
-		'all'      => 'Pri všetkom (služby aj prenájmy)',
-		'service'  => 'Pri všetkých službách',
-		'rental'   => 'Pri všetkých prenájmoch',
-		'selected' => 'Len pri vybraných službách a prenájmoch',
-	);
+	/**
+	 * Popisy hodnôt (APPLIES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function applies(): array {
+		return array(
+			'all'      => __( 'For everything (services and rentals)', 'rezervacie' ),
+			'service'  => __( 'For all services', 'rezervacie' ),
+			'rental'   => __( 'For all rentals', 'rezervacie' ),
+			'selected' => __( 'Only for selected services and rentals', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Aktívne otázky, ktoré sa zobrazia pri danej službe (podľa rozsahu + priradené).
@@ -69,7 +83,7 @@ class Fields {
 			'options'  => array_values( array_filter( array_map( 'trim', preg_split( '/\r?\n/', (string) $f['options'] ) ) ) ),
 			'help'     => (string) ( $f['help'] ?? '' ),
 			'expect'   => (string) ( $f['expect'] ?? '' ),
-			'fail'     => (string) ( $f['fail_message'] ?? '' ) ?: 'Pri tejto odpovedi žiaľ nie je online rezervácia možná. Kontaktujte nás prosím.',
+			'fail'     => (string) ( $f['fail_message'] ?? '' ) ?: __( 'Unfortunately, online booking is not possible with this answer. Please contact us.', 'rezervacie' ),
 		);
 	}
 
@@ -110,7 +124,8 @@ class Fields {
 				$empty = '' === $val;
 			}
 			if ( $f['required'] && $empty && ! $admin ) {
-				return new \WP_Error( 'rzv_input', 'confirm' === $f['type'] ? sprintf( 'Je potrebné potvrdiť: %s', $f['label'] ) : sprintf( 'Vyplňte prosím: %s', $f['label'] ) );
+				/* translators: %s: field label. */
+				return new \WP_Error( 'rzv_input', 'confirm' === $f['type'] ? sprintf( __( 'Confirmation required: %s', 'rezervacie' ), $f['label'] ) : sprintf( __( 'Please fill in: %s', 'rezervacie' ), $f['label'] ) );
 			}
 			// Overovacia otázka: iná než požadovaná odpoveď rezerváciu zastaví.
 			if ( ! $admin && ! $empty && '' !== $f['expect'] && in_array( $f['type'], array( 'select', 'radio', 'yesno' ), true ) && $val !== $f['expect'] ) {

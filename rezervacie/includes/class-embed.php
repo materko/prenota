@@ -148,44 +148,44 @@ class Embed {
 		<?php endif; ?>
 </head>
 <body>
-<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>" data-config="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>"><div class="rzv-loading">Načítavam…</div></div>
+<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>" data-config="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>"><div class="rzv-loading"><?php echo esc_html__( 'Loading…', 'rezervacie' ); ?></div></div>
 <script>
 (function () {
-  // Stripe sa nedá otvoriť v iframe. Automatické presmerovanie na platbu preto vypne
-  // a formulár ukáže tlačidlo „Zaplatiť kartou online“, ktoré otvorí bránu v celom okne.
-  var f = window.fetch.bind(window);
-  window.fetch = function (url, opts) {
-    return f(url, opts).then(function (res) {
-      if (!/\/(bookings|vouchers\/order)$/.test(String(url).split('?')[0])) return res;
-      return res.clone().json().then(function (j) {
-        if (j && j.payment && j.payment.redirect) delete j.payment.redirect;
-        if (j && j.redirect) delete j.redirect;
-        return new Response(JSON.stringify(j), { status: res.status, headers: { 'Content-Type': 'application/json' } });
-      }, function () { return res; });
-    });
-  };
+	// Stripe sa nedá otvoriť v iframe. Automatické presmerovanie na platbu preto vypne
+	// a formulár ukáže tlačidlo „Zaplatiť kartou online“, ktoré otvorí bránu v celom okne.
+	var f = window.fetch.bind(window);
+	window.fetch = function (url, opts) {
+	return f(url, opts).then(function (res) {
+		if (!/\/(bookings|vouchers\/order)$/.test(String(url).split('?')[0])) return res;
+		return res.clone().json().then(function (j) {
+		if (j && j.payment && j.payment.redirect) delete j.payment.redirect;
+		if (j && j.redirect) delete j.redirect;
+		return new Response(JSON.stringify(j), { status: res.status, headers: { 'Content-Type': 'application/json' } });
+		}, function () { return res; });
+	});
+	};
 })();
 </script>
 <script src="<?php echo esc_url( $a['qrcode'] ); ?>"></script>
 <script src="<?php echo esc_url( $a['widget'] ); ?>"></script>
 <script>
 (function () {
-  // Výška pre rodičovskú stránku (embed.js podľa nej zmení výšku iframe).
-  var last = 0;
-  function send() {
-    var h = Math.ceil(document.body.getBoundingClientRect().height); // obsah, nie výška okna
-    if (h !== last && window.parent !== window) { last = h; window.parent.postMessage({ type: 'prenota:height', height: h }, '*'); }
-  }
-  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
-  window.addEventListener('load', send);
-  setInterval(send, 1000);
-  // Po rezervácii posunie rodič stránku na začiatok formulára.
-  document.addEventListener('rzv:booked', function () { window.parent.postMessage({ type: 'prenota:scroll' }, '*'); });
-  // Platobná brána sa nesmie otvoriť v iframe – odkazy na platbu otvorí v celom okne.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (a && a.target !== '_blank' && /\/pay\/|stripe|checkout/.test(a.href)) a.target = '_top';
-  });
+	// Výška pre rodičovskú stránku (embed.js podľa nej zmení výšku iframe).
+	var last = 0;
+	function send() {
+	var h = Math.ceil(document.body.getBoundingClientRect().height); // obsah, nie výška okna
+	if (h !== last && window.parent !== window) { last = h; window.parent.postMessage({ type: 'prenota:height', height: h }, '*'); }
+	}
+	if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+	window.addEventListener('load', send);
+	setInterval(send, 1000);
+	// Po rezervácii posunie rodič stránku na začiatok formulára.
+	document.addEventListener('rzv:booked', function () { window.parent.postMessage({ type: 'prenota:scroll' }, '*'); });
+	// Platobná brána sa nesmie otvoriť v iframe – odkazy na platbu otvorí v celom okne.
+	document.addEventListener('click', function (e) {
+	var a = e.target.closest && e.target.closest('a[href]');
+	if (a && a.target !== '_blank' && /\/pay\/|stripe|checkout/.test(a.href)) a.target = '_top';
+	});
 })();
 </script>
 </body>

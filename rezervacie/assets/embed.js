@@ -26,6 +26,14 @@
   var api = (me && me.getAttribute('data-api')) || (site + '/wp-json/rzv/v1');
   var loaded = {};
 
+  // Texty pred načítaním konfigurácie (jazyk stránky), kým sa nenačíta Frontend::i18n().
+  var I18N = {
+    sk: { loading: 'Načítavam…', error: 'Rezervačný formulár sa nepodarilo načítať.' },
+    cs: { loading: 'Načítám…', error: 'Rezervační formulář se nepodařilo načíst.' },
+    en: { loading: 'Loading…', error: 'The booking form could not be loaded.' }
+  };
+  var T = I18N[(document.documentElement.lang || '').slice(0, 2).toLowerCase()] || I18N.en;
+
   function load(url, type) {
     if (loaded[url]) return loaded[url];
     loaded[url] = new Promise(function (ok, fail) {
@@ -35,7 +43,7 @@
       } else {
         el = document.createElement('script'); el.src = url; el.async = false;
       }
-      el.onload = ok; el.onerror = function () { fail(new Error('Nepodarilo sa načítať ' + url)); };
+      el.onload = ok; el.onerror = function () { fail(new Error('Failed to load ' + url)); };
       document.head.appendChild(el);
     });
     return loaded[url];
@@ -73,7 +81,7 @@
   function mount(el) {
     if (el._prenota) return;
     el._prenota = true;
-    if (!el.innerHTML.trim()) el.innerHTML = '<div class="rzv-loading">Načítavam…</div>';
+    if (!el.innerHTML.trim()) el.innerHTML = '<div class="rzv-loading">' + T.loading + '</div>';
     getConfig(query(el)).then(function (d) {
       String(d['class'] || 'rzv-widget').split(/\s+/).forEach(function (c) { if (c) el.classList.add(c); });
       (d.style || '').split(';').forEach(function (r) {
@@ -96,7 +104,7 @@
       el.innerHTML = '';
       var p = document.createElement('p');
       p.className = 'rzv-error';
-      p.textContent = 'Rezervačný formulár sa nepodarilo načítať. ' + (e && e.message ? '(' + e.message + ')' : '');
+      p.textContent = T.error + (e && e.message ? ' (' + e.message + ')' : '');
       el.appendChild(p);
     });
   }

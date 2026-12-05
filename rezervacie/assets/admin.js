@@ -3,6 +3,7 @@
   'use strict';
   var R = window.RZV || {};
   var ME = +R.me || 0; // ID prihláseného pracovníka, 0 = správca (wp_localize_script posiela text).
+  var __ = wp.i18n.__, _x = wp.i18n._x, _n = wp.i18n._n, sprintf = wp.i18n.sprintf;
 
   function h(tag, attrs, children) {
     var el = document.createElement(tag);
@@ -24,7 +25,15 @@
   function mins(s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; }
   function hm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
   function money(v) { return Number(v).toFixed(2).replace('.', ',') + ' ' + R.currency; }
-  var DAYS = ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So'];
+  var DAYS = [
+    _x('Sun', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Mon', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Tue', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Wed', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Thu', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Fri', 'short weekday (admin calendar)', 'rezervacie'),
+    _x('Sat', 'short weekday (admin calendar)', 'rezervacie')
+  ];
 
   function api(path, opts) {
     opts = opts || {};
@@ -34,7 +43,7 @@
       credentials: 'same-origin',
       body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Chyba'); return j; });
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || __('Error', 'rezervacie')); return j; });
     });
   }
 
@@ -67,7 +76,7 @@
     opts = opts || {};
     var b = opts.booking || null;
     var form = h('form', { class: 'rzv-editor' });
-    var m = modal(b ? 'Rezervácia #' + b.id : 'Nová rezervácia', form);
+    var m = modal(b ? sprintf(__('Booking #%d', 'rezervacie'), b.id) : __('New booking', 'rezervacie'), form);
 
     var st = {
       service: b ? b.service_id : (opts.service || (R.services.filter(function (s) { return s.active; })[0] || {}).id),
@@ -85,18 +94,18 @@
       if (b) {
         custBox.appendChild(h('div', {}, [
           h('strong', { text: b.customer_name }), ' · ', b.phone || '', ' · ', b.email || '', ' ',
-          ME ? null : h('a', { href: 'admin.php?page=rzv-customers&edit=' + b.customer_id, target: '_blank', text: 'karta zákazníka' })
+          ME ? null : h('a', { href: 'admin.php?page=rzv-customers&edit=' + b.customer_id, target: '_blank', text: __('customer profile', 'rezervacie') })
         ]));
         if (b.tags && b.tags.length) custBox.appendChild(h('div', { class: 'rzv-ed-tags' }, tagEls(b.tags)));
         return;
       }
-      var search = h('input', { type: 'search', placeholder: 'Hľadať existujúceho zákazníka (meno, telefón, e-mail)…', class: 'widefat' });
+      var search = h('input', { type: 'search', placeholder: __('Search for an existing customer (name, phone, email)…', 'rezervacie'), class: 'widefat' });
       var results = h('div', { class: 'rzv-ed-results' });
       var fields = h('div', { class: 'rzv-ed-grid' }, [
-        h('label', {}, ['Meno *', h('input', { name: 'first_name', required: true })]),
-        h('label', {}, ['Priezvisko', h('input', { name: 'last_name' })]),
-        h('label', {}, ['Telefón', h('input', { name: 'phone', type: 'tel' })]),
-        h('label', {}, ['E-mail', h('input', { name: 'email', type: 'email' })])
+        h('label', {}, [__('First name *', 'rezervacie'), h('input', { name: 'first_name', required: true })]),
+        h('label', {}, [__('Last name', 'rezervacie'), h('input', { name: 'last_name' })]),
+        h('label', {}, [__('Phone', 'rezervacie'), h('input', { name: 'phone', type: 'tel' })]),
+        h('label', {}, [__('Email', 'rezervacie'), h('input', { name: 'email', type: 'email' })])
       ]);
       var t;
       search.addEventListener('input', function () {
@@ -115,7 +124,7 @@
                 fields.querySelector('[name=email]').value = c.email;
                 Array.prototype.forEach.call(fields.querySelectorAll('input'), function (i) { i.disabled = true; });
                 results.innerHTML = '';
-                results.appendChild(h('span', {}, ['Vybraný existujúci zákazník. ', h('a', { href: '#', text: 'zrušiť výber', onclick: function (e) {
+                results.appendChild(h('span', {}, [__('Existing customer selected. ', 'rezervacie'), h('a', { href: '#', text: __('cancel selection', 'rezervacie'), onclick: function (e) {
                   e.preventDefault(); customerId = 0; results.innerHTML = '';
                   Array.prototype.forEach.call(fields.querySelectorAll('input'), function (i) { i.disabled = false; i.value = ''; });
                 } })]));
@@ -142,7 +151,7 @@
     var timeIn = h('input', { type: 'time', name: 'time', value: st.time, required: true, step: 300, list: 'rzv-times-dl' });
     var dl = h('datalist', { id: 'rzv-times-dl' });
     var timesBox = h('div', { class: 'rzv-ed-times' });
-    var priceIn = h('input', { type: 'number', step: '0.01', name: 'price', value: b ? b.price : '', placeholder: 'podľa cenníka' });
+    var priceIn = h('input', { type: 'number', step: '0.01', name: 'price', value: b ? b.price : '', placeholder: __('from price list', 'rezervacie') });
     var statusSel = h('select', { name: 'status' }, Object.keys(R.statuses).map(function (k) {
       return h('option', { value: k, text: R.statuses[k], selected: b ? b.status === k : k === 'confirmed' });
     }));
@@ -156,8 +165,8 @@
       var s = svc(serviceSel.value) || { workers: [] };
       var list = R.workers.filter(function (w) { return s.workers.indexOf(w.id) >= 0 || w.id === +st.worker; });
       workerSel.innerHTML = '';
-      if (s.kind === 'rental' && !ME) { workerSel.appendChild(h('option', { value: 0, text: '— prenájom bez pracovníka —' })); return; }
-      if (!b && !ME) workerSel.appendChild(h('option', { value: 0, text: 'Ktokoľvek voľný' }));
+      if (s.kind === 'rental' && !ME) { workerSel.appendChild(h('option', { value: 0, text: __('— rental without staff member —', 'rezervacie') })); return; }
+      if (!b && !ME) workerSel.appendChild(h('option', { value: 0, text: __('Anyone available', 'rezervacie') }));
       list.forEach(function (w) { workerSel.appendChild(h('option', { value: w.id, text: w.name, selected: w.id === +st.worker })); });
     }
     function renderAddons() {
@@ -171,11 +180,11 @@
       });
     }
     function loadTimes() {
-      timesBox.textContent = 'Načítavam voľné časy…';
+      timesBox.textContent = __('Loading available times…', 'rezervacie');
       api('/admin/times?service=' + serviceSel.value + '&worker=' + workerSel.value + '&date=' + dateIn.value + '&addons=' + st.addons.join(',') + '&exclude=' + (b ? b.id : 0)).then(function (r) {
         timesBox.innerHTML = ''; dl.innerHTML = '';
         var keys = Object.keys(r.times);
-        if (!keys.length) { timesBox.textContent = 'V pracovnom čase nie je voľný termín (čas môžete zadať ručne).'; return; }
+        if (!keys.length) { timesBox.textContent = __('No available slot during business hours (you can enter a time manually).', 'rezervacie'); return; }
         keys.forEach(function (t) {
           dl.appendChild(h('option', { value: t }));
           timesBox.appendChild(h('button', { type: 'button', class: 'button button-small' + (timeIn.value === t ? ' button-primary' : ''), text: t, onclick: function () {
@@ -195,34 +204,36 @@
     renderWorkers(); renderAddons(); loadTimes();
 
     var row = function (label, el) { return h('div', { class: 'rzv-ed-row' }, [h('label', { class: 'rzv-ed-label', text: label }), el]); };
-    form.appendChild(row('Zákazník', custBox));
-    form.appendChild(row('Služba', serviceSel));
-    form.appendChild(row('Doplnky', addonsBox));
-    form.appendChild(row('Pracovník', workerSel));
-    form.appendChild(row('Dátum a čas', h('div', {}, [dateIn, ' ', timeIn, dl, timesBox])));
-    form.appendChild(row('Cena', h('div', {}, [priceIn, ' ' + R.currency + (b ? ' (cenník, pred zľavou)' : '')])));
-    var codeIn = h('input', { type: 'text', name: 'code', placeholder: 'zľavový kód alebo kód poukážky', class: 'regular-text' });
-    if (!b) form.appendChild(row('Kód / poukážka', codeIn));
-    if (b) form.appendChild(row('Platby', paymentsEl(b, function () { m.close(); openBooking(b.id, opts.saved); if (opts.saved) opts.saved(); })));
-    form.appendChild(row('Stav', statusSel));
-    form.appendChild(row('Poznámka zákazníka', note));
-    form.appendChild(row('Interná poznámka', inote));
+    form.appendChild(row(__('Customer', 'rezervacie'), custBox));
+    form.appendChild(row(__('Service', 'rezervacie'), serviceSel));
+    form.appendChild(row(_x('Add-ons', 'row label', 'rezervacie'), addonsBox));
+    form.appendChild(row(__('Staff member', 'rezervacie'), workerSel));
+    form.appendChild(row(__('Date and time', 'rezervacie'), h('div', {}, [dateIn, ' ', timeIn, dl, timesBox])));
+    form.appendChild(row(__('Price', 'rezervacie'), h('div', {}, [priceIn, ' ' + R.currency + (b ? ' (' + __('price list, before discount', 'rezervacie') + ')' : '')])));
+    var codeIn = h('input', { type: 'text', name: 'code', placeholder: __('discount code or voucher code', 'rezervacie'), class: 'regular-text' });
+    if (!b) form.appendChild(row(__('Code / voucher', 'rezervacie'), codeIn));
+    if (b) form.appendChild(row(__('Payments', 'rezervacie'), paymentsEl(b, function () { m.close(); openBooking(b.id, opts.saved); if (opts.saved) opts.saved(); })));
+    form.appendChild(row(__('Status', 'rezervacie'), statusSel));
+    form.appendChild(row(__('Customer note', 'rezervacie'), note));
+    form.appendChild(row(__('Internal note', 'rezervacie'), inote));
     if (b && b.answers_list && b.answers_list.length) {
-      form.appendChild(row('Odpovede', h('div', {}, b.answers_list.map(function (a) { return h('div', {}, [h('strong', { text: a.label + ': ' }), a.value]); }))));
+      form.appendChild(row(__('Answers', 'rezervacie'), h('div', {}, b.answers_list.map(function (a) { return h('div', {}, [h('strong', { text: a.label + ': ' }), a.value]); }))));
     }
     if (b) {
-      form.appendChild(row('Info', h('div', { class: 'rzv-muted', text: 'Vytvorená ' + b.created_at + ' (' + (b.source === 'web' ? 'online' : 'admin') + ')' + (b.updated_at !== b.created_at ? ', upravená ' + b.updated_at : '') })));
+      var created = sprintf(__('Created %1$s (%2$s)', 'rezervacie'), b.created_at, b.source === 'web' ? __('online', 'rezervacie') : __('admin', 'rezervacie'));
+      if (b.updated_at !== b.created_at) created += sprintf(__(', updated %s', 'rezervacie'), b.updated_at);
+      form.appendChild(row(__('Info', 'rezervacie'), h('div', { class: 'rzv-muted', text: created })));
     }
     form.appendChild(h('div', { class: 'rzv-ed-checks' }, [
-      h('label', {}, [notify, ' Upozorniť zákazníka e-mailom']),
-      h('label', {}, [force, ' Povoliť prekrytie s inou rezerváciou / blokáciou'])
+      h('label', {}, [notify, ' ' + __('Notify the customer by email', 'rezervacie')]),
+      h('label', {}, [force, ' ' + __('Allow overlap with another booking / blocked time', 'rezervacie')])
     ]));
     if (opts.extra) opts.extra(form, b);
     form.appendChild(msg);
-    var actions = h('div', { class: 'rzv-ed-actions' }, [h('button', { type: 'submit', class: 'button button-primary button-large', text: b ? 'Uložiť zmeny' : 'Vytvoriť rezerváciu' })]);
+    var actions = h('div', { class: 'rzv-ed-actions' }, [h('button', { type: 'submit', class: 'button button-primary button-large', text: b ? __('Save changes', 'rezervacie') : __('Create booking', 'rezervacie') })]);
     if (b && ['pending', 'confirmed'].indexOf(b.status) >= 0) {
-      actions.appendChild(h('button', { type: 'button', class: 'button button-link-delete', text: 'Zrušiť rezerváciu', onclick: function () {
-        if (!confirm('Zrušiť rezerváciu? Zákazník dostane e-mail, ak je zaškrtnuté upozornenie.')) return;
+      actions.appendChild(h('button', { type: 'button', class: 'button button-link-delete', text: __('Cancel booking', 'rezervacie'), onclick: function () {
+        if (!confirm(__('Cancel this booking? The customer will get an email if notification is checked.', 'rezervacie'))) return;
         api('/admin/bookings/' + b.id, { method: 'POST', body: { status: 'cancelled', notify: notify.checked } }).then(function () { m.close(); if (opts.saved) opts.saved(); });
       } }));
     }
@@ -240,7 +251,7 @@
         if (customerId) d.customer_id = customerId;
         ['first_name', 'last_name', 'phone', 'email'].forEach(function (k) { var i = custBox.querySelector('[name=' + k + ']'); if (i) d[k] = i.value; });
       }
-      msg.textContent = 'Ukladám…'; msg.className = 'rzv-ed-msg';
+      msg.textContent = __('Saving…', 'rezervacie'); msg.className = 'rzv-ed-msg';
       api(b ? '/admin/bookings/' + b.id : '/admin/bookings', { method: 'POST', body: d }).then(function () {
         m.close(); if (opts.saved) opts.saved();
       }).catch(function (err) { msg.textContent = err.message; msg.className = 'rzv-ed-msg is-error'; });
@@ -249,10 +260,10 @@
 
   function paymentsEl(b, reload) {
     var box = h('div', { class: 'rzv-ed-pay' });
-    var lines = [['Cena', money(b.price)]];
-    if (+b.discount > 0) lines.push(['Zľava ' + (b.coupon_code || ''), '−' + money(b.discount)]);
-    if (+b.voucher_amount > 0) lines.push(['Poukážka ' + (b.voucher_code || ''), '−' + money(b.voucher_amount)]);
-    lines.push(['Spolu', money(b.total)], ['Zaplatené', money(b.paid)], ['Zostáva', money(b.due)]);
+    var lines = [[__('Price', 'rezervacie'), money(b.price)]];
+    if (+b.discount > 0) lines.push([__('Discount', 'rezervacie') + ' ' + (b.coupon_code || ''), '−' + money(b.discount)]);
+    if (+b.voucher_amount > 0) lines.push([__('Voucher', 'rezervacie') + ' ' + (b.voucher_code || ''), '−' + money(b.voucher_amount)]);
+    lines.push([__('Total', 'rezervacie'), money(b.total)], [__('Paid', 'rezervacie'), money(b.paid)], [__('Remaining', 'rezervacie'), money(b.due)]);
     box.appendChild(h('table', { class: 'rzv-ed-paytable' }, lines.map(function (l, i) {
       return h('tr', { class: i === lines.length - 1 ? 'is-due' : '' }, [h('td', { text: l[0] }), h('td', { text: l[1] })]);
     })));
@@ -261,10 +272,10 @@
       var it = h('div', { class: 'rzv-ed-payrow' }, [
         h('span', { text: p.created_at.slice(0, 16) + ' · ' + money(p.amount) + ' · ' + p.method_label + ' · ' }),
         h('span', { class: 'rzv-badge rzv-badge--' + (p.status === 'paid' ? 'confirmed' : 'pending'), text: p.status_label }),
-        p.reference ? h('small', { text: ' VS ' + p.reference }) : null
+        p.reference ? h('small', { text: ' ' + __('Ref', 'rezervacie') + ' ' + p.reference }) : null
       ]);
       if (p.status === 'pending' && !ME) {
-        it.appendChild(h('button', { type: 'button', class: 'button button-small', text: 'Prijatá', onclick: function () {
+        it.appendChild(h('button', { type: 'button', class: 'button button-small', text: __('Received', 'rezervacie'), onclick: function () {
           api('/admin/payments/' + p.id + '/paid', { method: 'POST', body: { method: 'transfer' } }).then(reload).catch(function (e) { alert(e.message); });
         } }));
       }
@@ -274,7 +285,7 @@
       var amt = h('input', { type: 'number', step: '0.01', min: '0.01', value: (+b.due).toFixed(2), class: 'small-text' });
       var meth = h('select', {}, Object.keys(R.methods).map(function (k) { return h('option', { value: k, text: R.methods[k] }); }));
       box.appendChild(h('div', { class: 'rzv-ed-payadd' }, [amt, ' ' + R.currency + ' ', meth, ' ',
-        h('button', { type: 'button', class: 'button', text: 'Zapísať platbu', onclick: function () {
+        h('button', { type: 'button', class: 'button', text: __('Record payment', 'rezervacie'), onclick: function () {
           api('/admin/payments', { method: 'POST', body: { booking_id: b.id, amount: amt.value, method: meth.value } }).then(reload).catch(function (e) { alert(e.message); });
         } })]));
     }
@@ -328,9 +339,9 @@
     var r = this.range(), cols = [], self = this;
     if (this.view === 'day') {
       var ws = R.workers.filter(function (w) { return w.active && (!self.worker || w.id === +self.worker); });
-      if (!ws.length) ws = [{ id: 0, name: 'Všetci' }];
+      if (!ws.length) ws = [{ id: 0, name: __('Everyone', 'rezervacie') }];
       ws.forEach(function (w) { cols.push({ date: ymd(r[0]), worker: w.id, label: w.name }); });
-      if (!self.worker && R.services.some(function (s) { return s.kind === 'rental' && s.active; })) cols.push({ date: ymd(r[0]), worker: -1, label: 'Prenájmy' });
+      if (!self.worker && R.services.some(function (s) { return s.kind === 'rental' && s.active; })) cols.push({ date: ymd(r[0]), worker: -1, label: __('Rentals', 'rezervacie') });
     } else {
       for (var i = 0; i < 7; i++) {
         var d = new Date(r[0]); d.setDate(r[0].getDate() + i);
@@ -348,20 +359,20 @@
       : r[0].getDate() + '. ' + (r[0].getMonth() + 1) + '. – ' + r[1].getDate() + '. ' + (r[1].getMonth() + 1) + '. ' + r[1].getFullYear();
     var shift = function (n) { var d = new Date(self.date); d.setDate(d.getDate() + n * (self.view === 'day' ? 1 : 7)); self.date = d; self.render(); };
     var workerSel = h('select', { onchange: function (e) { self.worker = +e.target.value; self.persist(); self.render(); } },
-      [h('option', { value: 0, text: 'Všetci pracovníci' })].concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === +self.worker }); })));
+      [h('option', { value: 0, text: __('All staff members', 'rezervacie') })].concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === +self.worker }); })));
     var dateIn = h('input', { type: 'date', value: ymd(this.date), onchange: function (e) { if (e.target.value) { self.date = parse(e.target.value); self.render(); } } });
     this.root.appendChild(h('div', { class: 'rzv-cal-toolbar' }, [
       h('button', { type: 'button', class: 'button', text: '‹', onclick: function () { shift(-1); } }),
-      h('button', { type: 'button', class: 'button', text: 'Dnes', onclick: function () { self.date = new Date(); self.date.setHours(0, 0, 0, 0); self.render(); } }),
+      h('button', { type: 'button', class: 'button', text: __('Today', 'rezervacie'), onclick: function () { self.date = new Date(); self.date.setHours(0, 0, 0, 0); self.render(); } }),
       h('button', { type: 'button', class: 'button', text: '›', onclick: function () { shift(1); } }),
       h('strong', { class: 'rzv-cal-title', text: title }),
       dateIn,
       h('span', { class: 'rzv-cal-spacer' }),
       ME ? null : workerSel,
-      h('label', {}, [h('input', { type: 'checkbox', checked: this.cancelled, onchange: function (e) { self.cancelled = e.target.checked; self.load(); } }), ' zrušené']),
+      h('label', {}, [h('input', { type: 'checkbox', checked: this.cancelled, onchange: function (e) { self.cancelled = e.target.checked; self.load(); } }), ' ' + __('cancelled', 'rezervacie')]),
       h('span', { class: 'button-group' }, [
-        h('button', { type: 'button', class: 'button' + (this.view === 'day' ? ' button-primary' : ''), text: 'Deň', onclick: function () { self.view = 'day'; self.persist(); self.render(); } }),
-        h('button', { type: 'button', class: 'button' + (this.view === 'week' ? ' button-primary' : ''), text: 'Týždeň', onclick: function () { self.view = 'week'; self.persist(); self.render(); } })
+        h('button', { type: 'button', class: 'button' + (this.view === 'day' ? ' button-primary' : ''), text: __('Day', 'rezervacie'), onclick: function () { self.view = 'day'; self.persist(); self.render(); } }),
+        h('button', { type: 'button', class: 'button' + (this.view === 'week' ? ' button-primary' : ''), text: __('Week', 'rezervacie'), onclick: function () { self.view = 'week'; self.persist(); self.render(); } })
       ])
     ]));
 
@@ -454,14 +465,14 @@
         var style = 'top:' + top + 'px;height:' + hgt + 'px;left:calc(' + (ev.lane * 100 / n) + '% + 2px);width:calc(' + (100 / n) + '% - 4px);';
         var el;
         if (it.kind === 'block') {
-          el = h('div', { class: 'rzv-ev rzv-ev--block', style: style, title: 'Blokované ' + d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + (d.note ? ': ' + d.note : '') }, [
-            h('span', { text: '⛔ ' + (d.note || 'Blokované') + (d.worker_id ? '' : ' (prevádzka)') })
+          el = h('div', { class: 'rzv-ev rzv-ev--block', style: style, title: __('Blocked', 'rezervacie') + ' ' + d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + (d.note ? ': ' + d.note : '') }, [
+            h('span', { text: '⛔ ' + (d.note || __('Blocked', 'rezervacie')) + (d.worker_id ? '' : ' (' + _x('business', 'whole business block', 'rezervacie') + ')') })
           ]);
           el.addEventListener('click', function (e) {
             e.stopPropagation();
             if (ME && (d.repeat || !d.worker_id)) return; // Opakované voľno a voľno prevádzky mení správca.
             if (d.repeat) { location.href = 'admin.php?page=rzv-blocked&edit=' + d.id; return; }
-            if (confirm('Zrušiť blokáciu ' + d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + '?')) api('/admin/blocked/' + d.id, { method: 'DELETE' }).then(function () { self.load(); });
+            if (confirm(sprintf(__('Remove the blocked time %1$s–%2$s?', 'rezervacie'), d.start.slice(11, 16), d.end.slice(11, 16)))) api('/admin/blocked/' + d.id, { method: 'DELETE' }).then(function () { self.load(); });
           });
         } else {
           var w = worker(d.worker_id);
@@ -489,11 +500,11 @@
     var old = document.querySelector('.rzv-pop'); if (old) old.remove();
     var pop = h('div', { class: 'rzv-pop', style: 'left:' + (e.pageX + 4) + 'px;top:' + (e.pageY + 4) + 'px' }, [
       h('div', { class: 'rzv-pop__title', text: c.date.split('-').reverse().join('.') + ' ' + hm(minute) }),
-      h('button', { type: 'button', class: 'button button-primary', text: 'Nová rezervácia', onclick: function () {
+      h('button', { type: 'button', class: 'button button-primary', text: __('New booking', 'rezervacie'), onclick: function () {
         var rental = c.worker === -1 ? R.services.find(function (s) { return s.kind === 'rental' && s.active; }) : null;
         pop.remove(); editor({ date: c.date, time: hm(minute), worker: Math.max(0, c.worker), service: rental ? rental.id : null, saved: function () { self.load(); } });
       } }),
-      h('button', { type: 'button', class: 'button', text: 'Blokovať čas', onclick: function () { pop.remove(); self.blockDialog(c, minute); } })
+      h('button', { type: 'button', class: 'button', text: __('Block time', 'rezervacie'), onclick: function () { pop.remove(); self.blockDialog(c, minute); } })
     ]);
     document.body.appendChild(pop);
     setTimeout(function () {
@@ -504,19 +515,19 @@
   Calendar.prototype.blockDialog = function (c, minute) {
     var self = this;
     var form = h('form', { class: 'rzv-editor' });
-    var m = modal('Blokovať čas', form);
-    var wSel = h('select', {}, (ME ? [] : [h('option', { value: 0, text: 'Celá prevádzka' })]).concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === c.worker }); })));
+    var m = modal(__('Block time', 'rezervacie'), form);
+    var wSel = h('select', {}, (ME ? [] : [h('option', { value: 0, text: __('Whole business', 'rezervacie') })]).concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === c.worker }); })));
     var date = h('input', { type: 'date', value: c.date });
     var from = h('input', { type: 'time', value: hm(minute) });
     var to = h('input', { type: 'time', value: hm(Math.min(1439, minute + 60)) });
-    var note = h('input', { type: 'text', placeholder: 'Dôvod (obed, dovolenka…)', class: 'regular-text' });
+    var note = h('input', { type: 'text', placeholder: __('Reason (lunch, vacation…)', 'rezervacie'), class: 'regular-text' });
     var msg = h('div', { class: 'rzv-ed-msg' });
-    [['Pre', wSel], ['Dátum', date], ['Od – do', h('span', {}, [from, ' – ', to])], ['Poznámka', note]].forEach(function (r) {
+    [[_x('For', 'block dialog label', 'rezervacie'), wSel], [__('Date', 'rezervacie'), date], [__('From – to', 'rezervacie'), h('span', {}, [from, ' – ', to])], [__('Note', 'rezervacie'), note]].forEach(function (r) {
       form.appendChild(h('div', { class: 'rzv-ed-row' }, [h('label', { class: 'rzv-ed-label', text: r[0] }), r[1]]));
     });
-    if (!ME) form.appendChild(h('p', { class: 'description' }, ['Dlhšie alebo opakované blokácie (dovolenka, každý obed) nastavíte v ', h('a', { href: 'admin.php?page=rzv-blocked&new=1', text: 'Blokovaných časoch' }), '.']));
+    if (!ME) form.appendChild(h('p', { class: 'description' }, [__('Set up longer or repeating blocked times (vacation, every lunch) in ', 'rezervacie'), h('a', { href: 'admin.php?page=rzv-blocked&new=1', text: __('Blocked Times', 'rezervacie') }), '.']));
     form.appendChild(msg);
-    form.appendChild(h('div', { class: 'rzv-ed-actions' }, [h('button', { type: 'submit', class: 'button button-primary', text: 'Blokovať' })]));
+    form.appendChild(h('div', { class: 'rzv-ed-actions' }, [h('button', { type: 'submit', class: 'button button-primary', text: __('Block', 'rezervacie') })]));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       api('/admin/blocked', { method: 'POST', body: { worker_id: +wSel.value, start: date.value + ' ' + from.value, end: date.value + ' ' + to.value, note: note.value } })
@@ -534,7 +545,7 @@
     var mb = e.target.closest('.rzv-media-btn');
     if (mb && window.wp && wp.media) {
       e.preventDefault();
-      var frame = wp.media({ title: 'Vybrať obrázok', multiple: false, library: { type: 'image' } });
+      var frame = wp.media({ title: __('Select image', 'rezervacie'), multiple: false, library: { type: 'image' } });
       frame.on('select', function () { document.getElementById(mb.getAttribute('data-target')).value = frame.state().get('selection').first().toJSON().url; });
       frame.open();
     }
@@ -558,8 +569,8 @@
       if (manualRow) manualRow.style.display = m === 'manual' ? '' : 'none';
       skills.className = 'rzv-skills rzv-skills--' + m;
       skills.querySelector('.rzv-skills__legend').textContent = m === 'allow'
-        ? 'Zaškrtnite, čo pracovník ROBÍ. Všetko ostatné nerobí.'
-        : 'Zaškrtnite, čo pracovník NEROBÍ. Všetko ostatné robí – aj služby, ktoré pribudnú neskôr.';
+        ? __('Check what the staff member DOES. They do not do anything else.', 'rezervacie')
+        : __('Check what the staff member DOES NOT do. They do everything else – including services added later.', 'rezervacie');
       skills.querySelectorAll('.rzv-skills__catbox').forEach(function (cb) {
         cb.closest('li').classList.toggle('is-whole', cb.checked);
       });
@@ -580,7 +591,7 @@
       .then(function () {
         var tr = f.closest('tr');
         tr.classList.add('is-fixed');
-        f.replaceWith(h('span', { class: 'rzv-fixed', text: '✓ doplnené' }));
+        f.replaceWith(h('span', { class: 'rzv-fixed', text: '✓ ' + __('Filled in', 'rezervacie') }));
       })
       .catch(function (err) { btn.disabled = false; window.alert(err.message); });
   });

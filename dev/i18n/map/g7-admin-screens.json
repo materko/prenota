@@ -1,0 +1,732 @@
+[
+ {
+  "msgid": "Insufficient permissions.",
+  "sk": "Nedostatočné oprávnenia."
+ },
+ {
+  "msgid": "Saved.",
+  "sk": "Uložené."
+ },
+ {
+  "msgid": "Deleted.",
+  "sk": "Zmazané."
+ },
+ {
+  "msgid": "Add",
+  "sk": "Pridať"
+ },
+ {
+  "msgid": "Search…",
+  "sk": "Hľadať…"
+ },
+ {
+  "msgid": "Search",
+  "sk": "Hľadať"
+ },
+ {
+  "msgid": "Nothing yet.",
+  "sk": "Zatiaľ nič."
+ },
+ {
+  "msgid": "Edit",
+  "sk": "Upraviť"
+ },
+ {
+  "msgid": "Delete this?",
+  "sk": "Naozaj zmazať?"
+ },
+ {
+  "msgid": "Delete",
+  "sk": "Zmazať"
+ },
+ {
+  "msgid": "Record not found.",
+  "sk": "Záznam neexistuje."
+ },
+ {
+  "msgid": "Edit: %s",
+  "sk": "Upraviť: %s"
+ },
+ {
+  "msgid": "Add: %s",
+  "sk": "Pridať: %s"
+ },
+ {
+  "msgid": "Back to list",
+  "sk": "Späť na zoznam"
+ },
+ {
+  "msgid": "Save",
+  "sk": "Uložiť"
+ },
+ {
+  "msgid": "Save and continue",
+  "sk": "Uložiť a pokračovať"
+ },
+ {
+  "msgid": "Yes",
+  "sk": "Áno"
+ },
+ {
+  "msgid": "— none selected —",
+  "sk": "— nevybrané —"
+ },
+ {
+  "msgid": "Nothing to select yet.",
+  "sk": "Zatiaľ nič na výber."
+ },
+ {
+  "msgid": "Select",
+  "sk": "Vybrať"
+ },
+ {
+  "msgid": "Custom hours (otherwise the business hours apply)",
+  "sk": "Vlastný pracovný čas (inak platí pracovný čas prevádzky)"
+ },
+ {
+  "msgid": "open",
+  "sk": "otvorené"
+ },
+ {
+  "msgid": "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM.",
+  "sk": "Viac intervalov oddeľte čiarkou (napr. obedňajšia prestávka). Formát HH:MM-HH:MM."
+ },
+ {
+  "msgid": "Rentals",
+  "sk": "Prenájmy"
+ },
+ {
+  "msgid": "rental",
+  "sk": "prenájom"
+ },
+ {
+  "msgid": "Rental of a room or an item without a staff member. How many rentals can run at once is set by the number of units of the item (Rooms, equipment and items). Available during the business hours.",
+  "sk": "Prenájom miestnosti alebo predmetu bez pracovníka. Koľko prenájmov môže prebiehať naraz, určuje počet kusov predmetu (Miestnosti, prístroje a predmety). Dostupný je v pracovnom čase prevádzky."
+ },
+ {
+  "msgid": "Name",
+  "sk": "Názov"
+ },
+ {
+  "msgid": "Duration",
+  "sk": "Trvanie"
+ },
+ {
+  "msgid": "Price",
+  "sk": "Cena"
+ },
+ {
+  "msgid": "Items",
+  "sk": "Predmety"
+ },
+ {
+  "msgid": "none – cannot be booked",
+  "sk": "žiadny – nedá sa rezervovať"
+ },
+ {
+  "msgid": "Auto-confirm",
+  "sk": "Autom. potvrdenie"
+ },
+ {
+  "msgid": "Active",
+  "sk": "Aktívny"
+ },
+ {
+  "msgid": "Category",
+  "sk": "Kategória"
+ },
+ {
+  "msgid": "Description",
+  "sk": "Popis"
+ },
+ {
+  "msgid": "Setup before",
+  "sk": "Príprava pred"
+ },
+ {
+  "msgid": "Cleanup after",
+  "sk": "Upratanie po"
+ },
+ {
+  "msgid": "Deposit",
+  "sk": "Platba vopred"
+ },
+ {
+  "msgid": "Rental items",
+  "sk": "Predmety prenájmu"
+ },
+ {
+  "msgid": "Required. E.g. \"Lounge\" with a unit count of 1 = one rental at a time.",
+  "sk": "Povinné. Napr. „Salónik“ s počtom kusov 1 = jeden prenájom naraz."
+ },
+ {
+  "msgid": "Add-ons",
+  "sk": "Doplnkové služby"
+ },
+ {
+  "msgid": "Add-ons with scope \"for all rentals\" are offered even when not checked.",
+  "sk": "Doplnky s rozsahom „pri všetkých prenájmoch“ sa ponúknu aj bez zaškrtnutia."
+ },
+ {
+  "msgid": "Form questions",
+  "sk": "Otázky vo formulári"
+ },
+ {
+  "msgid": "Questions with scope \"for all rentals\" are always shown.",
+  "sk": "Otázky s rozsahom „pri všetkých prenájmoch“ sa zobrazia vždy."
+ },
+ {
+  "msgid": "Auto-confirmation",
+  "sk": "Automatické potvrdenie"
+ },
+ {
+  "msgid": "Calendar color",
+  "sk": "Farba v kalendári"
+ },
+ {
+  "msgid": "Priority",
+  "sk": "Priorita"
+ },
+ {
+  "msgid": "Show in the online form",
+  "sk": "Zobraziť v online formulári"
+ },
+ {
+  "msgid": "Select at least one rental item (add it first in Rooms, equipment and items).",
+  "sk": "Vyberte aspoň jeden predmet prenájmu (najprv ho pridajte v Miestnosti, prístroje a predmety)."
+ },
+ {
+  "msgid": "Reviews",
+  "sk": "Hodnotenia"
+ },
+ {
+  "msgid": "Collecting reviews is turned off. Turn it on in %s.",
+  "sk": "Zber hodnotení je vypnutý. Zapnete ho v %s."
+ },
+ {
+  "msgid": "Settings",
+  "msgctxt": "settings link",
+  "sk": "Nastaveniach"
+ },
+ {
+  "msgid": "Reply saved.",
+  "sk": "Odpoveď uložená."
+ },
+ {
+  "msgid": "Average",
+  "sk": "Priemer"
+ },
+ {
+  "msgid": "Add it to the website with the shortcode %1$s (optionally %2$s).",
+  "sk": "Na web ich vložíte shortcode %1$s (voliteľne %2$s)."
+ },
+ {
+  "msgid": "All",
+  "sk": "Všetky"
+ },
+ {
+  "msgid": "Review",
+  "sk": "Hodnotenie"
+ },
+ {
+  "msgid": "Customer",
+  "sk": "Zákazník"
+ },
+ {
+  "msgid": "Visit",
+  "sk": "Návšteva"
+ },
+ {
+  "msgid": "Status",
+  "sk": "Stav"
+ },
+ {
+  "msgid": "No reviews yet.",
+  "sk": "Zatiaľ žiadne hodnotenia."
+ },
+ {
+  "msgid": "Publish",
+  "sk": "Zverejniť"
+ },
+ {
+  "msgid": "Hide",
+  "sk": "Skryť"
+ },
+ {
+  "msgid": "Delete this review?",
+  "sk": "Zmazať hodnotenie?"
+ },
+ {
+  "msgid": "Edit reply",
+  "sk": "Upraviť odpoveď"
+ },
+ {
+  "msgid": "Reply",
+  "sk": "Odpovedať"
+ },
+ {
+  "msgid": "Reply: %s",
+  "sk": "Odpoveď: %s"
+ },
+ {
+  "msgid": "Bookings",
+  "sk": "Rezervácie"
+ },
+ {
+  "msgid": "New booking",
+  "sk": "Nová rezervácia"
+ },
+ {
+  "msgid": "Export CSV",
+  "sk": "Export CSV"
+ },
+ {
+  "msgid": "Customer: %s",
+  "sk": "Zákazník: %s"
+ },
+ {
+  "msgid": "From",
+  "sk": "Od"
+ },
+ {
+  "msgid": "To",
+  "sk": "Do"
+ },
+ {
+  "msgid": "All statuses",
+  "sk": "Všetky stavy"
+ },
+ {
+  "msgid": "All staff members",
+  "sk": "Všetci pracovníci"
+ },
+ {
+  "msgid": "All services",
+  "sk": "Všetky služby"
+ },
+ {
+  "msgid": "Name, email, phone",
+  "sk": "Meno, e-mail, telefón"
+ },
+ {
+  "msgid": "Filter",
+  "sk": "Filtrovať"
+ },
+ {
+  "msgid": "Clear filter",
+  "sk": "Zrušiť filter"
+ },
+ {
+  "msgid": "Date & time",
+  "sk": "Termín"
+ },
+ {
+  "msgid": "Service",
+  "sk": "Služba"
+ },
+ {
+  "msgid": "Staff member",
+  "sk": "Pracovník"
+ },
+ {
+  "msgid": "Payment",
+  "sk": "Platba"
+ },
+ {
+  "msgid": "Created",
+  "sk": "Vytvorená"
+ },
+ {
+  "msgid": "No bookings for the selected filter.",
+  "sk": "Žiadne rezervácie pre zvolený filter."
+ },
+ {
+  "msgid": "Confirm",
+  "sk": "Potvrdiť"
+ },
+ {
+  "msgid": "Showed up",
+  "sk": "Prišiel"
+ },
+ {
+  "msgid": "No-show",
+  "sk": "Neprišiel"
+ },
+ {
+  "msgid": "voucher −%s",
+  "sk": "poukážka −%s"
+ },
+ {
+  "msgid": "paid",
+  "sk": "zaplatené"
+ },
+ {
+  "msgid": "due %s",
+  "sk": "zostáva %s"
+ },
+ {
+  "msgid": "on site",
+  "sk": "na mieste"
+ },
+ {
+  "msgid": "Waiting",
+  "sk": "Čaká"
+ },
+ {
+  "msgid": "Notified",
+  "sk": "Upozornený"
+ },
+ {
+  "msgid": "Expired",
+  "msgctxt": "waitlist status",
+  "sk": "Expirované"
+ },
+ {
+  "msgid": "Booked",
+  "sk": "Rezervoval"
+ },
+ {
+  "msgid": "Waitlist (substitutes)",
+  "sk": "Čakacia listina (náhradníci)"
+ },
+ {
+  "msgid": "The waitlist is turned off. Turn it on in %s.",
+  "sk": "Čakacia listina je vypnutá. Zapnete ju v %s."
+ },
+ {
+  "msgid": "Day",
+  "sk": "Deň"
+ },
+ {
+  "msgid": "Contact",
+  "sk": "Kontakt"
+ },
+ {
+  "msgid": "Signed up",
+  "sk": "Prihlásený"
+ },
+ {
+  "msgid": "No one is waiting.",
+  "sk": "Nikto nečaká."
+ },
+ {
+  "msgid": "anyone",
+  "sk": "ktokoľvek"
+ },
+ {
+  "msgid": "Sun",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "Ne"
+ },
+ {
+  "msgid": "Mon",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "Po"
+ },
+ {
+  "msgid": "Tue",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "Ut"
+ },
+ {
+  "msgid": "Wed",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "St"
+ },
+ {
+  "msgid": "Thu",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "Št"
+ },
+ {
+  "msgid": "Fri",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "Pi"
+ },
+ {
+  "msgid": "Sat",
+  "msgctxt": "short weekday (admin calendar)",
+  "sk": "So"
+ },
+ {
+  "msgid": "Error",
+  "sk": "Chyba"
+ },
+ {
+  "msgid": "Booking #%d",
+  "sk": "Rezervácia #%d"
+ },
+ {
+  "msgid": "customer profile",
+  "sk": "karta zákazníka"
+ },
+ {
+  "msgid": "Search for an existing customer (name, phone, email)…",
+  "sk": "Hľadať existujúceho zákazníka (meno, telefón, e-mail)…"
+ },
+ {
+  "msgid": "First name *",
+  "sk": "Meno *"
+ },
+ {
+  "msgid": "Last name",
+  "sk": "Priezvisko"
+ },
+ {
+  "msgid": "Phone",
+  "sk": "Telefón"
+ },
+ {
+  "msgid": "Email",
+  "sk": "E-mail"
+ },
+ {
+  "msgid": "Existing customer selected. ",
+  "sk": "Vybraný existujúci zákazník. "
+ },
+ {
+  "msgid": "cancel selection",
+  "sk": "zrušiť výber"
+ },
+ {
+  "msgid": "from price list",
+  "sk": "podľa cenníka"
+ },
+ {
+  "msgid": "— rental without staff member —",
+  "sk": "— prenájom bez pracovníka —"
+ },
+ {
+  "msgid": "Anyone available",
+  "sk": "Ktokoľvek voľný"
+ },
+ {
+  "msgid": "Loading available times…",
+  "sk": "Načítavam voľné časy…"
+ },
+ {
+  "msgid": "No available slot during business hours (you can enter a time manually).",
+  "sk": "V pracovnom čase nie je voľný termín (čas môžete zadať ručne)."
+ },
+ {
+  "msgid": "Add-ons",
+  "msgctxt": "row label",
+  "sk": "Doplnky"
+ },
+ {
+  "msgid": "Date and time",
+  "sk": "Dátum a čas"
+ },
+ {
+  "msgid": "price list, before discount",
+  "sk": "cenník, pred zľavou"
+ },
+ {
+  "msgid": "discount code or voucher code",
+  "sk": "zľavový kód alebo kód poukážky"
+ },
+ {
+  "msgid": "Code / voucher",
+  "sk": "Kód / poukážka"
+ },
+ {
+  "msgid": "Payments",
+  "sk": "Platby"
+ },
+ {
+  "msgid": "Customer note",
+  "sk": "Poznámka zákazníka"
+ },
+ {
+  "msgid": "Internal note",
+  "sk": "Interná poznámka"
+ },
+ {
+  "msgid": "Answers",
+  "sk": "Odpovede"
+ },
+ {
+  "msgid": "Info",
+  "sk": "Info"
+ },
+ {
+  "msgid": "Created %1$s (%2$s)",
+  "sk": "Vytvorená %1$s (%2$s)"
+ },
+ {
+  "msgid": "online",
+  "sk": "online"
+ },
+ {
+  "msgid": "admin",
+  "sk": "admin"
+ },
+ {
+  "msgid": ", updated %s",
+  "sk": ", upravená %s"
+ },
+ {
+  "msgid": "Notify the customer by email",
+  "sk": "Upozorniť zákazníka e-mailom"
+ },
+ {
+  "msgid": "Allow overlap with another booking / blocked time",
+  "sk": "Povoliť prekrytie s inou rezerváciou / blokáciou"
+ },
+ {
+  "msgid": "Save changes",
+  "sk": "Uložiť zmeny"
+ },
+ {
+  "msgid": "Create booking",
+  "sk": "Vytvoriť rezerváciu"
+ },
+ {
+  "msgid": "Cancel booking",
+  "sk": "Zrušiť rezerváciu"
+ },
+ {
+  "msgid": "Cancel this booking? The customer will get an email if notification is checked.",
+  "sk": "Zrušiť rezerváciu? Zákazník dostane e-mail, ak je zaškrtnuté upozornenie."
+ },
+ {
+  "msgid": "Saving…",
+  "sk": "Ukladám…"
+ },
+ {
+  "msgid": "Discount",
+  "sk": "Zľava"
+ },
+ {
+  "msgid": "Voucher",
+  "sk": "Poukážka"
+ },
+ {
+  "msgid": "Total",
+  "sk": "Spolu"
+ },
+ {
+  "msgid": "Paid",
+  "sk": "Zaplatené"
+ },
+ {
+  "msgid": "Remaining",
+  "sk": "Zostáva"
+ },
+ {
+  "msgid": "Ref",
+  "sk": "VS"
+ },
+ {
+  "msgid": "Received",
+  "sk": "Prijatá"
+ },
+ {
+  "msgid": "Record payment",
+  "sk": "Zapísať platbu"
+ },
+ {
+  "msgid": "Everyone",
+  "sk": "Všetci"
+ },
+ {
+  "msgid": "Today",
+  "sk": "Dnes"
+ },
+ {
+  "msgid": "cancelled",
+  "sk": "zrušené"
+ },
+ {
+  "msgid": "Week",
+  "sk": "Týždeň"
+ },
+ {
+  "msgid": "Blocked",
+  "sk": "Blokované"
+ },
+ {
+  "msgid": "business",
+  "msgctxt": "whole business block",
+  "sk": "prevádzka"
+ },
+ {
+  "msgid": "Remove the blocked time %1$s–%2$s?",
+  "sk": "Zrušiť blokáciu %1$s–%2$s?"
+ },
+ {
+  "msgid": "Block time",
+  "sk": "Blokovať čas"
+ },
+ {
+  "msgid": "Whole business",
+  "sk": "Celá prevádzka"
+ },
+ {
+  "msgid": "Reason (lunch, vacation…)",
+  "sk": "Dôvod (obed, dovolenka…)"
+ },
+ {
+  "msgid": "For",
+  "msgctxt": "block dialog label",
+  "sk": "Pre"
+ },
+ {
+  "msgid": "Date",
+  "sk": "Dátum"
+ },
+ {
+  "msgid": "From – to",
+  "sk": "Od – do"
+ },
+ {
+  "msgid": "Note",
+  "sk": "Poznámka"
+ },
+ {
+  "msgid": "Set up longer or repeating blocked times (vacation, every lunch) in ",
+  "sk": "Dlhšie alebo opakované blokácie (dovolenka, každý obed) nastavíte v "
+ },
+ {
+  "msgid": "Blocked Times",
+  "sk": "Blokovaných časoch"
+ },
+ {
+  "msgid": "Block",
+  "sk": "Blokovať"
+ },
+ {
+  "msgid": "Select image",
+  "sk": "Vybrať obrázok"
+ },
+ {
+  "msgid": "Check what the staff member DOES. They do not do anything else.",
+  "sk": "Zaškrtnite, čo pracovník ROBÍ. Všetko ostatné nerobí."
+ },
+ {
+  "msgid": "Check what the staff member DOES NOT do. They do everything else – including services added later.",
+  "sk": "Zaškrtnite, čo pracovník NEROBÍ. Všetko ostatné robí – aj služby, ktoré pribudnú neskôr."
+ },
+ {
+  "msgid": "Filled in",
+  "sk": "doplnené"
+ },
+ {
+  "msgid": "%d review",
+  "msgid_plural": "%d reviews",
+  "sk": [
+   "%d hodnotenie",
+   "%d hodnotenia",
+   "%d hodnotení"
+  ]
+ },
+ {
+  "msgid": "%d item",
+  "msgid_plural": "%d items",
+  "sk": [
+   "%d položka",
+   "%d položky",
+   "%d položiek"
+  ]
+ }
+]

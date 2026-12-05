@@ -170,7 +170,7 @@ class Crud {
 	 */
 	public function render(): void {
 		if ( ! current_user_can( $this->d['cap'] ) ) {
-			wp_die( 'Nedostatočné oprávnenia.' );
+			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
 		}
 		echo '<div class="wrap rzv-admin">';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- voľba zobrazenia (formulár / zoznam), iba čítanie.
@@ -188,9 +188,9 @@ class Crud {
 	private function notices(): void {
 		$msg = isset( $_GET['msg'] ) ? sanitize_key( wp_unslash( $_GET['msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- iba zobrazenie hlášky.
 		if ( 'saved' === $msg ) {
-			echo '<div class="notice notice-success is-dismissible"><p>Uložené.</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Saved.', 'rezervacie' ) . '</p></div>';
 		} elseif ( 'deleted' === $msg ) {
-			echo '<div class="notice notice-success is-dismissible"><p>Zmazané.</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Deleted.', 'rezervacie' ) . '</p></div>';
 		}
 		$err = get_transient( 'rzv_crud_err_' . get_current_user_id() );
 		if ( $err ) {
@@ -226,7 +226,7 @@ class Crud {
 
 		echo '<h1 class="wp-heading-inline">' . esc_html( $this->d['title'] ) . '</h1>';
 		if ( $this->d['can_add'] ) {
-			echo ' <a href="' . esc_url( $this->url( array( 'new' => 1 ) ) ) . '" class="page-title-action">Pridať</a>';
+			echo ' <a href="' . esc_url( $this->url( array( 'new' => 1 ) ) ) . '" class="page-title-action">' . esc_html__( 'Add', 'rezervacie' ) . '</a>';
 		}
 		if ( ! empty( $this->d['header_html'] ) ) {
 			echo ( $this->d['header_html'] )(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- callback z pevnej definície v kóde vracia HTML s escapovanými časťami.
@@ -238,7 +238,7 @@ class Crud {
 		}
 		if ( $this->d['search'] ) {
 			echo '<form method="get" class="rzv-search"><input type="hidden" name="page" value="' . esc_attr( $this->d['slug'] ) . '">';
-			echo '<input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="Hľadať…"> <button class="button">Hľadať</button></form>';
+			echo '<input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Search…', 'rezervacie' ) . '"> <button class="button">' . esc_html__( 'Search', 'rezervacie' ) . '</button></form>';
 		}
 		echo '<table class="widefat striped rzv-table"><thead><tr>';
 		foreach ( $this->d['columns'] as $label ) {
@@ -246,7 +246,7 @@ class Crud {
 		}
 		echo '<th class="rzv-actions-col"></th></tr></thead><tbody>';
 		if ( ! $rows ) {
-			echo '<tr><td colspan="' . ( count( $this->d['columns'] ) + 1 ) . '">Zatiaľ nič.</td></tr>';
+			echo '<tr><td colspan="' . ( count( $this->d['columns'] ) + 1 ) . '">' . esc_html__( 'Nothing yet.', 'rezervacie' ) . '</td></tr>';
 		}
 		foreach ( $rows as $r ) {
 			echo '<tr>';
@@ -258,8 +258,8 @@ class Crud {
 			if ( ! empty( $this->d['row_actions'] ) ) {
 				echo ( $this->d['row_actions'] )( $r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- callback z pevnej definície v kóde vracia HTML s escapovanými časťami.
 			}
-			echo '<a class="button button-small" href="' . esc_url( $this->url( array( 'edit' => $r['id'] ) ) ) . '">Upraviť</a> ';
-			echo '<a class="button button-small button-link-delete" onclick="return confirm(\'Naozaj zmazať?\')" href="' . esc_url( wp_nonce_url( $this->url( array( 'delete' => $r['id'] ) ), 'rzv_del_' . $this->d['slug'] . '_' . $r['id'] ) ) . '">Zmazať</a>';
+			echo '<a class="button button-small" href="' . esc_url( $this->url( array( 'edit' => $r['id'] ) ) ) . '">' . esc_html__( 'Edit', 'rezervacie' ) . '</a> ';
+			echo '<a class="button button-small button-link-delete" onclick="return confirm(\'' . esc_js( __( 'Delete this?', 'rezervacie' ) ) . '\')" href="' . esc_url( wp_nonce_url( $this->url( array( 'delete' => $r['id'] ) ), 'rzv_del_' . $this->d['slug'] . '_' . $r['id'] ) ) . '">' . esc_html__( 'Delete', 'rezervacie' ) . '</a>';
 			echo '</td></tr>';
 		}
 		echo '</tbody></table>';
@@ -285,12 +285,14 @@ class Crud {
 	private function form( int $id ): void {
 		$row = $id ? Db::row( $this->d['table'], $id ) : array();
 		if ( $id && ! $row ) {
-			echo '<p>Záznam neexistuje.</p>';
+			echo '<p>' . esc_html__( 'Record not found.', 'rezervacie' ) . '</p>';
 			return;
 		}
-		echo '<h1>' . esc_html( ( $id ? 'Upraviť: ' : 'Pridať: ' ) . $this->d['singular'] ) . '</h1>';
+		/* translators: %s: record type, e.g. Staff member */
+		$title = $id ? __( 'Edit: %s', 'rezervacie' ) : __( 'Add: %s', 'rezervacie' );
+		echo '<h1>' . esc_html( sprintf( $title, $this->d['singular'] ) ) . '</h1>';
 		$this->notices();
-		echo '<p><a href="' . esc_url( $this->url() ) . '">&larr; Späť na zoznam</a></p>';
+		echo '<p><a href="' . esc_url( $this->url() ) . '">&larr; ' . esc_html__( 'Back to list', 'rezervacie' ) . '</a></p>';
 		echo '<form method="post" class="rzv-form">';
 		wp_nonce_field( 'rzv_save_' . $this->d['slug'] );
 		echo '<input type="hidden" name="rzv_crud" value="' . esc_attr( $this->d['slug'] ) . '"><input type="hidden" name="id" value="' . (int) $id . '">';
@@ -315,7 +317,7 @@ class Crud {
 		if ( ! empty( $this->d['form_after'] ) ) {
 			echo ( $this->d['form_after'] )( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- callback z pevnej definície v kóde vracia HTML s escapovanými časťami.
 		}
-		echo '<p class="submit"><button class="button button-primary">Uložiť</button> <button class="button" name="stay" value="1">Uložiť a pokračovať</button></p>';
+		echo '<p class="submit"><button class="button button-primary">' . esc_html__( 'Save', 'rezervacie' ) . '</button> <button class="button" name="stay" value="1">' . esc_html__( 'Save and continue', 'rezervacie' ) . '</button></p>';
 		echo '</form>';
 	}
 
@@ -347,12 +349,12 @@ class Crud {
 				printf( '<input type="number" id="%s" name="%s" value="%s" class="small-text" step="0.01" min="0"%s> %s', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $val ), esc_attr( $req ), esc_html( Settings::get( 'currency' ) ) );
 				break;
 			case 'checkbox':
-				printf( '<label><input type="checkbox" id="%s" name="%s" value="1"%s> %s</label>', esc_attr( $id ), esc_attr( $name ), checked( (bool) $val, true, false ), esc_html( $f['cb_label'] ?? 'Áno' ) );
+				printf( '<label><input type="checkbox" id="%s" name="%s" value="1"%s> %s</label>', esc_attr( $id ), esc_attr( $name ), checked( (bool) $val, true, false ), esc_html( $f['cb_label'] ?? __( 'Yes', 'rezervacie' ) ) );
 				break;
 			case 'select':
 				printf( '<select id="%s" name="%s"%s>', esc_attr( $id ), esc_attr( $name ), esc_attr( $req ) );
 				if ( ! empty( $f['nullable'] ) ) {
-					echo '<option value="">— nevybrané —</option>';
+					echo '<option value="">' . esc_html__( '— none selected —', 'rezervacie' ) . '</option>';
 				}
 				foreach ( $opts as $k => $l ) {
 					printf( '<option value="%s"%s>%s</option>', esc_attr( (string) $k ), selected( (string) $val, (string) $k, false ), esc_html( $l ) );
@@ -362,7 +364,7 @@ class Crud {
 			case 'multi':
 				echo '<div class="rzv-multi">';
 				if ( ! $opts ) {
-					echo '<em>Zatiaľ nič na výber.</em>';
+					echo '<em>' . esc_html__( 'Nothing to select yet.', 'rezervacie' ) . '</em>';
 				}
 				foreach ( $opts as $k => $l ) {
 					printf( '<label><input type="checkbox" name="%s[]" value="%s"%s> %s</label>', esc_attr( $name ), esc_attr( (string) $k ), checked( in_array( (int) $k, (array) $val, true ), true, false ), esc_html( $l ) );
@@ -382,7 +384,7 @@ class Crud {
 				self::hours_editor( $name, $val );
 				break;
 			case 'media':
-				printf( '<input type="url" id="%s" name="%s" value="%s" class="regular-text rzv-media-input"> <button type="button" class="button rzv-media-btn" data-target="%s">Vybrať</button>', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $val ), esc_attr( $id ) );
+				printf( '<input type="url" id="%s" name="%s" value="%s" class="regular-text rzv-media-input"> <button type="button" class="button rzv-media-btn" data-target="%s">%s</button>', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $val ), esc_attr( $id ), esc_html__( 'Select', 'rezervacie' ) );
 				break;
 			default:
 				$type = in_array( $f['type'] ?? 'text', array( 'email', 'tel', 'url' ), true ) ? $f['type'] : 'text';
@@ -392,15 +394,22 @@ class Crud {
 
 	/* ---------- pracovný čas ---------- */
 
-	const DAYS = array(
-		1 => 'Pondelok',
-		2 => 'Utorok',
-		3 => 'Streda',
-		4 => 'Štvrtok',
-		5 => 'Piatok',
-		6 => 'Sobota',
-		7 => 'Nedeľa',
-	);
+	/**
+	 * Popisy hodnôt (DAYS) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function days(): array {
+		return array(
+			1 => __( 'Monday', 'rezervacie' ),
+			2 => __( 'Tuesday', 'rezervacie' ),
+			3 => __( 'Wednesday', 'rezervacie' ),
+			4 => __( 'Thursday', 'rezervacie' ),
+			5 => __( 'Friday', 'rezervacie' ),
+			6 => __( 'Saturday', 'rezervacie' ),
+			7 => __( 'Sunday', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Vypíše editor pracovného času (týždeň po dňoch s intervalmi).
@@ -415,27 +424,28 @@ class Crud {
 		$days   = $data['days'] ?? ( $with_custom ? Settings::get( 'hours' ) : $data );
 		echo '<div class="rzv-hours">';
 		if ( $with_custom ) {
-			printf( '<p><label><input type="checkbox" name="%s[custom]" value="1" class="rzv-hours-custom"%s> Vlastný pracovný čas (inak platí pracovný čas prevádzky)</label></p>', esc_attr( $name ), checked( $custom, true, false ) );
+			printf( '<p><label><input type="checkbox" name="%s[custom]" value="1" class="rzv-hours-custom"%s> %s</label></p>', esc_attr( $name ), checked( $custom, true, false ), esc_html__( 'Custom hours (otherwise the business hours apply)', 'rezervacie' ) );
 		}
 		echo '<table class="rzv-hours-table' . ( $custom ? '' : ' is-disabled' ) . '">';
-		foreach ( self::DAYS as $n => $label ) {
+		foreach ( self::days() as $n => $label ) {
 			$d  = $days[ $n ] ?? $days[ (string) $n ] ?? array(
 				'open'      => false,
 				'intervals' => array(),
 			);
 			$iv = implode( ', ', array_map( fn( $i ) => $i[0] . '-' . $i[1], $d['intervals'] ?? array() ) );
 			printf(
-				'<tr><th>%s</th><td><label><input type="checkbox" name="%s[days][%d][open]" value="1"%s> otvorené</label></td><td><input type="text" name="%s[days][%d][intervals]" value="%s" placeholder="09:00-12:00, 13:00-17:00" class="regular-text"></td></tr>',
+				'<tr><th>%s</th><td><label><input type="checkbox" name="%s[days][%d][open]" value="1"%s> %s</label></td><td><input type="text" name="%s[days][%d][intervals]" value="%s" placeholder="09:00-12:00, 13:00-17:00" class="regular-text"></td></tr>',
 				esc_html( $label ),
 				esc_attr( $name ),
 				(int) $n,
 				checked( ! empty( $d['open'] ), true, false ),
+				esc_html__( 'open', 'rezervacie' ),
 				esc_attr( $name ),
 				(int) $n,
 				esc_attr( $iv ?: '09:00-17:00' )
 			);
 		}
-		echo '</table><p class="description">Viac intervalov oddeľte čiarkou (napr. obedňajšia prestávka). Formát HH:MM-HH:MM.</p></div>';
+		echo '</table><p class="description">' . esc_html__( 'Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM.', 'rezervacie' ) . '</p></div>';
 	}
 
 	/**
@@ -461,7 +471,7 @@ class Crud {
 	 */
 	public static function parse_days( array $days ): array {
 		$out = array();
-		foreach ( self::DAYS as $n => $_ ) {
+		foreach ( self::days() as $n => $_ ) {
 			$d         = $days[ $n ] ?? array();
 			$intervals = array();
 			foreach ( preg_split( '/[,;]+/', (string) ( $d['intervals'] ?? '' ) ) as $part ) {

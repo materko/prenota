@@ -1,0 +1,1009 @@
+[
+ {
+  "msgid": "When a day is full, the customer can join the waitlist",
+  "t": "Pokud je den plně obsazený, může se zákazník přihlásit jako náhradník"
+ },
+ {
+  "msgid": "Automatically completed",
+  "t": "Automaticky zrealizováno"
+ },
+ {
+  "msgid": "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)",
+  "t": "Potvrzené rezervace hodinu po skončení označit jako zrealizované (nedostavil se označíte ručně)"
+ },
+ {
+  "msgid": "Notify waitlist",
+  "t": "Upozornit náhradníky"
+ },
+ {
+  "msgid": "Automatically email the waitlist when a booking is cancelled",
+  "t": "Při zrušení rezervace automaticky poslat e-mail náhradníkům"
+ },
+ {
+  "msgid": "Business hours",
+  "t": "Provozní doba provozovny"
+ },
+ {
+  "msgid": "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times.",
+  "t": "Určuje dostupné časy pro online rezervace. Pracovník může mít vlastní čas. Přestávky a dovolené zadejte v Blokovaných časech."
+ },
+ {
+  "msgid": "Emails",
+  "t": "E-maily"
+ },
+ {
+  "msgid": "Sender name",
+  "t": "Odesílatel – jméno"
+ },
+ {
+  "msgid": "Sender email",
+  "t": "Odesílatel – e-mail"
+ },
+ {
+  "msgid": "Notifications to business",
+  "t": "Upozornění provozovně"
+ },
+ {
+  "msgid": "Send an email about new / cancelled bookings",
+  "t": "Zasílat e-mail o nových / zrušených rezervacích"
+ },
+ {
+  "msgid": "Copy to emails",
+  "t": "Kopie na e-maily"
+ },
+ {
+  "msgid": "Comma-separated. Leave empty to use the business email.",
+  "t": "Oddělené čárkou. Prázdné = e-mail provozovny."
+ },
+ {
+  "msgid": "Reminder to customer",
+  "t": "Připomínka zákazníkovi"
+ },
+ {
+  "msgid": "When to remind",
+  "t": "Kdy připomenout"
+ },
+ {
+  "msgid": "A set number of hours before the appointment",
+  "t": "Určený počet hodin před termínem"
+ },
+ {
+  "msgid": "A set number of days in advance, at a fixed time",
+  "t": "Určený počet dní předem v pevnou hodinu"
+ },
+ {
+  "msgid": "Hours before the appointment",
+  "t": "Hodin před termínem"
+ },
+ {
+  "msgid": "hours (for the \"number of hours\" option)",
+  "t": "hodin (při volbě „počet hodin“)"
+ },
+ {
+  "msgid": "Days in advance",
+  "t": "Dní předem"
+ },
+ {
+  "msgid": "days (for the \"number of days\" option; 0 = on the day of the appointment)",
+  "t": "dní (při volbě „počet dní“; 0 = v den termínu)"
+ },
+ {
+  "msgid": "At what time",
+  "t": "V kolik hodin"
+ },
+ {
+  "msgid": "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time.",
+  "t": "Čas odeslání při volbě „počet dní“, např. 08:00. Odesílá se do 15 minut od tohoto času."
+ },
+ {
+  "msgid": "Repeat reminder",
+  "t": "Opakovat připomínku"
+ },
+ {
+  "msgid": "Send another reminder shortly before the appointment",
+  "t": "Poslat ještě jednu připomínku krátce před termínem"
+ },
+ {
+  "msgid": "Second reminder",
+  "t": "Druhá připomínka"
+ },
+ {
+  "msgid": "Email footer",
+  "t": "Patička e-mailů"
+ },
+ {
+  "msgid": "Pending (awaiting)",
+  "t": "Přijatá (čeká)"
+ },
+ {
+  "msgid": "Confirmed",
+  "t": "Potvrzená"
+ },
+ {
+  "msgid": "Changed",
+  "t": "Změněná"
+ },
+ {
+  "msgid": "Cancelled",
+  "t": "Zrušená"
+ },
+ {
+  "msgid": "Reminder",
+  "t": "Připomínka"
+ },
+ {
+  "msgid": "Waitlist – slot available",
+  "t": "Náhradník – uvolněný termín"
+ },
+ {
+  "msgid": "Consents",
+  "t": "Souhlasy"
+ },
+ {
+  "msgid": "Select all",
+  "t": "Označit vše"
+ },
+ {
+  "msgid": "Show a \"Select all\" option above the consents",
+  "t": "Zobrazit nad souhlasy volbu „Označit všechny možnosti“"
+ },
+ {
+  "msgid": "Terms and conditions",
+  "t": "Všeobecné obchodní podmínky"
+ },
+ {
+  "msgid": "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"].",
+  "t": "Zákazník s nimi musí souhlasit. Ve formuláři se otevřou v okně. Odstavce oddělte prázdným řádkem, nadpis začněte „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text ze záložky Storno). Na samostatnou stránku je vložíte shortcodem [rezervacie_dokument typ=\"vop\"]."
+ },
+ {
+  "msgid": "Terms and conditions – link",
+  "t": "Obchodní podmínky – odkaz"
+ },
+ {
+  "msgid": "Optional. If filled in, the form links to this address (page or PDF) instead of the text above.",
+  "t": "Nepovinné. Pokud je vyplněný, formulář odkazuje na tuto adresu (stránka nebo PDF) místo textu výše."
+ },
+ {
+  "msgid": "Privacy policy",
+  "t": "Zásady ochrany osobních údajů"
+ },
+ {
+  "msgid": "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"].",
+  "t": "Stejný zápis a značky jako u podmínek. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+ },
+ {
+  "msgid": "Privacy policy – link",
+  "t": "Ochrana osobních údajů – odkaz"
+ },
+ {
+  "msgid": "Optional. If filled in, it is used instead of the text above.",
+  "t": "Nepovinné. Pokud je vyplněný, použije se místo textu výše."
+ },
+ {
+  "msgid": "Ask for optional marketing consent in the form",
+  "t": "Vyžádat ve formuláři nepovinný souhlas s marketingem"
+ },
+ {
+  "msgid": "Marketing consent – wording",
+  "t": "Souhlas s marketingem – znění"
+ },
+ {
+  "msgid": "Marketing consent – details",
+  "t": "Souhlas s marketingem – podrobnosti"
+ },
+ {
+  "msgid": "Expands when \"Details\" is clicked. The consent date is stored with the customer.",
+  "t": "Rozbalí se po kliknutí na „Podrobnosti“. Datum udělení souhlasu se ukládá u zákazníka."
+ },
+ {
+  "msgid": "Cancellation",
+  "t": "Storno"
+ },
+ {
+  "msgid": "Online cancellation",
+  "t": "Online zrušení"
+ },
+ {
+  "msgid": "Customer can cancel the booking via the link in the email",
+  "t": "Zákazník může zrušit rezervaci přes odkaz v e-mailu"
+ },
+ {
+  "msgid": "Cancel at the latest",
+  "t": "Zrušení nejpozději"
+ },
+ {
+  "msgid": "Cancellation policy (text shown in the form)",
+  "t": "Storno podmínky (text ve formuláři)"
+ },
+ {
+  "msgid": "QR payments",
+  "t": "QR platby"
+ },
+ {
+  "msgid": "Show the QR code (PAY by square) and transfer details in the confirmation and emails",
+  "t": "Zobrazovat QR kód (PAY by square) a údaje k převodu v potvrzení a e-mailech"
+ },
+ {
+  "msgid": "IBAN",
+  "t": "IBAN"
+ },
+ {
+  "msgid": "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list.",
+  "t": "Peníze jdou přímo na váš účet. Přijetí platby si ověříte v bance a potvrdíte v seznamu Platby."
+ },
+ {
+  "msgid": "BIC/SWIFT (optional)",
+  "t": "BIC/SWIFT (nepovinné)"
+ },
+ {
+  "msgid": "Beneficiary (name on account)",
+  "t": "Příjemce (jméno na účtu)"
+ },
+ {
+  "msgid": "Due date",
+  "t": "Splatnost"
+ },
+ {
+  "msgid": "days from creation (0 = day of the appointment)",
+  "t": "dní od vytvoření (0 = den termínu)"
+ },
+ {
+  "msgid": "Online card payments",
+  "t": "Online platby kartou"
+ },
+ {
+  "msgid": "Stripe Checkout (card, Apple Pay, Google Pay)",
+  "t": "Stripe Checkout (karta, Apple Pay, Google Pay)"
+ },
+ {
+  "msgid": "Stripe Secret key",
+  "t": "Stripe Secret key"
+ },
+ {
+  "msgid": "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys.",
+  "t": "sk_test_… pro zkoušení, sk_live_… pro ostrý provoz. Stripe → Developers → API keys."
+ },
+ {
+  "msgid": "Stripe Webhook secret",
+  "t": "Stripe Webhook secret"
+ },
+ {
+  "msgid": "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe.",
+  "t": "whsec_… Webhook URL: <code>%s</code>, události <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku se platba ověří při návratu zákazníka ze Stripe."
+ },
+ {
+  "msgid": "When to pay online",
+  "t": "Kdy platit online"
+ },
+ {
+  "msgid": "Only services set to \"pay in advance\" (deposit)",
+  "t": "Jen služby s nastavenou „platbou předem“ (záloha)"
+ },
+ {
+  "msgid": "Always the full amount at booking",
+  "t": "Vždy celou částku při rezervaci"
+ },
+ {
+  "msgid": "Optional – deposits are required, the rest can be paid online",
+  "t": "Dobrovolně – zálohy povinné, zbytek může zaplatit online"
+ },
+ {
+  "msgid": "Time to pay",
+  "t": "Čas na zaplacení"
+ },
+ {
+  "msgid": "minutes (the slot is then released; Stripe minimum 30)",
+  "t": "minut (potom se termín uvolní; Stripe min. 30)"
+ },
+ {
+  "msgid": "Payment text in email",
+  "t": "Text platby v e-mailu"
+ },
+ {
+  "msgid": "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}.",
+  "t": "Proměnné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablon e-mailů se vkládá jako {platba}."
+ },
+ {
+  "msgid": "Vouchers",
+  "t": "Poukazy"
+ },
+ {
+  "msgid": "Page with the shortcode <code>[rezervacie_poukazky]</code>.",
+  "t": "Stránka se shortcode <code>[rezervacie_poukazky]</code>."
+ },
+ {
+  "msgid": "Code prefix",
+  "t": "Předpona kódu"
+ },
+ {
+  "msgid": "E.g. DAR → DAR-7KQ2-M9XA",
+  "t": "Např. DAR → DAR-7KQ2-M9XA"
+ },
+ {
+  "msgid": "Intro text on the sales page",
+  "t": "Úvodní text na prodejní stránce"
+ },
+ {
+  "msgid": "Terms on the voucher",
+  "t": "Podmínky na poukazu"
+ },
+ {
+  "msgid": "Cancel unpaid orders after",
+  "t": "Nezaplacené objednávky zrušit po"
+ },
+ {
+  "msgid": "Order – subject",
+  "t": "Objednávka – předmět"
+ },
+ {
+  "msgid": "Order – body",
+  "t": "Objednávka – text"
+ },
+ {
+  "msgid": "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}",
+  "t": "Proměnné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+ },
+ {
+  "msgid": "Voucher – subject",
+  "t": "Poukaz – předmět"
+ },
+ {
+  "msgid": "Voucher – body",
+  "t": "Poukaz – text"
+ },
+ {
+  "msgid": "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}",
+  "t": "Proměnné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+ },
+ {
+  "msgid": "Collect ratings",
+  "t": "Sběr hodnocení"
+ },
+ {
+  "msgid": "Send the customer an email requesting a rating after the visit",
+  "t": "Po návštěvě poslat zákazníkovi e-mail se žádostí o hodnocení"
+ },
+ {
+  "msgid": "Where to rate",
+  "t": "Kde hodnotit"
+ },
+ {
+  "msgid": "On our site (stars + comment)",
+  "t": "U nás (hvězdičky + komentář)"
+ },
+ {
+  "msgid": "On our site, and invite to a public portal for a good rating",
+  "t": "U nás a při dobrém hodnocení pozvat i na veřejný portál"
+ },
+ {
+  "msgid": "Directly on a public portal (e.g. Google)",
+  "t": "Přímo na veřejném portálu (např. Google)"
+ },
+ {
+  "msgid": "Link to public reviews",
+  "t": "Odkaz na veřejné recenze"
+ },
+ {
+  "msgid": "E.g. the \"Write a review\" link from the Google Business Profile.",
+  "t": "Např. odkaz „Napsat recenzi“ z profilu firmy na Google."
+ },
+ {
+  "msgid": "Portal name",
+  "t": "Název portálu"
+ },
+ {
+  "msgid": "Positive from",
+  "t": "Pozitivní od"
+ },
+ {
+  "msgid": "stars",
+  "t": "hvězdiček"
+ },
+ {
+  "msgid": "Publishing",
+  "t": "Zveřejňování"
+ },
+ {
+  "msgid": "Automatically publish positive ratings (others wait for approval)",
+  "t": "Pozitivní hodnocení zveřejnit automaticky (ostatní čekají na schválení)"
+ },
+ {
+  "msgid": "Send after",
+  "t": "Poslat po"
+ },
+ {
+  "msgid": "hours after the end of the visit",
+  "t": "hodinách od konce návštěvy"
+ },
+ {
+  "msgid": "Email – subject",
+  "t": "E-mail – předmět"
+ },
+ {
+  "msgid": "Email – body",
+  "t": "E-mail – text"
+ },
+ {
+  "msgid": "Same variables as for bookings, plus {hodnotenie} (link to the rating).",
+  "t": "Proměnné jako u rezervací + {hodnotenie} (odkaz na hodnocení)."
+ },
+ {
+  "msgid": "Loyalty program",
+  "t": "Věrnostní program"
+ },
+ {
+  "msgid": "Enable – the customer automatically gets a discount based on their level (recognized by email)",
+  "t": "Zapnout – zákazník dostane slevu podle úrovně automaticky (rozpozná se podle e-mailu)"
+ },
+ {
+  "msgid": "Level based on",
+  "t": "Úroveň podle"
+ },
+ {
+  "msgid": "Number of visits",
+  "t": "Počtu návštěv"
+ },
+ {
+  "msgid": "Spending (€)",
+  "t": "Útraty (€)"
+ },
+ {
+  "msgid": "Levels",
+  "t": "Úrovně"
+ },
+ {
+  "msgid": "A visit = a completed booking. An empty name means the level is not used.",
+  "t": "Návštěva = zrealizovaná rezervace. Prázdný název = úroveň se nepoužije."
+ },
+ {
+  "msgid": "With discount code",
+  "t": "Se slevovým kódem"
+ },
+ {
+  "msgid": "Add the loyalty discount to the discount code (otherwise it is not used together with a code)",
+  "t": "Věrnostní slevu sečíst se slevovým kódem (jinak se při kódu nepoužije)"
+ },
+ {
+  "msgid": "Form appearance",
+  "t": "Vzhled formuláře"
+ },
+ {
+  "msgid": "Style",
+  "t": "Styl"
+ },
+ {
+  "msgid": "Match the site theme (colors and fonts are taken from the site)",
+  "t": "Podle tématu webu (barvy a písma se převezmou ze stránky)"
+ },
+ {
+  "msgid": "Light (white background, accent color from the theme)",
+  "t": "Světlý (bílé pozadí, barva zvýraznění z tématu)"
+ },
+ {
+  "msgid": "Dark",
+  "t": "Tmavý"
+ },
+ {
+  "msgid": "Custom colors (below)",
+  "t": "Vlastní barvy (níže)"
+ },
+ {
+  "msgid": "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder.",
+  "t": "Pro jednu stránku lze styl změnit i v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. Téma může formulář doladit proměnnými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> nebo souborem <code>rezervacie/widget.css</code> ve složce tématu."
+ },
+ {
+  "msgid": "Accent color",
+  "t": "Barva zvýraznění"
+ },
+ {
+  "msgid": "Use the \"Primary color\" below instead of the theme color",
+  "t": "Použít „Hlavní barvu“ níže místo barvy z tématu"
+ },
+ {
+  "msgid": "Primary color",
+  "t": "Hlavní barva"
+ },
+ {
+  "msgid": "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers.",
+  "t": "Použije se u stylu „Vlastní barvy“, při zaškrtnuté volbě výše a jako náhrada, když téma barvu neposkytuje. Používá se i v e-mailech a na poukazech."
+ },
+ {
+  "msgid": "Background (custom colors)",
+  "t": "Pozadí (vlastní barvy)"
+ },
+ {
+  "msgid": "Text (custom colors)",
+  "t": "Text (vlastní barvy)"
+ },
+ {
+  "msgid": "Corner radius",
+  "t": "Zaoblení rohů"
+ },
+ {
+  "msgid": "px (0 = square)",
+  "t": "px (0 = hranaté)"
+ },
+ {
+  "msgid": "Button shape",
+  "t": "Tvar tlačítek"
+ },
+ {
+  "msgid": "Fully rounded",
+  "t": "Úplně zaoblené"
+ },
+ {
+  "msgid": "Slightly rounded",
+  "t": "Mírně zaoblené"
+ },
+ {
+  "msgid": "Square",
+  "t": "Hranaté"
+ },
+ {
+  "msgid": "Category selection",
+  "t": "Výběr kategorie"
+ },
+ {
+  "msgid": "Tiles with service count",
+  "t": "Dlaždice s počtem služeb"
+ },
+ {
+  "msgid": "Simple tags in a row",
+  "t": "Jednoduché štítky v řádku"
+ },
+ {
+  "msgid": "Step indicator",
+  "t": "Ukazatel kroků"
+ },
+ {
+  "msgid": "Show progress (Service → Time → Your details)",
+  "t": "Zobrazit průběh (Služba → Termín → Vaše údaje)"
+ },
+ {
+  "msgid": "Maximum width",
+  "t": "Největší šířka"
+ },
+ {
+  "msgid": "Custom CSS",
+  "t": "Vlastní CSS"
+ },
+ {
+  "msgid": "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>",
+  "t": "Nepovinné. Např. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+ },
+ {
+  "msgid": "Show prices",
+  "t": "Zobrazovat ceny"
+ },
+ {
+  "msgid": "Show duration",
+  "t": "Zobrazovat trvání"
+ },
+ {
+  "msgid": "The IBAN is not valid – please check it.",
+  "t": "IBAN není platný – zkontrolujte ho."
+ },
+ {
+  "msgid": "The Stripe Secret key must start with sk_test_ or sk_live_.",
+  "t": "Stripe Secret key musí začínat sk_test_ nebo sk_live_."
+ },
+ {
+  "msgid": "Booking settings",
+  "t": "Nastavení rezervací"
+ },
+ {
+  "msgid": "Settings saved.",
+  "t": "Nastavení uloženo."
+ },
+ {
+  "msgid": "From (visits / €)",
+  "t": "Od (návštěv / €)"
+ },
+ {
+  "msgid": "Discount %",
+  "t": "Sleva %"
+ },
+ {
+  "msgid": "Template variables",
+  "t": "Proměnné v šablonách"
+ },
+ {
+  "msgid": "Embedding on the site",
+  "t": "Vložení na web"
+ },
+ {
+  "msgid": "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s.",
+  "t": "Shortcode: %1$s, jen kategorie: %2$s, jen služba: %3$s, konkrétní pracovník: %4$s."
+ },
+ {
+  "msgid": "This month",
+  "t": "Tento měsíc"
+ },
+ {
+  "msgid": "Last month",
+  "t": "Minulý měsíc"
+ },
+ {
+  "msgid": "Last 30 days",
+  "t": "Posledních 30 dní"
+ },
+ {
+  "msgid": "Next 30 days",
+  "t": "Následujících 30 dní"
+ },
+ {
+  "msgid": "This year",
+  "t": "Tento rok"
+ },
+ {
+  "msgid": "Show",
+  "t": "Zobrazit"
+ },
+ {
+  "msgid": "%d including cancelled",
+  "t": "%d včetně zrušených"
+ },
+ {
+  "msgid": "Revenue (after discounts)",
+  "t": "Tržba (po slevách)"
+ },
+ {
+  "msgid": "average %s",
+  "t": "průměr %s"
+ },
+ {
+  "msgid": "Payments received",
+  "t": "Přijaté platby"
+ },
+ {
+  "msgid": "online, by transfer and on site",
+  "t": "online, převodem a na místě"
+ },
+ {
+  "msgid": "%1$d new, %2$d returning",
+  "t": "%1$d nových, %2$d vracejících se"
+ },
+ {
+  "msgid": "%d booking",
+  "msgid_plural": "%d bookings",
+  "t": [
+   "%d rezervace",
+   "%d rezervace",
+   "%d rezervací"
+  ]
+ },
+ {
+  "msgid": "No-shows",
+  "t": "Nedostavili se"
+ },
+ {
+  "msgid": "Online",
+  "t": "Online"
+ },
+ {
+  "msgid": "bookings via the web",
+  "t": "rezervací přes web"
+ },
+ {
+  "msgid": "%d sold",
+  "t": "%d prodaných"
+ },
+ {
+  "msgid": "used in bookings",
+  "t": "použité v rezervacích"
+ },
+ {
+  "msgid": "Rating",
+  "t": "Hodnocení"
+ },
+ {
+  "msgid": "%d rating",
+  "msgid_plural": "%d ratings",
+  "t": [
+   "%d hodnocení",
+   "%d hodnocení",
+   "%d hodnocení"
+  ]
+ },
+ {
+  "msgid": "Bookings by day",
+  "t": "Rezervace po dnech"
+ },
+ {
+  "msgid": "Number of bookings by day",
+  "t": "Počet rezervací po dnech"
+ },
+ {
+  "msgid": "%1$s: %2$d bookings, %3$s",
+  "t": "%1$s: %2$d rez., %3$s"
+ },
+ {
+  "msgid": "n/j",
+  "msgctxt": "short date format",
+  "t": "j. n."
+ },
+ {
+  "msgid": "Revenue",
+  "t": "Tržba"
+ },
+ {
+  "msgid": "Utilization",
+  "t": "Vytíženost"
+ },
+ {
+  "msgid": "Services and rentals",
+  "t": "Služby a pronájmy"
+ },
+ {
+  "msgid": "Count",
+  "t": "Počet"
+ },
+ {
+  "msgid": "When customers book",
+  "t": "Kdy si zákazníci rezervují"
+ },
+ {
+  "msgid": "Mon",
+  "msgctxt": "weekday abbreviation",
+  "t": "Po"
+ },
+ {
+  "msgid": "Tue",
+  "msgctxt": "weekday abbreviation",
+  "t": "Út"
+ },
+ {
+  "msgid": "Wed",
+  "msgctxt": "weekday abbreviation",
+  "t": "St"
+ },
+ {
+  "msgid": "Thu",
+  "msgctxt": "weekday abbreviation",
+  "t": "Čt"
+ },
+ {
+  "msgid": "Fri",
+  "msgctxt": "weekday abbreviation",
+  "t": "Pá"
+ },
+ {
+  "msgid": "Sat",
+  "msgctxt": "weekday abbreviation",
+  "t": "So"
+ },
+ {
+  "msgid": "Sun",
+  "msgctxt": "weekday abbreviation",
+  "t": "Ne"
+ },
+ {
+  "msgid": "%1$s %2$d:00 – %3$d bookings",
+  "t": "%1$s %2$d:00 – %3$d rez."
+ },
+ {
+  "msgid": "Booking status",
+  "t": "Stav rezervací"
+ },
+ {
+  "msgid": "Top customers",
+  "t": "Nejlepší zákazníci"
+ },
+ {
+  "msgid": "You do not have permission for this action.",
+  "t": "Na tuto akci nemáte oprávnění."
+ },
+ {
+  "msgid": "Only for selected services and rentals",
+  "t": "Jen u vybraných služeb a pronájmů"
+ },
+ {
+  "msgid": "For all services",
+  "t": "U všech služeb"
+ },
+ {
+  "msgid": "For all rentals",
+  "t": "U všech pronájmů"
+ },
+ {
+  "msgid": "For everything (services and rentals)",
+  "t": "U všeho (služby i pronájmy)"
+ },
+ {
+  "msgid": "Awaiting payment",
+  "t": "Čeká na platbu"
+ },
+ {
+  "msgid": "Awaiting confirmation",
+  "t": "Čeká na potvrzení"
+ },
+ {
+  "msgid": "Completed",
+  "t": "Zrealizovaná"
+ },
+ {
+  "msgid": "Cancelled",
+  "msgctxt": "booking status",
+  "t": "Zrušená"
+ },
+ {
+  "msgid": "Invalid date or time.",
+  "t": "Neplatné datum nebo čas."
+ },
+ {
+  "msgid": "Online booking is not possible. Please contact us by phone.",
+  "t": "Online rezervace není možná. Kontaktujte nás prosím telefonicky."
+ },
+ {
+  "msgid": "This service is not available.",
+  "t": "Služba není dostupná."
+ },
+ {
+  "msgid": "This time slot is no longer available. Please choose another time.",
+  "t": "Tento termín už není volný. Vyberte prosím jiný čas."
+ },
+ {
+  "msgid": "The booking could not be saved.",
+  "t": "Rezervaci se nepodařilo uložit."
+ },
+ {
+  "msgid": "Booking not found.",
+  "t": "Rezervace neexistuje."
+ },
+ {
+  "msgid": "Invalid service.",
+  "t": "Neplatná služba."
+ },
+ {
+  "msgid": "The time slot conflicts with another booking or block.",
+  "t": "Termín koliduje s jinou rezervací nebo blokací."
+ },
+ {
+  "msgid": "Invalid status.",
+  "t": "Neplatný stav."
+ },
+ {
+  "msgid": "Booking #%d restored",
+  "t": "Obnovená rezervace #%d"
+ },
+ {
+  "msgid": "This booking can no longer be cancelled.",
+  "t": "Rezervaci už není možné zrušit."
+ },
+ {
+  "msgid": "Online cancellation is not allowed. Please contact us.",
+  "t": "Online zrušení není povolené. Kontaktujte nás prosím."
+ },
+ {
+  "msgid": "You can cancel the booking at most %s hours before the appointment. Please contact us.",
+  "t": "Rezervaci lze zrušit nejpozději %s h před termínem. Kontaktujte nás prosím."
+ },
+ {
+  "msgid": "Add-on services",
+  "t": "Doplňkové služby"
+ },
+ {
+  "msgid": "Do not import",
+  "t": "Nepřebírat"
+ },
+ {
+  "msgid": "The Listino plugin is not active.",
+  "t": "Plugin Listino není aktivní."
+ },
+ {
+  "msgid": "A sync is already in progress.",
+  "t": "Synchronizace už probíhá."
+ },
+ {
+  "msgid": "Duration added from the booking system",
+  "t": "Trvání doplněné z rezervačního systému"
+ },
+ {
+  "msgid": "Change from the booking system",
+  "t": "Změna z rezervačního systému"
+ },
+ {
+  "msgid": "This service cannot be added to the price list - its category is not linked to the price list.",
+  "t": "Službu nelze přidat do ceníku – její kategorie není propojená s ceníkem."
+ },
+ {
+  "msgid": "The price list did not accept the row.",
+  "t": "Ceník řádek nepřijal."
+ },
+ {
+  "msgid": "## 1. Introductory provisions",
+  "t": "## 1. Úvodní ustanovení"
+ },
+ {
+  "msgid": "These terms govern online appointment booking at {prevadzka}, {adresa} (\"the business\"). By submitting a booking, the customer confirms that they have read and agree to these terms.",
+  "t": "Tyto podmínky upravují online rezervaci termínů v provozovně {prevadzka}, {adresa} (dále jen „provozovna“). Odesláním rezervace zákazník potvrzuje, že se s nimi seznámil a souhlasí s nimi."
+ },
+ {
+  "msgid": "## 2. Booking an appointment",
+  "t": "## 2. Rezervace termínu"
+ },
+ {
+  "msgid": "A booking is created by submitting the booking form. The business confirms it by e-mail to the address the customer provided. The customer must provide true and complete contact details.",
+  "t": "Rezervace vzniká odesláním rezervačního formuláře. Provozovna ji potvrdí e-mailem na adresu, kterou zákazník uvedl. Zákazník je povinen uvést pravdivé a úplné kontaktní údaje."
+ },
+ {
+  "msgid": "The business may change or cancel a booking for operational or health reasons. It will inform the customer without undue delay and offer an alternative appointment.",
+  "t": "Provozovna může rezervaci z provozních nebo zdravotních důvodů změnit nebo zrušit. Zákazníka o tom bez zbytečného odkladu informuje a nabídne mu náhradní termín."
+ },
+ {
+  "msgid": "## 3. Prices and payment",
+  "t": "## 3. Ceny a platba"
+ },
+ {
+  "msgid": "Service prices follow the price list valid on the booking date. A price marked \"from\" is indicative; the business determines the final price based on the scope of the treatment and informs the customer before it begins. Unless stated otherwise, payment is made at the business after the treatment.",
+  "t": "Ceny služeb se řídí ceníkem platným v den rezervace. Cena označená „od“ je orientační; konečnou cenu určí provozovna podle rozsahu ošetření a zákazníkovi ji sdělí před jeho zahájením. Pokud není uvedeno jinak, platí se v provozovně po ošetření."
+ },
+ {
+  "msgid": "## 4. Cancelling and changing a booking",
+  "t": "## 4. Zrušení a změna rezervace"
+ },
+ {
+  "msgid": "A booking can be cancelled or changed free of charge at least {storno_hodin} hours before the appointment, using the link in the booking e-mail or by phone at {telefon}.",
+  "t": "Rezervaci lze bezplatně zrušit nebo změnit nejpozději {storno_hodin} hodin před termínem, a to odkazem v rezervačním e-mailu nebo telefonicky na čísle {telefon}."
+ },
+ {
+  "msgid": "## 5. Lateness",
+  "t": "## 5. Zpoždění"
+ },
+ {
+  "msgid": "If the customer is late, the business may reasonably shorten the treatment or move it to another time, so as not to inconvenience other customers.",
+  "t": "Pokud zákazník přijde pozdě, provozovna může ošetření přiměřeně zkrátit nebo ho přesunout na jiný termín, aby neomezila ostatní zákazníky."
+ },
+ {
+  "msgid": "## 6. Health condition and contraindications",
+  "t": "## 6. Zdravotní stav a kontraindikace"
+ },
+ {
+  "msgid": "Before the treatment, the customer must truthfully disclose their health condition, pregnancy, medication, and allergies. The business may refuse or stop the treatment if it could endanger the customer's health.",
+  "t": "Zákazník je povinen před ošetřením pravdivě informovat o svém zdravotním stavu, těhotenství, užívaných lécích a alergiích. Provozovna může ošetření odmítnout nebo přerušit, pokud by mohlo ohrozit zdraví zákazníka."
+ },
+ {
+  "msgid": "## 7. Complaints",
+  "t": "## 7. Reklamace"
+ },
+ {
+  "msgid": "A complaint about the service can be made without undue delay in person at the business or by e-mail to {email}. The business will resolve it within 30 days at the latest. The consumer may also contact the Slovak Trade Inspection (www.soi.sk) to request alternative dispute resolution.",
+  "t": "Reklamaci služby lze uplatnit bez zbytečného odkladu osobně v provozovně nebo e-mailem na {email}. Provozovna ji vyřídí nejpozději do 30 dnů. Spotřebitel se může obrátit i na Českou obchodní inspekci (www.coi.cz) se žádostí o mimosoudní řešení spotřebitelského sporu (ADR)."
+ },
+ {
+  "msgid": "## 8. Personal data protection",
+  "t": "## 8. Ochrana osobních údajů"
+ },
+ {
+  "msgid": "The processing of personal data is governed by the Privacy Policy, available in the booking form.",
+  "t": "Zpracování osobních údajů se řídí Zásadami ochrany osobních údajů, které jsou dostupné v rezervačním formuláři."
+ },
+ {
+  "msgid": "## 9. Final provisions",
+  "t": "## 9. Závěrečná ustanovení"
+ },
+ {
+  "msgid": "These terms are valid from the date of their publication. The business may change them; the version in effect at the time of submission applies to each booking. Matters not covered by these terms are governed by the laws of the Slovak Republic.",
+  "t": "Tyto podmínky jsou platné ode dne jejich zveřejnění. Provozovna je může měnit; pro rezervaci platí znění účinné v době jejího odeslání. Vztahy neupravené těmito podmínkami se řídí právními předpisy České republiky, zejména zákonem č. 89/2012 Sb., občanský zákoník, a zákonem č. 634/1992 Sb., o ochraně spotřebitele."
+ },
+ {
+  "msgid": "## Data controller",
+  "t": "## Správce osobních údajů"
+ },
+ {
+  "msgid": "{prevadzka}, {adresa}, e-mail {email}, phone {telefon}.",
+  "t": "{prevadzka}, {adresa}, e-mail {email}, telefon {telefon}."
+ },
+ {
+  "msgid": "## What data we process",
+  "t": "## Jaké údaje zpracováváme"
+ },
+ {
+  "msgid": "First and last name, e-mail, phone number, booking details (service, appointment, note), and answers to the questions in the booking form. These may also include health information needed to assess whether the treatment is suitable for you.",
+  "t": "Jméno a příjmení, e-mail, telefonní číslo, údaje o rezervaci (služba, termín, poznámka) a odpovědi na otázky v rezervačním formuláři. Ty mohou obsahovat i údaje o zdravotním stavu potřebné k posouzení, zda je ošetření pro vás vhodné."
+ },
+ {
+  "msgid": "## For what purpose and on what legal basis",
+  "t": "## Za jakým účelem a na jakém právním základě"
+ }
+]

@@ -20,12 +20,19 @@ class Cennik {
 
 	const OPTION = 'rzv_cennik';
 
-	const MODES = array(
-		'service' => 'Služby',
-		'addon'   => 'Doplnkové služby',
-		'rental'  => 'Prenájmy',
-		'skip'    => 'Nepreberať',
-	);
+	/**
+	 * Popisy hodnôt (MODES) v jazyku používateľa.
+	 *
+	 * @return array<int|string,string>
+	 */
+	public static function modes(): array {
+		return array(
+			'service' => __( 'Services', 'rezervacie' ),
+			'addon'   => __( 'Add-on services', 'rezervacie' ),
+			'rental'  => __( 'Rentals', 'rezervacie' ),
+			'skip'    => __( 'Do not import', 'rezervacie' ),
+		);
+	}
 
 	/**
 	 * Poistka proti slučke: práve zapisujeme do cenníka alebo z neho čítame.
@@ -134,7 +141,7 @@ class Cennik {
 		$out = array();
 		foreach ( bs_cennik_get_tree()['kategorie'] as $k ) {
 			$kref  = 'k:' . $k['id'];
-			$kmode = isset( self::MODES[ $map[ $kref ] ?? '' ] ) ? $map[ $kref ] : self::guess_mode( $k['nazov'] );
+			$kmode = isset( self::modes()[ $map[ $kref ] ?? '' ] ) ? $map[ $kref ] : self::guess_mode( $k['nazov'] );
 			$out[] = array(
 				'ref'      => $kref,
 				'parent'   => '',
@@ -146,7 +153,7 @@ class Cennik {
 			);
 			foreach ( $k['podkategorie'] as $pk ) {
 				$pref     = 'p:' . $pk['id'];
-				$explicit = isset( self::MODES[ $map[ $pref ] ?? '' ] );
+				$explicit = isset( self::modes()[ $map[ $pref ] ?? '' ] );
 				$guess    = self::guess_mode( $pk['nazov'] );
 				$out[]    = array(
 					'ref'      => $pref,
@@ -247,10 +254,10 @@ class Cennik {
 	public static function sync( bool $import_new = false ) {
 		global $wpdb;
 		if ( ! self::available() ) {
-			return new \WP_Error( 'rzv_cennik', 'Plugin Listino nie je aktívny.' );
+			return new \WP_Error( 'rzv_cennik', __( 'The Listino plugin is not active.', 'rezervacie' ) );
 		}
 		if ( self::$busy ) {
-			return new \WP_Error( 'rzv_cennik', 'Synchronizácia už prebieha.' );
+			return new \WP_Error( 'rzv_cennik', __( 'A sync is already in progress.', 'rezervacie' ) );
 		}
 		self::$busy = true;
 		$cfg        = self::config();
@@ -415,7 +422,7 @@ class Cennik {
 		}
 
 		if ( $push && 'both' === $cfg['direction'] && self::writable() ) {
-			$stats['pushed'] = (int) bs_cennik_update_items( $push, 'Trvanie doplnené z rezervačného systému' );
+			$stats['pushed'] = (int) bs_cennik_update_items( $push, __( 'Duration added from the booking system', 'rezervacie' ) );
 		}
 		$stats['removed'] = self::prune();
 		self::$busy       = false;
@@ -549,7 +556,7 @@ class Cennik {
 			return 0;
 		}
 		self::$busy = true;
-		$n          = (int) bs_cennik_update_items( $changes, 'Zmena z rezervačného systému' );
+		$n          = (int) bs_cennik_update_items( $changes, __( 'Change from the booking system', 'rezervacie' ) );
 		self::$busy = false;
 		return $n;
 	}
@@ -565,7 +572,7 @@ class Cennik {
 		$svc = Db::row( 'services', $service_id );
 		$cat = $svc && $svc['category_id'] ? Db::row( 'categories', (int) $svc['category_id'] ) : null;
 		if ( ! $svc || $svc['cennik_id'] || ! $cat || ! $cat['cennik_ref'] || ! function_exists( 'bs_cennik_add_item' ) ) {
-			return new \WP_Error( 'rzv_cennik', 'Službu sa nedá pridať do cenníka – jej kategória nie je prepojená s cenníkom.' );
+			return new \WP_Error( 'rzv_cennik', __( 'This service cannot be added to the price list - its category is not linked to the price list.', 'rezervacie' ) );
 		}
 		[$typ, $gid] = explode( ':', $cat['cennik_ref'] ) + array( '', 0 );
 		self::$busy  = true;
@@ -581,7 +588,7 @@ class Cennik {
 		);
 		self::$busy  = false;
 		if ( ! $new_id ) {
-			return new \WP_Error( 'rzv_cennik', 'Cenník riadok neprijal.' );
+			return new \WP_Error( 'rzv_cennik', __( 'The price list did not accept the row.', 'rezervacie' ) );
 		}
 		$wpdb->update(
 			Db::t( 'services' ),

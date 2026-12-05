@@ -19,10 +19,10 @@ class Calendar {
 	 */
 	public static function render(): void {
 		echo '<div class="wrap rzv-admin">';
-		echo '<h1 class="wp-heading-inline">Kalendár</h1> <a href="#" class="page-title-action" data-rzv-new>Nová rezervácia</a>';
+		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Calendar', 'rezervacie' ) . '</h1> <a href="#" class="page-title-action" data-rzv-new>' . esc_html__( 'New booking', 'rezervacie' ) . '</a>';
 		echo '<hr class="wp-header-end">';
 		echo '<div id="rzv-calendar" class="rzv-cal-app"></div>';
-		echo '<p class="description">Kliknutím do voľného miesta vytvoríte rezerváciu alebo blokáciu, kliknutím na rezerváciu ju upravíte.</p>';
+		echo '<p class="description">' . esc_html__( 'Click an empty slot to create a booking or blocked time; click a booking to edit it.', 'rezervacie' ) . '</p>';
 		echo '</div>';
 	}
 }

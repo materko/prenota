@@ -1,0 +1,997 @@
+[
+ {
+  "msgid": "Prenota",
+  "t": "Prenota"
+ },
+ {
+  "msgid": "Online booking system – services, staff, rentals, booking form, calendar, e-mails, cancellations, waitlist, discount codes, vouchers and passes, QR and online payments, reviews, loyalty program, statistics, calendar sync (Google, CalDAV, .ics).",
+  "t": "Online rezervační systém – služby, pracovníci, pronájmy, online formulář, kalendář, e-maily, storno, čekací listina, slevové kódy, poukazy a permanentky, QR a online platby, hodnocení, věrnostní program, statistiky, synchronizace s kalendáři (Google, CalDAV, .ics)."
+ },
+ {
+  "msgid": "Parmigiana",
+  "t": "Parmigiana"
+ },
+ {
+  "msgid": "Services",
+  "t": "Služby"
+ },
+ {
+  "msgid": "service",
+  "t": "služba"
+ },
+ {
+  "msgid": "Quick entry and ordering: %s. This is where you configure the details of a single service.",
+  "t": "Rychlé zadávání a pořadí: %s. Tady jsou podrobná nastavení jedné služby."
+ },
+ {
+  "msgid": "Services & categories",
+  "t": "Služby a kategorie"
+ },
+ {
+  "msgid": "Name",
+  "t": "Název"
+ },
+ {
+  "msgid": "Category",
+  "t": "Kategorie"
+ },
+ {
+  "msgid": "Duration",
+  "t": "Trvání"
+ },
+ {
+  "msgid": "missing",
+  "t": "chybí"
+ },
+ {
+  "msgid": "Price",
+  "t": "Cena"
+ },
+ {
+  "msgid": "from",
+  "t": "od"
+ },
+ {
+  "msgid": "Capacity",
+  "t": "Kapacita"
+ },
+ {
+  "msgid": "Staff",
+  "t": "Pracovníci"
+ },
+ {
+  "msgid": "none – cannot be booked",
+  "t": "žádný – nelze rezervovat"
+ },
+ {
+  "msgid": "Auto-confirm",
+  "t": "Autom. potvrzení"
+ },
+ {
+  "msgid": "Active",
+  "t": "Aktivní"
+ },
+ {
+  "msgid": "Description",
+  "t": "Popis"
+ },
+ {
+  "msgid": "Buffer before",
+  "t": "Přestávka před"
+ },
+ {
+  "msgid": "Preparation time – the staff member cannot have another booking during this time.",
+  "t": "Příprava – v tomto čase nemůže mít pracovník jinou rezervaci."
+ },
+ {
+  "msgid": "Buffer after",
+  "t": "Přestávka po"
+ },
+ {
+  "msgid": "Cleaning / disinfection after the service.",
+  "t": "Úklid / dezinfekce po službě."
+ },
+ {
+  "msgid": "\"From\" price",
+  "t": "Cena „od“"
+ },
+ {
+  "msgid": "Show as \"from …\" (final price determined on site)",
+  "t": "Zobrazovat jako „od …“ (konečná cena se určí na místě)"
+ },
+ {
+  "msgid": "Deposit required",
+  "t": "Požadovaná platba předem"
+ },
+ {
+  "msgid": "Deposit for online bookings (uses the payments module).",
+  "t": "Záloha při online rezervaci (využije modul plateb)."
+ },
+ {
+  "msgid": "How many customers at once (group lessons, courses). 1 = individual service.",
+  "t": "Kolik zákazníků najednou (skupinové lekce, kurzy). 1 = individuální služba."
+ },
+ {
+  "msgid": "Applies to staff members with manually selected services. Others are assigned services based on the \"What they do\" rule on their profile.",
+  "t": "Platí pro pracovníky s ručním výběrem služeb. Ostatním se služby přidělují podle pravidla „Co dělá“ v kartě pracovníka."
+ },
+ {
+  "msgid": "Add-ons",
+  "t": "Doplňkové služby"
+ },
+ {
+  "msgid": "Add-ons scoped to \"all services\" are offered even without being checked.",
+  "t": "Doplňky s rozsahem „u všech služeb“ se nabídnou i bez zaškrtnutí."
+ },
+ {
+  "msgid": "Rooms / equipment",
+  "t": "Místnosti / přístroje"
+ },
+ {
+  "msgid": "The service occupies one unit of each selected resource.",
+  "t": "Služba obsadí jednu jednotku každého zvoleného zdroje."
+ },
+ {
+  "msgid": "Form questions",
+  "t": "Otázky ve formuláři"
+ },
+ {
+  "msgid": "Questions scoped to \"all services\" are always shown.",
+  "t": "Otázky s rozsahem „u všech služeb“ se zobrazí vždy."
+ },
+ {
+  "msgid": "Automatic confirmation",
+  "t": "Automatické potvrzení"
+ },
+ {
+  "msgid": "The booking is confirmed immediately (otherwise it awaits approval)",
+  "t": "Rezervace se potvrdí hned (jinak čeká na schválení)"
+ },
+ {
+  "msgid": "Calendar color",
+  "t": "Barva v kalendáři"
+ },
+ {
+  "msgid": "Priority (order)",
+  "t": "Priorita (pořadí)"
+ },
+ {
+  "msgid": "Higher number = higher in the list.",
+  "t": "Vyšší číslo = výš v seznamu."
+ },
+ {
+  "msgid": "Show in online form",
+  "t": "Zobrazit v online formuláři"
+ },
+ {
+  "msgid": "Categories",
+  "t": "Kategorie"
+ },
+ {
+  "msgid": "category",
+  "t": "kategorie"
+ },
+ {
+  "msgid": "Order and quick edits: %s.",
+  "t": "Pořadí a rychlé úpravy: %s."
+ },
+ {
+  "msgid": "Linked to the price list",
+  "t": "Propojené s ceníkem"
+ },
+ {
+  "msgid": "price list",
+  "t": "ceník"
+ },
+ {
+  "msgid": "Parent",
+  "t": "Nadřazená"
+ },
+ {
+  "msgid": "Priority",
+  "t": "Priorita"
+ },
+ {
+  "msgid": "Show in form",
+  "t": "Zobrazit ve formuláři"
+ },
+ {
+  "msgid": "Parent category",
+  "t": "Nadřazená kategorie"
+ },
+ {
+  "msgid": "Empty = main category. Filled in = subcategory (shown in the form as a group heading for services).",
+  "t": "Prázdné = hlavní kategorie. Vyplněné = podkategorie (ve formuláři se zobrazí jako nadpis skupiny služeb)."
+ },
+ {
+  "msgid": "staff member",
+  "t": "pracovník"
+ },
+ {
+  "msgid": "Email",
+  "t": "E-mail"
+ },
+ {
+  "msgid": "Phone",
+  "t": "Telefon"
+ },
+ {
+  "msgid": "What they do",
+  "t": "Co dělá"
+ },
+ {
+  "msgid": "Working hours",
+  "t": "Pracovní doba"
+ },
+ {
+  "msgid": "custom",
+  "t": "vlastní"
+ },
+ {
+  "msgid": "business",
+  "t": "provozovny"
+ },
+ {
+  "msgid": "Full name",
+  "t": "Jméno a příjmení"
+ },
+ {
+  "msgid": "Description (shown to customers)",
+  "t": "Popis (zobrazí se zákazníkům)"
+ },
+ {
+  "msgid": "Photo",
+  "t": "Fotka"
+ },
+ {
+  "msgid": "WordPress user",
+  "t": "WP uživatel"
+ },
+ {
+  "msgid": "A user with the \"Staff member (bookings)\" role sees only their own calendar and bookings after logging in.",
+  "t": "Uživatel s rolí „Pracovník (rezervace)“ uvidí po přihlášení jen svůj kalendář a své rezervace."
+ },
+ {
+  "msgid": "\"Only selected\" = whitelist, \"Everything except\" = blacklist. A checked category also applies to services added to it later (e.g. from the price list).",
+  "t": "„Jen vybrané“ = whitelist, „všechno kromě“ = blacklist. Zaškrtnutá kategorie platí i pro služby, které do ní přibudou později (např. z ceníku)."
+ },
+ {
+  "msgid": "Services (manual selection)",
+  "t": "Služby (ruční výběr)"
+ },
+ {
+  "msgid": "Email on new booking",
+  "t": "E-mail při nové rezervaci"
+ },
+ {
+  "msgid": "When \"anyone\" is selected, the booking goes to the staff member with higher priority.",
+  "t": "Při volbě \"kdokoli\" dostane rezervaci pracovník s vyšší prioritou."
+ },
+ {
+  "msgid": "add-on",
+  "t": "doplňková služba"
+ },
+ {
+  "msgid": "Customers add add-ons to the main service or rental (they extend the duration and increase the price). They can apply to all services, all rentals, or only selected ones.",
+  "t": "Doplňky si zákazník přidá k hlavní službě nebo pronájmu (prodlouží trvání a zvýší cenu). Mohou platit pro všechny služby, všechny pronájmy, nebo jen pro vybrané."
+ },
+ {
+  "msgid": "Offered",
+  "t": "Nabízí se"
+ },
+ {
+  "msgid": "— nowhere —",
+  "t": "— nikde —"
+ },
+ {
+  "msgid": "Extension",
+  "t": "Prodloužení"
+ },
+ {
+  "msgid": "Selected services and rentals",
+  "t": "Vybrané služby a pronájmy"
+ },
+ {
+  "msgid": "Rooms, equipment and rental items",
+  "t": "Místnosti, přístroje a předměty pronájmu"
+ },
+ {
+  "msgid": "room / equipment / item",
+  "t": "místnost / přístroj / předmět"
+ },
+ {
+  "msgid": "Service blocking: if two services use the same piece of equipment (e.g. 1 laser), they cannot be booked at the same time, even with different staff members.",
+  "t": "Blokace služeb: pokud dvě služby používají stejný přístroj (např. 1 laser), nelze je rezervovat najednou, ani když je dělají různí pracovníci."
+ },
+ {
+  "msgid": "Quantity",
+  "t": "Počet kusů"
+ },
+ {
+  "msgid": "question",
+  "t": "otázka"
+ },
+ {
+  "msgid": "Questions the customer fills in when booking a service or rental: open-ended (text, number, date), choice-based (list, radio, checkbox, yes/no), and verification questions – confirmation via checkbox, or a choice question with a required answer (a different answer stops the booking and shows the customer your message).",
+  "t": "Otázky, které zákazník vyplní při rezervaci služby nebo pronájmu: otevřené (text, číslo, datum), výběrové (seznam, přepínač, zaškrtávací, ano/ne) a ověřovací – potvrzení zaškrtnutím, nebo výběrová otázka s požadovanou odpovědí (při jiné odpovědi se rezervace nedokončí a zákazník uvidí vaši zprávu)."
+ },
+ {
+  "msgid": "Question",
+  "t": "Otázka"
+ },
+ {
+  "msgid": "Type",
+  "t": "Typ"
+ },
+ {
+  "msgid": "verification",
+  "t": "ověřovací"
+ },
+ {
+  "msgid": "Required",
+  "t": "Povinná"
+ },
+ {
+  "msgid": "Shown",
+  "t": "Zobrazí se"
+ },
+ {
+  "msgid": "Options",
+  "t": "Možnosti"
+ },
+ {
+  "msgid": "For choice-based questions – one option per line.",
+  "t": "U výběrových otázek – jedna možnost na řádek."
+ },
+ {
+  "msgid": "Explanation",
+  "t": "Vysvětlivka"
+ },
+ {
+  "msgid": "Small text below the question (optional).",
+  "t": "Malý text pod otázkou (nepovinné)."
+ },
+ {
+  "msgid": "The \"Checkbox confirmation\" type is always required.",
+  "t": "Typ „Potvrzení zaškrtnutím“ je povinný vždy."
+ },
+ {
+  "msgid": "Required answer (verification)",
+  "t": "Požadovaná odpověď (ověření)"
+ },
+ {
+  "msgid": "Optional, for choice / radio / yes-no types. Enter exactly one of the options (e.g. %s). A different answer stops the online booking.",
+  "t": "Nepovinné, pro typy výběr / přepínač / ano-ne. Napište přesně jednu z možností (např. %s). Při jiné odpovědi se online rezervace nedokončí."
+ },
+ {
+  "msgid": "No",
+  "t": "Ne"
+ },
+ {
+  "msgid": "Message for incorrect answer",
+  "t": "Zpráva při nesprávné odpovědi"
+ },
+ {
+  "msgid": "For example: \"We don't perform this treatment during pregnancy. Please call us and we'll suggest another option.\"",
+  "t": "Např. „Během těhotenství ošetření neprovádíme. Zavolejte nám, poradíme jiný zákrok.“"
+ },
+ {
+  "msgid": "Blocked times",
+  "t": "Blokované časy"
+ },
+ {
+  "msgid": "blocked time",
+  "t": "blokovaný čas"
+ },
+ {
+  "msgid": "Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day.",
+  "t": "Dovolené, svátky, obědy, školení. Bez pracovníka = blokuje celou provozovnu. Týdenní opakování zopakuje časový úsek každý týden ve stejný den."
+ },
+ {
+  "msgid": "From",
+  "t": "Od"
+ },
+ {
+  "msgid": "To",
+  "t": "Do"
+ },
+ {
+  "msgid": "Staff member",
+  "t": "Pracovník"
+ },
+ {
+  "msgid": "Whole business",
+  "t": "Celá provozovna"
+ },
+ {
+  "msgid": "Room/equipment",
+  "t": "Místnost/přístroj"
+ },
+ {
+  "msgid": "Repeat",
+  "t": "Opakování"
+ },
+ {
+  "msgid": "every week",
+  "t": "každý týden"
+ },
+ {
+  "msgid": "until %s",
+  "t": "do %s"
+ },
+ {
+  "msgid": "Note",
+  "t": "Poznámka"
+ },
+ {
+  "msgid": "Empty = whole business.",
+  "t": "Prázdné = celá provozovna."
+ },
+ {
+  "msgid": "Room / equipment",
+  "t": "Místnost / přístroj"
+ },
+ {
+  "msgid": "E.g. equipment servicing – blocks only the services that use it.",
+  "t": "Např. servis přístroje – zablokuje jen služby, které ho používají."
+ },
+ {
+  "msgid": "Repeat every week",
+  "t": "Opakovat každý týden"
+ },
+ {
+  "msgid": "Repeat until",
+  "t": "Opakovat do"
+ },
+ {
+  "msgid": "The end must be after the start.",
+  "t": "Konec musí být po začátku."
+ },
+ {
+  "msgid": "Customers",
+  "t": "Zákazníci"
+ },
+ {
+  "msgid": "customer",
+  "t": "zákazník"
+ },
+ {
+  "msgid": "Export CSV",
+  "t": "Export CSV"
+ },
+ {
+  "msgid": "blocked",
+  "t": "blokovaný"
+ },
+ {
+  "msgid": "Tags",
+  "t": "Štítky"
+ },
+ {
+  "msgid": "Bookings",
+  "t": "Rezervace"
+ },
+ {
+  "msgid": "%d× no-show",
+  "t": "%d× nedostavil se"
+ },
+ {
+  "msgid": "Marketing",
+  "t": "Marketing"
+ },
+ {
+  "msgid": "History",
+  "t": "Historie"
+ },
+ {
+  "msgid": "First name",
+  "t": "Jméno"
+ },
+ {
+  "msgid": "Last name",
+  "t": "Příjmení"
+ },
+ {
+  "msgid": "Manage the list of tags on %s.",
+  "t": "Seznam štítků upravíte v %s."
+ },
+ {
+  "msgid": "Bookings → Customer tags",
+  "t": "Rezervace → Štítky zákazníků"
+ },
+ {
+  "msgid": "Internal note",
+  "t": "Interní poznámka"
+ },
+ {
+  "msgid": "Marketing consent",
+  "t": "Souhlas s marketingem"
+ },
+ {
+  "msgid": "Block online bookings",
+  "t": "Blokovat online rezervace"
+ },
+ {
+  "msgid": "<p><strong>Bookings:</strong> %1$d · completed %2$d · no-show %3$d · cancelled %4$d · revenue %5$s · last visit %6$s</p>",
+  "t": "<p><strong>Rezervace:</strong> %1$d · realizováno %2$d · nedostavil se %3$d · zrušeno %4$d · tržba %5$s · poslední %6$s</p>"
+ },
+ {
+  "msgid": "<p><strong>Loyalty program:</strong> %s</p>",
+  "t": "<p><strong>Věrnostní program:</strong> %s</p>"
+ },
+ {
+  "msgid": "Customer tags",
+  "t": "Štítky zákazníků"
+ },
+ {
+  "msgid": "tag",
+  "t": "štítek"
+ },
+ {
+  "msgid": "Assign tags on the customer's profile (VIP, forgetful, allergy…). They appear in the calendar and when booking; a tag with an alert is highlighted.",
+  "t": "Štítky si přiřadíte v kartě zákazníka (VIP, zapomnětlivý, alergie…). Zobrazují se v kalendáři a při rezervaci; štítek s upozorněním je zvýrazněný."
+ },
+ {
+  "msgid": "Tag",
+  "t": "Štítek"
+ },
+ {
+  "msgid": "Alert",
+  "t": "Upozornění"
+ },
+ {
+  "msgid": "Color",
+  "t": "Barva"
+ },
+ {
+  "msgid": "Highlight when booking (warning tag)",
+  "t": "Zvýraznit při rezervaci (výstražný štítek)"
+ },
+ {
+  "msgid": "What the tag means – shown on hover.",
+  "t": "Co štítek znamená – zobrazí se po přejetí myší."
+ },
+ {
+  "msgid": "My calendar",
+  "t": "Můj kalendář"
+ },
+ {
+  "msgid": "Calendar",
+  "t": "Kalendář"
+ },
+ {
+  "msgid": "All bookings",
+  "t": "Seznam rezervací"
+ },
+ {
+  "msgid": "Services – details",
+  "t": "Služby – podrobnosti"
+ },
+ {
+  "msgid": "Categories – details",
+  "t": "Kategorie – podrobnosti"
+ },
+ {
+  "msgid": "Rooms, equipment, items",
+  "t": "Místnosti, přístroje, předměty"
+ },
+ {
+  "msgid": "Rentals",
+  "t": "Pronájmy"
+ },
+ {
+  "msgid": "Discount codes",
+  "t": "Slevové kódy"
+ },
+ {
+  "msgid": "Vouchers – offering",
+  "t": "Poukazy – nabídka"
+ },
+ {
+  "msgid": "Sold vouchers",
+  "t": "Prodané poukazy"
+ },
+ {
+  "msgid": "Waitlist",
+  "t": "Čekací listina"
+ },
+ {
+  "msgid": "Payments",
+  "t": "Platby"
+ },
+ {
+  "msgid": "Ratings",
+  "t": "Hodnocení"
+ },
+ {
+  "msgid": "Statistics",
+  "t": "Statistiky"
+ },
+ {
+  "msgid": "Settings",
+  "t": "Nastavení"
+ },
+ {
+  "msgid": "Insufficient permissions.",
+  "t": "Nedostatečná oprávnění."
+ },
+ {
+  "msgid": "ID",
+  "t": "ID"
+ },
+ {
+  "msgid": "Created",
+  "t": "Vytvořeno"
+ },
+ {
+  "msgid": "yes",
+  "t": "ano"
+ },
+ {
+  "msgid": "no",
+  "t": "ne"
+ },
+ {
+  "msgid": "Start",
+  "t": "Začátek"
+ },
+ {
+  "msgid": "End",
+  "t": "Konec"
+ },
+ {
+  "msgid": "Service",
+  "t": "Služba"
+ },
+ {
+  "msgid": "Customer",
+  "t": "Zákazník"
+ },
+ {
+  "msgid": "Status",
+  "t": "Stav"
+ },
+ {
+  "msgid": "Discount",
+  "t": "Sleva"
+ },
+ {
+  "msgid": "Paid",
+  "t": "Zaplaceno"
+ },
+ {
+  "msgid": "Answers",
+  "t": "Odpovědi"
+ },
+ {
+  "msgid": "Source",
+  "t": "Zdroj"
+ },
+ {
+  "msgid": "New booking",
+  "t": "Nová rezervace"
+ },
+ {
+  "msgid": "Customer: %s",
+  "t": "Zákazník: %s"
+ },
+ {
+  "msgid": "All statuses",
+  "t": "Všechny stavy"
+ },
+ {
+  "msgid": "All staff members",
+  "t": "Všichni pracovníci"
+ },
+ {
+  "msgid": "All services",
+  "t": "Všechny služby"
+ },
+ {
+  "msgid": "Name, email, phone",
+  "t": "Jméno, e-mail, telefon"
+ },
+ {
+  "msgid": "Filter",
+  "t": "Filtrovat"
+ },
+ {
+  "msgid": "Clear filter",
+  "t": "Zrušit filtr"
+ },
+ {
+  "msgid": "Date & time",
+  "t": "Termín"
+ },
+ {
+  "msgid": "Payment",
+  "t": "Platba"
+ },
+ {
+  "msgid": "No bookings for the selected filter.",
+  "t": "Žádné rezervace pro zvolený filtr."
+ },
+ {
+  "msgid": "Confirm",
+  "t": "Potvrdit"
+ },
+ {
+  "msgid": "Showed up",
+  "t": "Dostavil se"
+ },
+ {
+  "msgid": "No-show",
+  "t": "Nedostavil se"
+ },
+ {
+  "msgid": "Edit",
+  "t": "Upravit"
+ },
+ {
+  "msgid": "voucher −%s",
+  "t": "poukaz −%s"
+ },
+ {
+  "msgid": "%d item",
+  "msgid_plural": "%d items",
+  "t": [
+   "%d položka",
+   "%d položky",
+   "%d položek"
+  ]
+ },
+ {
+  "msgid": "paid",
+  "t": "zaplaceno"
+ },
+ {
+  "msgid": "due %s",
+  "t": "zbývá %s"
+ },
+ {
+  "msgid": "on site",
+  "t": "na místě"
+ },
+ {
+  "msgid": "Waiting",
+  "t": "Čeká"
+ },
+ {
+  "msgid": "Notified",
+  "t": "Upozorněn"
+ },
+ {
+  "msgid": "Expired",
+  "msgctxt": "waitlist status",
+  "t": "Vypršelo"
+ },
+ {
+  "msgid": "Booked",
+  "t": "Zarezervoval"
+ },
+ {
+  "msgid": "Waitlist (substitutes)",
+  "t": "Čekací listina (náhradníci)"
+ },
+ {
+  "msgid": "The waitlist is turned off. Turn it on in %s.",
+  "t": "Čekací listina je vypnutá. Zapnete ji v %s."
+ },
+ {
+  "msgid": "Settings",
+  "msgctxt": "settings link",
+  "t": "Nastaveních"
+ },
+ {
+  "msgid": "Day",
+  "t": "Den"
+ },
+ {
+  "msgid": "Contact",
+  "t": "Kontakt"
+ },
+ {
+  "msgid": "Signed up",
+  "t": "Přihlášen"
+ },
+ {
+  "msgid": "No one is waiting.",
+  "t": "Nikdo nečeká."
+ },
+ {
+  "msgid": "anyone",
+  "t": "kdokoli"
+ },
+ {
+  "msgid": "Delete",
+  "t": "Smazat"
+ },
+ {
+  "msgid": "Click an empty slot to create a booking or blocked time; click a booking to edit it.",
+  "t": "Kliknutím na volné místo vytvoříte rezervaci nebo blokaci, kliknutím na rezervaci ji upravíte."
+ },
+ {
+  "msgid": "Calendar sync",
+  "t": "Synchronizace kalendářů"
+ },
+ {
+  "msgid": "Unknown calendar type.",
+  "t": "Neznámý typ kalendáře."
+ },
+ {
+  "msgid": "Enter a valid address (https://…).",
+  "t": "Zadejte platnou adresu (https://…)."
+ },
+ {
+  "msgid": "The account has more than one calendar – choose one and save again.",
+  "t": "Na účtu je víc kalendářů – vyberte jeden a uložte znovu."
+ },
+ {
+  "msgid": "No calendar was found on the account.",
+  "t": "Na účtu se nenašel žádný kalendář."
+ },
+ {
+  "msgid": "%s The connection is saved as disabled.",
+  "t": "%s Připojení je uloženo jako vypnuté."
+ },
+ {
+  "msgid": "Saved. %s",
+  "t": "Uloženo. %s"
+ },
+ {
+  "msgid": "The connection is deleted. Events already written to the external calendar remain there.",
+  "t": "Připojení je smazané. Události už zapsané v externím kalendáři tam zůstaly."
+ },
+ {
+  "msgid": "The connection does not exist.",
+  "t": "Připojení neexistuje."
+ },
+ {
+  "msgid": "Google app credentials are saved.",
+  "t": "Údaje aplikace Google jsou uloženy."
+ },
+ {
+  "msgid": "First save the Google app's Client ID and Client Secret.",
+  "t": "Nejprve uložte Client ID a Client Secret aplikace Google."
+ },
+ {
+  "msgid": "You do not have permission.",
+  "t": "Nemáte oprávnění."
+ },
+ {
+  "msgid": "The Google sign-in expired or is invalid – try again.",
+  "t": "Přihlášení přes Google vypršelo nebo je neplatné – zkuste to znovu."
+ },
+ {
+  "msgid": "Google did not grant access (%s).",
+  "t": "Google přístup neudělil (%s)."
+ },
+ {
+  "msgid": "Google did not grant access.",
+  "t": "Google přístup neudělil."
+ },
+ {
+  "msgid": "Google Calendar",
+  "t": "Kalendář Google"
+ },
+ {
+  "msgid": "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection.",
+  "t": "Účet Google je připojený. Vyberte kalendář, nastavte směr synchronizace a připojení zapněte."
+ },
+ {
+  "msgid": "Bookings are written to connected calendars, and their events block available time slots. Sync runs every 15 minutes; a booking is usually written within a minute.",
+  "t": "Rezervace se zapisují do připojených kalendářů a události z nich blokují volné termíny. Synchronizace běží každých 15 minut, zápis rezervace obvykle do minuty."
+ },
+ {
+  "msgid": "Add CalDAV calendar",
+  "t": "Přidat CalDAV kalendář"
+ },
+ {
+  "msgid": "Add .ics subscription feed",
+  "t": "Přidat odběr .ics"
+ },
+ {
+  "msgid": "Connect Google Calendar (Gmail)",
+  "t": "Připojit Kalendář Google (Gmail)"
+ },
+ {
+  "msgid": "Direction",
+  "t": "Směr"
+ },
+ {
+  "msgid": "Last sync",
+  "t": "Poslední synchronizace"
+ },
+ {
+  "msgid": "No calendar connected yet.",
+  "t": "Zatím není připojený žádný kalendář."
+ },
+ {
+  "msgid": "bookings → calendar",
+  "t": "rezervace → kalendář"
+ },
+ {
+  "msgid": "events → blocked time",
+  "t": "události → blokovaný čas"
+ },
+ {
+  "msgid": "move/delete → booking",
+  "t": "přesun/smazání → rezervace"
+ },
+ {
+  "msgid": "disabled",
+  "t": "vypnuté"
+ },
+ {
+  "msgid": "Everyone (entire business)",
+  "t": "Všichni (celá provozovna)"
+ },
+ {
+  "msgid": "Sync now",
+  "t": "Synchronizovat teď"
+ },
+ {
+  "msgid": "Delete this connection?",
+  "t": "Opravdu smazat připojení?"
+ },
+ {
+  "msgid": "Edit: %s",
+  "t": "Upravit: %s"
+ },
+ {
+  "msgid": "New connection: %s",
+  "t": "Nové připojení: %s"
+ },
+ {
+  "msgid": "– select a calendar –",
+  "t": "– vyberte kalendář –"
+ },
+ {
+  "msgid": "Calendars found",
+  "t": "Nalezené kalendáře"
+ },
+ {
+  "msgid": "Address",
+  "t": "Adresa"
+ },
+ {
+  "msgid": "Address of the calendar, the account, or just the server – calendars are found automatically. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s.",
+  "t": "Adresa kalendáře, účtu nebo jen serveru – kalendáře se vyhledají automaticky. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
+ },
+ {
+  "msgid": "User",
+  "t": "Uživatel"
+ },
+ {
+  "msgid": "Password",
+  "t": "Heslo"
+ },
+ {
+  "msgid": "Password is saved – fill in only to change it.",
+  "t": "Heslo je uložené – vyplňte jen při změně."
+ },
+ {
+  "msgid": "We recommend an app password, not your main account password.",
+  "t": "Doporučujeme heslo aplikace, ne hlavní heslo účtu."
+ },
+ {
+  "msgid": ".ics address",
+  "t": "Adresa .ics"
+ },
+ {
+  "msgid": "Secret calendar address in iCal format (Outlook: Share calendar → ICS, Google: Secret address in iCal format).",
+  "t": "Tajná adresa kalendáře ve formátu iCal (Outlook: Sdílet kalendář → ICS, Google: Tajná adresa ve formátu iCal)."
+ },
+ {
+  "msgid": "Only this staff member's bookings go into the calendar, and events from the calendar only block their time slots.",
+  "t": "Do kalendáře jdou jen rezervace tohoto pracovníka a události z kalendáře blokují jen jeho termíny."
+ },
+ {
+  "msgid": "Write bookings to the calendar",
+  "t": "Zapisovat rezervace do kalendáře"
+ },
+ {
+  "msgid": "Apply a moved or deleted booking event in the calendar to the booking (the customer gets an email)",
+  "t": "Přesun nebo smazání události rezervace v kalendáři přenést na rezervaci (zákazník dostane e-mail)"
+ }
+]
