@@ -91,6 +91,8 @@ class Customers {
 			$data = array_filter( $data, fn( $v ) => '' !== $v );
 			if ( ! empty( $c['marketing'] ) ) {
 				$data['marketing'] = 1;
+				// Dátum udelenia súhlasu sa zapíše len pri prvom udelení.
+				$wpdb->query( $wpdb->prepare( 'UPDATE %i SET marketing_at = %s WHERE id = %d AND ( marketing = 0 OR marketing_at IS NULL )', $t, Db::now(), (int) $c['id'] ) );
 			}
 			if ( $data ) {
 				$wpdb->update( $t, $data, array( 'id' => (int) $c['id'] ) );
@@ -99,6 +101,9 @@ class Customers {
 		}
 		$data['marketing']  = (int) ( $c['marketing'] ?? 0 );
 		$data['created_at'] = Db::now();
+		if ( $data['marketing'] ) {
+			$data['marketing_at'] = Db::now();
+		}
 		if ( is_user_logged_in() && ! current_user_can( 'rzv_manage' ) ) {
 			$data['user_id'] = get_current_user_id();
 		}

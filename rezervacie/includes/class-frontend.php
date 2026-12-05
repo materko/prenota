@@ -29,12 +29,78 @@ class Frontend {
 	 */
 	public static function register_assets(): void {
 		wp_register_style( 'rzv-widget', REZERVACIE_URL . 'assets/widget.css', array(), REZERVACIE_VERSION );
+		// Vlastné CSS z nastavení a voliteľný súbor rezervacie/widget.css v (detskej) téme.
+		$css = trim( wp_strip_all_tags( (string) Settings::get( 'look_css' ) ) );
+		if ( '' !== $css ) {
+			wp_add_inline_style( 'rzv-widget', $css );
+		}
+		$theme_css = locate_template( 'rezervacie/widget.css' );
+		if ( $theme_css ) {
+			wp_register_style( 'rzv-widget-theme', get_theme_file_uri( 'rezervacie/widget.css' ), array( 'rzv-widget' ), (string) filemtime( $theme_css ) );
+		}
 		wp_register_script( 'rzv-qrcode', REZERVACIE_URL . 'assets/vendor/qrcode.js', array(), '1.4.4', true );
 		wp_register_script( 'rzv-widget', REZERVACIE_URL . 'assets/widget.js', array( 'rzv-qrcode' ), REZERVACIE_VERSION, true );
 	}
 
 	/**
+	 * Zaradí štýly a skripty widgetu do stránky.
+	 */
+	private static function enqueue(): void {
+		if ( ! wp_script_is( 'rzv-widget', 'registered' ) ) {
+			self::register_assets();
+		}
+		wp_enqueue_style( 'rzv-widget' );
+		if ( wp_style_is( 'rzv-widget-theme', 'registered' ) ) {
+			wp_enqueue_style( 'rzv-widget-theme' );
+		}
+		wp_enqueue_script( 'rzv-widget' );
+	}
+
+	/**
+	 * Triedy a CSS premenné widgetu podľa nastavení a atribútov shortcodu.
+	 *
+	 * Štýl „theme“ nič nevnucuje – farby a písma si formulár berie z témy (pozri assets/widget.css).
+	 *
+	 * @param array<string,mixed> $atts Atribúty shortcodu (preset, accent, radius, buttons, class).
+	 * @return array{0:string,1:string} Triedy a hodnota atribútu style.
+	 */
+	public static function look( array $atts = array() ): array {
+		$s      = Settings::all();
+		$preset = in_array( $atts['preset'] ?? '', array( 'theme', 'light', 'dark', 'custom' ), true ) ? $atts['preset'] : (string) $s['look_preset'];
+		$btn    = in_array( $atts['buttons'] ?? '', array( 'pill', 'round', 'square' ), true ) ? $atts['buttons'] : (string) $s['look_buttons'];
+		$vars   = array( '--rzv-fallback' => (string) $s['color_primary'] );
+		$accent = sanitize_hex_color( (string) ( $atts['accent'] ?? '' ) );
+		if ( ! $accent && ( 'custom' === $preset || ! empty( $s['look_custom_color'] ) ) ) {
+			$accent = sanitize_hex_color( (string) $s['color_primary'] );
+		}
+		if ( $accent ) {
+			$vars['--rzv-user-accent'] = $accent;
+		}
+		if ( 'custom' === $preset ) {
+			$vars['--rzv-user-bg']   = sanitize_hex_color( (string) $s['look_color_bg'] ) ?: '#ffffff';
+			$vars['--rzv-user-text'] = sanitize_hex_color( (string) $s['look_color_text'] ) ?: '#222222';
+		}
+		$radius               = isset( $atts['radius'] ) && '' !== $atts['radius'] ? (int) $atts['radius'] : (int) $s['look_radius'];
+		$vars['--rzv-radius'] = max( 0, min( 40, $radius ) ) . 'px';
+		$vars['--rzv-width']  = max( 320, min( 1600, (int) $s['look_width'] ) ) . 'px';
+		$vars                 = (array) apply_filters( 'rezervacie_widget_style', $vars, $atts );
+		$style                = '';
+		foreach ( $vars as $k => $v ) {
+			if ( preg_match( '/^--[a-z0-9-]+$/', (string) $k ) && ! preg_match( '/[;{}<>]/', (string) $v ) ) {
+				$style .= $k . ':' . $v . ';';
+			}
+		}
+		$class = 'rzv-widget rzv-preset--' . $preset . ' rzv-buttons--' . $btn;
+		foreach ( preg_split( '/\s+/', (string) ( $atts['class'] ?? '' ) ) as $c ) {
+			$class .= '' !== $c ? ' ' . sanitize_html_class( $c ) : '';
+		}
+		return array( $class, $style );
+	}
+
+	/**
 	 * Shortcode [rezervacie category="ID" service="ID" worker="ID"] – vykreslí rezervačný widget.
+	 *
+	 * Vzhľad pre jednu stránku: preset="theme|light|dark|custom" accent="#hex" radius="px" buttons="pill|round|square" class="…".
 	 *
 	 * @param array<string,mixed>|string $atts Atribúty shortcodu.
 	 * @return string HTML kontajner widgetu s konfiguráciou v data-config.
@@ -45,21 +111,23 @@ class Frontend {
 				'category' => '',
 				'service'  => '',
 				'worker'   => '',
+				'preset'   => '',
+				'accent'   => '',
+				'radius'   => '',
+				'buttons'  => '',
+				'class'    => '',
 			),
 			$atts,
 			'rezervacie'
 		);
-		if ( ! wp_script_is( 'rzv-widget', 'registered' ) ) {
-			self::register_assets();
-		}
-		wp_enqueue_style( 'rzv-widget' );
-		wp_enqueue_script( 'rzv-widget' );
+		self::enqueue();
+		[$class, $style] = self::look( $atts );
 
 		$cfg = array(
 			'api'     => esc_url_raw( rest_url( Rest::NS ) ),
 			'nonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 			'color'   => Settings::get( 'color_primary' ),
-			'preset'  => array_map( 'intval', $atts ),
+			'preset'  => array_map( 'intval', array_intersect_key( $atts, array_flip( array( 'category', 'service', 'worker' ) ) ) ),
 			'manage'  => isset( $_GET['rzv_manage'] ) ? sanitize_text_field( wp_unslash( $_GET['rzv_manage'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odkaz so správou rezervácie (vlastný token), iba čítanie.
 			'paid'    => isset( $_GET['rzv_paid'] ) ? sanitize_key( wp_unslash( $_GET['rzv_paid'] ) ) : ( isset( $_GET['rzv_pay'] ) ? 'cancel' : '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- návrat z platobnej brány, iba čítanie stavu.
 			'locale'  => get_locale(),
@@ -68,35 +136,34 @@ class Frontend {
 		);
 		$id  = 'rzv-' . wp_generate_password( 6, false, false );
 		return sprintf(
-			'<div id="%1$s" class="rzv-widget" style="--rzv-primary:%2$s" data-config="%3$s"><noscript>Rezervácia vyžaduje JavaScript.</noscript><div class="rzv-loading">Načítavam…</div></div>',
+			'<div id="%1$s" class="%4$s" style="%2$s" data-config="%3$s"><noscript>Rezervácia vyžaduje JavaScript.</noscript><div class="rzv-loading">Načítavam…</div></div>',
 			esc_attr( $id ),
-			esc_attr( Settings::get( 'color_primary' ) ),
-			esc_attr( wp_json_encode( $cfg ) )
+			esc_attr( $style ),
+			esc_attr( wp_json_encode( $cfg ) ),
+			esc_attr( $class )
 		);
 	}
 
 	/**
 	 * Shortcode [rezervacie_poukazky] – predaj darčekových poukážok a permanentiek.
 	 *
-	 * @param array<string,mixed>|string $atts Atribúty shortcodu (nepoužité, vyžaduje ich podpis shortcode callbacku).
+	 * @param array<string,mixed>|string $atts Atribúty shortcodu (vzhľad: preset, accent, radius, buttons, class).
 	 * @return string HTML kontajner widgetu s konfiguráciou v data-config.
 	 */
-	public static function shortcode_vouchers( $atts ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- podpis callbacku shortcodu.
-		if ( ! wp_script_is( 'rzv-widget', 'registered' ) ) {
-			self::register_assets();
-		}
-		wp_enqueue_style( 'rzv-widget' );
-		wp_enqueue_script( 'rzv-widget' );
-		$cfg = array(
+	public static function shortcode_vouchers( $atts ): string {
+		self::enqueue();
+		[$class, $style] = self::look( is_array( $atts ) ? $atts : array() );
+		$cfg             = array(
 			'api'   => esc_url_raw( rest_url( Rest::NS ) ),
 			'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 			'mode'  => 'vouchers',
 			'i18n'  => self::i18n(),
 		);
 		return sprintf(
-			'<div class="rzv-widget rzv-shop" style="--rzv-primary:%1$s" data-config="%2$s"><div class="rzv-loading">Načítavam…</div></div>',
-			esc_attr( Settings::get( 'color_primary' ) ),
-			esc_attr( wp_json_encode( $cfg ) )
+			'<div class="%3$s rzv-shop" style="%1$s" data-config="%2$s"><div class="rzv-loading">Načítavam…</div></div>',
+			esc_attr( $style ),
+			esc_attr( wp_json_encode( $cfg ) ),
+			esc_attr( $class )
 		);
 	}
 
@@ -124,6 +191,20 @@ class Frontend {
 	private static function i18n(): array {
 		return array(
 			'category'      => 'Vyberte kategóriu',
+			'categoryDone'  => 'Kategória',
+			'noServices'    => 'Online rezervácia sa pripravuje. Objednajte sa prosím telefonicky.',
+			'serviceDone'   => 'Služba',
+			'change'        => 'Zmeniť',
+			'other'         => 'Ostatné',
+			'services1'     => 'služba',
+			'services2'     => 'služby',
+			'services5'     => 'služieb',
+			'stage1'        => 'Služba',
+			'stage2'        => 'Termín',
+			'stage3'        => 'Vaše údaje',
+			'from'          => 'od',
+			'duration'      => 'Trvanie',
+			'workerLabel'   => 'Pracovník',
 			'service'       => 'Vyberte službu',
 			'addons'        => 'Doplnkové služby',
 			'worker'        => 'Vyberte pracovníka',
@@ -139,6 +220,15 @@ class Frontend {
 			'terms'         => 'Súhlasím so všeobecnými obchodnými podmienkami',
 			'privacy'       => 'Zásady ochrany osobných údajov',
 			'marketing'     => 'Chcem dostávať novinky a ponuky',
+			'termsPre'      => 'Súhlasím so',
+			'termsLink'     => 'všeobecnými obchodnými podmienkami',
+			'selectAll'     => 'Označiť všetky možnosti',
+			'consentMore'   => 'Podrobnosti',
+			'close'         => 'Zavrieť',
+			'required'      => 'povinné',
+			'understood'    => 'Rozumiem',
+			'termsTitle'    => 'Chýba súhlas s podmienkami',
+			'termsMissing'  => 'Rezerváciu možno odoslať len so súhlasom so všeobecnými obchodnými podmienkami. Zaškrtnite ho, prosím.',
 			'book'          => 'Rezervovať',
 			'noTimes'       => 'V tento deň nie sú voľné termíny.',
 			'waitlist'      => 'Prihlásiť sa ako náhradník na tento deň',

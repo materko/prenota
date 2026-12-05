@@ -57,7 +57,7 @@
 
   Widget.prototype.dur = function (m) {
     var hh = Math.floor(m / 60), mm = m % 60;
-    return (hh ? hh + 'h' : '') + (hh && mm ? ' ' : '') + (mm ? mm + 'min.' : '');
+    return (hh ? hh + ' h' : '') + (hh && mm ? ' ' : '') + (mm ? mm + ' min' : '');
   };
 
   Widget.prototype.emit = function (name, detail) {
@@ -89,64 +89,197 @@
 
   Widget.prototype.step = function (n, title, body, done) {
     return h('section', { class: 'rzv-step' + (done ? ' is-done' : '') }, [
-      h('h3', { class: 'rzv-step__title' }, [h('span', { class: 'rzv-step__num', text: String(n) }), title]),
+      h('h3', { class: 'rzv-step__title' }, [h('span', { class: 'rzv-step__num', text: done ? '✓' : String(n) }), title]),
       body
     ]);
+  };
+
+  // Text dokumentu (odseky oddelené prázdnym riadkom, „## “ = nadpis) ako prvky DOM.
+  function docNodes(text) {
+    return String(text || '').split(/\n\s*\n/).map(function (b) {
+      b = b.trim();
+      if (!b) return null;
+      return b.indexOf('## ') === 0 ? h('h4', { text: b.slice(3) }) : h('p', { text: b });
+    });
+  }
+
+  // Okno s dokumentom (obchodné podmienky, ochrana osobných údajov).
+  Widget.prototype.openDoc = function (title, text) {
+    var dlg = h('dialog', { class: 'rzv-doc', 'aria-label': title });
+    var close = function () { if (dlg.close) dlg.close(); dlg.remove(); };
+    dlg.appendChild(h('div', { class: 'rzv-doc__head' }, [h('strong', { text: title }), h('button', { type: 'button', class: 'rzv-doc__x', 'aria-label': this.t.close, text: '×', onclick: close })]));
+    dlg.appendChild(h('div', { class: 'rzv-doc__body' }, docNodes(text)));
+    dlg.appendChild(h('div', { class: 'rzv-doc__foot' }, [h('button', { type: 'button', class: 'rzv-btn', text: this.t.close, onclick: close })]));
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('cancel', function () { dlg.remove(); });
+    this.root.appendChild(dlg);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  };
+
+  // Krátke upozornenie v okne s jedným tlačidlom.
+  Widget.prototype.alert = function (title, text, after) {
+    var dlg = h('dialog', { class: 'rzv-doc rzv-doc--alert', role: 'alertdialog', 'aria-label': title });
+    var close = function () { if (dlg.close) dlg.close(); dlg.remove(); if (after) after(); };
+    var ok = h('button', { type: 'button', class: 'rzv-btn rzv-btn--primary', text: this.t.understood, onclick: close });
+    dlg.appendChild(h('div', { class: 'rzv-doc__body' }, [h('div', { class: 'rzv-doc__icon', 'aria-hidden': 'true', text: '!' }), h('strong', { text: title }), h('p', { text: text }), ok]));
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    this.root.appendChild(dlg);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    ok.focus();
+  };
+
+  // Odkaz na dokument: adresa z nastavení, alebo okno s textom.
+  Widget.prototype.docLink = function (label, url, text, title) {
+    var self = this;
+    if (url) return h('a', { href: url, target: '_blank', rel: 'noopener', text: label });
+    if (text) return h('button', { type: 'button', class: 'rzv-link rzv-link--inline', text: label, onclick: function (e) { e.preventDefault(); self.openDoc(title, text); } });
+    return document.createTextNode(label);
+  };
+
+  // Súhlasy pod formulárom: označiť všetko, marketing (nepovinný), obchodné podmienky (povinné), ochrana údajov.
+  Widget.prototype.consents = function (st) {
+    var t = this.t, c = st.consents || {}, self = this;
+    var box = h('div', { class: 'rzv-consents' });
+    var list = h('div', { class: 'rzv-consents__list' });
+    var terms = h('input', { type: 'checkbox', name: 'terms', 'aria-required': 'true' });
+    var marketing = c.marketing === false ? null : h('input', { type: 'checkbox', name: 'marketing' });
+    var boxes = [marketing, terms].filter(Boolean);
+    var all = null;
+    if (c.all && boxes.length > 1) {
+      all = h('input', { type: 'checkbox' });
+      all.addEventListener('change', function () { boxes.forEach(function (b) { b.checked = all.checked; }); });
+      boxes.forEach(function (b) { b.addEventListener('change', function () { all.checked = boxes.every(function (x) { return x.checked; }); }); });
+      box.appendChild(h('label', { class: 'rzv-check rzv-check--all' }, [all, h('span', { text: t.selectAll })]));
+    }
+    if (marketing) {
+      var detail = c.marketing_detail ? h('div', { class: 'rzv-consents__detail', hidden: true }, docNodes(c.marketing_detail)) : null;
+      var more = detail ? h('button', { type: 'button', class: 'rzv-link rzv-link--inline', 'aria-expanded': 'false', text: t.consentMore, onclick: function (e) {
+        e.preventDefault();
+        detail.hidden = !detail.hidden;
+        more.setAttribute('aria-expanded', detail.hidden ? 'false' : 'true');
+      } }) : null;
+      list.appendChild(h('label', { class: 'rzv-check' }, [marketing, h('span', null, [c.marketing_label || t.marketing, more ? ' ' : null, more])]));
+      if (detail) list.appendChild(detail);
+    }
+    var termsRow = h('label', { class: 'rzv-check rzv-check--required' }, [terms, h('span', null, [t.termsPre + ' ', self.docLink(t.termsLink, c.terms_url || st.terms_url, c.terms_text, 'Všeobecné obchodné podmienky'), ' ', h('em', { class: 'rzv-req', text: t.required })])]);
+    var termsErr = h('p', { class: 'rzv-consents__error', role: 'alert', hidden: true, text: t.termsMissing });
+    terms.addEventListener('change', function () { if (terms.checked) { termsRow.classList.remove('is-missing'); termsErr.hidden = true; } });
+    list.appendChild(termsRow);
+    list.appendChild(termsErr);
+    // Kontrola pred odoslaním: bez súhlasu s podmienkami upozorní oknom a označí riadok.
+    box.rzvValidate = function () {
+      if (terms.checked) return true;
+      termsRow.classList.add('is-missing');
+      termsErr.hidden = false;
+      self.alert(t.termsTitle, t.termsMissing, function () { termsRow.scrollIntoView({ behavior: 'smooth', block: 'center' }); terms.focus(); });
+      return false;
+    };
+    box.appendChild(list);
+    if (c.privacy_url || st.privacy_url || c.privacy_text) {
+      box.appendChild(h('p', { class: 'rzv-consents__privacy' }, [self.docLink(t.privacy, c.privacy_url || st.privacy_url, c.privacy_text, t.privacy)]));
+    }
+    return box;
+  };
+
+  // Hotový krok zbalený do jedného riadku s možnosťou zmeny.
+  Widget.prototype.doneStep = function (label, value, meta, onChange) {
+    return h('section', { class: 'rzv-step rzv-step--compact is-done' }, [
+      h('span', { class: 'rzv-step__num', text: '✓' }),
+      h('span', { class: 'rzv-step__sum' }, [h('small', { text: label }), h('span', { class: 'rzv-step__val' }, [h('strong', { text: value }), meta ? ' ' : null, meta ? h('span', { class: 'rzv-step__meta', text: meta }) : null])]),
+      h('button', { type: 'button', class: 'rzv-link', text: this.t.change, onclick: onChange })
+    ]);
+  };
+
+  Widget.prototype.price = function (x) {
+    return (x.price_from ? this.t.from + ' ' : '') + this.money(x.price);
   };
 
   Widget.prototype.render = function () {
     var self = this, t = this.t, cat = this.cat, s = this.s, n = 1;
     var frag = document.createDocumentFragment();
     var preset = this.cfg.preset || {};
+    var st = cat.settings;
 
-    frag.appendChild(h('div', { class: 'rzv-head', text: cat.business }));
+    // Kategórie: hlavné a podkategórie (podkategória = nadpis skupiny služieb).
+    var byId = {};
+    cat.categories.forEach(function (c) { byId[c.id] = c; });
+    function topOf(id) { var c = byId[id]; if (!c) return 0; return c.parent_id && byId[c.parent_id] ? c.parent_id : c.id; }
+    var cats = cat.categories.filter(function (c) {
+      return topOf(c.id) === c.id && cat.services.some(function (x) { return topOf(x.category_id) === c.id; });
+    });
+    var uncategorized = cat.services.some(function (x) { return !topOf(x.category_id); });
+    if (!cat.services.length) { this.root.innerHTML = ''; this.root.appendChild(h('div', { class: 'rzv-done' }, [h('p', { text: t.noServices })])); return; }
+    function pick(id) { s.category = id; s.service = null; self.resetFrom('service'); self.render(); }
 
     // 1. Kategória
-    var cats = cat.categories.filter(function (c) {
-      return cat.services.some(function (x) { return x.category_id === c.id; });
-    });
-    var uncategorized = cat.services.some(function (x) { return !x.category_id || !cats.some(function (c) { return c.id === x.category_id; }); });
-    if (cats.length > 1 && !preset.service && !preset.category) {
-      frag.appendChild(this.step(n++, t.category, h('div', { class: 'rzv-chips' }, cats.map(function (c) {
-        return h('button', {
-          type: 'button', class: 'rzv-chip' + (s.category === c.id ? ' is-active' : ''), text: c.name,
-          onclick: function () { s.category = c.id; s.service = null; self.resetFrom('service'); self.render(); }
+    if (cats.length + (uncategorized ? 1 : 0) > 1 && !preset.service && !preset.category) {
+      if (s.category) {
+        frag.appendChild(this.doneStep(t.categoryDone, s.category === -1 ? t.other : (byId[s.category] || {}).name || '', '', function () { pick(0); }));
+        n++;
+      } else {
+        var cards = st.layout !== 'chips';
+        var list = cats.map(function (c) {
+          return h('button', { type: 'button', class: cards ? 'rzv-catcard' : 'rzv-chip', onclick: function () { pick(c.id); } }, cards ? [
+            h('strong', { text: c.name }),
+            c.description ? h('small', { text: c.description }) : null
+          ] : [c.name]);
         });
-      }).concat(uncategorized ? [h('button', {
-        type: 'button', class: 'rzv-chip' + (s.category === -1 ? ' is-active' : ''), text: 'Ostatné',
-        onclick: function () { s.category = -1; s.service = null; self.resetFrom('service'); self.render(); }
-      })] : [])), !!s.category));
+        if (uncategorized) list.push(h('button', { type: 'button', class: cards ? 'rzv-catcard' : 'rzv-chip', onclick: function () { pick(-1); } }, [h('strong', { text: t.other })]));
+        frag.appendChild(this.step(n++, t.category, h('div', { class: cards ? 'rzv-catgrid' : 'rzv-chips' }, list), false));
+      }
     } else if (!s.category) {
       s.category = cats.length === 1 && !uncategorized ? cats[0].id : -2; // -2 = všetko
     }
     if (!s.category) return this.paint(frag);
 
     // 2. Služba
+    var exact = s.category > 0 && topOf(s.category) !== s.category; // shortcode s podkategóriou
     var services = cat.services.filter(function (x) {
       if (s.category === -2) return true;
-      if (s.category === -1) return !x.category_id || !cats.some(function (c) { return c.id === x.category_id; });
-      return x.category_id === s.category;
+      if (s.category === -1) return !topOf(x.category_id);
+      return exact ? x.category_id === s.category : topOf(x.category_id) === s.category;
     });
     if (!preset.service) {
-      frag.appendChild(this.step(n++, t.service, h('div', { class: 'rzv-list' }, services.map(function (x) {
-        return h('button', {
-          type: 'button', class: 'rzv-item' + (s.service && s.service.id === x.id ? ' is-active' : ''),
-          onclick: function () { s.service = x; self.resetFrom('addons'); self.render(); }
-        }, [
-          h('span', { class: 'rzv-item__main' }, [
-            h('strong', { text: x.name + (cat.settings.show_duration ? ' (' + self.dur(x.duration) + ')' : '') }),
-            x.description ? h('small', { text: x.description }) : null
-          ]),
-          cat.settings.show_prices && x.price > 0 ? h('span', { class: 'rzv-item__price', text: self.money(x.price) }) : null
-        ]);
-      })), !!s.service));
+      if (s.service) {
+        frag.appendChild(this.doneStep(t.serviceDone, s.service.name,
+          [st.show_duration ? self.dur(s.service.duration) : '', st.show_prices && s.service.price > 0 ? self.price(s.service) : ''].filter(Boolean).join(' · '),
+          function () { s.service = null; self.resetFrom('service'); self.render(); }));
+        n++;
+      } else {
+        var groups = [], gmap = {};
+        services.forEach(function (x) {
+          var c = byId[x.category_id], label = '';
+          if (s.category === -2) label = c ? (c.parent_id && byId[c.parent_id] ? byId[c.parent_id].name + ' · ' + c.name : c.name) : t.other;
+          else if (c && x.category_id !== s.category && !exact) label = c.name;
+          if (!gmap[label]) { gmap[label] = { label: label, items: [], order: label ? cat.categories.indexOf(c) + 1 : 0 }; groups.push(gmap[label]); }
+          gmap[label].items.push(x);
+        });
+        groups.sort(function (a, b) { return a.order - b.order; });
+        var body = h('div', { class: 'rzv-groups' }, groups.map(function (g) {
+          return h('div', { class: 'rzv-group' }, [
+            g.label ? h('h4', { class: 'rzv-group__title', text: g.label }) : null,
+            h('div', { class: 'rzv-list' }, g.items.map(function (x) {
+              return h('button', { type: 'button', class: 'rzv-item', onclick: function () { s.service = x; self.resetFrom('addons'); self.jump = 'next'; self.render(); } }, [
+                h('span', { class: 'rzv-item__main' }, [
+                  h('strong', { text: x.name }),
+                  x.description ? h('small', { text: x.description }) : null
+                ]),
+                st.show_duration ? h('span', { class: 'rzv-item__dur', text: self.dur(x.duration) }) : null,
+                st.show_prices && x.price > 0 ? h('span', { class: 'rzv-item__price', text: self.price(x) }) : null,
+                h('span', { class: 'rzv-item__go', 'aria-hidden': 'true', text: '›' })
+              ]);
+            }))
+          ]);
+        }));
+        frag.appendChild(this.step(n++, t.service, body, false));
+      }
     }
     if (!s.service) return this.paint(frag);
 
     // Doplnkové služby
     var addons = cat.addons.filter(function (a) { return s.service.addons.indexOf(a.id) >= 0; });
     if (addons.length) {
-      frag.appendChild(this.step(n++, t.addons, h('div', { class: 'rzv-list' }, addons.map(function (a) {
+      frag.appendChild(this.step(n++, t.addons, h('div', { class: 'rzv-list rzv-list--addons' }, addons.map(function (a) {
         var on = s.addons.indexOf(a.id) >= 0;
         return h('label', { class: 'rzv-item rzv-item--check' + (on ? ' is-active' : '') }, [
           h('input', {
@@ -161,20 +294,20 @@
           ]),
           a.price > 0 ? h('span', { class: 'rzv-item__price', text: '+' + self.money(a.price) }) : null
         ]);
-      })), true));
+      })), false));
     }
 
     // Pracovník
     var workers = cat.workers.filter(function (w) { return s.service.workers.indexOf(w.id) >= 0; });
     if (cat.settings.worker_choice && workers.length > 1 && !preset.worker) {
       frag.appendChild(this.step(n++, t.worker, h('div', { class: 'rzv-chips' }, [
-        h('button', { type: 'button', class: 'rzv-chip' + (!s.worker ? ' is-active' : ''), text: t.anyWorker, onclick: function () { s.worker = 0; self.resetFrom('date'); self.render(); } })
+        h('button', { type: 'button', class: 'rzv-chip' + (!s.worker ? ' is-active' : ''), text: t.anyWorker, onclick: function () { s.worker = 0; self.resetFrom('date'); self.jump = '.rzv-cal'; self.render(); } })
       ].concat(workers.map(function (w) {
         return h('button', {
           type: 'button', class: 'rzv-chip rzv-chip--worker' + (s.worker === w.id ? ' is-active' : ''),
-          onclick: function () { s.worker = w.id; self.resetFrom('date'); self.render(); }
+          onclick: function () { s.worker = w.id; self.resetFrom('date'); self.jump = '.rzv-cal'; self.render(); }
         }, [w.photo ? h('img', { src: w.photo, alt: '' }) : null, w.name]);
-      }))), true));
+      }))), false));
     }
 
     // Dátum
@@ -191,10 +324,53 @@
   };
 
   Widget.prototype.paint = function (frag) {
-    var y = window.scrollY;
+    var y = window.scrollY, s = this.s, t = this.t, cat = this.cat;
     this.root.innerHTML = '';
-    this.root.appendChild(frag);
+    if (this.cfg.mode === 'vouchers' || !cat.services) { this.root.appendChild(frag); window.scrollTo(0, y); return; }
+    var st = cat.settings;
+    if (st.steps) {
+      var stage = !s.service ? 0 : (!s.time ? 1 : 2);
+      this.root.appendChild(h('ol', { class: 'rzv-progress' }, [t.stage1, t.stage2, t.stage3].map(function (label, i) {
+        return h('li', { class: i < stage ? 'is-done' : (i === stage ? 'is-current' : '') }, [h('span', { text: i < stage ? '✓' : String(i + 1) }), label]);
+      })));
+    }
+    var main = h('div', { class: 'rzv-main' });
+    main.appendChild(frag);
+    var shell = h('div', { class: 'rzv-shell' + (s.service ? ' has-aside' : '') }, [main]);
+    if (s.service) {
+      var self = this;
+      var addons = cat.addons.filter(function (a) { return s.addons.indexOf(a.id) >= 0; });
+      var total = s.service.price + addons.reduce(function (a, b) { return a + b.price; }, 0);
+      var dur = s.service.duration + addons.reduce(function (a, b) { return a + b.duration; }, 0);
+      var worker = cat.workers.find(function (w) { return w.id === s.worker; });
+      var dt = s.date ? new Date(s.date + 'T12:00:00') : null;
+      var row = function (label, value) { return value ? h('div', { class: 'rzv-aside__row' }, [h('small', { text: label }), h('span', { text: value })]) : null; };
+      shell.appendChild(h('aside', { class: 'rzv-aside' }, [
+        h('div', { class: 'rzv-aside__title', text: t.yourBooking }),
+        row(t.stage1, s.service.name),
+        addons.length ? row(t.addons, addons.map(function (a) { return a.name; }).join(', ')) : null,
+        row(t.duration, self.dur(dur)),
+        worker ? row(t.workerLabel, worker.name) : null,
+        dt ? row(t.stage2, t.days[(dt.getDay() + 6) % 7] + ' ' + dt.getDate() + '. ' + (dt.getMonth() + 1) + '. ' + dt.getFullYear() + (s.time ? ', ' + s.time : '')) : null,
+        st.show_prices && total > 0 ? h('div', { class: 'rzv-aside__total' }, [h('small', { text: t.total }), h('strong', { text: (s.service.price_from ? t.from + ' ' : '') + self.money(total) })]) : null
+      ]));
+    }
+    this.root.appendChild(shell);
     window.scrollTo(0, y);
+    this.jumpNow(main);
+  };
+
+  // Po výbere odroluje na ďalší krok: 'next' = prvý otvorený krok, inak krok obsahujúci daný prvok.
+  // Ak cieľ ešte nie je vykreslený (časy sa načítavajú), počká na ďalšie vykreslenie.
+  Widget.prototype.jumpNow = function (main) {
+    var sel = this.jump;
+    if (!sel) return;
+    var el = sel === 'next' ? main.querySelector('.rzv-step:not(.rzv-step--compact)') : main.querySelector(sel);
+    if (!el) return;
+    this.jump = '';
+    var step = el.closest('.rzv-step') || el;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () { step.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }, 30);
   };
 
   Widget.prototype.resetFrom = function (what) {
@@ -250,7 +426,7 @@
           class: 'rzv-cal__day' + (free ? ' is-free' : '') + (s.date === date ? ' is-active' : '') + (waitOk ? ' is-wait' : ''),
           disabled: !(free || waitOk),
           text: String(d),
-          onclick: function () { s.date = date; s.time = ''; s.times = null; self.render(); }
+          onclick: function () { s.date = date; s.time = ''; s.times = null; self.jump = '.rzv-times, .rzv-empty'; self.render(); }
         }));
       })(d);
     }
@@ -296,7 +472,7 @@
       return h('div', { class: 'rzv-times__group' }, [
         h('div', { class: 'rzv-times__label', text: label }),
         h('div', { class: 'rzv-times' }, list.map(function (tm) {
-          return h('button', { type: 'button', class: 'rzv-time' + (s.time === tm ? ' is-active' : ''), text: tm, onclick: function () { s.time = tm; self.render(); } });
+          return h('button', { type: 'button', class: 'rzv-time' + (s.time === tm ? ' is-active' : ''), text: tm, onclick: function () { s.time = tm; self.jump = '.rzv-form'; self.render(); } });
         }))
       ]);
     }
@@ -364,18 +540,31 @@
   };
 
   Widget.prototype.fieldEl = function (f) {
-    var name = 'answers[' + f.id + ']', t = this.t;
+    var name = 'answers[' + f.id + ']', t = this.t, el;
     var label = f.label + (f.required ? ' *' : '');
-    if (f.type === 'textarea') return h('label', { class: 'rzv-field rzv-field--wide' }, [h('span', { text: label }), h('textarea', { name: name, required: f.required, rows: '3' })]);
-    if (f.type === 'select') return h('label', { class: 'rzv-field rzv-field--wide' }, [h('span', { text: label }), h('select', { name: name, required: f.required }, [h('option', { value: '', text: t.choose })].concat(f.options.map(function (o) { return h('option', { value: o, text: o }); })))]);
-    if (f.type === 'radio' || f.type === 'checkbox' || f.type === 'yesno') {
+    var help = f.help ? h('small', { class: 'rzv-field__help', text: f.help }) : null;
+    var warn = h('div', { class: 'rzv-field__warn', role: 'alert' });
+    // Overovacia otázka: pri inej než požadovanej odpovedi hneď ukázať správu.
+    var verify = function (e) {
+      if (!f.expect) return;
+      var v = e.target.type === 'radio' && !e.target.checked ? '' : e.target.value;
+      var bad = v !== '' && v !== f.expect;
+      warn.textContent = bad ? f.fail : '';
+      el.classList.toggle('is-invalid', bad);
+    };
+    if (f.type === 'confirm') {
+      return h('label', { class: 'rzv-check rzv-field--wide rzv-check--confirm' }, [h('input', { type: 'checkbox', name: name, value: '1', required: true }), h('span', {}, [label, help])]);
+    }
+    if (f.type === 'textarea') el = h('label', { class: 'rzv-field rzv-field--wide' }, [h('span', { text: label }), h('textarea', { name: name, required: f.required, rows: '3' }), help]);
+    else if (f.type === 'select') el = h('label', { class: 'rzv-field rzv-field--wide' }, [h('span', { text: label }), h('select', { name: name, required: f.required, onchange: verify }, [h('option', { value: '', text: t.choose })].concat(f.options.map(function (o) { return h('option', { value: o, text: o }); }))), help, warn]);
+    else if (f.type === 'radio' || f.type === 'checkbox' || f.type === 'yesno') {
       var opts = f.type === 'yesno' ? [t.yes, t.no] : f.options;
       var type = f.type === 'checkbox' ? 'checkbox' : 'radio';
-      return h('fieldset', { class: 'rzv-field rzv-field--wide rzv-options' }, [h('legend', { text: label })].concat(opts.map(function (o) {
-        return h('label', {}, [h('input', { type: type, name: name + (type === 'checkbox' ? '[]' : ''), value: o, required: type === 'radio' && f.required }), ' ' + o]);
-      })));
-    }
-    return h('label', { class: 'rzv-field rzv-field--wide' }, [h('span', { text: label }), h('input', { type: 'text', name: name, required: f.required })]);
+      el = h('fieldset', { class: 'rzv-field rzv-field--wide rzv-options' }, [h('legend', { text: label })].concat(opts.map(function (o) {
+        return h('label', { class: 'rzv-option' }, [h('input', { type: type, name: name + (type === 'checkbox' ? '[]' : ''), value: o, required: type === 'radio' && f.required, onchange: verify }), h('span', { text: o })]);
+      })).concat([help, warn]));
+    } else el = h('label', { class: 'rzv-field' + (f.type === 'text' ? ' rzv-field--wide' : '') }, [h('span', { text: label }), h('input', { type: f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : 'text'), name: name, required: f.required, step: f.type === 'number' ? 'any' : null }), help]);
+    return el;
   };
 
   Widget.prototype.detailsEl = function () {
@@ -392,7 +581,7 @@
       h('div', {}, [h('strong', { text: s.service.name }), addons.length ? ' + ' + addons.map(function (a) { return a.name; }).join(', ') : '']),
       h('div', { text: t.days[(dt.getDay() + 6) % 7] + ' ' + dt.getDate() + '. ' + (dt.getMonth() + 1) + '. ' + dt.getFullYear() + ', ' + s.time + ' (' + self.dur(dur) + ')' + (worker ? ' · ' + worker.name : '') }),
       h('div', { class: 'rzv-summary__applied' }),
-      cat.settings.show_prices && total > 0 ? h('div', { class: 'rzv-summary__total', 'data-total': total }, [t.total + ': ', h('strong', { class: 'rzv-total', text: self.money(total) })]) : null,
+      cat.settings.show_prices && total > 0 ? h('div', { class: 'rzv-summary__total', 'data-total': total }, [t.total + ': ', h('strong', { class: 'rzv-total', text: (s.service.price_from ? t.from + ' ' : '') + self.money(total) })]) : null,
       h('div', { class: 'rzv-summary__pay' })
     ]);
     form.appendChild(summary);
@@ -445,10 +634,7 @@
     var modules = h('div', { class: 'rzv-modules' });
     form.appendChild(modules);
 
-    var termsLabel = cat.settings.terms_url ? h('a', { href: cat.settings.terms_url, target: '_blank', rel: 'noopener', text: t.terms }) : t.terms;
-    form.appendChild(h('label', { class: 'rzv-check' }, [h('input', { type: 'checkbox', name: 'terms', required: true }), ' ', termsLabel, ' *']));
-    form.appendChild(h('label', { class: 'rzv-check' }, [h('input', { type: 'checkbox', name: 'marketing' }), ' ' + t.marketing]));
-    if (cat.settings.privacy_url) form.appendChild(h('p', { class: 'rzv-small' }, [h('a', { href: cat.settings.privacy_url, target: '_blank', rel: 'noopener', text: t.privacy })]));
+    form.appendChild(this.consents(cat.settings));
     if (cat.settings.cancel_policy) form.appendChild(h('p', { class: 'rzv-small', text: cat.settings.cancel_policy }));
     form.appendChild(h('input', { type: 'text', name: 'website', class: 'rzv-hp', tabindex: '-1', autocomplete: 'off' }));
     var submit = h('button', { type: 'submit', class: 'rzv-btn rzv-btn--primary', text: t.book });
@@ -457,6 +643,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
+      var bad = form.querySelector('.is-invalid');
+      if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      var cons = form.querySelector('.rzv-consents');
+      if (cons && cons.rzvValidate && !cons.rzvValidate()) return;
       var d = self.formData(form);
       d.service_id = s.service.id; d.worker_id = s.worker; d.date = s.date; d.time = s.time; d.addons = s.addons; d.codes = s.codes || [];
       self.emit('payload', { payload: d, state: s, form: form });

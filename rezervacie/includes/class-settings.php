@@ -75,6 +75,11 @@ class Settings {
 			'notify_emails'             => '',
 			'reminder'                  => 1,
 			'reminder_hours'            => 24,
+			'reminder_mode'             => 'hours', // Hours = X hodín pred termínom, days = X dní vopred v určenú hodinu.
+			'reminder_days'             => 1,
+			'reminder_time'             => '08:00',
+			'reminder2'                 => 0,     // Druhá pripomienka krátko pred termínom.
+			'reminder2_hours'           => 2,
 			'email_footer'              => '',
 			'tpl_pending_subject'       => 'Rezervácia prijatá – čaká na potvrdenie',
 			'tpl_pending_body'          => "Dobrý deň {meno},\n\nďakujeme za rezerváciu. Vaša požiadavka čaká na potvrdenie.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
@@ -147,7 +152,17 @@ class Settings {
 			'color_primary'             => '#c2185b',
 			'show_prices'               => 1,
 			'show_duration'             => 1,
-		);
+			'look_preset'               => 'theme',  // Theme = farby a písma z témy, light, dark, custom = vlastné farby.
+			'look_custom_color'         => 0,        // 1 = použiť „Hlavnú farbu“ aj pri štýle podľa témy.
+			'look_color_bg'             => '#ffffff',
+			'look_color_text'           => '#222222',
+			'look_radius'               => 14,       // Zaoblenie kariet v px.
+			'look_buttons'              => 'pill',   // Pill = zaoblené tlačidlá, round = mierne, square = hranaté.
+			'look_layout'               => 'cards',  // Cards = dlaždice kategórií, chips = štítky v riadku.
+			'look_steps'                => 1,        // Ukazovateľ krokov nad formulárom.
+			'look_width'                => 880,
+			'look_css'                  => '',
+		) + Consents::defaults();
 	}
 
 	/**

@@ -100,3 +100,30 @@
 .rzv-badge--r-pending { background: #fff3cd; color: #7a5b00; }
 .rzv-badge--r-hidden { background: #e2e3e5; color: #41464b; }
 .rzv-levels th { text-align: left; font-weight: 600; padding: 2px 8px 2px 0; }
+
+/* F5: štítky zákazníkov, zdroj z cenníka, pravidlá pracovníka, kontrola */
+.rzv-tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #fff; background: var(--tag, #646970); white-space: nowrap; }
+.rzv-tag--alert { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tag, #d63638); margin: 0 3px; }
+.rzv-tag--alert::before { content: "! "; font-weight: 700; }
+.rzv-ed-tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.rzv-ev .rzv-tagdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 2px; vertical-align: 1px; }
+.rzv-ev .rzv-tagdot--alert { outline: 2px solid #fff; box-shadow: 0 0 0 3px currentColor; }
+.rzv-src { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #e5f5f6; color: #0e7f87; vertical-align: 1px; }
+.rzv-src--verify { background: #f0e6fa; color: #5b2a86; }
+.rzv-skills { max-width: 760px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 10px 14px; max-height: 460px; overflow-y: auto; }
+.rzv-skills ul { margin: 0; }
+.rzv-skills ul ul { margin: 2px 0 8px 24px; columns: 2; column-gap: 24px; }
+.rzv-skills ul ul ul { columns: 1; }
+.rzv-skills li { margin: 2px 0; break-inside: avoid; }
+.rzv-skills__legend { margin: 0 0 8px; font-weight: 600; }
+.rzv-skills--allow .rzv-skills__legend { color: #0f5132; }
+.rzv-skills--deny .rzv-skills__legend { color: #842029; }
+.rzv-skills li.is-whole > ul { opacity: .45; }
+.rzv-health__h { margin-top: 22px; }
+.rzv-health__h--error { color: #b32d2e; }
+.rzv-health__h--warn { color: #8a6d00; }
+.rzv-health__h .count { font-weight: 400; color: #646970; }
+.rzv-health__fix { white-space: nowrap; }
+.rzv-quickfix { display: inline-flex; gap: 4px; align-items: center; margin-right: 6px; }
+.rzv-health tr.is-fixed td { opacity: .5; }
+.rzv-fixed { color: #00a32a; font-weight: 600; margin-right: 6px; }

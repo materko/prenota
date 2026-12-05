@@ -37,6 +37,12 @@
     });
   }
 
+  function tagEls(tags) {
+    return (tags || []).map(function (t) {
+      return h('span', { class: 'rzv-tag' + (t.alert ? ' rzv-tag--alert' : ''), style: '--tag:' + t.color, title: t.note || '', text: t.name });
+    });
+  }
+
   function svc(id) { return R.services.find(function (s) { return s.id === +id; }); }
   function worker(id) { return R.workers.find(function (w) { return w.id === +id; }); }
 
@@ -80,6 +86,7 @@
           h('strong', { text: b.customer_name }), ' · ', b.phone || '', ' · ', b.email || '', ' ',
           h('a', { href: 'admin.php?page=rzv-customers&edit=' + b.customer_id, target: '_blank', text: 'karta zákazníka' })
         ]));
+        if (b.tags && b.tags.length) custBox.appendChild(h('div', { class: 'rzv-ed-tags' }, tagEls(b.tags)));
         return;
       }
       var search = h('input', { type: 'search', placeholder: 'Hľadať existujúceho zákazníka (meno, telefón, e-mail)…', class: 'widefat' });
@@ -454,8 +461,10 @@
         } else {
           var w = worker(d.worker_id);
           var color = d.color || (w && w.color) || '#2271b1';
-          el = h('div', { class: 'rzv-ev rzv-ev--' + d.status, style: style + '--ev:' + color, title: d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + ' ' + d.title + ' · ' + d.service + (w ? ' · ' + w.name : '') + (d.note ? '\n' + d.note : '') }, [
-            h('strong', { text: d.start.slice(11, 16) + ' ' + d.title }),
+          el = h('div', { class: 'rzv-ev rzv-ev--' + d.status, style: style + '--ev:' + color, title: d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + ' ' + d.title + ' · ' + d.service + (w ? ' · ' + w.name : '') + (d.tags && d.tags.length ? '\n' + d.tags.map(function (t) { return t.name; }).join(', ') : '') + (d.note ? '\n' + d.note : '') }, [
+            h('strong', {}, [d.start.slice(11, 16) + ' ' + d.title + ' '].concat((d.tags || []).map(function (t) {
+              return h('i', { class: 'rzv-tagdot' + (t.alert ? ' rzv-tagdot--alert' : ''), style: 'background:' + t.color, title: t.name });
+            }))),
             h('span', { text: d.service + (!c.worker && w && self.view === 'week' ? ' · ' + w.name : '') })
           ]);
           el.addEventListener('click', function (e) { e.stopPropagation(); openBooking(d.id, function () { self.load(); }); });
@@ -529,6 +538,46 @@
     if (e.target.classList.contains('rzv-hours-custom')) {
       e.target.closest('.rzv-hours').querySelector('.rzv-hours-table').classList.toggle('is-disabled', !e.target.checked);
     }
+  });
+
+  /* Pracovník: čo robí (všetko / len vybrané / všetko okrem / ručne). */
+  var skills = document.querySelector('.rzv-skills');
+  if (skills) {
+    var modeSel = document.querySelector(skills.getAttribute('data-mode'));
+    var manualRow = document.querySelector('[name="f[services][]"]');
+    manualRow = manualRow ? manualRow.closest('tr') : null;
+    var syncSkills = function () {
+      var m = modeSel ? modeSel.value : 'manual';
+      var rules = m === 'allow' || m === 'deny';
+      skills.closest('tr').style.display = rules ? '' : 'none';
+      if (manualRow) manualRow.style.display = m === 'manual' ? '' : 'none';
+      skills.className = 'rzv-skills rzv-skills--' + m;
+      skills.querySelector('.rzv-skills__legend').textContent = m === 'allow'
+        ? 'Zaškrtnite, čo pracovník ROBÍ. Všetko ostatné nerobí.'
+        : 'Zaškrtnite, čo pracovník NEROBÍ. Všetko ostatné robí – aj služby, ktoré pribudnú neskôr.';
+      skills.querySelectorAll('.rzv-skills__catbox').forEach(function (cb) {
+        cb.closest('li').classList.toggle('is-whole', cb.checked);
+      });
+    };
+    if (modeSel) modeSel.addEventListener('change', syncSkills);
+    skills.addEventListener('change', syncSkills);
+    syncSkills();
+  }
+
+  /* Kontrola: rýchle doplnenie trvania / ceny. */
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest('.rzv-quickfix');
+    if (!f) return;
+    e.preventDefault();
+    var btn = f.querySelector('button');
+    btn.disabled = true;
+    api('/admin/quickfix', { method: 'POST', body: { type: f.getAttribute('data-type'), id: +f.getAttribute('data-id'), field: f.getAttribute('data-field'), value: f.querySelector('input').value } })
+      .then(function () {
+        var tr = f.closest('tr');
+        tr.classList.add('is-fixed');
+        f.replaceWith(h('span', { class: 'rzv-fixed', text: '✓ doplnené' }));
+      })
+      .catch(function (err) { btn.disabled = false; window.alert(err.message); });
   });
 
   var root = document.getElementById('rzv-calendar');

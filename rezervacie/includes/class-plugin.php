@@ -39,9 +39,12 @@ final class Plugin {
 		add_action( 'init', array( Frontend::class, 'init' ) );
 		add_action( 'init', array( Ratings::class, 'init' ) );
 		Sync\Manager::init();
+		Cennik::init();
+		Consents::init();
 		if ( is_admin() ) {
 			Admin\Admin::init();
 			Admin\Calendars::init();
+			Admin\Catalog::init();
 		}
 		do_action( 'rezervacie_loaded' );
 	}

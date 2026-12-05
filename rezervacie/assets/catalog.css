@@ -1,0 +1,98 @@
+/* Obrazovka Služby a kategórie */
+.rzc-wrap { max-width: 1160px; padding-bottom: 90px; }
+.rzc-header h1 { font-size: 26px; margin: 10px 0 6px; }
+.rzc-intro { font-size: 14px; color: #50575e; max-width: 860px; margin: 0 0 14px; }
+.rzc-alert { background: #fcf9e8; border: 1px solid #f0c33c; border-left-width: 4px; border-radius: 4px; padding: 10px 12px; margin: 0 0 14px; max-width: 860px; }
+.rzc-alert .dashicons { color: #b26200; }
+.rzc-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.rzc-tools .button .dashicons { vertical-align: text-bottom; font-size: 17px; }
+.rzc-search { position: relative; flex: 1 1 240px; max-width: 340px; }
+.rzc-search .dashicons { position: absolute; left: 8px; top: 7px; color: #8c8f94; }
+.rzc-search input { width: 100%; padding-left: 32px; min-height: 32px; }
+.rzc-filter { white-space: nowrap; }
+
+.rzc-in { border: 1px solid #c3c4c7; border-radius: 4px; padding: 6px 8px; font-size: 14px; min-height: 34px; background: #fff; }
+.rzc-in:focus { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; outline: 0; }
+.rzc-in[readonly] { background: #f6f7f7; color: #50575e; }
+
+.rzc-legend, .rzc-item { display: grid; grid-template-columns: 28px minmax(0, 1fr) 96px 76px 104px 56px 30px 34px; gap: 8px; align-items: center; }
+.rzc-legend { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #646970; padding: 0 12px 6px 12px; }
+.rzc-legend span:nth-child(n+3) { text-align: center; }
+
+.rzc-kat { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.rzc-kat--fixed { border-style: dashed; }
+.rzc-kat-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+.rzc-kat-name { font-size: 16px; font-weight: 600; flex: 0 1 380px; }
+.rzc-count { color: #646970; font-size: 13px; white-space: nowrap; }
+.rzc-count.has-bad { color: #b26200; font-weight: 600; }
+.rzc-vis { margin-left: auto; color: #50575e; font-size: 13px; white-space: nowrap; }
+.rzc-kat--fixed .rzc-count { margin-right: auto; }
+.rzc-toggle { border: 0; background: none; cursor: pointer; padding: 4px; color: #50575e; }
+.rzc-toggle .dashicons { transition: transform .15s; }
+.rzc-kat.is-open .rzc-toggle .dashicons { transform: rotate(90deg); }
+.rzc-kat-body { display: none; padding: 0 12px 14px 12px; border-top: 1px solid #f0f0f1; }
+.rzc-kat.is-open .rzc-kat-body, .is-searching .rzc-kat .rzc-kat-body { display: block; }
+
+.rzc-items { margin: 8px 0; min-height: 6px; }
+.rzc-item { margin: 0; padding: 4px 0; border-bottom: 1px dashed #f0f0f1; }
+.rzc-item.is-off .rzc-in { color: #8c8f94; text-decoration: line-through; }
+.rzc-item.has-error { background: #fcf0f1; box-shadow: inset 3px 0 0 #d63638; }
+.rzc-item.has-warn { background: #fcf9e8; box-shadow: inset 3px 0 0 #dba617; }
+.rzc-name-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rzc-name { flex: 1; min-width: 0; font-weight: 600; }
+.rzc-num .rzc-in { width: 100%; text-align: right; }
+.rzc-duration:placeholder-shown { background: #fffbea; }
+.rzc-active { text-align: center; }
+.rzc-detail { color: #646970; text-decoration: none; text-align: center; }
+.rzc-detail:hover { color: #2271b1; }
+
+.rzc-badge { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; line-height: 1; padding: 4px 7px; border-radius: 10px; background: #f0f0f1; color: #50575e; white-space: nowrap; }
+.rzc-badge .dashicons { font-size: 13px; width: 13px; height: 13px; }
+.rzc-badge--cennik { background: #e5f5f6; color: #0e7f87; }
+.rzc-badge--error { background: #d63638; color: #fff; }
+.rzc-badge--warn { background: #f0c33c; color: #3c2f00; }
+
+.rzc-pk { margin: 14px 0 0; padding: 10px 12px 12px; background: #f6fbfc; border: 1px solid #d5eef1; border-left: 4px solid #1dc0ca; border-radius: 6px; }
+.rzc-pk-head { display: flex; align-items: center; gap: 8px; }
+.rzc-pk-name { font-weight: 600; flex: 0 1 380px; color: #0e7f87; }
+.rzc-pk-head .rzc-del { margin-left: auto; }
+
+.rzc-handle { cursor: grab; color: #a7aaad; display: inline-flex; justify-content: center; width: 20px; }
+.rzc-handle:hover { color: #2271b1; }
+.rzc-del { border: 0; background: none; cursor: pointer; color: #a7aaad; padding: 4px; border-radius: 4px; }
+.rzc-del:hover { color: #d63638; background: #fcf0f1; }
+.rzc-add, .rzc-add-pk, .rzc-add-kat { margin-top: 6px !important; }
+.rzc-add .dashicons, .rzc-add-pk .dashicons, .rzc-add-kat .dashicons { vertical-align: text-bottom; }
+.rzc-add-pk { margin-left: 8px !important; }
+.rzc-placeholder { background: #f0f6fc; border: 2px dashed #72aee6; border-radius: 6px; visibility: visible !important; list-style: none; }
+.is-hidden { display: none !important; }
+
+.rzc-savebar { position: fixed; left: 160px; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 24px; background: #fff; border-top: 1px solid #dcdcde; box-shadow: 0 -2px 8px rgba(0,0,0,.05); }
+.folded .rzc-savebar { left: 36px; }
+.rzc-status { margin-right: auto; color: #00a32a; font-weight: 600; }
+.rzc-status::before { content: "✓ "; }
+.is-dirty .rzc-status { color: #b26200; }
+.is-dirty .rzc-status::before { content: "● "; }
+.rzc-discard { visibility: hidden; }
+.is-dirty .rzc-discard { visibility: visible; }
+
+#rzc-toasts { position: fixed; right: 24px; bottom: 76px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
+.rzc-toast { background: #1d2327; color: #fff; padding: 10px 14px; border-radius: 6px; display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.2); max-width: 520px; }
+.rzc-toast .button-link { color: #72aee6; font-weight: 600; }
+.rzc-toast-x { background: none; border: 0; color: #a7aaad; cursor: pointer; font-size: 18px; }
+
+@media (max-width: 960px) { .rzc-savebar { left: 36px; } }
+@media (max-width: 782px) {
+	.rzc-savebar { left: 0; }
+	.rzc-legend { display: none; }
+	.rzc-item { grid-template-columns: 24px 1fr 1fr 1fr 30px 30px; grid-template-areas: "h n n n n x" "h d b p a g"; }
+	.rzc-item .rzc-handle { grid-area: h; }
+	.rzc-item .rzc-name-wrap { grid-area: n; flex-wrap: wrap; }
+	.rzc-item .rzc-num:nth-of-type(3) { grid-area: d; }
+	.rzc-item .rzc-num:nth-of-type(4) { grid-area: b; }
+	.rzc-item .rzc-num:nth-of-type(5) { grid-area: p; }
+	.rzc-item .rzc-active { grid-area: a; }
+	.rzc-item .rzc-detail { grid-area: g; }
+	.rzc-item .rzc-del { grid-area: x; }
+	.rzc-vis { display: none; }
+}

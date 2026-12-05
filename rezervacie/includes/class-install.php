@@ -23,6 +23,7 @@ class Install {
 		Settings::ensure_defaults();
 		self::create_booking_page();
 		self::create_voucher_page();
+		self::migrate_v5();
 		if ( ! wp_next_scheduled( 'rzv_cron' ) ) {
 			wp_schedule_event( time() + 60, 'rzv_quarter', 'rzv_cron' );
 		}
@@ -44,8 +45,12 @@ class Install {
 			self::create_tables();
 			self::add_caps();
 			Settings::ensure_defaults();
-			if ( (int) get_option( 'rzv_db_version' ) < 2 ) {
+			$from = (int) get_option( 'rzv_db_version' );
+			if ( $from < 2 ) {
 				self::create_voucher_page();
+			}
+			if ( $from < 5 ) {
+				self::migrate_v5();
 			}
 			update_option( 'rzv_db_version', REZERVACIE_DB_VERSION );
 		}
@@ -74,6 +79,40 @@ class Install {
 	}
 
 	/**
+	 * Prechod na DB v5: rozsah otázok, štítky zákazníkov z textu do tabuľky, predvolené štítky.
+	 */
+	public static function migrate_v5(): void {
+		global $wpdb;
+		if ( get_option( 'rzv_migrated_v5' ) ) {
+			return;
+		}
+		$wpdb->query( $wpdb->prepare( "UPDATE %i SET applies = 'selected' WHERE all_services = 0", Db::t( 'fields' ) ) );
+		if ( ! (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', Db::t( 'tags' ) ) ) ) {
+			foreach ( array(
+				array( 'VIP', '#b8860b', 0, 'Stály alebo významný zákazník.' ),
+				array( 'Zábudlivý', '#d9534f', 1, 'Zabúda na termíny – oplatí sa pripomenúť telefonicky.' ),
+				array( 'Alergia', '#7b1fa2', 1, 'Pozor na alergie / kontraindikácie – pozri poznámku.' ),
+			) as $i => $t ) {
+				$wpdb->insert(
+					Db::t( 'tags' ),
+					array(
+						'name'     => $t[0],
+						'color'    => $t[1],
+						'alert'    => $t[2],
+						'note'     => $t[3],
+						'priority' => 10 - $i,
+					)
+				);
+			}
+		}
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT id, tags FROM %i WHERE tags IS NOT NULL AND tags <> ''", Db::t( 'customers' ) ), ARRAY_A ) ?: array() as $c ) {
+			$names = array_filter( array_map( 'trim', preg_split( '/[,;]+/', (string) $c['tags'] ) ) );
+			Tags::set_names( (int) $c['id'], $names );
+		}
+		update_option( 'rzv_migrated_v5', 1 );
+	}
+
+	/**
 	 * Vytvorí stránku s predajom poukážok, ak ešte neexistuje, a uloží jej ID do nastavení.
 	 */
 	private static function create_voucher_page(): void {
@@ -85,7 +124,8 @@ class Install {
 			array(
 				'post_title'   => 'Darčekové poukážky',
 				'post_name'    => 'poukazky',
-				'post_status'  => 'publish',
+				// Na webe, ktorý už stránku s poukážkami má, novú nezverejňovať.
+				'post_status'  => get_page_by_path( 'poukazky' ) || get_page_by_path( 'darcekove-poukazky' ) ? 'draft' : 'publish',
 				'post_type'    => 'page',
 				'post_content' => '<!-- wp:shortcode -->[rezervacie_poukazky]<!-- /wp:shortcode -->',
 			)
@@ -107,7 +147,8 @@ class Install {
 			array(
 				'post_title'   => 'Rezervácia',
 				'post_name'    => 'rezervacia',
-				'post_status'  => 'publish',
+				// Ak už web stránku „rezervacia“ má (napr. so starým systémom), novú nezverejňovať.
+				'post_status'  => get_page_by_path( 'rezervacia' ) ? 'draft' : 'publish',
 				'post_type'    => 'page',
 				'post_content' => '<!-- wp:shortcode -->[rezervacie]<!-- /wp:shortcode -->',
 			)
@@ -130,11 +171,14 @@ class Install {
 
 		$sql[] = "CREATE TABLE {$p}categories (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            parent_id BIGINT UNSIGNED NULL,
             name VARCHAR(190) NOT NULL,
             description TEXT NULL,
             priority INT NOT NULL DEFAULT 0,
             visible TINYINT(1) NOT NULL DEFAULT 1,
-            PRIMARY KEY  (id)
+            cennik_ref VARCHAR(20) NULL,
+            PRIMARY KEY  (id),
+            KEY cennik_ref (cennik_ref)
         ) $c;";
 
 		$sql[] = "CREATE TABLE {$p}services (
@@ -154,8 +198,12 @@ class Install {
             active TINYINT(1) NOT NULL DEFAULT 1,
             priority INT NOT NULL DEFAULT 0,
             color VARCHAR(20) NULL,
+            cennik_id BIGINT UNSIGNED NULL,
+            price_text VARCHAR(100) NULL,
+            price_from TINYINT(1) NOT NULL DEFAULT 0,
             PRIMARY KEY  (id),
-            KEY category_id (category_id)
+            KEY category_id (category_id),
+            KEY cennik_id (cennik_id)
         ) $c;";
 
 		$sql[] = "CREATE TABLE {$p}workers (
@@ -172,7 +220,31 @@ class Install {
             visible TINYINT(1) NOT NULL DEFAULT 1,
             active TINYINT(1) NOT NULL DEFAULT 1,
             priority INT NOT NULL DEFAULT 0,
+            skill_mode VARCHAR(10) NOT NULL DEFAULT 'manual',
             PRIMARY KEY  (id)
+        ) $c;";
+
+		$sql[] = "CREATE TABLE {$p}worker_rules (
+            worker_id BIGINT UNSIGNED NOT NULL,
+            kind VARCHAR(5) NOT NULL,
+            ref_id BIGINT UNSIGNED NOT NULL,
+            PRIMARY KEY  (worker_id,kind,ref_id)
+        ) $c;";
+
+		$sql[] = "CREATE TABLE {$p}tags (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            name VARCHAR(100) NOT NULL,
+            color VARCHAR(20) NULL,
+            note VARCHAR(255) NULL,
+            alert TINYINT(1) NOT NULL DEFAULT 0,
+            priority INT NOT NULL DEFAULT 0,
+            PRIMARY KEY  (id)
+        ) $c;";
+
+		$sql[] = "CREATE TABLE {$p}customer_tag (
+            customer_id BIGINT UNSIGNED NOT NULL,
+            tag_id BIGINT UNSIGNED NOT NULL,
+            PRIMARY KEY  (customer_id,tag_id)
         ) $c;";
 
 		$sql[] = "CREATE TABLE {$p}service_worker (
@@ -203,7 +275,11 @@ class Install {
             price DECIMAL(10,2) NOT NULL DEFAULT 0,
             active TINYINT(1) NOT NULL DEFAULT 1,
             priority INT NOT NULL DEFAULT 0,
-            PRIMARY KEY  (id)
+            applies VARCHAR(10) NOT NULL DEFAULT 'selected',
+            cennik_id BIGINT UNSIGNED NULL,
+            price_text VARCHAR(100) NULL,
+            PRIMARY KEY  (id),
+            KEY cennik_id (cennik_id)
         ) $c;";
 
 		$sql[] = "CREATE TABLE {$p}service_addon (
@@ -221,6 +297,10 @@ class Install {
             all_services TINYINT(1) NOT NULL DEFAULT 1,
             active TINYINT(1) NOT NULL DEFAULT 1,
             priority INT NOT NULL DEFAULT 0,
+            applies VARCHAR(10) NOT NULL DEFAULT 'all',
+            expect VARCHAR(190) NULL,
+            fail_message VARCHAR(255) NULL,
+            help VARCHAR(255) NULL,
             PRIMARY KEY  (id)
         ) $c;";
 
@@ -256,6 +336,7 @@ class Install {
             note TEXT NULL,
             tags VARCHAR(255) NULL,
             marketing TINYINT(1) NOT NULL DEFAULT 0,
+            marketing_at DATETIME NULL,
             blocked TINYINT(1) NOT NULL DEFAULT 0,
             created_at DATETIME NOT NULL,
             PRIMARY KEY  (id),

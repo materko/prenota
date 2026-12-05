@@ -326,26 +326,57 @@ Poukážka a platba: ' . Vouchers::url( $v ),
 	}
 
 	/**
+	 * Či je čas poslať pripomienku: 0 = ešte nie, 1 = prvú, 2 = druhú (alebo jedinú, ak už nastal aj čas druhej).
+	 *
+	 * @param array<string,mixed> $b   Rezervácia (start_at, reminder_sent).
+	 * @param int                 $now Aktuálny čas (timestamp).
+	 * @return int Nová hodnota reminder_sent alebo 0.
+	 */
+	public static function reminder_due( array $b, int $now ): int {
+		$start = Db::ts( (string) $b['start_at'] );
+		$sent  = (int) $b['reminder_sent'];
+		if ( $start <= $now || $sent >= 2 ) {
+			return 0;
+		}
+		if ( 'days' === Settings::get( 'reminder_mode', 'hours' ) ) {
+			$time  = preg_match( '/^([01]?\d|2[0-3])[:.]([0-5]\d)$/', trim( (string) Settings::get( 'reminder_time', '08:00' ) ), $m ) ? sprintf( '%02d:%02d', $m[1], $m[2] ) : '08:00';
+			$first = Db::dt( substr( (string) $b['start_at'], 0, 10 ) . ' ' . $time . ':00' )->modify( '-' . max( 0, (int) Settings::get( 'reminder_days', 1 ) ) . ' days' )->getTimestamp();
+		} else {
+			$first = $start - max( 1, (int) Settings::get( 'reminder_hours', 24 ) ) * HOUR_IN_SECONDS;
+		}
+		$second = Settings::get( 'reminder2' ) ? $start - max( 1, (int) Settings::get( 'reminder2_hours', 2 ) ) * HOUR_IN_SECONDS : null;
+		if ( null !== $second && $second > $first && $now >= $second ) {
+			return 2;
+		}
+		return ( 0 === $sent && $now >= $first ) ? 1 : 0;
+	}
+
+	/**
 	 * Pripomienky a údržba – volá cron každých 15 minút.
 	 */
 	public static function cron(): void {
 		global $wpdb;
 		if ( Settings::get( 'reminder' ) ) {
-			$now   = Db::now();
-			$until = Db::fmt( time() + (int) Settings::get( 'reminder_hours', 24 ) * HOUR_IN_SECONDS );
-			$ids   = $wpdb->get_col(
+			$now  = time();
+			$span = max( (int) Settings::get( 'reminder_hours', 24 ), ( (int) Settings::get( 'reminder_days', 1 ) + 1 ) * 24, (int) Settings::get( 'reminder2_hours', 2 ) );
+			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id FROM %i WHERE status IN ('confirmed','pending') AND reminder_sent = 0 AND start_at > %s AND start_at <= %s LIMIT 50",
+					"SELECT id, start_at, created_at, reminder_sent FROM %i WHERE status IN ('confirmed','pending') AND reminder_sent < 2 AND start_at > %s AND start_at <= %s ORDER BY start_at ASC LIMIT 200",
 					Db::t( 'bookings' ),
-					$now,
-					$until
-				)
+					Db::fmt( $now ),
+					Db::fmt( $now + $span * HOUR_IN_SECONDS )
+				),
+				ARRAY_A
 			);
-			foreach ( $ids as $id ) {
-				$wpdb->update( Db::t( 'bookings' ), array( 'reminder_sent' => 1 ), array( 'id' => (int) $id ) );
-				$b = Booking::get( (int) $id );
+			foreach ( $rows as $r ) {
+				$step = self::reminder_due( $r, $now );
+				if ( ! $step ) {
+					continue;
+				}
+				$wpdb->update( Db::t( 'bookings' ), array( 'reminder_sent' => $step ), array( 'id' => (int) $r['id'] ) );
+				$b = Booking::get( (int) $r['id'] );
 				// Nepripomínať rezervácie vytvorené tesne pred termínom.
-				if ( $b && Db::ts( $b['created_at'] ) < time() - HOUR_IN_SECONDS ) {
+				if ( $b && Db::ts( $b['created_at'] ) < $now - HOUR_IN_SECONDS ) {
 					self::booking( $b, 'reminder' );
 				}
 			}

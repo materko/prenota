@@ -488,7 +488,7 @@ class Booking {
 	 * @return array<int,array<string,mixed>> Zoznam doplnkov na uloženie do rezervácie.
 	 */
 	public static function addon_rows( int $service_id, array $ids ): array {
-		$allowed = Db::pivot( 'service_addon', 'service_id', $service_id, 'addon_id' );
+		$allowed = Addons::for_service( $service_id );
 		$out     = array();
 		foreach ( array_intersect( $ids, $allowed ) as $aid ) {
 			$a = Db::row( 'addons', $aid );

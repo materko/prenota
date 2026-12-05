@@ -132,13 +132,15 @@ class Extras {
 						'type'    => 'multi',
 						'options' => fn() => self::opts( 'addons' ),
 						'pivot'   => array( 'service_addon', 'service_id', 'addon_id' ),
+						'help'    => 'Doplnky s rozsahom „pri všetkých prenájmoch“ sa ponúknu aj bez zaškrtnutia.',
 					),
 					array(
 						'key'     => 'fields',
 						'label'   => 'Otázky vo formulári',
 						'type'    => 'multi',
-						'options' => fn() => self::opts( 'fields', 'label', 'all_services = 0' ),
+						'options' => fn() => self::opts( 'fields', 'label', "applies = 'selected'" ),
 						'pivot'   => array( 'service_field', 'service_id', 'field_id' ),
+						'help'    => 'Otázky s rozsahom „pri všetkých prenájmoch“ sa zobrazia vždy.',
 					),
 					array(
 						'key'     => 'auto_confirm',
@@ -176,8 +178,9 @@ class Extras {
 					}
 					$data['kind']     = 'rental';
 					$data['capacity'] = 1;
-					return $data;
+					return Catalog::guard_linked( 'services', $data, (int) $id );
 				},
+				'after_save'  => fn( $id ) => Catalog::saved( 'services', (int) $id ),
 			),
 		);
 	}

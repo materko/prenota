@@ -56,6 +56,9 @@ class Rest {
 			array( '/admin/customers', 'GET', 'admin_customers', $adm ),
 			array( '/admin/blocked', 'POST', 'admin_block', $adm ),
 			array( '/admin/blocked/(?P<id>\d+)', 'DELETE', 'admin_unblock', $adm ),
+			array( '/admin/tree', 'GET', 'admin_tree_get', $adm ),
+			array( '/admin/tree', 'POST', 'admin_tree_save', $adm ),
+			array( '/admin/quickfix', 'POST', 'admin_quickfix', $adm ),
 		);
 		foreach ( $routes as [$path, $method, $cb, $perm] ) {
 			register_rest_route(
@@ -80,6 +83,7 @@ class Rest {
 		$cats = array_map(
 			fn( $c ) => array(
 				'id'          => (int) $c['id'],
+				'parent_id'   => (int) $c['parent_id'],
 				'name'        => $c['name'],
 				'description' => (string) $c['description'],
 			),
@@ -87,7 +91,7 @@ class Rest {
 		);
 
 		$sw      = Db::pivot_map( 'service_worker', 'service_id', 'worker_id' );
-		$sa      = Db::pivot_map( 'service_addon', 'service_id', 'addon_id' );
+		$sa      = Addons::map();
 		$workers = array();
 		foreach ( Db::all( 'workers', 'active = 1 AND visible = 1' ) as $w ) {
 			$workers[] = array(
@@ -104,6 +108,9 @@ class Rest {
 		foreach ( Db::all( 'services', 'active = 1 AND visible = 1' ) as $s ) {
 			$wids   = array_values( array_intersect( $sw[ (int) $s['id'] ] ?? array(), $visible_workers ) );
 			$rental = ( $s['kind'] ?? 'service' ) === 'rental';
+			if ( (int) $s['duration'] <= 0 ) {
+				continue; // Bez trvania sa nedá rezervovať (pozri Rezervácie → Kontrola).
+			}
 			if ( $rental && ! Db::pivot( 'service_resource', 'service_id', (int) $s['id'], 'resource_id' ) ) {
 				continue; // Prenájom bez predmetu sa nedá rezervovať.
 			}
@@ -118,6 +125,7 @@ class Rest {
 				'description' => (string) $s['description'],
 				'duration'    => (int) $s['duration'],
 				'price'       => (float) $s['price'],
+				'price_from'  => (bool) $s['price_from'],
 				'capacity'    => (int) $s['capacity'],
 				'workers'     => $rental ? array() : $wids,
 				'addons'      => $sa[ (int) $s['id'] ] ?? array(),
@@ -160,8 +168,11 @@ class Rest {
 				'require_phone' => (bool) $s['require_phone'],
 				'terms_url'     => $s['terms_url'],
 				'privacy_url'   => $s['privacy_url'],
+				'consents'      => Consents::public_config(),
 				'show_prices'   => (bool) $s['show_prices'],
 				'show_duration' => (bool) $s['show_duration'],
+				'layout'        => (string) $s['look_layout'],
+				'steps'         => (bool) $s['look_steps'],
 				'cancel_policy' => $s['cancel_policy'],
 				'open_days'     => array_values( $open_days ),
 				'codes'         => self::codes_enabled(),
@@ -378,6 +389,7 @@ class Rest {
 		if ( $r['worker'] ) {
 			$f['worker_id'] = (int) $r['worker'];
 		}
+		$tags     = Tags::map();
 		$bookings = array_map(
 			fn( $b ) => array(
 				'id'         => (int) $b['id'],
@@ -387,6 +399,7 @@ class Rest {
 				'worker_id'  => (int) $b['worker_id'],
 				'service_id' => (int) $b['service_id'],
 				'title'      => $b['customer_name'],
+				'tags'       => $tags[ (int) $b['customer_id'] ] ?? array(),
 				'service'    => $b['service_name'],
 				'phone'      => $b['phone'],
 				'color'      => $b['service_color'] ?: ( $b['worker_color'] ?: '' ),
@@ -481,6 +494,7 @@ class Rest {
 		$b['total']        = Pricing::total( $b );
 		$b['due']          = Pricing::due( $b );
 		$b['voucher_code'] = $b['voucher_id'] ? ( Vouchers::get( (int) $b['voucher_id'] )['code'] ?? '' ) : '';
+		$b['tags']         = Tags::for_customer( (int) $b['customer_id'] );
 		return $b;
 	}
 
@@ -579,6 +593,53 @@ class Rest {
 		global $wpdb;
 		$wpdb->delete( Db::t( 'blocked' ), array( 'id' => (int) $r['id'] ) );
 		return array( 'ok' => true );
+	}
+
+	/**
+	 * Administrácia: strom kategórií a služieb pre editor „Služby a kategórie“.
+	 *
+	 * @return array<string,mixed> Strom s revíziou.
+	 */
+	public static function admin_tree_get() {
+		return Tree::get();
+	}
+
+	/**
+	 * Administrácia: uloženie celého stromu kategórií a služieb.
+	 *
+	 * @param \WP_REST_Request $r Požiadavka REST.
+	 * @return array<string,mixed>|\WP_Error Nový strom alebo chyba.
+	 */
+	public static function admin_tree_save( \WP_REST_Request $r ) {
+		$res = Tree::save( $r->get_json_params() ?: array() );
+		if ( is_wp_error( $res ) ) {
+			$res->add_data( array( 'status' => 'rzv_conflict' === $res->get_error_code() ? 409 : 400 ) );
+		}
+		return $res;
+	}
+
+	/**
+	 * Administrácia: rýchle doplnenie chýbajúceho údaja (trvanie, cena) z obrazovky Kontrola.
+	 *
+	 * @param \WP_REST_Request $r Požiadavka REST.
+	 * @return array<string,mixed>|\WP_Error Potvrdenie alebo chyba.
+	 */
+	public static function admin_quickfix( \WP_REST_Request $r ) {
+		global $wpdb;
+		$d     = $r->get_json_params() ?: array();
+		$table = 'addon' === ( $d['type'] ?? '' ) ? 'addons' : 'services';
+		$row   = Db::row( $table, (int) ( $d['id'] ?? 0 ) );
+		$field = (string) ( $d['field'] ?? '' );
+		if ( ! $row || ! in_array( $field, array( 'duration', 'price' ), true ) ) {
+			return new \WP_Error( 'rzv_input', 'Neplatná požiadavka.', array( 'status' => 400 ) );
+		}
+		$val = 'duration' === $field ? max( 0, (int) ( $d['value'] ?? 0 ) ) : round( max( 0, (float) str_replace( ',', '.', (string) ( $d['value'] ?? 0 ) ) ), 2 );
+		$wpdb->update( Db::t( $table ), array( $field => $val ), array( 'id' => (int) $row['id'] ) );
+		Cennik::push( $table, (int) $row['id'] );
+		return array(
+			'ok'     => true,
+			'issues' => Health::counts(),
+		);
 	}
 
 	/**

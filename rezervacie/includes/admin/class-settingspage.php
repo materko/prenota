@@ -136,16 +136,6 @@ class SettingsPage {
 						'type'     => 'checkbox',
 						'cb_label' => 'Pri zrušení rezervácie automaticky poslať e-mail náhradníkom',
 					),
-					array(
-						'key'   => 'terms_url',
-						'label' => 'Obchodné podmienky (URL)',
-						'type'  => 'url',
-					),
-					array(
-						'key'   => 'privacy_url',
-						'label' => 'Ochrana osobných údajov (URL)',
-						'type'  => 'url',
-					),
 				),
 			),
 			'hours'    => array(
@@ -189,10 +179,43 @@ class SettingsPage {
 							'type'  => 'checkbox',
 						),
 						array(
+							'key'     => 'reminder_mode',
+							'label'   => 'Kedy pripomenúť',
+							'type'    => 'select',
+							'options' => array(
+								'hours' => 'Určený počet hodín pred termínom',
+								'days'  => 'Určený počet dní vopred v pevnú hodinu',
+							),
+						),
+						array(
 							'key'    => 'reminder_hours',
-							'label'  => 'Pripomienka vopred',
+							'label'  => 'Hodín pred termínom',
 							'type'   => 'number',
-							'suffix' => 'hodín',
+							'suffix' => 'hodín (pri voľbe „počet hodín“)',
+						),
+						array(
+							'key'    => 'reminder_days',
+							'label'  => 'Dní vopred',
+							'type'   => 'number',
+							'suffix' => 'dní (pri voľbe „počet dní“; 0 = v deň termínu)',
+						),
+						array(
+							'key'   => 'reminder_time',
+							'label' => 'O koľkej',
+							'class' => 'small-text',
+							'help'  => 'Čas odoslania pri voľbe „počet dní“, napr. 08:00. Odosiela sa do 15 minút od tohto času.',
+						),
+						array(
+							'key'      => 'reminder2',
+							'label'    => 'Opakovať pripomienku',
+							'type'     => 'checkbox',
+							'cb_label' => 'Poslať ešte jednu pripomienku krátko pred termínom',
+						),
+						array(
+							'key'    => 'reminder2_hours',
+							'label'  => 'Druhá pripomienka',
+							'type'   => 'number',
+							'suffix' => 'hodín pred termínom',
 						),
 						array(
 							'key'   => 'email_footer',
@@ -207,6 +230,61 @@ class SettingsPage {
 					$tpl( 'cancelled', 'Zrušená' ),
 					$tpl( 'reminder', 'Pripomienka' ),
 					$tpl( 'waitlist', 'Náhradník – uvoľnený termín' )
+				),
+			),
+			'consents' => array(
+				'Súhlasy',
+				array(
+					array(
+						'key'      => 'consent_all',
+						'label'    => 'Označiť všetko',
+						'type'     => 'checkbox',
+						'cb_label' => 'Zobraziť nad súhlasmi voľbu „Označiť všetky možnosti“',
+					),
+					array(
+						'key'   => 'terms_text',
+						'label' => 'Všeobecné obchodné podmienky',
+						'type'  => 'textarea',
+						'rows'  => 16,
+						'help'  => 'Zákazník s nimi musí súhlasiť. Vo formulári sa otvoria v okne. Odseky oddeľte prázdnym riadkom, nadpis začnite „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text zo záložky Storno). Na samostatnú stránku ich vložíte shortcodom [rezervacie_dokument typ="vop"].',
+					),
+					array(
+						'key'   => 'terms_url',
+						'label' => 'Obchodné podmienky – odkaz',
+						'type'  => 'url',
+						'help'  => 'Nepovinné. Ak je vyplnený, formulár odkazuje na túto adresu (stránka alebo PDF) namiesto textu vyššie.',
+					),
+					array(
+						'key'   => 'privacy_text',
+						'label' => 'Zásady ochrany osobných údajov',
+						'type'  => 'textarea',
+						'rows'  => 16,
+						'help'  => 'Rovnaký zápis a značky ako pri podmienkach. Shortcode: [rezervacie_dokument typ="ochrana"].',
+					),
+					array(
+						'key'   => 'privacy_url',
+						'label' => 'Ochrana osobných údajov – odkaz',
+						'type'  => 'url',
+						'help'  => 'Nepovinné. Ak je vyplnený, použije sa namiesto textu vyššie.',
+					),
+					array(
+						'key'      => 'marketing_enabled',
+						'label'    => 'Súhlas s marketingom',
+						'type'     => 'checkbox',
+						'cb_label' => 'Pýtať si vo formulári nepovinný súhlas s marketingom',
+					),
+					array(
+						'key'   => 'marketing_label',
+						'label' => 'Súhlas s marketingom – znenie',
+						'class' => 'large-text',
+					),
+					array(
+						'key'   => 'marketing_detail',
+						'label' => 'Súhlas s marketingom – podrobnosti',
+						'type'  => 'textarea',
+						'rows'  => 6,
+						'help'  => 'Rozbalí sa po kliknutí na „Podrobnosti“. Dátum udelenia súhlasu sa ukladá pri zákazníkovi.',
+					),
 				),
 			),
 			'cancel'   => array(
@@ -460,9 +538,82 @@ class SettingsPage {
 				'Vzhľad formulára',
 				array(
 					array(
+						'key'     => 'look_preset',
+						'label'   => 'Štýl',
+						'type'    => 'select',
+						'options' => array(
+							'theme'  => 'Podľa témy webu (farby a písma sa preberú zo stránky)',
+							'light'  => 'Svetlý (biele pozadie, farba zvýraznenia z témy)',
+							'dark'   => 'Tmavý',
+							'custom' => 'Vlastné farby (nižšie)',
+						),
+						'help'    => 'Pre jednu stránku sa dá štýl zmeniť aj v shortcode: <code>[rezervacie preset="dark" accent="#0a7a55" radius="6" buttons="square" class="moja-trieda"]</code>. Téma môže formulár doladiť premennými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> alebo súborom <code>rezervacie/widget.css</code> v priečinku témy.',
+					),
+					array(
+						'key'      => 'look_custom_color',
+						'label'    => 'Farba zvýraznenia',
+						'type'     => 'checkbox',
+						'cb_label' => 'Použiť „Hlavnú farbu“ nižšie namiesto farby z témy',
+					),
+					array(
 						'key'   => 'color_primary',
 						'label' => 'Hlavná farba',
 						'type'  => 'color',
+						'help'  => 'Použije sa pri štýle „Vlastné farby“, pri zaškrtnutej voľbe vyššie a ako náhrada, keď téma farbu neposkytuje. Používa sa aj v e-mailoch a na poukážkach.',
+					),
+					array(
+						'key'   => 'look_color_bg',
+						'label' => 'Pozadie (vlastné farby)',
+						'type'  => 'color',
+					),
+					array(
+						'key'   => 'look_color_text',
+						'label' => 'Text (vlastné farby)',
+						'type'  => 'color',
+					),
+					array(
+						'key'    => 'look_radius',
+						'label'  => 'Zaoblenie rohov',
+						'type'   => 'number',
+						'suffix' => 'px (0 = hranaté)',
+					),
+					array(
+						'key'     => 'look_buttons',
+						'label'   => 'Tvar tlačidiel',
+						'type'    => 'select',
+						'options' => array(
+							'pill'   => 'Úplne zaoblené',
+							'round'  => 'Mierne zaoblené',
+							'square' => 'Hranaté',
+						),
+					),
+					array(
+						'key'     => 'look_layout',
+						'label'   => 'Výber kategórie',
+						'type'    => 'select',
+						'options' => array(
+							'cards' => 'Dlaždice s počtom služieb',
+							'chips' => 'Jednoduché štítky v riadku',
+						),
+					),
+					array(
+						'key'      => 'look_steps',
+						'label'    => 'Ukazovateľ krokov',
+						'type'     => 'checkbox',
+						'cb_label' => 'Zobraziť priebeh (Služba → Termín → Vaše údaje)',
+					),
+					array(
+						'key'    => 'look_width',
+						'label'  => 'Najväčšia šírka',
+						'type'   => 'number',
+						'suffix' => 'px',
+					),
+					array(
+						'key'   => 'look_css',
+						'label' => 'Vlastné CSS',
+						'type'  => 'textarea',
+						'rows'  => 5,
+						'help'  => 'Nepovinné. Napr. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>',
 					),
 					array(
 						'key'   => 'show_prices',
@@ -513,6 +664,9 @@ class SettingsPage {
 					break;
 				case 'textarea':
 					$all[ $k ] = sanitize_textarea_field( (string) $v );
+					break;
+				case 'select':
+					$all[ $k ] = isset( $f['options'][ (string) $v ] ) ? (string) $v : (string) array_key_first( $f['options'] );
 					break;
 				case 'email':
 					$all[ $k ] = sanitize_email( (string) $v );

@@ -128,6 +128,9 @@ class Slots {
 		if ( ! $svc || ( ! $admin && ( ! $svc['active'] || ! $svc['visible'] ) ) ) {
 			return null;
 		}
+		if ( (int) $svc['duration'] <= 0 ) {
+			return null; // Služba bez trvania (napr. prebratá z cenníka, kde chýba) sa nedá rezervovať.
+		}
 		$s           = new self();
 		$s->service  = $svc;
 		$s->admin    = $admin;
@@ -182,7 +185,7 @@ class Slots {
 		if ( ! $addon_ids ) {
 			return 0;
 		}
-		$allowed = Db::pivot( 'service_addon', 'service_id', $service_id, 'addon_id' );
+		$allowed = Addons::for_service( $service_id );
 		$sum     = 0;
 		foreach ( array_intersect( array_map( 'intval', $addon_ids ), $allowed ) as $aid ) {
 			$a = Db::row( 'addons', $aid );
