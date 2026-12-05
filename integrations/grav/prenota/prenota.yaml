@@ -1,0 +1,5 @@
+enabled: true
+# Adresa WordPressu s pluginom Prenota (bez lomky na konci), napr. https://salon.prenota.sk
+site: ''
+# true = formulár v iframe namiesto priameho vloženia
+frame: false
