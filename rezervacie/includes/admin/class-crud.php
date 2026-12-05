@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\AdminListRepository;
 use Rezervacie\Db;
 use Rezervacie\Settings;
 
@@ -58,18 +59,16 @@ class Crud {
 	 * Spracovanie POST / zmazania – volá sa na load-{page} (pred výstupom).
 	 */
 	public function handle(): void {
-		global $wpdb;
 		if ( ! current_user_can( $this->d['cap'] ) ) {
 			return;
 		}
-		$t = Db::t( $this->d['table'] );
 
 		if ( isset( $_GET['delete'] ) && check_admin_referer( 'rzv_del_' . $this->d['slug'] . '_' . (int) $_GET['delete'] ) ) {
 			$id = (int) $_GET['delete'];
-			$wpdb->delete( $t, array( 'id' => $id ) );
+			self::repo()->delete( $this->d['table'], array( 'id' => $id ) );
 			foreach ( $this->d['fields'] as $f ) {
 				if ( ! empty( $f['pivot'] ) ) {
-					$wpdb->delete( Db::t( $f['pivot'][0] ), array( $f['pivot'][1] => $id ) );
+					self::repo()->delete( $f['pivot'][0], array( $f['pivot'][1] => $id ) );
 				}
 			}
 			if ( ! empty( $this->d['after_delete'] ) ) {
@@ -108,12 +107,7 @@ class Crud {
 				exit;
 			}
 		}
-		if ( $id ) {
-			$wpdb->update( $t, $data, array( 'id' => $id ) );
-		} else {
-			$wpdb->insert( $t, $data );
-			$id = (int) $wpdb->insert_id;
-		}
+		$id = self::repo()->save( $this->d['table'], $data, $id );
 		foreach ( $pivots as [[$pt, $pk, $po], $ids] ) {
 			Db::set_pivot( $pt, $pk, $id, $po, $ids );
 		}
@@ -203,26 +197,14 @@ class Crud {
 	 * Vypíše zoznam záznamov s vyhľadávaním a stránkovaním.
 	 */
 	private function table(): void {
-		global $wpdb;
-		$t     = Db::t( $this->d['table'] );
-		$where = $this->d['where'];
-		$args  = array();
-		$q     = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- hľadaný text, iba čítanie.
-		if ( '' !== $q && $this->d['search'] ) {
-			$like   = '%' . $wpdb->esc_like( $q ) . '%';
-			$where .= ' AND (' . implode( ' OR ', array_map( fn( $c ) => "$c LIKE %s", $this->d['search'] ) ) . ')';
-			$args   = array_fill( 0, count( $this->d['search'] ), $like );
-		}
+		$where  = $this->d['where'];
+		$q      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- hľadaný text, iba čítanie.
 		$page   = max( 1, absint( wp_unslash( $_GET['paged'] ?? 1 ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- číslo strany, iba čítanie.
 		$per    = (int) $this->d['per_page'];
 		$offset = ( $page - 1 ) * $per;
-		// Fragmenty $where a ORDER BY pochádzajú z pevnej definície v kóde (nie od používateľa); hodnoty idú cez zástupné znaky.
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where a poradie sú z pevnej definície v kóde, hľadaný text ide cez %s, počet hodnôt sedí (tabuľka + hľadanie + limit + offset).
-		$sql  = $wpdb->prepare( "SELECT * FROM %i WHERE $where ORDER BY {$this->d['order']} LIMIT %d OFFSET %d", array_merge( array( $t ), $args, array( $per, $offset ) ) );
-		$rows = $wpdb->get_results( $sql, ARRAY_A ) ?: array(); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql je výsledok $wpdb->prepare() vyššie.
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- $where je z pevnej definície v kóde, hľadaný text ide cez %s.
-		$csql  = $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE $where", array_merge( array( $t ), $args ) );
-		$total = (int) $wpdb->get_var( $csql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $csql je výsledok $wpdb->prepare() vyššie.
+		// $where, poradie a stĺpce hľadania sú z pevnej definície stránky v kóde; hľadaný text ide cez repozitár s LIKE a escapovaním.
+		$rows  = self::repo()->rows( $this->d['table'], $where, array(), $this->d['order'], $this->d['search'], $q, $per, $offset );
+		$total = self::repo()->count( $this->d['table'], $where, array(), $this->d['search'], $q );
 
 		echo '<h1 class="wp-heading-inline">' . esc_html( $this->d['title'] ) . '</h1>';
 		if ( $this->d['can_add'] ) {
@@ -489,5 +471,12 @@ class Crud {
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * Repozitár generického CRUD-u admin obrazoviek.
+	 */
+	private static function repo(): AdminListRepository {
+		return \Rezervacie\Bridge\Wp::repo( AdminListRepository::class );
 	}
 }

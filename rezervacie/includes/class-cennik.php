@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\PriceListRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -252,7 +254,6 @@ class Cennik {
 	 * @return array<string,int>|\WP_Error Štatistika (created, updated, addons, categories, pushed) alebo chyba.
 	 */
 	public static function sync( bool $import_new = false ) {
-		global $wpdb;
 		if ( ! self::available() ) {
 			return new \WP_Error( 'rzv_cennik', __( 'The Listino plugin is not active.', 'rezervacie' ) );
 		}
@@ -260,6 +261,7 @@ class Cennik {
 			return new \WP_Error( 'rzv_cennik', __( 'A sync is already in progress.', 'rezervacie' ) );
 		}
 		self::$busy = true;
+		$repo       = self::repo();
 		$cfg        = self::config();
 		$new        = $import_new || ! empty( $cfg['auto_new'] );
 		$stats      = array(
@@ -285,7 +287,7 @@ class Cennik {
 		}
 
 		// Zaistí kategóriu rezervácií pre skupinu cenníka, vráti jej ID.
-		$ensure_cat = function ( string $ref, string $name, int $parent_id, int $pos ) use ( &$cats, &$stats, $wpdb ): int {
+		$ensure_cat = function ( string $ref, string $name, int $parent_id, int $pos ) use ( &$cats, &$stats, $repo ): int {
 			if ( isset( $cats[ $ref ] ) ) {
 				$c   = $cats[ $ref ];
 				$upd = array();
@@ -296,12 +298,11 @@ class Cennik {
 					$upd['parent_id'] = $parent_id ?: null;
 				}
 				if ( $upd ) {
-					$wpdb->update( Db::t( 'categories' ), $upd, array( 'id' => (int) $c['id'] ) );
+					$repo->updateCategory( (int) $c['id'], $upd );
 				}
 				return (int) $c['id'];
 			}
-			$wpdb->insert(
-				Db::t( 'categories' ),
+			$id = $repo->insertCategory(
 				array(
 					'name'       => mb_substr( $name, 0, 190 ),
 					'parent_id'  => $parent_id ?: null,
@@ -312,11 +313,11 @@ class Cennik {
 			);
 			++$stats['categories'];
 			$cats[ $ref ] = array(
-				'id'        => (int) $wpdb->insert_id,
+				'id'        => $id,
 				'name'      => $name,
 				'parent_id' => $parent_id,
 			);
-			return (int) $wpdb->insert_id;
+			return $id;
 		};
 
 		$push = array(); // Trvanie vyplnené v rezerváciách, ktoré v cenníku chýba.
@@ -350,12 +351,11 @@ class Cennik {
 					if ( $existing ) {
 						$diff = array_filter( $data, fn( $v, $k ) => (string) $existing[ $k ] !== (string) $v && ! ( 'price' === $k && abs( (float) $existing[ $k ] - (float) $v ) < 0.005 ), ARRAY_FILTER_USE_BOTH );
 						if ( $diff ) {
-							$wpdb->update( Db::t( 'addons' ), $diff, array( 'id' => (int) $existing['id'] ) );
+							$repo->updateAddon( (int) $existing['id'], $diff );
 							++$stats['updated'];
 						}
 					} elseif ( $new ) {
-						$wpdb->insert(
-							Db::t( 'addons' ),
+						$repo->insertAddon(
 							$data + array(
 								'price'     => 0,
 								'duration'  => 0,
@@ -394,15 +394,14 @@ class Cennik {
 				if ( $existing ) {
 					$diff = array_filter( $data, fn( $v, $k ) => (string) $existing[ $k ] !== (string) $v && ! ( 'price' === $k && abs( (float) $existing[ $k ] - (float) $v ) < 0.005 ), ARRAY_FILTER_USE_BOTH );
 					if ( $diff ) {
-						$wpdb->update( Db::t( 'services' ), $diff, array( 'id' => (int) $existing['id'] ) );
+						$repo->updateService( (int) $existing['id'], $diff );
 						++$stats['updated'];
 					}
 					if ( empty( $it['trvanie'] ) && (int) $existing['duration'] > 0 ) {
 						$push[ (int) $it['id'] ] = array( 'trvanie' => (int) $existing['duration'] );
 					}
 				} elseif ( $new ) {
-					$wpdb->insert(
-						Db::t( 'services' ),
+					$repo->insertService(
 						$data + array(
 							'category_id'  => $cat_id,
 							'kind'         => 'rental' === $g['mode'] ? 'rental' : 'service',
@@ -448,7 +447,7 @@ class Cennik {
 	 * @return int Počet odstránených / deaktivovaných záznamov.
 	 */
 	private static function prune(): int {
-		global $wpdb;
+		$repo  = self::repo();
 		$items = self::items();
 		if ( ! $items ) {
 			return 0; // Prázdny cenník (napr. počas importu) – nič nemazať.
@@ -461,27 +460,24 @@ class Cennik {
 				continue;
 			}
 			$sid = (int) $s['id'];
-			if ( (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE service_id = %d', Db::t( 'bookings' ), $sid ) ) ) {
-				$wpdb->update(
-					Db::t( 'services' ),
+			if ( $repo->countBookingsForService( $sid ) ) {
+				$repo->updateService(
+					$sid,
 					array(
 						'active'    => 0,
 						'cennik_id' => null,
-					),
-					array( 'id' => $sid )
+					)
 				);
 			} else {
-				$wpdb->delete( Db::t( 'services' ), array( 'id' => $sid ) );
-				foreach ( array( 'service_worker', 'service_addon', 'service_resource', 'service_field' ) as $pt ) {
-					$wpdb->delete( Db::t( $pt ), array( 'service_id' => $sid ) );
-				}
+				$repo->deleteService( $sid );
+				$repo->deleteServicePivots( $sid );
 			}
 			++$n;
 		}
 		foreach ( Db::all( 'addons', 'cennik_id IS NOT NULL', 'id ASC' ) as $a ) {
 			if ( $gone( (int) $a['cennik_id'] ) ) {
-				$wpdb->delete( Db::t( 'addons' ), array( 'id' => (int) $a['id'] ) );
-				$wpdb->delete( Db::t( 'service_addon' ), array( 'addon_id' => (int) $a['id'] ) );
+				$repo->deleteAddon( (int) $a['id'] );
+				$repo->deleteServiceAddonPivotsByAddon( (int) $a['id'] );
 				++$n;
 			}
 		}
@@ -517,10 +513,10 @@ class Cennik {
 	 * @return int Počet zmenených riadkov cenníka.
 	 */
 	public static function push_many( array $refs ): int {
-		global $wpdb;
 		if ( self::$busy || ! self::two_way() || ! $refs ) {
 			return 0;
 		}
+		$repo    = self::repo();
 		$items   = self::items();
 		$changes = array();
 		foreach ( $refs as [$table, $id] ) {
@@ -538,7 +534,11 @@ class Cennik {
 			$row_from       = isset( $row['price_from'] ) ? (bool) $row['price_from'] : $from;
 			if ( null === $price ? (float) $row['price'] > 0 : ( abs( $price - (float) $row['price'] ) > 0.004 || $from !== $row_from ) ) {
 				$c['cena'] = self::format_price( (float) $row['price'], $row_from );
-				$wpdb->update( Db::t( $table ), array( 'price_text' => $c['cena'] ), array( 'id' => (int) $row['id'] ) );
+				if ( 'addons' === $table ) {
+					$repo->updateAddon( (int) $row['id'], array( 'price_text' => $c['cena'] ) );
+				} else {
+					$repo->updateService( (int) $row['id'], array( 'price_text' => $c['cena'] ) );
+				}
 			}
 			if ( self::item_name( $it ) !== $row['name'] ) {
 				if ( '' !== $it['nazov'] && str_starts_with( $row['name'], $it['nazov'] ) ) {
@@ -568,7 +568,6 @@ class Cennik {
 	 * @return true|\WP_Error Úspech alebo chyba.
 	 */
 	public static function add_to_cennik( int $service_id ) {
-		global $wpdb;
 		$svc = Db::row( 'services', $service_id );
 		$cat = $svc && $svc['category_id'] ? Db::row( 'categories', (int) $svc['category_id'] ) : null;
 		if ( ! $svc || $svc['cennik_id'] || ! $cat || ! $cat['cennik_ref'] || ! function_exists( 'bs_cennik_add_item' ) ) {
@@ -590,13 +589,12 @@ class Cennik {
 		if ( ! $new_id ) {
 			return new \WP_Error( 'rzv_cennik', __( 'The price list did not accept the row.', 'rezervacie' ) );
 		}
-		$wpdb->update(
-			Db::t( 'services' ),
+		self::repo()->updateService(
+			$service_id,
 			array(
 				'cennik_id'  => $new_id,
 				'price_text' => self::format_price( (float) $svc['price'], (bool) $svc['price_from'] ),
-			),
-			array( 'id' => $service_id )
+			)
 		);
 		return true;
 	}
@@ -608,7 +606,17 @@ class Cennik {
 	 * @param int    $id    ID záznamu.
 	 */
 	public static function unlink( string $table, int $id ): void {
-		global $wpdb;
-		$wpdb->update( Db::t( 'addons' === $table ? 'addons' : 'services' ), array( 'cennik_id' => null ), array( 'id' => $id ) );
+		if ( 'addons' === $table ) {
+			self::repo()->updateAddon( $id, array( 'cennik_id' => null ) );
+		} else {
+			self::repo()->updateService( $id, array( 'cennik_id' => null ) );
+		}
+	}
+
+	/**
+	 * Repozitár synchronizácie s cenníkom.
+	 */
+	private static function repo(): PriceListRepository {
+		return Bridge\Wp::repo( PriceListRepository::class );
 	}
 }

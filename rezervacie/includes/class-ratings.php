@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\RatingRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -49,10 +51,8 @@ class Ratings {
 	 * Cron: dokončenie prebehnutých rezervácií a rozoslanie žiadostí o hodnotenie.
 	 */
 	public static function cron(): void {
-		global $wpdb;
-		$t = Db::t( 'bookings' );
 		if ( Settings::get( 'auto_complete' ) ) {
-			$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = 'completed', updated_at = %s WHERE status = 'confirmed' AND end_at < %s", $t, Db::now(), Db::fmt( time() - HOUR_IN_SECONDS ) ) );
+			self::repo()->completeOverdue( Db::now(), Db::fmt( time() - HOUR_IN_SECONDS ) );
 		}
 		if ( ! Settings::get( 'ratings_enabled' ) ) {
 			return;
@@ -62,34 +62,23 @@ class Ratings {
 			return;
 		}
 		$delay = max( 0, (float) Settings::get( 'ratings_delay_hours', 2 ) ) * HOUR_IN_SECONDS;
-		$ids   = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT b.id FROM %i b WHERE b.rating_sent = 0 AND b.status IN ('completed','confirmed')
-             AND b.end_at <= %s AND b.end_at >= %s ORDER BY b.end_at LIMIT 30",
-				$t,
-				Db::fmt( time() - (int) $delay ),
-				Db::fmt( time() - 7 * DAY_IN_SECONDS )
-			)
+		$ids   = self::repo()->pendingRatingRequests(
+			Db::fmt( time() - (int) $delay ),
+			Db::fmt( time() - 7 * DAY_IN_SECONDS ),
+			30
 		);
 		foreach ( $ids as $id ) {
-			$wpdb->update( $t, array( 'rating_sent' => 1 ), array( 'id' => (int) $id ) );
-			$b = Booking::get( (int) $id );
+			self::repo()->markRatingSent( $id, 1 );
+			$b = Booking::get( $id );
 			if ( ! $b || ! $b['email'] ) {
 				continue;
 			}
 			// Jeden zákazník max. jedna žiadosť za 14 dní.
-			$recent = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					'SELECT COUNT(*) FROM %i WHERE customer_id = %d AND rating_sent = 2 AND end_at > %s',
-					$t,
-					(int) $b['customer_id'],
-					Db::fmt( time() - 14 * DAY_IN_SECONDS )
-				)
-			);
+			$recent = self::repo()->recentRequestCount( (int) $b['customer_id'], Db::fmt( time() - 14 * DAY_IN_SECONDS ) );
 			if ( $recent ) {
 				continue;
 			}
-			$wpdb->update( $t, array( 'rating_sent' => 2 ), array( 'id' => (int) $id ) ); // 2 = e-mail odoslaný.
+			self::repo()->markRatingSent( $id, 2 ); // 2 = e-mail odoslaný.
 			self::send_request( $b );
 		}
 	}
@@ -115,9 +104,7 @@ class Ratings {
 	 * @return array<string,mixed>|null Riadok hodnotenia alebo null.
 	 */
 	public static function for_booking( int $booking_id ): ?array {
-		global $wpdb;
-		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE booking_id = %d', Db::t( 'ratings' ), $booking_id ), ARRAY_A );
-		return $r ?: null;
+		return self::repo()->findByBooking( $booking_id );
 	}
 
 	/**
@@ -129,7 +116,6 @@ class Ratings {
 	 * @return array<string,mixed>|\WP_Error|null Uložené hodnotenie alebo chyba.
 	 */
 	public static function save( array $b, int $stars, string $comment ) {
-		global $wpdb;
 		if ( $stars < 1 || $stars > 5 ) {
 			return new \WP_Error( 'rzv_input', __( 'Please select a star rating.', 'rezervacie' ) );
 		}
@@ -140,8 +126,7 @@ class Ratings {
 			return new \WP_Error( 'rzv_input', __( 'You can only rate after the visit.', 'rezervacie' ) );
 		}
 		$positive = $stars >= (int) Settings::get( 'ratings_threshold', 4 );
-		$wpdb->insert(
-			Db::t( 'ratings' ),
+		self::repo()->insert(
 			array(
 				'booking_id'  => (int) $b['id'],
 				'customer_id' => (int) $b['customer_id'],
@@ -170,19 +155,7 @@ class Ratings {
 	 * @return array<string,mixed> Pole s kľúčmi count (int) a avg (float).
 	 */
 	public static function summary( array $where = array() ): array {
-		global $wpdb;
-		$sql  = "SELECT COUNT(*) AS n, AVG(stars) AS avg FROM %i WHERE status = 'published'";
-		$args = array( Db::t( 'ratings' ) );
-		if ( ! empty( $where['worker_id'] ) ) {
-			$sql   .= ' AND worker_id = %d';
-			$args[] = (int) $where['worker_id'];
-		}
-		if ( ! empty( $where['service_id'] ) ) {
-			$sql   .= ' AND service_id = %d';
-			$args[] = (int) $where['service_id'];
-		}
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql sa skladá len z textových konštánt a zástupných znakov, hodnoty idú cez prepare().
-		$r = $wpdb->get_row( $wpdb->prepare( $sql, $args ), ARRAY_A );
+		$r = self::repo()->summary( $where ) ?: array( 'n' => 0 );
 		return array(
 			'count' => (int) $r['n'],
 			'avg'   => $r['n'] ? round( (float) $r['avg'], 1 ) : 0.0,
@@ -283,7 +256,6 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 	 * @return string HTML zoznamu hodnotení.
 	 */
 	public static function shortcode( $atts ): string {
-		global $wpdb;
 		$a    = shortcode_atts(
 			array(
 				'limit'   => 10,
@@ -294,22 +266,14 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 			$atts,
 			'rezervacie_hodnotenia'
 		);
-		$sql  = "SELECT r.*, c.first_name, c.last_name, s.name AS service_name FROM %i r
-             LEFT JOIN %i c ON c.id = r.customer_id LEFT JOIN %i s ON s.id = r.service_id
-             WHERE r.status = 'published' AND r.stars >= %d";
-		$args = array( Db::t( 'ratings' ), Db::t( 'customers' ), Db::t( 'services' ), (int) $a['min'] );
-		if ( (int) $a['worker'] ) {
-			$sql   .= ' AND r.worker_id = %d';
-			$args[] = (int) $a['worker'];
-		}
-		if ( (int) $a['service'] ) {
-			$sql   .= ' AND r.service_id = %d';
-			$args[] = (int) $a['service'];
-		}
-		$sql   .= ' ORDER BY r.created_at DESC LIMIT %d';
-		$args[] = max( 1, min( 100, (int) $a['limit'] ) );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql sa skladá len z textových konštánt a zástupných znakov, hodnoty idú cez prepare().
-		$rows = $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A ) ?: array();
+		$rows = self::repo()->publishedList(
+			(int) $a['min'],
+			array(
+				'worker_id'  => (int) $a['worker'],
+				'service_id' => (int) $a['service'],
+			),
+			max( 1, min( 100, (int) $a['limit'] ) )
+		);
 		$sum  = self::summary(
 			array(
 				'worker_id'  => (int) $a['worker'],
@@ -357,5 +321,12 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 	public static function stars_html( int $n ): string {
 		// translators: %d: number of stars (0-5).
 		return '<span class="rzv-stars" aria-label="' . esc_attr( sprintf( __( '%d out of 5', 'rezervacie' ), $n ) ) . '">' . str_repeat( '★', $n ) . '<span class="rzv-stars__off">' . str_repeat( '★', 5 - $n ) . '</span></span>';
+	}
+
+	/**
+	 * Repozitár hodnotení.
+	 */
+	private static function repo(): RatingRepository {
+		return Bridge\Wp::repo( RatingRepository::class );
 	}
 }

@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\CustomerRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -91,23 +93,15 @@ class Tags {
 	 * @param string[] $names       Názvy štítkov.
 	 */
 	public static function set_names( int $customer_id, array $names ): void {
-		global $wpdb;
 		$ids = array();
 		foreach ( $names as $name ) {
 			$name = sanitize_text_field( $name );
 			if ( '' === $name ) {
 				continue;
 			}
-			$id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE name = %s', Db::t( 'tags' ), $name ) );
+			$id = self::repo()->findTagIdByName( $name );
 			if ( ! $id ) {
-				$wpdb->insert(
-					Db::t( 'tags' ),
-					array(
-						'name'  => $name,
-						'color' => '#646970',
-					)
-				);
-				$id = (int) $wpdb->insert_id;
+				$id = self::repo()->insertTag( $name, '#646970' );
 			}
 			$ids[] = $id;
 		}
@@ -133,5 +127,12 @@ class Tags {
 			);
 		}
 		return $h;
+	}
+
+	/**
+	 * Repozitár zákazníkov (vyhľadanie a založenie štítku).
+	 */
+	private static function repo(): CustomerRepository {
+		return Bridge\Wp::repo( CustomerRepository::class );
 	}
 }

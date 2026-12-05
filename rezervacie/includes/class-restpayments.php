@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\CouponRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -45,9 +47,8 @@ trait RestPayments {
 	 * @return bool True, ak sa má vo formulári zobraziť pole na kód.
 	 */
 	private static function codes_enabled(): bool {
-		global $wpdb;
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM %i WHERE active = 1 AND scope <> 'vouchers' LIMIT 1", Db::t( 'coupons' ) ) )
-			|| (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM %i WHERE status = 'active' LIMIT 1", Db::t( 'vouchers' ) ) );
+		return Bridge\Wp::repo( CouponRepository::class )->hasActiveExcluding( 'vouchers' )
+			|| Vouchers::has_active();
 	}
 
 	/**
@@ -240,7 +241,6 @@ trait RestPayments {
 	 * @return array<string,mixed> Typy poukážok a nastavenia.
 	 */
 	public static function voucher_types( \WP_REST_Request $r ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- podpis callbacku REST trasy.
-		global $wpdb;
 		$out = array();
 		foreach ( Db::all( 'voucher_types', 'active = 1 AND sell_online = 1' ) as $t ) {
 			$svc   = $t['service_id'] ? Db::row( 'services', (int) $t['service_id'] ) : null;
@@ -267,7 +267,7 @@ trait RestPayments {
 			'business'    => $s['business_name'],
 			'currency'    => $s['currency'],
 			'online'      => (bool) ( $s['online_enabled'] && Stripe::configured() ),
-			'coupons'     => (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM %i WHERE active = 1 AND scope <> 'bookings' LIMIT 1", Db::t( 'coupons' ) ) ),
+			'coupons'     => Bridge\Wp::repo( CouponRepository::class )->hasActiveExcluding( 'bookings' ),
 		);
 	}
 
@@ -319,7 +319,6 @@ trait RestPayments {
 	 * @return array<string,mixed>|\WP_Error|null Zaevidovaná platba alebo chyba vstupu.
 	 */
 	public static function admin_payment( \WP_REST_Request $r ) {
-		global $wpdb;
 		$d      = $r->get_json_params() ?: array();
 		$amount = round( (float) ( $d['amount'] ?? 0 ), 2 );
 		if ( $amount <= 0 || ( empty( $d['booking_id'] ) && empty( $d['voucher_id'] ) ) ) {
@@ -327,14 +326,7 @@ trait RestPayments {
 		}
 		// Čakajúcu platbu (QR) nahradí skutočná.
 		if ( ! empty( $d['booking_id'] ) ) {
-			$wpdb->update(
-				Db::t( 'payments' ),
-				array( 'status' => 'cancelled' ),
-				array(
-					'booking_id' => (int) $d['booking_id'],
-					'status'     => 'pending',
-				)
-			);
+			Payments::cancel_pending_for_booking( (int) $d['booking_id'] );
 		}
 		$id = Payments::create(
 			array(

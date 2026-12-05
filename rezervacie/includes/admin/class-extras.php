@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\RatingsAdminRepository;
 use Rezervacie\Db;
 use Rezervacie\Mailer;
 use Rezervacie\Ratings;
@@ -193,19 +194,17 @@ class Extras {
 	 * @return void
 	 */
 	public static function handle_ratings(): void {
-		global $wpdb;
 		if ( ! current_user_can( 'rzv_manage' ) ) {
 			return;
 		}
-		$t = Db::t( 'ratings' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce sa overuje check_admin_referer() v tej istej podmienke.
 		if ( isset( $_GET['rate_do'], $_GET['id'] ) && check_admin_referer( 'rzv_rating_' . absint( wp_unslash( $_GET['id'] ) ) ) ) {
 			$id = absint( wp_unslash( $_GET['id'] ) );
 			$op = sanitize_key( wp_unslash( $_GET['rate_do'] ) );
 			if ( 'delete' === $op ) {
-				$wpdb->delete( $t, array( 'id' => $id ) );
+				self::repo()->delete( $id );
 			} elseif ( isset( Ratings::statuses()[ $op ] ) ) {
-				$wpdb->update( $t, array( 'status' => $op ), array( 'id' => $id ) );
+				self::repo()->setStatus( $id, $op );
 			}
 			wp_safe_redirect( remove_query_arg( array( 'rate_do', 'id', '_wpnonce' ) ) );
 			exit;
@@ -215,7 +214,7 @@ class Extras {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- ID slúži na zostavenie nonce, ten sa overuje hneď nižšie.
 			$id = absint( wp_unslash( $_POST['reply_id'] ) );
 			check_admin_referer( 'rzv_reply_' . $id );
-			$wpdb->update( $t, array( 'reply' => sanitize_textarea_field( wp_unslash( $_POST['reply'] ?? '' ) ) ), array( 'id' => $id ) );
+			self::repo()->setReply( $id, sanitize_textarea_field( wp_unslash( $_POST['reply'] ?? '' ) ) );
 			wp_safe_redirect( add_query_arg( 'msg', 'saved' ) );
 			exit;
 		}
@@ -227,7 +226,6 @@ class Extras {
 	 * @return void
 	 */
 	public static function render_ratings(): void {
-		global $wpdb;
 		// Filtre sú čisto čítajúce parametre URL.
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- čisto čítajúce filtre zoznamu, nemenia dáta.
 		$status = sanitize_key( wp_unslash( $_GET['status'] ?? '' ) );
@@ -236,35 +234,9 @@ class Extras {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		// Neplatný stav sa ignoruje (bez filtra), nulový pracovník = všetci.
 		$status_filter = isset( Ratings::statuses()[ $status ] ) ? $status : '';
-		$rows          = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT r.*, c.first_name, c.last_name, c.email, s.name AS service_name, w.name AS worker_name, b.start_at FROM %i r
-				LEFT JOIN %i c ON c.id = r.customer_id
-				LEFT JOIN %i s ON s.id = r.service_id
-				LEFT JOIN %i w ON w.id = r.worker_id
-				LEFT JOIN %i b ON b.id = r.booking_id
-				WHERE ( %s = \'\' OR r.status = %s ) AND ( %d = 0 OR r.worker_id = %d ) ORDER BY r.id DESC LIMIT 200',
-				Db::t( 'ratings' ),
-				Db::t( 'customers' ),
-				Db::t( 'services' ),
-				Db::t( 'workers' ),
-				Db::t( 'bookings' ),
-				$status_filter,
-				$status_filter,
-				$worker,
-				$worker
-			),
-			ARRAY_A
-		) ?: array();
-		$all           = $wpdb->get_row( $wpdb->prepare( 'SELECT COUNT(*) n, AVG(stars) a FROM %i', Db::t( 'ratings' ) ), ARRAY_A );
-		$per_worker    = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT w.name, COUNT(*) n, AVG(r.stars) a FROM %i r JOIN %i w ON w.id = r.worker_id GROUP BY r.worker_id ORDER BY a DESC',
-				Db::t( 'ratings' ),
-				Db::t( 'workers' )
-			),
-			ARRAY_A
-		) ?: array();
+		$rows          = self::repo()->list( $status_filter, $worker );
+		$all           = self::repo()->summary();
+		$per_worker    = self::repo()->perWorker();
 
 		echo '<div class="wrap rzv-admin"><h1>' . esc_html__( 'Reviews', 'rezervacie' ) . '</h1>';
 		if ( ! Settings::get( 'ratings_enabled' ) ) {
@@ -345,5 +317,12 @@ class Extras {
 			);
 		}
 		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Repozitár administrácie hodnotení.
+	 */
+	private static function repo(): RatingsAdminRepository {
+		return \Rezervacie\Bridge\Wp::repo( RatingsAdminRepository::class );
 	}
 }

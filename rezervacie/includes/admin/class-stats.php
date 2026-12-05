@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\StatsRepository;
 use Rezervacie\Booking;
 use Rezervacie\Db;
 use Rezervacie\Settings;
@@ -59,157 +60,46 @@ class Stats {
 	 * @return void
 	 */
 	public static function render(): void {
-		global $wpdb;
+		$repo                           = self::repo();
 		[$from, $to, $preset, $presets] = self::range();
-		$b                              = Db::t( 'bookings' );
 		$start                          = $from . ' 00:00:00';
 		$end                            = Db::dt( $to )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00';
+
 		// Platné stavy rezervácií: confirmed, completed, pending. Tržba po zľave: price - discount (poukážka je predplatená, teda tržba).
 
 		$by_status = array();
-		foreach ( $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT status, COUNT(*) n FROM %i WHERE start_at >= %s AND start_at < %s GROUP BY status',
-				$b,
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array() as $r ) {
+		foreach ( $repo->statusCounts( $start, $end ) as $r ) {
 			$by_status[ $r['status'] ] = (int) $r['n'];
 		}
 		$total       = array_sum( $by_status );
-		$kpi         = $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT COUNT(*) n, COALESCE(SUM(price - discount),0) rev, COALESCE(SUM(TIMESTAMPDIFF(MINUTE,start_at,end_at)),0) mins,
-				COUNT(DISTINCT customer_id) cust, SUM(source='web') web FROM %i WHERE start_at >= %s AND start_at < %s AND status IN ('confirmed','completed','pending')",
-				$b,
-				$start,
-				$end
-			),
-			ARRAY_A
-		);
-		$paid        = (float) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COALESCE(SUM(amount),0) FROM %i WHERE status='paid' AND paid_at >= %s AND paid_at < %s",
-				Db::t( 'payments' ),
-				$start,
-				$end
-			)
-		);
-		$new_cust    = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				'SELECT COUNT(*) FROM %i WHERE created_at >= %s AND created_at < %s',
-				Db::t( 'customers' ),
-				$start,
-				$end
-			)
-		);
-		$returning   = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(DISTINCT x.customer_id) FROM %i x WHERE x.start_at >= %s AND x.start_at < %s AND x.status IN ('confirmed','completed')
-				AND EXISTS (SELECT 1 FROM %i y WHERE y.customer_id = x.customer_id AND y.start_at < x.start_at AND y.status IN ('confirmed','completed'))",
-				$b,
-				$start,
-				$end,
-				$b
-			)
-		);
-		$vouchers    = $wpdb->get_row(
-			$wpdb->prepare(
-				'SELECT COUNT(*) n, COALESCE(SUM(price - discount),0) s FROM %i WHERE activated_at >= %s AND activated_at < %s',
-				Db::t( 'vouchers' ),
-				$start,
-				$end
-			),
-			ARRAY_A
-		);
-		$coupons     = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM %i WHERE start_at >= %s AND start_at < %s AND coupon_code IS NOT NULL AND status <> 'cancelled'",
-				$b,
-				$start,
-				$end
-			)
-		);
-		$rating      = $wpdb->get_row(
-			$wpdb->prepare(
-				'SELECT COUNT(*) n, AVG(stars) a FROM %i WHERE created_at >= %s AND created_at < %s',
-				Db::t( 'ratings' ),
-				$start,
-				$end
-			),
-			ARRAY_A
-		);
+		$kpi         = $repo->kpi( $start, $end );
+		$paid        = (float) $repo->paymentsTotal( $start, $end );
+		$new_cust    = (int) $repo->newCustomers( $start, $end );
+		$returning   = (int) $repo->returningCustomers( $start, $end );
+		$vouchers    = $repo->vouchers( $start, $end );
+		$coupons     = (int) $repo->couponsUsed( $start, $end );
+		$rating      = $repo->ratings( $start, $end );
 		$cancel_rate = $total ? round( 100 * ( $by_status['cancelled'] ?? 0 ) / $total, 1 ) : 0;
 		$noshow_rate = $total ? round( 100 * ( $by_status['no_show'] ?? 0 ) / max( 1, ( $by_status['no_show'] ?? 0 ) + ( $by_status['completed'] ?? 0 ) + ( $by_status['confirmed'] ?? 0 ) ), 1 ) : 0;
 
 		// Pracovný čas pracovníkov v období (na vyťaženosť).
 		$workers = array();
-		foreach ( $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT w.id, w.name, COUNT(b.id) n, COALESCE(SUM(b.price - b.discount),0) rev, COALESCE(SUM(TIMESTAMPDIFF(MINUTE,b.start_at,b.end_at)),0) mins
-				FROM %i w LEFT JOIN %i b ON b.worker_id = w.id AND b.start_at >= %s AND b.start_at < %s AND b.status IN ('confirmed','completed','pending')
-				GROUP BY w.id ORDER BY rev DESC",
-				Db::t( 'workers' ),
-				$b,
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array() as $w ) {
+		foreach ( $repo->workerStats( $start, $end ) as $w ) {
 			$w['avail']  = self::available_minutes( (int) $w['id'], $from, $to );
 			$w['util']   = $w['avail'] ? min( 100, round( 100 * $w['mins'] / $w['avail'] ) ) : 0;
-			$w['rating'] = $wpdb->get_var( $wpdb->prepare( 'SELECT AVG(stars) FROM %i WHERE worker_id = %d', Db::t( 'ratings' ), (int) $w['id'] ) );
+			$w['rating'] = $repo->workerRating( (int) $w['id'] );
 			$workers[]   = $w;
 		}
-		$services = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT s.name, s.kind, COUNT(b.id) n, COALESCE(SUM(b.price - b.discount),0) rev, COALESCE(AVG(b.price - b.discount),0) avg
-				FROM %i b JOIN %i s ON s.id = b.service_id WHERE b.start_at >= %s AND b.start_at < %s AND b.status IN ('confirmed','completed','pending')
-				GROUP BY s.id ORDER BY rev DESC",
-				$b,
-				Db::t( 'services' ),
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array();
+		$services = $repo->serviceStats( $start, $end );
 		$per_day  = array();
-		foreach ( $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT DATE(start_at) d, COUNT(*) n, COALESCE(SUM(price - discount),0) rev FROM %i WHERE start_at >= %s AND start_at < %s AND status IN ('confirmed','completed','pending') GROUP BY DATE(start_at)",
-				$b,
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array() as $r ) {
+		foreach ( $repo->perDay( $start, $end ) as $r ) {
 			$per_day[ $r['d'] ] = $r;
 		}
 		$heat = array();
-		foreach ( $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT WEEKDAY(start_at) wd, HOUR(start_at) h, COUNT(*) n FROM %i WHERE start_at >= %s AND start_at < %s AND status IN ('confirmed','completed','pending') GROUP BY wd, h",
-				$b,
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array() as $r ) {
+		foreach ( $repo->heatmap( $start, $end ) as $r ) {
 			$heat[ (int) $r['wd'] ][ (int) $r['h'] ] = (int) $r['n'];
 		}
-		$top_customers = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT c.id, c.first_name, c.last_name, COUNT(*) n, COALESCE(SUM(b.price - b.discount),0) rev FROM %i b JOIN %i c ON c.id = b.customer_id
-				WHERE b.start_at >= %s AND b.start_at < %s AND b.status IN ('confirmed','completed','pending') GROUP BY c.id ORDER BY rev DESC LIMIT 10",
-				$b,
-				Db::t( 'customers' ),
-				$start,
-				$end
-			),
-			ARRAY_A
-		) ?: array();
+		$top_customers = $repo->topCustomers( $start, $end );
 
 		echo '<div class="wrap rzv-admin rzv-stats"><h1>' . esc_html__( 'Statistics', 'rezervacie' ) . '</h1>';
 		echo '<form method="get" class="rzv-filters"><input type="hidden" name="page" value="rzv-stats">';
@@ -400,5 +290,12 @@ class Stats {
 			$d = $d->modify( '+1 day' );
 		}
 		return $sum;
+	}
+
+	/**
+	 * Repozitár SQL pre štatistiky.
+	 */
+	private static function repo(): StatsRepository {
+		return \Rezervacie\Bridge\Wp::repo( StatsRepository::class );
 	}
 }

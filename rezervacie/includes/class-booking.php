@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\BookingRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -41,8 +43,6 @@ class Booking {
 	 * @return array<string,mixed>|\WP_Error Riadok rezervácie alebo chyba.
 	 */
 	public static function create( array $d, bool $admin = false ) {
-		global $wpdb;
-
 		$service_id = (int) ( $d['service_id'] ?? 0 );
 		$worker_id  = (int) ( $d['worker_id'] ?? 0 );
 		$date       = (string) ( $d['date'] ?? '' );
@@ -71,8 +71,8 @@ class Booking {
 			return new \WP_Error( 'rzv_input', __( 'This service is not available.', 'rezervacie' ) );
 		}
 
-		$lock = 'rzv_book_' . $wpdb->prefix;
-		$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $lock ) );
+		$lock = 'rzv_book_' . Db::t( 'bookings' );
+		Bridge\Wp::kernel()->lock()->acquire( $lock, 10 );
 		try {
 			$slots->load( $date, $date );
 			$start_at = $date . ' ' . $time . ':00';
@@ -154,13 +154,12 @@ class Booking {
 			if ( is_wp_error( $row ) ) {
 				return $row;
 			}
-			$wpdb->insert( Db::t( 'bookings' ), $row );
-			$id = (int) $wpdb->insert_id;
+			$id = self::repo()->insert( $row );
 			if ( $id ) {
 				Pricing::commit( array( 'id' => $id ), $quote );
 			}
 		} finally {
-			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+			Bridge\Wp::kernel()->lock()->release( $lock );
 		}
 
 		if ( ! $id ) {
@@ -188,7 +187,6 @@ class Booking {
 	 * @return array<string,mixed>|\WP_Error Upravená rezervácia alebo chyba.
 	 */
 	public static function update( int $id, array $d ) {
-		global $wpdb;
 		$b = self::get( $id );
 		if ( ! $b ) {
 			return new \WP_Error( 'rzv_404', __( 'Booking not found.', 'rezervacie' ) );
@@ -234,7 +232,7 @@ class Booking {
 		}
 		if ( $upd ) {
 			$upd['updated_at'] = Db::now();
-			$wpdb->update( Db::t( 'bookings' ), $upd, array( 'id' => $id ) );
+			self::repo()->update( $id, $upd );
 		}
 		if ( ! empty( $d['status'] ) && $d['status'] !== $b['status'] ) {
 			self::set_status( $id, $d['status'], ! empty( $d['notify'] ) );
@@ -257,7 +255,6 @@ class Booking {
 	 * @return array<string,mixed>|\WP_Error Rezervácia po zmene alebo chyba.
 	 */
 	public static function set_status( int $id, string $status, bool $notify = true ) {
-		global $wpdb;
 		$b = self::get( $id );
 		if ( ! $b || ! isset( self::statuses()[ $status ] ) ) {
 			return new \WP_Error( 'rzv_input', __( 'Invalid status.', 'rezervacie' ) );
@@ -265,24 +262,16 @@ class Booking {
 		if ( $b['status'] === $status ) {
 			return $b;
 		}
-		$wpdb->update(
-			Db::t( 'bookings' ),
+		self::repo()->update(
+			$id,
 			array(
 				'status'     => $status,
 				'updated_at' => Db::now(),
-			),
-			array( 'id' => $id )
+			)
 		);
 		if ( 'cancelled' === $status ) {
 			Pricing::release( $b );
-			$wpdb->update(
-				Db::t( 'payments' ),
-				array( 'status' => 'cancelled' ),
-				array(
-					'booking_id' => $id,
-					'status'     => 'pending',
-				)
-			);
+			self::repo()->cancelPendingPayments( $id );
 		} elseif ( 'cancelled' === $b['status'] ) {
 			// Obnovenie zrušenej rezervácie – znovu započítať kód / poukážku.
 			if ( $b['coupon_code'] ) {
@@ -353,8 +342,7 @@ class Booking {
 	 * @return array<string,mixed>|null Rezervácia alebo null.
 	 */
 	public static function get( int $id ): ?array {
-		global $wpdb;
-		$r = $wpdb->get_row( $wpdb->prepare( self::select_sql() . ' WHERE b.id = %d', ...self::select_args( array( $id ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- select_sql() vracia konštantný SQL text so zástupnými znakmi, hodnoty idú cez prepare().
+		$r = self::repo()->find( $id );
 		return $r ? self::hydrate( $r ) : null;
 	}
 
@@ -365,11 +353,10 @@ class Booking {
 	 * @return array<string,mixed>|null Rezervácia alebo null.
 	 */
 	public static function by_token( string $token ): ?array {
-		global $wpdb;
 		if ( ! preg_match( '/^[a-zA-Z0-9]{20,64}$/', $token ) ) {
 			return null;
 		}
-		$r = $wpdb->get_row( $wpdb->prepare( self::select_sql() . ' WHERE b.token = %s', ...self::select_args( array( $token ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- select_sql() vracia konštantný SQL text so zástupnými znakmi, hodnoty idú cez prepare().
+		$r = self::repo()->findByToken( $token );
 		return $r ? self::hydrate( $r ) : null;
 	}
 
@@ -380,17 +367,7 @@ class Booking {
 	 * @return array<int,array<string,mixed>> Zoznam rezervácií.
 	 */
 	public static function query( array $f = array() ): array {
-		global $wpdb;
-		[$where, $args] = self::where( $f );
-		$sql            = self::select_sql() . " WHERE $where ORDER BY b.start_at " . ( 'DESC' === ( $f['order'] ?? 'ASC' ) ? 'DESC' : 'ASC' );
-		$args           = array_merge( self::select_args(), $args );
-		if ( ! empty( $f['limit'] ) ) {
-			$sql   .= ' LIMIT %d OFFSET %d';
-			$args[] = (int) $f['limit'];
-			$args[] = (int) ( $f['offset'] ?? 0 );
-		}
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WHERE je poskladané len z doslovných fragmentov so zástupnými znakmi, smer radenia je z whitelistu, hodnoty idú cez prepare().
-		$rows = $wpdb->get_results( $wpdb->prepare( $sql, ...$args ), ARRAY_A ) ?: array();
+		$rows = self::repo()->search( self::repo_filters( $f ) );
 		return array_map( array( self::class, 'hydrate' ), $rows );
 	}
 
@@ -401,78 +378,32 @@ class Booking {
 	 * @return int Počet rezervácií.
 	 */
 	public static function count( array $f = array() ): int {
-		global $wpdb;
-		[$where, $args] = self::where( $f );
-		$sql            = "SELECT COUNT(*) FROM %i b LEFT JOIN %i c ON c.id = b.customer_id WHERE $where";
-		$args           = array_merge( array( Db::t( 'bookings' ), Db::t( 'customers' ) ), $args );
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WHERE je poskladané len z doslovných fragmentov so zástupnými znakmi, hodnoty idú cez prepare().
-		return (int) $wpdb->get_var( $wpdb->prepare( $sql, ...$args ) );
+		return self::repo()->count( self::repo_filters( $f ) );
 	}
 
 	/**
-	 * Poskladá podmienku WHERE a hodnoty zástupných znakov z filtrov.
+	 * Prevedie verejné filtre (dátumy Y-m-d, nepreložené stavy) na filtre pre repozitár
+	 * (hraničné časy v časovej zóne stránky, stavy obmedzené na platné hodnoty).
 	 *
 	 * @param array<string,mixed> $f Filtre zoznamu.
-	 * @return array{0:string,1:array<int,mixed>} Reťazec podmienky a pole hodnôt pre prepare().
+	 * @return array<string,mixed> Filtre pre BookingRepository::search()/count().
 	 */
-	private static function where( array $f ): array {
-		global $wpdb;
-		$w = array( '1=1' );
-		$a = array();
+	private static function repo_filters( array $f ): array {
 		if ( ! empty( $f['from'] ) ) {
-			$w[] = 'b.start_at >= %s';
-			$a[] = $f['from'] . ' 00:00:00';
+			$f['from'] = $f['from'] . ' 00:00:00';
 		}
 		if ( ! empty( $f['to'] ) ) {
-			$w[] = 'b.start_at < %s';
-			$a[] = Db::dt( $f['to'] )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00';
+			$f['to'] = Db::dt( $f['to'] )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00';
 		}
 		if ( ! empty( $f['status'] ) ) {
 			$st = array_values( array_intersect( (array) $f['status'], array_keys( self::statuses() ) ) );
 			if ( $st ) {
-				$w[] = 'b.status IN (' . implode( ',', array_fill( 0, count( $st ), '%s' ) ) . ')';
-				array_push( $a, ...$st );
+				$f['status'] = $st;
+			} else {
+				unset( $f['status'] );
 			}
 		}
-		foreach ( array( 'worker_id', 'service_id', 'customer_id' ) as $k ) {
-			if ( ! empty( $f[ $k ] ) ) {
-				$w[] = "b.$k = %d";
-				$a[] = (int) $f[ $k ];
-			}
-		}
-		if ( ! empty( $f['q'] ) ) {
-			$like = '%' . $wpdb->esc_like( $f['q'] ) . '%';
-			$w[]  = '(c.first_name LIKE %s OR c.last_name LIKE %s OR c.email LIKE %s OR c.phone LIKE %s OR CONCAT(c.first_name, " ", c.last_name) LIKE %s)';
-			array_push( $a, $like, $like, $like, $like, $like );
-		}
-		return array( implode( ' AND ', $w ), $a );
-	}
-
-	/**
-	 * Základný SELECT rezervácie s JOIN na zákazníka, službu a pracovníka (názvy tabuliek ako %i).
-	 *
-	 * @return string SQL so štyrmi zástupnými znakmi %i; hodnoty vráti select_args().
-	 */
-	private static function select_sql(): string {
-		return 'SELECT b.*, c.first_name, c.last_name, c.email, c.phone, c.locale, s.name AS service_name, s.color AS service_color,
-                w.name AS worker_name, w.color AS worker_color
-                FROM %i b
-                LEFT JOIN %i c ON c.id = b.customer_id
-                LEFT JOIN %i s ON s.id = b.service_id
-                LEFT JOIN %i w ON w.id = b.worker_id';
-	}
-
-	/**
-	 * Hodnoty pre zástupné znaky %i v select_sql() doplnené o ďalšie argumenty.
-	 *
-	 * @param array<int,mixed> $extra Ďalšie hodnoty, ktoré nasledujú za názvami tabuliek.
-	 * @return array<int,mixed> Argumenty pre $wpdb->prepare().
-	 */
-	private static function select_args( array $extra = array() ): array {
-		return array_merge(
-			array( Db::t( 'bookings' ), Db::t( 'customers' ), Db::t( 'services' ), Db::t( 'workers' ) ),
-			$extra
-		);
+		return $f;
 	}
 
 	/**
@@ -530,5 +461,12 @@ class Booking {
 	 */
 	public static function manage_url( array $b ): string {
 		return Settings::booking_url( array( 'rzv_manage' => $b['token'] ) );
+	}
+
+	/**
+	 * Repozitár rezervácií.
+	 */
+	private static function repo(): BookingRepository {
+		return Bridge\Wp::repo( BookingRepository::class );
 	}
 }

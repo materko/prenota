@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Sync;
 
+use Prenota\Core\Storage\Repository\CalendarRepository;
 use Rezervacie\Booking;
 use Rezervacie\Db;
 use Rezervacie\Settings;
@@ -124,7 +125,6 @@ class Manager {
 	 * @return int ID pripojenia.
 	 */
 	public static function save( int $id, array $data ): int {
-		global $wpdb;
 		$row = array();
 		foreach ( array( 'name', 'provider' ) as $k ) {
 			if ( isset( $data[ $k ] ) ) {
@@ -143,11 +143,10 @@ class Manager {
 			$row['config'] = wp_json_encode( (array) $data['config'] );
 		}
 		if ( $id ) {
-			$wpdb->update( Db::t( 'calendars' ), $row, array( 'id' => $id ) );
+			self::repo()->updateCalendar( $id, $row );
 			return $id;
 		}
-		$wpdb->insert( Db::t( 'calendars' ), $row );
-		return (int) $wpdb->insert_id;
+		return self::repo()->insertCalendar( $row );
 	}
 
 	/**
@@ -157,8 +156,7 @@ class Manager {
 	 * @param array<string,mixed> $config Nastavenia.
 	 */
 	public static function save_config( int $id, array $config ): void {
-		global $wpdb;
-		$wpdb->update( Db::t( 'calendars' ), array( 'config' => wp_json_encode( $config ) ), array( 'id' => $id ) );
+		self::repo()->updateCalendar( $id, array( 'config' => wp_json_encode( $config ) ) );
 	}
 
 	/**
@@ -169,10 +167,9 @@ class Manager {
 	 * @param int $id ID pripojenia.
 	 */
 	public static function remove( int $id ): void {
-		global $wpdb;
-		$wpdb->delete( Db::t( 'blocked' ), array( 'calendar_id' => $id ) );
-		$wpdb->delete( Db::t( 'calendar_events' ), array( 'calendar_id' => $id ) );
-		$wpdb->delete( Db::t( 'calendars' ), array( 'id' => $id ) );
+		self::repo()->deleteBlockedByCalendar( $id );
+		self::repo()->deleteEventsByCalendar( $id );
+		self::repo()->deleteCalendar( $id );
 	}
 
 	/**
@@ -211,23 +208,17 @@ class Manager {
 	 * @param int $booking_id ID rezervácie.
 	 */
 	public static function queue( int $booking_id ): void {
-		global $wpdb;
 		$b = Booking::get( $booking_id );
 		if ( ! $b ) {
 			return;
 		}
-		$t = Db::t( 'calendar_events' );
 		foreach ( self::calendars( true ) as $cal ) {
 			if ( self::wanted( $b, $cal ) && self::$source !== (int) $cal['id'] ) {
-				$wpdb->query(
-					$wpdb->prepare( 'INSERT IGNORE INTO %i (calendar_id, booking_id, dirty) VALUES (%d, %d, 1)', $t, $cal['id'], $booking_id )
-				);
+				self::repo()->queueEvent( (int) $cal['id'], $booking_id );
 			}
 		}
-		$wpdb->query(
-			$wpdb->prepare( 'UPDATE %i SET dirty = 1, attempts = 0 WHERE booking_id = %d AND calendar_id <> %d', $t, $booking_id, (int) self::$source )
-		);
-		if ( $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE dirty = 1 LIMIT 1', $t ) ) && ! wp_next_scheduled( 'rezervacie_sync_push' ) ) {
+		self::repo()->markOtherEventsDirty( $booking_id, (int) self::$source );
+		if ( self::repo()->hasDirtyEvents() && ! wp_next_scheduled( 'rezervacie_sync_push' ) ) {
 			wp_schedule_single_event( time(), 'rezervacie_sync_push' );
 		}
 	}
@@ -245,12 +236,7 @@ class Manager {
 	 * @return int Počet úspešne spracovaných udalostí.
 	 */
 	public static function push(): int {
-		global $wpdb;
-		$t        = Db::t( 'calendar_events' );
-		$rows     = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT * FROM %i WHERE dirty = 1 AND attempts < %d ORDER BY id ASC LIMIT 50', $t, self::MAX_ATTEMPTS ),
-			ARRAY_A
-		);
+		$rows     = self::repo()->dirtyEvents( self::MAX_ATTEMPTS, 50 );
 		$done     = 0;
 		$deadline = time() + 25;
 		$cals     = array();
@@ -264,7 +250,7 @@ class Manager {
 			}
 			$cal = $cals[ $cid ];
 			if ( ! $cal ) {
-				$wpdb->delete( $t, array( 'id' => $row['id'] ) );
+				self::repo()->deleteEvent( (int) $row['id'] );
 				continue;
 			}
 			$b = Booking::get( (int) $row['booking_id'] );
@@ -272,26 +258,25 @@ class Manager {
 				$provider = self::provider( $cal );
 				if ( $b && self::wanted( $b, $cal ) ) {
 					$remote = $provider->upsert( self::event( $b, $cal ), (string) $row['remote_id'] );
-					$wpdb->update(
-						$t,
+					self::repo()->updateEvent(
+						(int) $row['id'],
 						array(
 							'remote_id' => $remote,
 							'start_at'  => $b['start_at'],
 							'end_at'    => $b['end_at'],
 							'dirty'     => 0,
 							'attempts'  => 0,
-						),
-						array( 'id' => $row['id'] )
+						)
 					);
 				} else {
 					if ( '' !== (string) $row['remote_id'] && $provider->can_push() ) {
 						$provider->delete( (string) $row['remote_id'] );
 					}
-					$wpdb->delete( $t, array( 'id' => $row['id'] ) );
+					self::repo()->deleteEvent( (int) $row['id'] );
 				}
 				++$done;
 			} catch ( \RuntimeException $e ) {
-				$wpdb->update( $t, array( 'attempts' => (int) $row['attempts'] + 1 ), array( 'id' => $row['id'] ) );
+				self::repo()->updateEvent( (int) $row['id'], array( 'attempts' => (int) $row['attempts'] + 1 ) );
 				self::status( $cid, $e->getMessage(), false );
 			}
 		}
@@ -306,7 +291,6 @@ class Manager {
 	 * @throws \RuntimeException Pri chybe komunikácie alebo podozrivo veľkom počte zmazaní.
 	 */
 	public static function pull( array $cal ): array {
-		global $wpdb;
 		$cid      = (int) $cal['id'];
 		$provider = self::provider( $cal );
 		$from     = Db::ts( wp_date( 'Y-m-d' ) . ' 00:00:00' );
@@ -320,7 +304,7 @@ class Manager {
 
 		$by_remote  = array();
 		$by_booking = array();
-		$maps       = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE calendar_id = %d', Db::t( 'calendar_events' ), $cid ), ARRAY_A );
+		$maps       = self::repo()->eventsByCalendar( $cid );
 		foreach ( $maps ? $maps : array() as $m ) {
 			$by_booking[ (int) $m['booking_id'] ] = $m;
 			if ( '' !== (string) $m['remote_id'] ) {
@@ -328,7 +312,7 @@ class Manager {
 			}
 		}
 		$blocks = array();
-		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE calendar_id = %d', Db::t( 'blocked' ), $cid ), ARRAY_A );
+		$rows   = self::repo()->blockedByCalendar( $cid );
 		foreach ( $rows ? $rows : array() as $r ) {
 			$blocks[ $r['remote_id'] ] = $r;
 		}
@@ -370,17 +354,17 @@ class Manager {
 			);
 			$old                 = $blocks[ $key ] ?? null;
 			if ( ! $old ) {
-				$wpdb->insert( Db::t( 'blocked' ), $block );
+				self::repo()->insertBlocked( $block );
 				++$stats['blocks'];
 			} elseif ( $old['start_at'] !== $block['start_at'] || $old['end_at'] !== $block['end_at'] || $old['note'] !== $block['note']
 				|| (int) $old['worker_id'] !== (int) $block['worker_id'] ) {
-				$wpdb->update( Db::t( 'blocked' ), $block, array( 'id' => $old['id'] ) );
+				self::repo()->updateBlocked( (int) $old['id'], $block );
 				++$stats['blocks'];
 			}
 		}
 		foreach ( $blocks as $key => $old ) {
 			if ( ! isset( $seen_blocks[ $key ] ) ) {
-				$wpdb->delete( Db::t( 'blocked' ), array( 'id' => $old['id'] ) );
+				self::repo()->deleteBlocked( (int) $old['id'] );
 				++$stats['blocks'];
 			}
 		}
@@ -576,15 +560,13 @@ class Manager {
 	 * @throws \RuntimeException Ak sa rezervácia nedá presunúť.
 	 */
 	private static function remote_moved( array $cal, array $map, array $e ): bool {
-		global $wpdb;
-		$t = Db::t( 'calendar_events' );
 		$b = Booking::get( (int) $map['booking_id'] );
 		if ( ! $b || ! in_array( $b['status'], array( 'pending', 'confirmed' ), true ) ) {
 			return false;
 		}
 		if ( ! $cal['pull_changes'] ) {
 			// Kalendár je len zrkadlo – udalosť vrátime na termín rezervácie.
-			$wpdb->update( $t, array( 'dirty' => 1 ), array( 'id' => $map['id'] ) );
+			self::repo()->updateEvent( (int) $map['id'], array( 'dirty' => 1 ) );
 			return false;
 		}
 		$start        = Db::fmt( $e['start'] );
@@ -615,24 +597,16 @@ class Manager {
 					);
 				}
 			} else {
-				$wpdb->update(
-					Db::t( 'bookings' ),
-					array(
-						'end_at'     => $end,
-						'updated_at' => Db::now(),
-					),
-					array( 'id' => $b['id'] )
-				);
+				self::repo()->updateBookingTime( (int) $b['id'], $end, Db::now() );
 				self::queue( (int) $b['id'] );
 			}
-			$wpdb->update(
-				$t,
+			self::repo()->updateEvent(
+				(int) $map['id'],
 				array(
 					'start_at' => $start,
 					'end_at'   => $end,
 					'dirty'    => 0,
-				),
-				array( 'id' => $map['id'] )
+				)
 			);
 		} finally {
 			self::$source = null;
@@ -648,27 +622,24 @@ class Manager {
 	 * @return bool True, ak sa rezervácia zrušila.
 	 */
 	private static function remote_deleted( array $cal, array $map ): bool {
-		global $wpdb;
-		$t = Db::t( 'calendar_events' );
 		$b = Booking::get( (int) $map['booking_id'] );
 		if ( ! $b || ! in_array( $b['status'], array( 'pending', 'confirmed' ), true ) || Db::ts( $b['start_at'] ) < time() ) {
-			$wpdb->delete( $t, array( 'id' => $map['id'] ) );
+			self::repo()->deleteEvent( (int) $map['id'] );
 			return false;
 		}
 		if ( ! $cal['pull_changes'] ) {
 			// Kalendár je len zrkadlo – udalosť vytvoríme znova.
-			$wpdb->update(
-				$t,
+			self::repo()->updateEvent(
+				(int) $map['id'],
 				array(
 					'remote_id' => null,
 					'dirty'     => 1,
 					'attempts'  => 0,
-				),
-				array( 'id' => $map['id'] )
+				)
 			);
 			return false;
 		}
-		$wpdb->delete( $t, array( 'id' => $map['id'] ) );
+		self::repo()->deleteEvent( (int) $map['id'] );
 		self::$source = (int) $cal['id'];
 		try {
 			$res = Booking::set_status( (int) $b['id'], 'cancelled', true );
@@ -686,12 +657,18 @@ class Manager {
 	 * @param bool   $synced Či prebehlo celé preberanie (aktualizuje čas poslednej synchronizácie).
 	 */
 	private static function status( int $id, string $error, bool $synced ): void {
-		global $wpdb;
 		$row = array( 'last_error' => '' !== $error ? mb_substr( $error, 0, 500 ) : null );
 		if ( $synced ) {
 			$row['last_sync'] = Db::now();
 		}
-		$wpdb->update( Db::t( 'calendars' ), $row, array( 'id' => $id ) );
+		self::repo()->updateCalendar( $id, $row );
+	}
+
+	/**
+	 * Repozitár synchronizácie kalendárov.
+	 */
+	private static function repo(): CalendarRepository {
+		return \Rezervacie\Bridge\Wp::repo( CalendarRepository::class );
 	}
 
 	/**

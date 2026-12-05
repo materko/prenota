@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\SkillRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -41,12 +43,11 @@ class Skills {
 	 * @return array{cat:int[],svc:int[]} ID kategórií a služieb.
 	 */
 	public static function rules( int $worker_id ): array {
-		global $wpdb;
 		$out = array(
 			'cat' => array(),
 			'svc' => array(),
 		);
-		foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT kind, ref_id FROM %i WHERE worker_id = %d', Db::t( 'worker_rules' ), $worker_id ), ARRAY_A ) ?: array() as $r ) {
+		foreach ( self::repo()->rulesFor( $worker_id ) as $r ) {
 			if ( isset( $out[ $r['kind'] ] ) ) {
 				$out[ $r['kind'] ][] = (int) $r['ref_id'];
 			}
@@ -62,24 +63,7 @@ class Skills {
 	 * @param int[] $svcs      ID služieb.
 	 */
 	public static function set_rules( int $worker_id, array $cats, array $svcs ): void {
-		global $wpdb;
-		$t = Db::t( 'worker_rules' );
-		$wpdb->delete( $t, array( 'worker_id' => $worker_id ) );
-		foreach ( array(
-			'cat' => $cats,
-			'svc' => $svcs,
-		) as $kind => $ids ) {
-			foreach ( array_unique( array_filter( array_map( 'intval', $ids ) ) ) as $id ) {
-				$wpdb->insert(
-					$t,
-					array(
-						'worker_id' => $worker_id,
-						'kind'      => $kind,
-						'ref_id'    => $id,
-					)
-				);
-			}
-		}
+		self::repo()->setRules( $worker_id, $cats, $svcs );
 	}
 
 	/**
@@ -132,5 +116,12 @@ class Skills {
 				/* translators: %d: number of services. */
 				return sprintf( __( 'manual (%d)', 'rezervacie' ), $n );
 		}
+	}
+
+	/**
+	 * Repozitár pravidiel pracovníka.
+	 */
+	private static function repo(): SkillRepository {
+		return Bridge\Wp::repo( SkillRepository::class );
 	}
 }

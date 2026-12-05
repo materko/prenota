@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\CustomerRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -60,21 +62,7 @@ class Customers {
 	 * @return array<string,mixed>|null Riadok zákazníka alebo null.
 	 */
 	public static function find( string $email, string $phone ): ?array {
-		global $wpdb;
-		$t = Db::t( 'customers' );
-		if ( $email ) {
-			$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s ORDER BY id LIMIT 1', $t, $email ), ARRAY_A );
-			if ( $r ) {
-				return $r;
-			}
-		}
-		if ( $phone && ! $email ) {
-			$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE phone = %s ORDER BY id LIMIT 1', $t, $phone ), ARRAY_A );
-			if ( $r ) {
-				return $r;
-			}
-		}
-		return null;
+		return self::repo()->find( $email, $phone );
 	}
 
 	/**
@@ -84,8 +72,6 @@ class Customers {
 	 * @return int ID zákazníka.
 	 */
 	public static function upsert( array $c ): int {
-		global $wpdb;
-		$t    = Db::t( 'customers' );
 		$data = array_intersect_key( $c, array_flip( array( 'first_name', 'last_name', 'email', 'phone' ) ) );
 		// Jazyk e-mailov: pri rezervácii zákazníkom jazyk formulára, pri zápise v administrácii jazyk webu (len pri novom zákazníkovi).
 		$public = ! current_user_can( 'rzv_manage' ) && ! Access::is_worker();
@@ -97,10 +83,10 @@ class Customers {
 			if ( ! empty( $c['marketing'] ) ) {
 				$data['marketing'] = 1;
 				// Dátum udelenia súhlasu sa zapíše len pri prvom udelení.
-				$wpdb->query( $wpdb->prepare( 'UPDATE %i SET marketing_at = %s WHERE id = %d AND ( marketing = 0 OR marketing_at IS NULL )', $t, Db::now(), (int) $c['id'] ) );
+				self::repo()->markMarketingConsent( (int) $c['id'], Db::now() );
 			}
 			if ( $data ) {
-				$wpdb->update( $t, $data, array( 'id' => (int) $c['id'] ) );
+				self::repo()->update( (int) $c['id'], $data );
 			}
 			return (int) $c['id'];
 		}
@@ -113,8 +99,7 @@ class Customers {
 		if ( is_user_logged_in() && ! current_user_can( 'rzv_manage' ) ) {
 			$data['user_id'] = get_current_user_id();
 		}
-		$wpdb->insert( $t, $data );
-		return (int) $wpdb->insert_id;
+		return self::repo()->insert( $data );
 	}
 
 	/**
@@ -140,21 +125,13 @@ class Customers {
 	 * @return array<string,mixed> Riadok so súčtami (total, completed, no_show, cancelled, revenue, last_visit).
 	 */
 	public static function stats( int $id ): array {
-		global $wpdb;
-		$t = Db::t( 'bookings' );
-		return $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT COUNT(*) AS total,
-                SUM(status = 'completed') AS completed,
-                SUM(status = 'no_show') AS no_show,
-                SUM(status = 'cancelled') AS cancelled,
-                SUM(CASE WHEN status IN ('completed','confirmed') THEN price - discount ELSE 0 END) AS revenue,
-                MAX(start_at) AS last_visit
-             FROM %i WHERE customer_id = %d",
-				$t,
-				$id
-			),
-			ARRAY_A
-		) ?: array();
+		return self::repo()->stats( $id );
+	}
+
+	/**
+	 * Repozitár zákazníkov.
+	 */
+	private static function repo(): CustomerRepository {
+		return Bridge\Wp::repo( CustomerRepository::class );
 	}
 }

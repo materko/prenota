@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\AdminRepository;
 use Rezervacie\Booking;
 use Rezervacie\Db;
 use Rezervacie\Mailer;
@@ -184,24 +185,12 @@ class Bookings {
 	 * Vypíše stránku s čakacou listinou (náhradníci) a spracuje zmazanie záznamu.
 	 */
 	public static function render_waitlist(): void {
-		global $wpdb;
+		$repo = self::repo();
 		if ( isset( $_GET['del'] ) && check_admin_referer( 'rzv_wl_' . (int) $_GET['del'] ) ) {
-			$wpdb->delete( Db::t( 'waitlist' ), array( 'id' => (int) $_GET['del'] ) );
+			$repo->deleteWaitlistEntry( (int) $_GET['del'] );
 		}
-		$rows   = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT w.*, c.first_name, c.last_name, c.email, c.phone, s.name AS service_name, k.name AS worker_name FROM %i w
-             LEFT JOIN %i c ON c.id = w.customer_id
-             LEFT JOIN %i s ON s.id = w.service_id
-             LEFT JOIN %i k ON k.id = w.worker_id
-             WHERE w.date >= CURDATE() - INTERVAL 7 DAY ORDER BY w.date ASC, w.id ASC',
-				Db::t( 'waitlist' ),
-				Db::t( 'customers' ),
-				Db::t( 'services' ),
-				Db::t( 'workers' )
-			),
-			ARRAY_A
-		) ?: array();
+		$since  = Db::dt( Db::now() )->modify( '-7 days' )->format( 'Y-m-d' );
+		$rows   = $repo->waitlistSince( $since );
 		$labels = array(
 			'waiting'  => __( 'Waiting', 'rezervacie' ),
 			'notified' => __( 'Notified', 'rezervacie' ),
@@ -238,5 +227,12 @@ class Bookings {
 			);
 		}
 		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Repozitár SQL pre čakaciu listinu.
+	 */
+	private static function repo(): AdminRepository {
+		return \Rezervacie\Bridge\Wp::repo( AdminRepository::class );
 	}
 }

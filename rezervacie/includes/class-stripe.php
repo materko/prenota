@@ -133,8 +133,7 @@ class Stripe {
 		if ( is_wp_error( $s ) ) {
 			return $s;
 		}
-		global $wpdb;
-		$wpdb->update( Db::t( 'payments' ), array( 'provider_ref' => $s['id'] ), array( 'id' => (int) $p['id'] ) );
+		Payments::set_provider_ref( (int) $p['id'], (string) $s['id'] );
 		return $s['url'];
 	}
 

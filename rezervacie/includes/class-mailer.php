@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\BookingRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -407,25 +409,16 @@ class Mailer {
 	 * Pripomienky a údržba – volá cron každých 15 minút.
 	 */
 	public static function cron(): void {
-		global $wpdb;
 		if ( Settings::get( 'reminder' ) ) {
 			$now  = Bridge\Wp::kernel()->clock()->now();
 			$span = max( (int) Settings::get( 'reminder_hours', 24 ), ( (int) Settings::get( 'reminder_days', 1 ) + 1 ) * 24, (int) Settings::get( 'reminder2_hours', 2 ) );
-			$rows = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT id, start_at, created_at, reminder_sent FROM %i WHERE status IN ('confirmed','pending') AND reminder_sent < 2 AND start_at > %s AND start_at <= %s ORDER BY start_at ASC LIMIT 200",
-					Db::t( 'bookings' ),
-					Db::fmt( $now ),
-					Db::fmt( $now + $span * HOUR_IN_SECONDS )
-				),
-				ARRAY_A
-			);
+			$rows = self::repo()->dueForReminder( Db::fmt( $now ), Db::fmt( $now + $span * HOUR_IN_SECONDS ) );
 			foreach ( $rows as $r ) {
 				$step = self::reminder_due( $r, $now );
 				if ( ! $step ) {
 					continue;
 				}
-				$wpdb->update( Db::t( 'bookings' ), array( 'reminder_sent' => $step ), array( 'id' => (int) $r['id'] ) );
+				self::repo()->update( (int) $r['id'], array( 'reminder_sent' => $step ) );
 				$b = Booking::get( (int) $r['id'] );
 				// Nepripomínať rezervácie vytvorené tesne pred termínom.
 				if ( $b && Db::ts( $b['created_at'] ) < $now - HOUR_IN_SECONDS ) {
@@ -473,5 +466,12 @@ class Mailer {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- krátkodobý dočasný súbor prílohy v systémovom temp adresári, WP_Filesystem tu nie je vhodný.
 		file_put_contents( $file, $ics );
 		return $file;
+	}
+
+	/**
+	 * Repozitár rezervácií (pripomienky).
+	 */
+	private static function repo(): BookingRepository {
+		return Bridge\Wp::repo( BookingRepository::class );
 	}
 }

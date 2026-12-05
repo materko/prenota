@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\WaitlistRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,7 +23,6 @@ class Waitlist {
 	 * @return int|\WP_Error ID záznamu alebo chyba.
 	 */
 	public static function add( array $d ) {
-		global $wpdb;
 		if ( ! Settings::get( 'waitlist' ) ) {
 			return new \WP_Error( 'rzv_off', __( 'The waitlist is not enabled.', 'rezervacie' ) );
 		}
@@ -38,8 +39,7 @@ class Waitlist {
 		$cid = Customers::upsert( $c );
 		$tf  = preg_match( '/^\d{2}:\d{2}$/', $d['time_from'] ?? '' ) ? $d['time_from'] . ':00' : null;
 		$tt  = preg_match( '/^\d{2}:\d{2}$/', $d['time_to'] ?? '' ) ? $d['time_to'] . ':00' : null;
-		$wpdb->insert(
-			Db::t( 'waitlist' ),
+		$id  = self::repo()->insert(
 			array(
 				'customer_id' => $cid,
 				'service_id'  => $service_id,
@@ -53,7 +53,7 @@ class Waitlist {
 		);
 		/* translators: %1$s: service name, %2$s: date. */
 		Mailer::admin_text( sprintf( __( 'New waitlist entry - %1$s %2$s', 'rezervacie' ), $svc['name'], $date ), trim( $c['first_name'] . ' ' . $c['last_name'] ) . "\n" . $c['email'] . ' ' . $c['phone'] );
-		return (int) $wpdb->insert_id;
+		return $id;
 	}
 
 	/**
@@ -63,7 +63,6 @@ class Waitlist {
 	 * @return void
 	 */
 	public static function on_slot_freed( array $old_booking ): void {
-		global $wpdb;
 		if ( ! Settings::get( 'waitlist' ) || ! Settings::get( 'waitlist_auto' ) ) {
 			return;
 		}
@@ -71,14 +70,7 @@ class Waitlist {
 		if ( $date < wp_date( 'Y-m-d' ) ) {
 			return;
 		}
-		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM %i WHERE date = %s AND status = 'waiting'",
-				Db::t( 'waitlist' ),
-				$date
-			),
-			ARRAY_A
-		) ?: array();
+		$rows = self::repo()->waitingOn( $date );
 		foreach ( $rows as $w ) {
 			$slots = Slots::make( (int) $w['service_id'], array(), (int) $w['worker_id'] );
 			if ( ! $slots ) {
@@ -98,14 +90,7 @@ class Waitlist {
 			$svc = Db::row( 'services', (int) $w['service_id'] );
 			if ( $c && $svc ) {
 				Mailer::waitlist( $c, $svc, $date, array_values( $times ) );
-				$wpdb->update(
-					Db::t( 'waitlist' ),
-					array(
-						'status'      => 'notified',
-						'notified_at' => Db::now(),
-					),
-					array( 'id' => (int) $w['id'] )
-				);
+				self::repo()->markNotified( (int) $w['id'], Db::now() );
 			}
 		}
 	}
@@ -116,7 +101,13 @@ class Waitlist {
 	 * @return void
 	 */
 	public static function cleanup(): void {
-		global $wpdb;
-		$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = 'expired' WHERE status = 'waiting' AND date < %s", Db::t( 'waitlist' ), wp_date( 'Y-m-d' ) ) );
+		self::repo()->expireBefore( wp_date( 'Y-m-d' ) );
+	}
+
+	/**
+	 * Repozitár čakacej listiny.
+	 */
+	private static function repo(): WaitlistRepository {
+		return Bridge\Wp::repo( WaitlistRepository::class );
 	}
 }

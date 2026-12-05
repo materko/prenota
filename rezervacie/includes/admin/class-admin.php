@@ -814,8 +814,8 @@ class Admin {
 			'intro'        => __( 'Assign tags on the customer\'s profile (VIP, forgetful, allergy…). They appear in the calendar and when booking; a tag with an alert is highlighted.', 'rezervacie' ),
 			'after_save'   => fn() => Tags::flush(),
 			'after_delete' => function ( $id ) {
-				global $wpdb;
-				$wpdb->delete( Db::t( 'customer_tag' ), array( 'tag_id' => (int) $id ) );
+				// Zmaže väzby tagu na zákazníkov (bez náhrady – prázdny nový zoznam).
+				Db::set_pivot( 'customer_tag', 'tag_id', (int) $id, 'customer_id', array() );
 			},
 			'columns'      => array(
 				'name'  => array(

@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\SlotRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -236,38 +238,15 @@ class Slots {
 	 * @return void
 	 */
 	public function load( string $from, string $to ): void {
-		global $wpdb;
 		$start = $from . ' 00:00:00';
 		$end   = Db::dt( $to )->modify( '+1 day' )->format( 'Y-m-d' ) . ' 00:00:00';
 
-		$this->blocked = $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT * FROM %i WHERE (start_at < %s AND end_at > %s) OR (repeat_weekly = 1 AND start_at < %s AND (repeat_until IS NULL OR repeat_until >= %s))',
-				Db::t( 'blocked' ),
-				$end,
-				$start,
-				$end,
-				$from
-			),
-			ARRAY_A
-		) ?: array();
+		$this->blocked = self::repo()->blockedBetween( $start, $end, $from );
 
 		$this->bookings     = array();
 		$this->res_bookings = array();
 		$wids               = $this->worker_ids();
-		$rows               = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT b.id, b.worker_id, b.service_id, b.start_at, b.end_at, s.buffer_before, s.buffer_after, s.capacity
-             FROM %i b JOIN %i s ON s.id = b.service_id
-             WHERE b.status IN ('pending','confirmed','awaiting_payment') AND b.start_at < %s AND b.end_at > %s AND b.id <> %d",
-				Db::t( 'bookings' ),
-				Db::t( 'services' ),
-				$end,
-				$start,
-				$this->exclude
-			),
-			ARRAY_A
-		) ?: array();
+		$rows               = self::repo()->activeBookingsBetween( $start, $end, $this->exclude );
 
 		$res_map = $this->resource_ids ? Db::pivot_map( 'service_resource', 'service_id', 'resource_id' ) : array();
 		foreach ( $rows as $r ) {
@@ -481,5 +460,12 @@ class Slots {
 			return $d->modify( '+1 day' )->getTimestamp();
 		}
 		return $d->setTime( $h, (int) $m[2] )->getTimestamp();
+	}
+
+	/**
+	 * Repozitár blokácií a rezervácií pre výpočet voľných termínov.
+	 */
+	private static function repo(): SlotRepository {
+		return Bridge\Wp::repo( SlotRepository::class );
 	}
 }

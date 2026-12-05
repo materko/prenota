@@ -54,4 +54,24 @@ final class CouponRepositoryTest extends StorageTestCase
         self::assertSame(1, $r->customerUses('LETO', 'iny@example.test'));
         self::assertSame(0, $r->customerUses('LETO', 'nikto@example.test'));
     }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testHasActiveExcluding(string $driver): void
+    {
+        $db = $this->connect($driver);
+        $r  = new CouponRepository($db);
+        self::assertFalse($r->hasActiveExcluding('vouchers'));
+
+        Fixtures::insert($db, 'coupons', ['code' => 'LEN-POUKAZKY', 'active' => 1, 'scope' => 'vouchers']);
+        self::assertFalse($r->hasActiveExcluding('vouchers'), 'kód platí len na poukážky');
+        self::assertTrue($r->hasActiveExcluding('bookings'));
+
+        Fixtures::insert($db, 'coupons', ['code' => 'VSADE', 'active' => 1, 'scope' => 'all']);
+        self::assertTrue($r->hasActiveExcluding('vouchers'));
+
+        Fixtures::insert($db, 'coupons', ['code' => 'NEAKTIVNY', 'active' => 0, 'scope' => 'bookings']);
+        self::assertTrue($r->hasActiveExcluding('vouchers'), 'neaktívny kód nepočítame, VSADE je aktívny');
+    }
 }

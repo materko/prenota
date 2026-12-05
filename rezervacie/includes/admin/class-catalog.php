@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\CatalogAdminRepository;
 use Rezervacie\Addons;
 use Rezervacie\Cennik;
 use Rezervacie\Db;
@@ -562,7 +563,6 @@ class Catalog {
 	 * Stiahne export katalógu (JSON alebo CSV).
 	 */
 	public static function post_export_catalog(): void {
-		global $wpdb;
 		check_admin_referer( 'rzv_export_catalog' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
@@ -588,7 +588,7 @@ class Catalog {
 				'tables'   => array(),
 			);
 			foreach ( self::EXPORT_TABLES as $t ) {
-				$data['tables'][ $t ] = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i', Db::t( $t ) ), ARRAY_A ) ?: array();
+				$data['tables'][ $t ] = self::repo()->exportRows( $t );
 			}
 			echo wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON súbor na stiahnutie.
 			exit;
@@ -677,7 +677,6 @@ class Catalog {
 	 * Importuje úplný export katalógu (JSON).
 	 */
 	public static function post_import_catalog(): void {
-		global $wpdb;
 		check_admin_referer( 'rzv_import_catalog' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Insufficient permissions.', 'rezervacie' ) );
@@ -696,25 +695,32 @@ class Catalog {
 		$workers = array_map( 'intval', array_column( Db::all( 'workers', '1=1', 'id ASC' ), 'id' ) );
 		foreach ( self::EXPORT_TABLES as $t ) {
 			$rows = (array) ( $data['tables'][ $t ] ?? array() );
-			$cols = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', Db::t( $t ) ) );
+			$cols = self::repo()->columns( $t );
 			foreach ( $rows as $row ) {
 				$row = array_intersect_key( (array) $row, array_flip( $cols ) );
 				if ( isset( $row['worker_id'] ) && ! in_array( (int) $row['worker_id'], $workers, true ) ) {
 					continue; // Pracovník na tomto webe neexistuje.
 				}
 				if ( $row ) {
-					$wpdb->replace( Db::t( $t ), $row );
+					self::repo()->replaceRow( $t, $row );
 				}
 			}
 		}
 		foreach ( (array) ( $data['workers'] ?? array() ) as $w ) {
 			if ( in_array( (int) ( $w['id'] ?? 0 ), $workers, true ) && isset( Skills::modes()[ $w['skill_mode'] ?? '' ] ) ) {
-				$wpdb->update( Db::t( 'workers' ), array( 'skill_mode' => $w['skill_mode'] ), array( 'id' => (int) $w['id'] ) );
+				self::repo()->setWorkerSkillMode( (int) $w['id'], $w['skill_mode'] );
 			}
 		}
 		Skills::rebuild();
 		Tree::bump();
 		wp_safe_redirect( $back( 'imported' ) );
 		exit;
+	}
+
+	/**
+	 * Repozitár importu a exportu katalógu.
+	 */
+	private static function repo(): CatalogAdminRepository {
+		return \Rezervacie\Bridge\Wp::repo( CatalogAdminRepository::class );
 	}
 }

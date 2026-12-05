@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\VoucherRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -51,13 +53,11 @@ class Vouchers {
 	 * @return array<string,mixed>|null Riadok poukážky alebo null.
 	 */
 	public static function find( string $code ): ?array {
-		global $wpdb;
 		$code = Coupons::normalize( $code );
 		if ( '' === $code ) {
 			return null;
 		}
-		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code = %s', Db::t( 'vouchers' ), $code ), ARRAY_A );
-		return $r ?: null;
+		return self::repo()->findByCode( $code );
 	}
 
 	/**
@@ -67,12 +67,10 @@ class Vouchers {
 	 * @return array<string,mixed>|null Riadok poukážky alebo null.
 	 */
 	public static function by_token( string $token ): ?array {
-		global $wpdb;
 		if ( ! preg_match( '/^[a-zA-Z0-9]{20,64}$/', $token ) ) {
 			return null;
 		}
-		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE token = %s', Db::t( 'vouchers' ), $token ), ARRAY_A );
-		return $r ?: null;
+		return self::repo()->findByToken( $token );
 	}
 
 	/**
@@ -129,9 +127,7 @@ class Vouchers {
 	 * @param string   $note       Poznámka.
 	 */
 	public static function redeem( int $voucher_id, ?int $booking_id, float $amount, int $entries, string $note = '' ): void {
-		global $wpdb;
-		$wpdb->insert(
-			Db::t( 'voucher_uses' ),
+		self::repo()->insertUse(
 			array(
 				'voucher_id' => $voucher_id,
 				'booking_id' => $booking_id,
@@ -141,8 +137,8 @@ class Vouchers {
 				'created_at' => Db::now(),
 			)
 		);
-		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET balance = GREATEST(0, balance - %f), entries_left = GREATEST(0, entries_left - %d) WHERE id = %d', Db::t( 'vouchers' ), $amount, $entries, $voucher_id ) );
-		$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = 'used' WHERE id = %d AND status = 'active' AND ((kind = 'value' AND balance <= 0) OR (kind <> 'value' AND entries_left <= 0))", Db::t( 'vouchers' ), $voucher_id ) );
+		self::repo()->reduceBalance( $voucher_id, $amount, $entries );
+		self::repo()->markUsedIfDepleted( $voucher_id );
 	}
 
 	/**
@@ -151,19 +147,9 @@ class Vouchers {
 	 * @param int $booking_id ID rezervácie.
 	 */
 	public static function refund_booking( int $booking_id ): void {
-		global $wpdb;
-		$uses = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE booking_id = %d', Db::t( 'voucher_uses' ), $booking_id ), ARRAY_A ) ?: array();
-		foreach ( $uses as $u ) {
-			$wpdb->query(
-				$wpdb->prepare(
-					"UPDATE %i SET balance = balance + %f, entries_left = entries_left + %d, status = IF(status = 'used', 'active', status) WHERE id = %d",
-					Db::t( 'vouchers' ),
-					(float) $u['amount'],
-					(int) $u['entries'],
-					(int) $u['voucher_id']
-				)
-			);
-			$wpdb->delete( Db::t( 'voucher_uses' ), array( 'id' => (int) $u['id'] ) );
+		foreach ( self::repo()->usesForBooking( $booking_id ) as $u ) {
+			self::repo()->refundUse( (int) $u['voucher_id'], (float) $u['amount'], (int) $u['entries'] );
+			self::repo()->deleteUse( (int) $u['id'] );
 		}
 	}
 
@@ -247,7 +233,6 @@ class Vouchers {
 	 * @return array<string,mixed> Riadok vytvorenej poukážky.
 	 */
 	public static function create_from_type( array $type, array $extra ): array {
-		global $wpdb;
 		$row                 = array(
 			'code'          => self::generate_code(),
 			'token'         => Booking::token(),
@@ -264,8 +249,8 @@ class Vouchers {
 		);
 		$row['entries_left'] = $row['entries_total'];
 		$row                 = array_merge( $row, $extra );
-		$wpdb->insert( Db::t( 'vouchers' ), $row );
-		return self::get( (int) $wpdb->insert_id );
+		$id                  = self::repo()->insert( $row );
+		return self::get( $id );
 	}
 
 	/**
@@ -276,21 +261,19 @@ class Vouchers {
 	 * @return array<string,mixed>|null Aktuálny riadok poukážky.
 	 */
 	public static function activate( int $id, bool $send = true ): ?array {
-		global $wpdb;
 		$v = self::get( $id );
 		if ( ! $v || 'unpaid' !== $v['status'] ) {
 			return $v;
 		}
 		$type = $v['type_id'] ? Db::row( 'voucher_types', (int) $v['type_id'] ) : null;
 		$days = $type ? (int) $type['validity_days'] : 365;
-		$wpdb->update(
-			Db::t( 'vouchers' ),
+		self::repo()->update(
+			$id,
 			array(
 				'status'       => 'active',
 				'activated_at' => Db::now(),
 				'valid_to'     => $v['valid_to'] ?: wp_date( 'Y-m-d', time() + max( 1, $days ) * DAY_IN_SECONDS ),
-			),
-			array( 'id' => $id )
+			)
 		);
 		$v = self::get( $id );
 		do_action( 'rezervacie_voucher_activated', $v );
@@ -365,6 +348,15 @@ class Vouchers {
 	}
 
 	/**
+	 * Zistí, či existuje aspoň jedna aktívna poukážka.
+	 *
+	 * @return bool True, ak existuje aktívna poukážka.
+	 */
+	public static function has_active(): bool {
+		return self::repo()->hasActive();
+	}
+
+	/**
 	 * Naformátuje dátum (bez času) alebo vráti pomlčku, ak je prázdny.
 	 *
 	 * @param string|null $d Dátum (Y-m-d).
@@ -378,25 +370,16 @@ class Vouchers {
 	 * Zruší nezaplatené objednávky staršie ako voucher_pay_days a expiruje staré poukážky.
 	 */
 	public static function cron(): void {
-		global $wpdb;
-		$t    = Db::t( 'vouchers' );
 		$days = max( 1, (int) Settings::get( 'voucher_pay_days', 7 ) );
-		$old  = $wpdb->get_results( $wpdb->prepare( "SELECT id, coupon_code FROM %i WHERE status = 'unpaid' AND source = 'web' AND created_at < %s", $t, Db::fmt( time() - $days * DAY_IN_SECONDS ) ), ARRAY_A ) ?: array();
+		$old  = self::repo()->staleUnpaid( Db::fmt( time() - $days * DAY_IN_SECONDS ) );
 		foreach ( $old as $v ) {
-			$wpdb->update( $t, array( 'status' => 'cancelled' ), array( 'id' => (int) $v['id'] ) );
-			$wpdb->update(
-				Db::t( 'payments' ),
-				array( 'status' => 'cancelled' ),
-				array(
-					'voucher_id' => (int) $v['id'],
-					'status'     => 'pending',
-				)
-			);
+			self::repo()->update( $v['id'], array( 'status' => 'cancelled' ) );
+			Payments::cancel_pending_for_voucher( $v['id'] );
 			if ( $v['coupon_code'] ) {
 				Coupons::count_use( $v['coupon_code'], -1 );
 			}
 		}
-		$wpdb->query( $wpdb->prepare( "UPDATE %i SET status = 'expired' WHERE status = 'active' AND valid_to IS NOT NULL AND valid_to < %s", $t, wp_date( 'Y-m-d' ) ) );
+		self::repo()->expireOld( wp_date( 'Y-m-d' ) );
 	}
 
 	/**
@@ -510,5 +493,12 @@ endif;
 			<div class="center noprint"><button class="btn" onclick="window.print()"><?php esc_html_e( 'Print / save as PDF', 'rezervacie' ); ?></button></div><?php endif; ?>
 </body></html>
 		<?php
+	}
+
+	/**
+	 * Repozitár poukážok.
+	 */
+	private static function repo(): VoucherRepository {
+		return Bridge\Wp::repo( VoucherRepository::class );
 	}
 }

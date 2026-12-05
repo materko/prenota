@@ -39,6 +39,15 @@ final class CouponRepository extends Repository
     }
 
     /**
+     * Zistí, či existuje aktívny kód s iným rozsahom ako $excludedScope (all vyhovuje vždy).
+     */
+    public function hasActiveExcluding(string $excludedScope): bool
+    {
+        $sql = 'SELECT 1 FROM ' . $this->t('coupons') . ' WHERE active = 1 AND scope <> ? LIMIT 1';
+        return null !== $this->db->value($sql, [$excludedScope]);
+    }
+
+    /**
      * Zmení počet použití kódu o $delta, nikdy pod nulu.
      */
     public function addUses(string $code, int $delta): void

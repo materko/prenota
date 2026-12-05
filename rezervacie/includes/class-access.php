@@ -13,6 +13,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\WorkerRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -48,8 +50,7 @@ class Access {
 			return -1;
 		}
 		if ( ! isset( self::$cache[ $uid ] ) ) {
-			global $wpdb;
-			$id                  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d AND active = 1 ORDER BY id LIMIT 1', Db::t( 'workers' ), $uid ) );
+			$id                  = self::repo()->activeIdByUserId( $uid );
 			self::$cache[ $uid ] = $id > 0 ? $id : -1;
 		}
 		return self::$cache[ $uid ];
@@ -81,5 +82,12 @@ class Access {
 	 */
 	public static function flush(): void {
 		self::$cache = array();
+	}
+
+	/**
+	 * Repozitár pracovníkov.
+	 */
+	private static function repo(): WorkerRepository {
+		return Bridge\Wp::repo( WorkerRepository::class );
 	}
 }

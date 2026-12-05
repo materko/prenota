@@ -55,6 +55,7 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f4-admin.php
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f6-worker.php   # prístup pracovníka
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f7-i18n.php     # jazyky sk, cs, en
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f8-kernel.php   # jadro: porty pre WordPress (Bridge)
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f9-admin-pages.php   # obrazovky administrácie bez chyby DB
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:

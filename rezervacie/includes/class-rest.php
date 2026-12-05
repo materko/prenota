@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\RestRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -377,7 +379,6 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function admin_calendar( \WP_REST_Request $r ) {
-		global $wpdb;
 		$from = (string) $r['from'];
 		$to   = (string) $r['to'];
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $from ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $to ) ) {
@@ -417,15 +418,7 @@ class Rest {
 
 		$end     = Db::dt( $to )->modify( '+1 day' )->format( 'Y-m-d' );
 		$blocked = array();
-		foreach ( $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT * FROM %i WHERE (start_at < %s AND end_at > %s) OR repeat_weekly = 1',
-				Db::t( 'blocked' ),
-				$end . ' 00:00:00',
-				$from . ' 00:00:00'
-			),
-			ARRAY_A
-		) ?: array() as $bl ) {
+		foreach ( self::repo()->blockedInRange( $end . ' 00:00:00', $from . ' 00:00:00' ) as $bl ) {
 			if ( $me > 0 && $bl['worker_id'] && (int) $bl['worker_id'] !== $me ) {
 				continue; // Pracovník nevidí voľno kolegov.
 			}
@@ -569,28 +562,15 @@ class Rest {
 	 * @return array<int,array<string,mixed>> Nájdení zákazníci.
 	 */
 	public static function admin_customers( \WP_REST_Request $r ) {
-		global $wpdb;
 		$raw = trim( (string) $r['q'] );
-		$q   = '%' . $wpdb->esc_like( $raw ) . '%';
 		// Telefón hľadať bez medzier a aj v tvare +421… (0911 → +421911).
 		$digits = preg_replace( '/[^\d+]/', '', $raw );
-		$p1     = '%' . $wpdb->esc_like( $digits ?: $raw ) . '%';
-		$p2     = $p1;
+		$phone  = $digits ?: $raw;
+		$alt    = $phone;
 		if ( '' !== $digits && '0' === $digits[0] && '0' !== ( $digits[1] ?? '' ) ) {
-			$p2 = '%' . $wpdb->esc_like( '+421' . substr( $digits, 1 ) ) . '%';
+			$alt = '+421' . substr( $digits, 1 );
 		}
-		return $wpdb->get_results(
-			$wpdb->prepare(
-				'SELECT id, first_name, last_name, email, phone FROM %i' .
-				' WHERE CONCAT(first_name, " ", last_name) LIKE %s OR email LIKE %s OR phone LIKE %s OR phone LIKE %s ORDER BY last_name LIMIT 20',
-				Db::t( 'customers' ),
-				$q,
-				$q,
-				$p1,
-				$p2
-			),
-			ARRAY_A
-		) ?: array();
+		return self::repo()->searchCustomers( $raw, $phone, $alt );
 	}
 
 	/**
@@ -600,7 +580,6 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function admin_block( \WP_REST_Request $r ) {
-		global $wpdb;
 		$d = $r->get_json_params() ?: array();
 		if ( Access::is_worker() ) {
 			$d['worker_id'] = Access::worker_id(); // Pracovník blokuje len svoj čas, nie celú prevádzku.
@@ -610,16 +589,13 @@ class Rest {
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $s ) || ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $e ) || $e <= $s ) {
 			return new \WP_Error( 'rzv_input', __( 'Invalid time.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
-		$wpdb->insert(
-			Db::t( 'blocked' ),
-			array(
-				'worker_id' => ! empty( $d['worker_id'] ) ? (int) $d['worker_id'] : null,
-				'start_at'  => substr( $s, 0, 16 ) . ':00',
-				'end_at'    => substr( $e, 0, 16 ) . ':00',
-				'note'      => sanitize_text_field( $d['note'] ?? '' ),
-			)
+		$id = self::repo()->addBlocked(
+			! empty( $d['worker_id'] ) ? (int) $d['worker_id'] : null,
+			substr( $s, 0, 16 ) . ':00',
+			substr( $e, 0, 16 ) . ':00',
+			sanitize_text_field( $d['note'] ?? '' )
 		);
-		return array( 'id' => (int) $wpdb->insert_id );
+		return array( 'id' => $id );
 	}
 
 	/**
@@ -629,14 +605,13 @@ class Rest {
 	 * @return array<string,bool>|\WP_Error Potvrdenie.
 	 */
 	public static function admin_unblock( \WP_REST_Request $r ) {
-		global $wpdb;
 		if ( Access::is_worker() ) {
-			$owner = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT worker_id FROM %i WHERE id = %d', Db::t( 'blocked' ), (int) $r['id'] ) );
+			$owner = self::repo()->blockedOwner( (int) $r['id'] );
 			if ( Access::worker_id() !== $owner ) {
 				return Access::denied();
 			}
 		}
-		$wpdb->delete( Db::t( 'blocked' ), array( 'id' => (int) $r['id'] ) );
+		self::repo()->removeBlocked( (int) $r['id'] );
 		return array( 'ok' => true );
 	}
 
@@ -670,7 +645,6 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error Potvrdenie alebo chyba.
 	 */
 	public static function admin_quickfix( \WP_REST_Request $r ) {
-		global $wpdb;
 		$d     = $r->get_json_params() ?: array();
 		$table = 'addon' === ( $d['type'] ?? '' ) ? 'addons' : 'services';
 		$row   = Db::row( $table, (int) ( $d['id'] ?? 0 ) );
@@ -679,7 +653,7 @@ class Rest {
 			return new \WP_Error( 'rzv_input', __( 'Invalid request.', 'rezervacie' ), array( 'status' => 400 ) );
 		}
 		$val = 'duration' === $field ? max( 0, (int) ( $d['value'] ?? 0 ) ) : round( max( 0, (float) str_replace( ',', '.', (string) ( $d['value'] ?? 0 ) ) ), 2 );
-		$wpdb->update( Db::t( $table ), array( $field => $val ), array( 'id' => (int) $row['id'] ) );
+		self::repo()->updateField( $table, (int) $row['id'], $field, $val );
 		Cennik::push( $table, (int) $row['id'] );
 		return array(
 			'ok'     => true,
@@ -708,6 +682,13 @@ class Rest {
 	private static function own_booking( int $id ): bool {
 		$b = Booking::get( $id );
 		return $b && Access::worker_id() === (int) $b['worker_id'];
+	}
+
+	/**
+	 * Repozitár SQL pre REST API (blokované časy, vyhľadávanie zákazníkov).
+	 */
+	private static function repo(): RestRepository {
+		return Bridge\Wp::repo( RestRepository::class );
 	}
 
 	/**

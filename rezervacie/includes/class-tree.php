@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\CatalogRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -104,16 +106,14 @@ class Tree {
 	 * @return array<string,mixed>|\WP_Error Nový strom (+ kľúč notes) alebo chyba.
 	 */
 	public static function save( array $tree ) {
-		global $wpdb;
 		if ( ! isset( $tree['categories'] ) || ! is_array( $tree['categories'] ) ) {
 			return new \WP_Error( 'rzv_input', __( 'Invalid data.', 'rezervacie' ) );
 		}
 		if ( (int) ( $tree['rev'] ?? 0 ) !== (int) get_option( 'rzv_tree_rev', 1 ) ) {
 			return new \WP_Error( 'rzv_conflict', __( 'Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved.', 'rezervacie' ) );
 		}
-		$tc      = Db::t( 'categories' );
-		$ts      = Db::t( 'services' );
-		$exist_c = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i', $tc ) ) );
+		$repo    = self::repo();
+		$exist_c = $repo->categoryIds();
 		$old     = array();
 		foreach ( Db::all( 'services', '1=1', 'id ASC' ) as $s ) {
 			$old[ (int) $s['id'] ] = $s;
@@ -124,7 +124,7 @@ class Tree {
 		$two_way = Cennik::two_way();
 		$notes   = array();
 
-		$save_services = function ( $rows, int $cat_id ) use ( $wpdb, $ts, $old, &$seen_s, &$changed, $two_way ) {
+		$save_services = function ( $rows, int $cat_id ) use ( $repo, $old, &$seen_s, &$changed, $two_way ) {
 			foreach ( array_values( (array) $rows ) as $pos => $it ) {
 				$id   = (int) ( $it['id'] ?? 0 );
 				$name = mb_substr( sanitize_text_field( (string) ( $it['name'] ?? '' ) ), 0, 190 );
@@ -152,10 +152,9 @@ class Tree {
 							$changed[] = array( 'services', $id );
 						}
 					}
-					$wpdb->update( $ts, $data, array( 'id' => $id ) );
+					$repo->updateService( $id, $data );
 				} else {
-					$wpdb->insert(
-						$ts,
+					$id = $repo->insertService(
 						$data + $core + array(
 							'kind'         => 'service',
 							'capacity'     => 1,
@@ -163,13 +162,12 @@ class Tree {
 							'visible'      => 1,
 						)
 					);
-					$id = (int) $wpdb->insert_id;
 				}
 				$seen_s[] = $id;
 			}
 		};
 
-		$save_cat = function ( array $c, int $parent_id, int $pos ) use ( $wpdb, $tc, $exist_c, &$seen_c ): int {
+		$save_cat = function ( array $c, int $parent_id, int $pos ) use ( $repo, $exist_c, &$seen_c ): int {
 			$name = mb_substr( sanitize_text_field( (string) ( $c['name'] ?? '' ) ), 0, 190 );
 			$data = array(
 				'name'      => '' !== $name ? $name : ( $parent_id ? __( 'New subcategory', 'rezervacie' ) : __( 'New category', 'rezervacie' ) ),
@@ -179,10 +177,9 @@ class Tree {
 			);
 			$id   = (int) ( $c['id'] ?? 0 );
 			if ( $id && in_array( $id, $exist_c, true ) && ! in_array( $id, $seen_c, true ) ) {
-				$wpdb->update( $tc, $data, array( 'id' => $id ) );
+				$repo->updateCategory( $id, $data );
 			} else {
-				$wpdb->insert( $tc, $data );
-				$id = (int) $wpdb->insert_id;
+				$id = $repo->insertCategory( $data );
 			}
 			$seen_c[] = $id;
 			return $id;
@@ -201,32 +198,29 @@ class Tree {
 		// Odstránené služby: bez rezervácií zmazať (riadok cenníka sa prestane preberať), inak deaktivovať.
 		$skip = array();
 		foreach ( array_diff( array_keys( $old ), $seen_s ) as $sid ) {
-			$has = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE service_id = %d', Db::t( 'bookings' ), $sid ) );
+			$has = $repo->countBookingsForService( $sid );
 			if ( ! $has && $old[ $sid ]['cennik_id'] && Cennik::enabled() ) {
 				$skip[] = (int) $old[ $sid ]['cennik_id'];
 				/* translators: %s: service name. */
 				$notes[] = sprintf( __( '"%s" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link.', 'rezervacie' ), $old[ $sid ]['name'] );
 			}
 			if ( $has || ( $old[ $sid ]['cennik_id'] && ! Cennik::enabled() ) ) {
-				$wpdb->update(
-					$ts,
+				$repo->updateService(
+					$sid,
 					array(
 						'active'      => 0,
 						'category_id' => in_array( (int) $old[ $sid ]['category_id'], $seen_c, true ) ? (int) $old[ $sid ]['category_id'] : null,
-					),
-					array( 'id' => $sid )
+					)
 				);
 				/* translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted. */
 				$notes[] = sprintf( __( '"%1$s" was not deleted, only deactivated (%2$s).', 'rezervacie' ), $old[ $sid ]['name'], $has ? __( 'has bookings', 'rezervacie' ) : __( 'is from the price list', 'rezervacie' ) );
 			} else {
-				$wpdb->delete( $ts, array( 'id' => $sid ) );
-				foreach ( array( 'service_worker', 'service_addon', 'service_resource', 'service_field' ) as $pt ) {
-					$wpdb->delete( Db::t( $pt ), array( 'service_id' => $sid ) );
-				}
+				$repo->deleteService( $sid );
+				$repo->deleteServicePivots( $sid );
 			}
 		}
 		foreach ( array_diff( $exist_c, $seen_c ) as $cid ) {
-			$wpdb->delete( $tc, array( 'id' => $cid ) );
+			$repo->deleteCategory( $cid );
 		}
 
 		if ( $skip ) {
@@ -247,5 +241,12 @@ class Tree {
 	 */
 	public static function bump(): void {
 		update_option( 'rzv_tree_rev', (int) get_option( 'rzv_tree_rev', 1 ) + 1, false );
+	}
+
+	/**
+	 * Repozitár kategórií a služieb.
+	 */
+	private static function repo(): CatalogRepository {
+		return Bridge\Wp::repo( CatalogRepository::class );
 	}
 }

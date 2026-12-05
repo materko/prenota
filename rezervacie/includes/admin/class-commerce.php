@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Storage\Repository\CommerceRepository;
 use Rezervacie\Coupons;
 use Rezervacie\Db;
 use Rezervacie\Mailer;
@@ -165,13 +166,11 @@ class Commerce {
 				),
 			),
 			'before_save' => function ( $data, $id ) {
-				global $wpdb;
 				$data['code'] = Coupons::normalize( $data['code'] );
 				if ( '' === $data['code'] ) {
 					return new \WP_Error( 'rzv', __( 'Enter a code.', 'rezervacie' ) );
 				}
-				$dup = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE code = %s AND id <> %d', Db::t( 'coupons' ), $data['code'], $id ) );
-				$dup = $dup ?: $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE code = %s', Db::t( 'vouchers' ), $data['code'] ) );
+				$dup = self::repo()->codeTaken( 'coupons', $data['code'], $id ) || self::repo()->codeExistsIn( 'vouchers', $data['code'] );
 				if ( $dup ) {
 					return new \WP_Error( 'rzv', __( 'Code already exists.', 'rezervacie' ) );
 				}
@@ -466,7 +465,6 @@ class Commerce {
 				),
 			),
 			'before_save' => function ( $data, $id ) {
-				global $wpdb;
 				$data['code'] = Coupons::normalize( (string) $data['code'] );
 				if ( ! $id ) {
 					$type = $data['type_id'] ? Db::row( 'voucher_types', (int) $data['type_id'] ) : null;
@@ -506,8 +504,7 @@ class Commerce {
 				if ( '' === $data['code'] ) {
 					return new \WP_Error( 'rzv', __( 'Enter a code.', 'rezervacie' ) );
 				}
-				$dup = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE code = %s AND id <> %d', Db::t( 'vouchers' ), $data['code'], $id ) )
-						?: $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE code = %s', Db::t( 'coupons' ), $data['code'] ) );
+				$dup = self::repo()->codeTaken( 'vouchers', $data['code'], $id ) || self::repo()->codeExistsIn( 'coupons', $data['code'] );
 				if ( $dup ) {
 					return new \WP_Error( 'rzv', __( 'Code already exists.', 'rezervacie' ) );
 				}
@@ -528,11 +525,10 @@ class Commerce {
 	 * @return string HTML s už escapovanými hodnotami.
 	 */
 	private static function voucher_history( array $row ): string {
-		global $wpdb;
 		if ( empty( $row['id'] ) ) {
 			return '';
 		}
-		$uses = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE voucher_id = %d ORDER BY id', Db::t( 'voucher_uses' ), (int) $row['id'] ), ARRAY_A ) ?: array();
+		$uses = self::repo()->voucherUses( (int) $row['id'] );
 		$pays = Payments::for_voucher( (int) $row['id'] );
 		$h    = '<h3>' . esc_html__( 'Usage', 'rezervacie' ) . '</h3>';
 		if ( ! $uses ) {
@@ -622,38 +618,12 @@ class Commerce {
 	 * @return void
 	 */
 	public static function render_payments(): void {
-		global $wpdb;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- čisto čítajúci filter stavu.
 		$status = sanitize_key( wp_unslash( $_GET['status'] ?? '' ) );
 		// Konkrétny stav, inak všetky okrem zrušených.
 		$status_filter = isset( Payments::statuses()[ $status ] ) ? $status : '';
-		$rows          = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT p.*, b.start_at, s.name AS service_name, CONCAT(c.first_name, ' ', c.last_name) AS customer, v.code AS voucher_code, v.buyer_name
-				FROM %i p
-				LEFT JOIN %i b ON b.id = p.booking_id
-				LEFT JOIN %i s ON s.id = b.service_id
-				LEFT JOIN %i c ON c.id = b.customer_id
-				LEFT JOIN %i v ON v.id = p.voucher_id
-				WHERE ( ( %s <> '' AND p.status = %s ) OR ( %s = '' AND p.status <> 'cancelled' ) ) ORDER BY p.id DESC LIMIT 200",
-				Db::t( 'payments' ),
-				Db::t( 'bookings' ),
-				Db::t( 'services' ),
-				Db::t( 'customers' ),
-				Db::t( 'vouchers' ),
-				$status_filter,
-				$status_filter,
-				$status_filter
-			),
-			ARRAY_A
-		) ?: array();
-		$sum           = (float) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COALESCE(SUM(amount),0) FROM %i WHERE status = 'paid' AND paid_at >= %s",
-				Db::t( 'payments' ),
-				wp_date( 'Y-m-01' )
-			)
-		);
+		$rows          = self::repo()->payments( $status_filter );
+		$sum           = self::repo()->paymentsPaidSince( wp_date( 'Y-m-01' ) );
 		echo '<div class="wrap rzv-admin"><h1>' . esc_html__( 'Payments', 'rezervacie' ) . '</h1>';
 		echo '<p>' . sprintf(
 			/* translators: %s: total amount received this month, formatted as money */
@@ -708,5 +678,12 @@ class Commerce {
 			);
 		}
 		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Repozitár administrácie zľavových kódov, poukážok a platieb.
+	 */
+	private static function repo(): CommerceRepository {
+		return \Rezervacie\Bridge\Wp::repo( CommerceRepository::class );
 	}
 }

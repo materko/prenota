@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -46,6 +46,10 @@ materko/prenota
 - Zip pluginu pre WordPress obsahuje kópiu `core/src`. Inštalácia nepotrebuje Composer.
 - Plugin zostaví jadro cez `Rezervacie\Bridge\Wp::kernel()` pri prvom použití. Triedy v `includes/bridge/` implementujú porty cez funkcie WordPressu.
 - Súbor jadra s textami importuje funkcie: `use function Prenota\Core\__;`. `dev/i18n/build.sh` zlúči texty z `core/src` do `rezervacie.pot`.
+- SQL pluginu je v `core/src/Storage/Repository/`. Plugin ho volá cez `Bridge\Wp::repo( X::class )`. `$wpdb` ostáva len v `bridge/` a v jednorazovej migrácii `Install::migrate_v5` (patrí do F7).
+- Tabuľky sú v `Prenota\Core\Storage\Schema`. WordPress ich zakladá cez `dbDelta( Schema::mysql(…) )`, SQLite cez `Schema::sqlite()`.
+- Testy úložiska bežia nad SQLite v pamäti aj nad MySQL. MySQL potrebuje obraz `prenota-core-php` (`dev/core-php`) a premenné `PRENOTA_TEST_MYSQL_*` (pozri `dev/core.sh`).
+- SQLite triedi text podľa bajtov (Č, Š za Z). MySQL triedi podľa jazyka. Riešiť pri F9 (Grav), napr. vlastným triedením.
 - Formulár `widget.js` a `embed.js` ostávajú bez zmeny. Cesty REST `rzv/v1/...` ostávajú rovnaké vo všetkých vrstvách.
 - Integrácia s Listino (`class-cennik.php`) ostáva len vo vrstve WordPress.
 

@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\LoyaltyRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -42,17 +44,7 @@ class Loyalty {
 	 * @return array{visits:int,spend:float} Počet návštev a súčet útraty.
 	 */
 	public static function progress( int $customer_id ): array {
-		global $wpdb;
-		$r = $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT COUNT(*) AS visits, COALESCE(SUM(price - discount), 0) AS spend FROM %i
-             WHERE customer_id = %d AND (status = 'completed' OR (status = 'confirmed' AND end_at < %s))",
-				Db::t( 'bookings' ),
-				$customer_id,
-				Db::now()
-			),
-			ARRAY_A
-		);
+		$r = self::repo()->progress( $customer_id, Db::now() );
 		return array(
 			'visits' => (int) ( $r['visits'] ?? 0 ),
 			'spend'  => (float) ( $r['spend'] ?? 0 ),
@@ -140,5 +132,12 @@ class Loyalty {
 	 */
 	public static function num( float $n ): string {
 		return rtrim( rtrim( number_format( $n, 2, ',', '' ), '0' ), ',' );
+	}
+
+	/**
+	 * Repozitár vernostného programu.
+	 */
+	private static function repo(): LoyaltyRepository {
+		return Bridge\Wp::repo( LoyaltyRepository::class );
 	}
 }

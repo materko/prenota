@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\PaymentRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -51,7 +53,6 @@ class Payments {
 	 * @return int ID vytvorenej platby.
 	 */
 	public static function create( array $d ): int {
-		global $wpdb;
 		$row = array(
 			'booking_id'   => ! empty( $d['booking_id'] ) ? (int) $d['booking_id'] : null,
 			'voucher_id'   => ! empty( $d['voucher_id'] ) ? (int) $d['voucher_id'] : null,
@@ -64,10 +65,9 @@ class Payments {
 			'created_at'   => Db::now(),
 			'paid_at'      => ( $d['status'] ?? '' ) === 'paid' ? Db::now() : null,
 		);
-		$wpdb->insert( Db::t( 'payments' ), $row );
-		$id = (int) $wpdb->insert_id;
+		$id  = self::repo()->insert( $row );
 		if ( ! $row['reference'] ) {
-			$wpdb->update( Db::t( 'payments' ), array( 'reference' => self::vs_for( $row ) ), array( 'id' => $id ) );
+			self::repo()->update( $id, array( 'reference' => self::vs_for( $row ) ) );
 		}
 		if ( 'paid' === $row['status'] ) {
 			self::after_paid( self::get( $id ) );
@@ -124,7 +124,6 @@ class Payments {
 	 * @return array<string,mixed>|null Aktuálny riadok platby.
 	 */
 	public static function mark_paid( int $id, string $method = '', string $provider_ref = '' ): ?array {
-		global $wpdb;
 		$p = self::get( $id );
 		if ( ! $p || 'paid' === $p['status'] ) {
 			return $p;
@@ -140,18 +139,10 @@ class Payments {
 			$upd['provider_ref'] = $provider_ref;
 		}
 		// Atomicky – webhook a návrat zo Stripe môžu prísť naraz.
-		$n = $wpdb->query(
-			$wpdb->prepare(
-				"UPDATE %i SET status = 'paid', paid_at = %s WHERE id = %d AND status <> 'paid'",
-				Db::t( 'payments' ),
-				$upd['paid_at'],
-				$id
-			)
-		);
-		if ( ! $n ) {
+		if ( ! self::repo()->markPaidIfPending( $id, $upd['paid_at'] ) ) {
 			return self::get( $id );
 		}
-		$wpdb->update( Db::t( 'payments' ), $upd, array( 'id' => $id ) );
+		self::repo()->update( $id, $upd );
 		$p = self::get( $id );
 		self::after_paid( $p );
 		return $p;
@@ -163,30 +154,15 @@ class Payments {
 	 * @param array<string,mixed> $p Riadok zaplatenej platby.
 	 */
 	private static function after_paid( array $p ): void {
-		global $wpdb;
 		if ( $p['booking_id'] ) {
 			$bid = (int) $p['booking_id'];
-			$sum = (float) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(amount),0) FROM %i WHERE booking_id = %d AND status = 'paid'", Db::t( 'payments' ), $bid ) );
-			$wpdb->update(
-				Db::t( 'bookings' ),
-				array(
-					'paid'       => $sum,
-					'updated_at' => Db::now(),
-				),
-				array( 'id' => $bid )
-			);
+			$sum = self::repo()->sumPaidForBooking( $bid );
+			self::repo()->updateBookingPaid( $bid, $sum, Db::now() );
 			$b = Booking::get( $bid );
 			if ( $b && 'awaiting_payment' === $b['status'] ) {
 				$svc    = Db::row( 'services', (int) $b['service_id'] );
 				$status = ! empty( $svc['auto_confirm'] ) ? 'confirmed' : 'pending';
-				$wpdb->update(
-					Db::t( 'bookings' ),
-					array(
-						'status'     => $status,
-						'expires_at' => null,
-					),
-					array( 'id' => $bid )
-				);
+				self::repo()->updateBookingStatus( $bid, $status );
 				$b = Booking::get( $bid );
 				Mailer::booking( $b, $status );
 				Mailer::admin_new( $b );
@@ -282,8 +258,7 @@ class Payments {
 				)
 			);
 		} elseif ( abs( (float) $pending['amount'] - $amount ) > 0.001 ) {
-			global $wpdb;
-			$wpdb->update( Db::t( 'payments' ), array( 'amount' => $amount ), array( 'id' => (int) $pending['id'] ) );
+			self::repo()->update( (int) $pending['id'], array( 'amount' => $amount ) );
 			$pending['amount'] = $amount;
 		}
 		$qr_days  = (int) Settings::get( 'qr_due_days', 0 );
@@ -302,26 +277,42 @@ class Payments {
 		return substr( hash_hmac( 'sha256', 'rzv-pay-' . $id, wp_salt( 'auth' ) ), 0, 20 );
 	}
 
+	/**
+	 * Uloží referenciu platby u poskytovateľa (napr. ID Stripe Checkout Session).
+	 *
+	 * @param int    $id           ID platby.
+	 * @param string $provider_ref Referencia poskytovateľa.
+	 * @return void
+	 */
+	public static function set_provider_ref( int $id, string $provider_ref ): void {
+		self::repo()->update( $id, array( 'provider_ref' => $provider_ref ) );
+	}
+
+	/**
+	 * Zruší čakajúce platby rezervácie (nahradené inou platbou).
+	 *
+	 * @param int $booking_id ID rezervácie.
+	 * @return void
+	 */
+	public static function cancel_pending_for_booking( int $booking_id ): void {
+		self::repo()->cancelPendingForBooking( $booking_id );
+	}
+
+	/**
+	 * Zruší čakajúce platby poukážky.
+	 *
+	 * @param int $voucher_id ID poukážky.
+	 * @return void
+	 */
+	public static function cancel_pending_for_voucher( int $voucher_id ): void {
+		self::repo()->cancelPendingForVoucher( $voucher_id );
+	}
+
 	/** Uvoľní termíny nezaplatené v časovom limite. */
 	public static function cron(): void {
-		global $wpdb;
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT id FROM %i WHERE status = 'awaiting_payment' AND expires_at IS NOT NULL AND expires_at < %s LIMIT 100",
-				Db::t( 'bookings' ),
-				Db::now()
-			)
-		);
-		foreach ( $ids as $id ) {
-			Booking::set_status( (int) $id, 'cancelled', false );
-			$wpdb->update(
-				Db::t( 'payments' ),
-				array( 'status' => 'cancelled' ),
-				array(
-					'booking_id' => (int) $id,
-					'status'     => 'pending',
-				)
-			);
+		foreach ( self::repo()->expiredAwaitingBookingIds( Db::now() ) as $id ) {
+			Booking::set_status( $id, 'cancelled', false );
+			self::repo()->cancelPendingForBooking( $id );
 		}
 	}
 
@@ -354,5 +345,12 @@ class Payments {
 			$lines[] = sprintf( __( 'Pay by card online: %s', 'rezervacie' ), $ins['online_url'] );
 		}
 		return implode( "\n\n", $lines );
+	}
+
+	/**
+	 * Repozitár platieb.
+	 */
+	private static function repo(): PaymentRepository {
+		return Bridge\Wp::repo( PaymentRepository::class );
 	}
 }
