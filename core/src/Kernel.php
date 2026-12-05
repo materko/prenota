@@ -15,8 +15,10 @@ use Prenota\Core\Port\ActorProvider;
 use Prenota\Core\Port\Cache;
 use Prenota\Core\Port\Clock;
 use Prenota\Core\Port\Config;
+use Prenota\Core\Port\Connection;
 use Prenota\Core\Port\Events;
 use Prenota\Core\Port\HttpClient;
+use Prenota\Core\Port\Lock;
 use Prenota\Core\Port\MailTransport;
 use Prenota\Core\Port\Translator;
 use Prenota\Core\Port\Urls;
@@ -38,6 +40,8 @@ final class Kernel
         private Urls $urls,
         private ActorProvider $actors,
         private Cache $cache,
+        private Connection $db,
+        private Lock $lock,
         private string $secret
     ) {
     }
@@ -118,6 +122,16 @@ final class Kernel
     public function cache(): Cache
     {
         return $this->cache;
+    }
+
+    public function db(): Connection
+    {
+        return $this->db;
+    }
+
+    public function lock(): Lock
+    {
+        return $this->lock;
     }
 
     /**

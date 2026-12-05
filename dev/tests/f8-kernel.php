@@ -140,4 +140,59 @@ $t   = time();
 $sig = 't=' . $t . ',v1=' . hash_hmac('sha256', $t . '.{}', 'whsec_f8');
 $ok('Stripe podpis s časom z jadra', Stripe::verify_signature('{}', $sig, 'whsec_f8'));
 
+echo "Databáza (Bridge\\Db)\n";
+global $wpdb;
+$d = $k->db();
+$t = $d->table('tags');
+$ok('table()', $wpdb->prefix . 'rzv_tags' === $t);
+$id = $d->insert('tags', ['name' => 'f8 ? 100 %', 'color' => null, 'priority' => -7]);
+$ok('insert vráti ID', $id > 0 && $id === (int) $wpdb->insert_id);
+$ok('value so „?“ v reťazci', 'f8 ? 100 %' === $d->value("SELECT name FROM $t WHERE name LIKE '%?%' AND id = ?", [$id]));
+$row = $d->row("SELECT * FROM $t WHERE id = ?", [$id]);
+$ok('row: reťazce a null', is_array($row) && '-7' === $row['priority'] && null === $row['color']);
+$ok('update s IS NULL', 1 === $d->update('tags', ['color' => '#123'], ['id' => $id, 'color' => null]));
+$ok('column', ['#123'] === $d->column("SELECT color FROM $t WHERE id = ?", [$id]));
+$ok('select', 1 === count($d->select("SELECT * FROM $t WHERE id IN (" . \Prenota\Core\Storage\Sql::in([$id]) . ')', [$id])));
+try {
+    $d->transaction(function () use ($d, $id) {
+        $d->update('tags', ['priority' => 99], ['id' => $id]);
+        throw new RuntimeException('stop');
+    });
+} catch (RuntimeException $e) {
+    $ok('transakcia: ROLLBACK', '-7' === $d->value("SELECT priority FROM $t WHERE id = ?", [$id]));
+}
+$wpdb->suppress_errors(true);
+try {
+    $d->select("SELECT nie_je FROM $t");
+    $ok('chyba SQL → DbError', false);
+} catch (\Prenota\Core\Storage\DbError $e) {
+    $ok('chyba SQL → DbError', false !== strpos($e->getMessage(), 'nie_je'));
+}
+$wpdb->suppress_errors(false);
+$wpdb->last_error = '';
+try {
+    $d->value('SELECT ?', []);
+    $ok('chýbajúci parameter → DbError', false);
+} catch (\Prenota\Core\Storage\DbError $e) {
+    $ok('chýbajúci parameter → DbError', true);
+}
+$ok('delete', 1 === $d->delete('tags', ['id' => $id]));
+$ok('zámok GET_LOCK', $k->lock()->acquire('rzv_f8_lock', 1));
+$k->lock()->release('rzv_f8_lock');
+
+echo "Schéma z jadra\n";
+require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+$changes = [];
+foreach (\Prenota\Core\Storage\Schema::mysql($wpdb->prefix . 'rzv_', $wpdb->get_charset_collate()) as $q) {
+    $changes = array_merge($changes, dbDelta($q, false));
+}
+// MariaDB vypisuje typy so šírkou (bigint(20) unsigned), dbDelta to hlási ako zmenu aj pri rovnakom DDL.
+$real = array_filter($changes, function ($c) {
+    if (! preg_match('/from (.+) to (.+)$/', $c, $m)) {
+        return true;
+    }
+    return strtolower(preg_replace('/\(\d+\)/', '', $m[1])) !== strtolower($m[2]);
+});
+$ok('dbDelta nad existujúcimi tabuľkami nič podstatné nemení (' . implode('; ', $real) . ')', [] === $real);
+
 echo $fail ? "\nZLYHALO: $fail\n" : "\nVšetko OK\n";

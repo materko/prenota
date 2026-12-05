@@ -32,6 +32,8 @@ final class Wp {
 					new Urls(),
 					new Actors(),
 					new Cache(),
+					new Db(),
+					new Lock(),
 					wp_salt( 'auth' )
 				)
 			);

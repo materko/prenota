@@ -16,6 +16,8 @@ use Prenota\Core\Kernel;
 use Prenota\Core\Port\HttpClient;
 use Prenota\Core\Port\MailTransport;
 use Prenota\Core\Port\Translator;
+use Prenota\Core\Storage\FileLock;
+use Prenota\Core\Storage\PdoConnection;
 use Prenota\Core\Support\ArrayCache;
 use Prenota\Core\Support\ArrayConfig;
 use Prenota\Core\Support\FixedClock;
@@ -62,6 +64,8 @@ final class TestKernel implements MailTransport, HttpClient
             new StaticUrls('https://firma.example'),
             $this->actor,
             new ArrayCache($this->clock),
+            PdoConnection::sqlite(':memory:'),
+            new FileLock(sys_get_temp_dir()),
             'test-secret'
         );
     }
