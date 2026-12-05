@@ -292,13 +292,13 @@ class Catalog {
 			echo '<div class="notice notice-' . ( 'synced' === $msg || 'saved' === $msg ? 'success' : 'error' ) . ' is-dismissible"><p>' . esc_html( $err ) . '</p></div>';
 		}
 		if ( ! Cennik::available() ) {
-			echo '<div class="notice notice-warning inline"><p>Plugin <strong>BS Cenník</strong> nie je na tomto webe aktívny. Služby a kategórie zadajte ručne v <a href="admin.php?page=rzv-catalog">Služby a kategórie</a>.</p></div></div>';
+			echo '<div class="notice notice-warning inline"><p>Plugin <strong>Listino</strong> nie je na tomto webe aktívny. Služby a kategórie zadajte ručne v <a href="admin.php?page=rzv-catalog">Služby a kategórie</a>.</p></div></div>';
 			return;
 		}
 		$cfg  = Cennik::config();
 		$last = get_option( 'rzv_cennik_last' );
 		if ( ! Cennik::writable() ) {
-			echo '<div class="notice notice-warning inline"><p>BS Cenník je staršej verzie – nemá stĺpec „Trvanie“ ani spätný zápis. Aktualizujte ho na verziu 2.3 alebo novšiu.</p></div>';
+			echo '<div class="notice notice-warning inline"><p>Listino (BS Cenník) je staršej verzie – nemá stĺpec „Trvanie“ ani spätný zápis. Aktualizujte ho na verziu 2.3 alebo novšiu.</p></div>';
 		}
 		echo '<p class="description" style="max-width:820px">Kategórie, služby, ceny a trvanie sa dajú preberať z cenníka na webe. Čo v cenníku chýba (trvanie, cena ako číslo, pracovník), ukáže <a href="admin.php?page=rzv-health">Kontrola</a> a doplníte to tu. Vlastné služby mimo cenníka môžete pridávať ďalej – synchronizácia sa ich nedotkne.</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="rzv_cennik_save">';

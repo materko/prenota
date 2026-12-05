@@ -247,7 +247,7 @@ class Cennik {
 	public static function sync( bool $import_new = false ) {
 		global $wpdb;
 		if ( ! self::available() ) {
-			return new \WP_Error( 'rzv_cennik', 'Plugin BS Cenník nie je aktívny.' );
+			return new \WP_Error( 'rzv_cennik', 'Plugin Listino nie je aktívny.' );
 		}
 		if ( self::$busy ) {
 			return new \WP_Error( 'rzv_cennik', 'Synchronizácia už prebieha.' );

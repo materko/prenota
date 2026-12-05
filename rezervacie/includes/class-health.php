@@ -134,7 +134,7 @@ class Health {
 				$add( 'warn', 'not_imported', 'cennik', 0, 'Cenník', sprintf( 'V cenníku je %d riadkov, ktoré ešte nie sú v rezerváciách: %s%s. Spustite synchronizáciu.', count( $missing ), implode( ', ', array_slice( $missing, 0, 5 ) ), count( $missing ) > 5 ? '…' : '' ), admin_url( 'admin.php?page=rzv-cennik' ) );
 			}
 			if ( ! Cennik::writable() ) {
-				$add( 'warn', 'cennik_old', 'cennik', 0, 'Cenník', 'Plugin BS Cenník je staršej verzie (bez trvania a spätného zápisu). Aktualizujte ho na 2.3 alebo novší.', admin_url( 'plugins.php' ) );
+				$add( 'warn', 'cennik_old', 'cennik', 0, 'Cenník', 'Plugin Listino (BS Cenník) je staršej verzie (bez trvania a spätného zápisu). Aktualizujte ho na 2.3 alebo novší.', admin_url( 'plugins.php' ) );
 			}
 			if ( Cennik::two_way() && function_exists( 'bs_cennik_add_item' ) ) {
 				foreach ( $services as $s ) {
@@ -145,7 +145,7 @@ class Health {
 				}
 			}
 		} elseif ( Cennik::available() ) {
-			$add( 'info', 'cennik_off', 'cennik', 0, 'Cenník', 'Na webe je plugin BS Cenník – kategórie, služby, ceny a trvanie sa dajú preberať z neho.', admin_url( 'admin.php?page=rzv-cennik' ) );
+			$add( 'info', 'cennik_off', 'cennik', 0, 'Cenník', 'Na webe je plugin Listino – kategórie, služby, ceny a trvanie sa dajú preberať z neho.', admin_url( 'admin.php?page=rzv-cennik' ) );
 		}
 
 		foreach ( Db::all( 'addons', 'active = 1' ) as $a ) {

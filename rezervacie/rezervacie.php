@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: Rezervácie
+ * Plugin Name: Prenota
  * Description: Online rezervačný systém – služby, pracovníci, prenájmy, online formulár, kalendár, e-maily, storno, čakacia listina, zľavové kódy, poukážky a permanentky, QR a online platby, hodnotenia, vernostný program, štatistiky, synchronizácia s kalendármi (Google, CalDAV, .ics).
  * Version: 0.5.11
  * Requires at least: 6.2
  * Requires PHP: 8.0
- * Author: Salonik AKTA
+ * Author: Parmigiana
  * Text Domain: rezervacie
  *
  * @package Rezervacie
