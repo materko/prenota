@@ -6,3 +6,6 @@ Thumbs.db
 .vscode/
 /vendor/
 /dev/i18n/_src/
+/core/vendor/
+/core/composer.lock
+/core/.phpunit.result.cache

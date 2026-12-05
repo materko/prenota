@@ -64,6 +64,15 @@ sh dev/php.sh composer check        # lint + phpcs + phpstan
 sh dev/php.sh vendor/bin/phpcbf     # automatická oprava formátovania
 ```
 
+Jadro bez WordPressu (`core/`, plán v `JADRO-PLAN.md`) má vlastnú kontrolu: PSR-12, PHPStan úroveň 8 bez stubov WordPressu, PHPUnit:
+
+```bash
+sh dev/core.sh composer install     # raz
+sh dev/core.sh composer check       # phpcs + phpstan + phpunit
+```
+
+Testy v `dev/tests/` si vytvoria vlastné dáta (termín o dva týždne, poukážky, kód LETO20) a po sebe upracú. E-maily zachytávajú filtrom `pre_wp_mail`, Mailpit netreba. f5-cennik a f5-skip bez pluginu Listino skončia hlásením „nie je aktívny“.
+
 Pravidlá sú v `phpcs.xml.dist` a `phpstan.neon.dist`. Zámerné výnimky: priame dotazy na vlastné tabuľky (`WordPress.DB.DirectDatabaseQuery`) a skrátený ternárny operátor.
 
 Preklady (slovenčina, čeština; angličtina je v kóde): `sh dev/i18n/build.sh` zostaví `rezervacie/languages/`. Postup a pravidlá sú v `dev/i18n/README.md`.

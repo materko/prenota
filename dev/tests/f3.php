@@ -15,7 +15,22 @@ $ok = function ($cond, $msg) {
     echo ($cond ? '  OK   ' : '  FAIL ') . $msg . PHP_EOL;
 };
 global $wpdb;
+// Piatok a pondelok o dva týždne: termíny sú vždy v budúcnosti.
+$day = fn(int $plus = 0) => (new DateTimeImmutable('monday next week', Db::tz()))->modify('+' . (7 + $plus) . ' day')->format('Y-m-d');
+$fri = $day(4);
+// E-maily sa zachytávajú filtrom (test nepotrebuje Mailpit).
+$mails = [];
+add_filter('pre_wp_mail', function ($r, $a) use (&$mails) {
+    $mails[] = $a;
+    return true;
+}, 10, 2);
 $orig = Settings::all();
+// Kód LETO20 (−20 %) je v ukážkových dátach. Ak chýba, test ho vytvorí a na konci zmaže.
+$own_coupon = false;
+if (! $wpdb->get_var($wpdb->prepare('SELECT id FROM %i WHERE code = %s', Db::t('coupons'), 'LETO20'))) {
+    $wpdb->insert(Db::t('coupons'), ['code' => 'LETO20', 'type' => 'percent', 'value' => 20, 'scope' => 'all', 'per_customer' => 1, 'active' => 1, 'created_at' => Db::now()]);
+    $own_coupon = true;
+}
 
 try {
     /* ---------- prenájmy ---------- */
@@ -31,24 +46,24 @@ try {
     $ok($svc && $svc['kind'] === 'rental' && $svc['workers'] === [], 'prenájom je v katalógu bez pracovníkov');
 
     $s = Slots::make($sid);
-    $s->load('2026-11-20', '2026-11-20');
-    $times = $s->day('2026-11-20');
+    $s->load($fri, $fri);
+    $times = $s->day($fri);
     $ok(isset($times['09:00']) && $times['09:00'] === [0] && !isset($times['15:15']), 'voľné časy prenájmu 09:00–15:00 (koniec do 17:00): ' . implode(',', array_slice(array_keys($times), 0, 3)) . '… ' . array_key_last($times));
 
     $p = ['first_name' => 'Rent', 'last_name' => 'Test', 'email' => 'rent@example.test', 'phone' => '0905444555'];
-    $b = Booking::create($p + ['service_id' => $sid, 'date' => '2026-11-20', 'time' => '10:00']);
+    $b = Booking::create($p + ['service_id' => $sid, 'date' => $fri, 'time' => '10:00']);
     $ok(!is_wp_error($b) && (int) $b['worker_id'] === 0 && $b['status'] === 'confirmed', 'prenájom 10:00 vytvorený (pracovník 0)' . (is_wp_error($b) ? ': ' . $b->get_error_message() : ''));
-    $b2 = Booking::create($p + ['service_id' => $sid, 'date' => '2026-11-20', 'time' => '11:00']);
+    $b2 = Booking::create($p + ['service_id' => $sid, 'date' => $fri, 'time' => '11:00']);
     $ok(is_wp_error($b2), 'súbežný prenájom toho istého salónika odmietnutý');
-    $b3 = Booking::create($p + ['service_id' => $sid, 'date' => '2026-11-20', 'time' => '10:00']);
+    $b3 = Booking::create($p + ['service_id' => $sid, 'date' => $fri, 'time' => '10:00']);
     $ok(is_wp_error($b3), 'druhý prenájom v presne rovnakom čase odmietnutý');
     $s = Slots::make($sid);
-    $s->load('2026-11-20', '2026-11-20');
-    $times = array_keys($s->day('2026-11-20'));
+    $s->load($fri, $fri);
+    $times = array_keys($s->day($fri));
     $ok(!in_array('10:00', $times, true) && !in_array('11:00', $times, true) && !in_array('12:15', $times, true) && in_array('12:30', $times, true), 'po prenájme 10–12 + 30 min upratanie je voľno od 12:30');
     $s2 = Slots::make(2, [], 1);
-    $s2->load('2026-11-20', '2026-11-20');
-    $ok(isset($s2->day('2026-11-20')['10:00']), 'pracovník má počas prenájmu voľno na inú službu');
+    $s2->load($fri, $fri);
+    $ok(isset($s2->day($fri)['10:00']), 'pracovník má počas prenájmu voľno na inú službu');
     $ok(strpos(\Rezervacie\Mailer::detail($b), 'Pracovník') === false, 'e-mail prenájmu bez riadku Pracovník');
 
     /* ---------- automatické dokončenie + hodnotenia ---------- */
@@ -65,7 +80,9 @@ try {
     }
     $wpdb->query('UPDATE ' . Db::t('bookings') . ' SET rating_sent = 1 WHERE id IN (' . (int) $past[0]['id'] . ',' . (int) $past[1]['id'] . ')'); // staršie neposielať
     $wpdb->query('UPDATE ' . Db::t('bookings') . " SET end_at = '" . esc_sql(Db::fmt(time() - 3 * HOUR_IN_SECONDS)) . "', start_at = '" . esc_sql(Db::fmt(time() - 4 * HOUR_IN_SECONDS)) . "' WHERE id = " . (int) $past[2]['id']);
-    $count = fn() => (int) (json_decode(wp_remote_retrieve_body(wp_remote_get('http://mailpit:8025/api/v1/search?query=to:verna@example.test%20subject:spokojn')), true)['messages_count'] ?? 0);
+    $count = function () use (&$mails) {
+        return count(array_filter($mails, fn($m) => in_array('verna@example.test', (array) $m['to'], true) && false !== mb_stripos($m['subject'], 'spokojn')));
+    };
     $before = $count();
     Ratings::cron();
     $st = $wpdb->get_col('SELECT status FROM ' . Db::t('bookings') . ' WHERE id IN (' . implode(',', array_map(fn($x) => (int) $x['id'], $past)) . ')');
@@ -105,10 +122,13 @@ try {
     $q = Pricing::quote(1, [], ['LETO20'], 'verna@example.test');
     $ok($q['discount'] === 12.6, 'pri povolenom sčítaní: 9 + 10 % z 36 = ' . $q['discount']);
     Settings::set('loyalty_combine', 0);
-    $nb = Booking::create($lp + ['service_id' => 1, 'worker_id' => 0, 'date' => '2026-11-23', 'time' => '09:00', 'terms' => 1]);
+    $nb = Booking::create($lp + ['service_id' => 1, 'worker_id' => 0, 'date' => $day(7), 'time' => '09:00', 'terms' => 1]);
     $ok(!is_wp_error($nb) && $nb['loyalty_level'] === 'Silver' && (float) $nb['discount'] === 4.5, 'rezervácia uložila vernostnú zľavu');
     $ok(strpos(\Rezervacie\Mailer::detail($nb), 'vernostná Silver') !== false, 'e-mail uvádza vernostnú zľavu');
 } finally {
     Settings::save($orig);
     $wpdb->update(Db::t('coupons'), ['per_customer' => 1], ['code' => 'LETO20']);
+    if ($own_coupon) {
+        $wpdb->delete(Db::t('coupons'), ['code' => 'LETO20']);
+    }
 }

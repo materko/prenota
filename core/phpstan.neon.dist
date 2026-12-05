@@ -1,0 +1,6 @@
+# Jadro sa kontroluje bez stubov WordPressu. Volanie funkcie WordPressu je chyba.
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests

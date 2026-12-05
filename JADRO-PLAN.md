@@ -1,0 +1,119 @@
+# Prenota – plán oddelenia jadra od WordPressu
+
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy).
+- Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
+- Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
+- Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
+
+## 1. Stav dnes
+
+| Časť | Riadkov | Väzba na WordPress |
+|---|---|---|
+| `includes/` bez podpriečinkov | 8 776 | `$wpdb` vo väčšine tried, `WP_Error`, `Settings`, `wp_date`, `do_action` |
+| `includes/admin/` | 5 400 | obrazovky administrácie v PHP, okrem kalendára a katalógu |
+| `includes/sync/` | 2 297 | HTTP cez `wp_remote_*`, cron, transienty |
+| `assets/*.js` | 1 919 | `widget.js` a `embed.js` bez WordPressu, `admin.js` a `catalog.js` s `wp.i18n`, `wp.apiFetch`, jQuery UI |
+
+- Bez väzby na WordPress sú: `PayBySquare`, `Ical`, `Secrets` (okrem `wp_salt`), `Stripe::verify_signature`, `Mailer::reminder_due`.
+- `Db` má len 10 pomocných metód. Ostatné SQL je priamo v triedach, s výrazmi len pre MySQL: `GET_LOCK`, `GREATEST()`, `INSERT IGNORE`, `%i`.
+- Chyby vracia plugin ako `\WP_Error`. Používa ho 18 súborov.
+- Časy sú v DB ako miestny čas webu bez posunu (`Db::now()` = `current_time('mysql')`).
+- Triedy sa volajú v kruhu: `Booking`–`Pricing`, `Mailer`–`Payments`, `Payments`–`Vouchers`, `Payments`–`Stripe`, `Tree`–`Cennik`. `Mailer::cron()` spúšťa cron aj iných tried.
+- REST obsahuje logiku, ktorá patrí do jadra: opakované blokovanie času v `admin_calendar`, hľadanie zákazníka podľa telefónu, `admin_quickfix`, `throttle`.
+- Testy v `dev/tests/` bežia cez WP-CLI proti živému WordPressu. Jadro ich bez WordPressu nevyužije, ich scenáre áno.
+
+## 2. Cieľová stavba
+
+```
+materko/prenota
+├── core/                 jadro: composer balík parmigiana/prenota-core, PSR-4 Prenota\Core\
+│   ├── src/Domain/       termíny, ceny, rezervácie, poukážky, platby, vernosť, hodnotenia
+│   ├── src/Api/          REST bez frameworku: pole na vstupe, pole alebo DomainError na výstupe
+│   ├── src/Pages/        HTML stránky: tlač poukážky, hodnotenie, QR platba, .ics odber
+│   ├── src/Storage/      SQL repozitáre nad rozhraním Connection, dialekt MySQL a SQLite
+│   ├── src/Port/         rozhrania, ktoré dodá vrstva (zoznam v kap. 3)
+│   ├── schema/           tabuľky a migrácie pre MySQL a SQLite
+│   └── tests/            PHPUnit, bez WordPressu, DB v SQLite v pamäti
+├── rezervacie/           WordPress plugin = vrstva pre WordPress
+├── grav/prenota/         Grav plugin = vrstva pre Grav (fáza F9)
+├── app/                  samostatné nasadenie (fáza F10)
+└── admin-ui/             administrácia v JS nad REST, spoločná pre Grav a app (fáza F8)
+```
+
+- Jadro je v tom istom repozitári. Zmena jadra a vrstvy ide v jednom commite.
+- Zip pluginu pre WordPress obsahuje kópiu `core/src`. Inštalácia nepotrebuje Composer.
+- Formulár `widget.js` a `embed.js` ostávajú bez zmeny. Cesty REST `rzv/v1/...` ostávajú rovnaké vo všetkých vrstvách.
+- Integrácia s Listino (`class-cennik.php`) ostáva len vo vrstve WordPress.
+
+## 3. Rozhrania jadra (porty)
+
+| Port | Úloha | WordPress | Grav | app |
+|---|---|---|---|---|
+| `Connection` | SQL dotaz, vloženie, transakcia, predpona tabuliek | `$wpdb` | PDO SQLite | PDO SQLite alebo MySQL |
+| `Lock` | zámok pri vytvorení rezervácie | `GET_LOCK` | transakcia `BEGIN IMMEDIATE` | podľa DB |
+| `Config` | nastavenia (dnes voľba `rzv_settings`) | `get_option` | súbor YAML alebo tabuľka | tabuľka |
+| `Translator` | `__`, `_x`, `_n` pre jadro | `\__()` s doménou `rezervacie` | súbory `.l10n.php` | súbory `.l10n.php` |
+| `Clock` | teraz a časové pásmo webu | `current_time`, `wp_timezone` | nastavenie Grav | nastavenie |
+| `MailTransport` | odoslanie e-mailu s prílohou | `wp_mail` | Grav Email | SMTP |
+| `HttpClient` | Stripe, Google, CalDAV, .ics | `wp_remote_request` | cURL | cURL |
+| `Events` | udalosti `rezervacie_booking_created` a ďalšie | `do_action` s rovnakým menom | Grav udalosti | jednoduchý zoznam poslucháčov |
+| `Urls` | stránka rezervácie, správa rezervácie, základ REST | `get_permalink`, `rest_url` | trasy Grav | nastavenie |
+| `Actor` | kto volá: správca, pracovník s ID, verejnosť | roly a `workers.user_id` | účty Grav | vlastné prihlásenie |
+| `Secrets` | kľúč na podpisy a šifrovanie | `wp_salt('auth')` | kľúč v konfigurácii | kľúč v konfigurácii |
+| `Cache` | throttle a krátke zámky | transienty | Grav cache | súbor alebo APCu |
+
+- Preklady: jadro má vlastné funkcie `Prenota\Core\__()`, `_x()`, `_n()`. `wp i18n make-pot` ich nájde, lebo hľadá meno funkcie. Doména `rezervacie` a súbory v `languages/` ostávajú.
+- Súbory `.l10n.php` sú obyčajné polia v PHP. Grav a app ich načítajú bez WordPressu.
+- Chyby: jadro vracia `DomainError` (kód, správa, HTTP stav). Vrstva WordPress ho prevedie na `WP_Error`.
+- Cron: jadro má `Cron::tick()`. Vrstva ho volá: WP-Cron, Grav Scheduler alebo systémový cron.
+- Kruhové volania jadro nahradí udalosťami. Príklad: `Payments` vyšle „zaplatené“, poslucháč pošle e-mail a aktivuje poukážku.
+- Časy ostávajú v miestnom čase webu. `Clock` dodá pásmo. Prechod na UTC nie je súčasťou plánu.
+
+## 4. Fázy
+
+| Fáza | Obsah | Hotové, keď | Odhad |
+|---|---|---|---|
+| F0 | Príprava: vydať 0.6.0, opraviť testy s pevným dátumom, `core/` s PHPUnit, PSR-4 a phpstan, spúšťanie v Podmane | `composer test` v `core/` prejde, f-testy pluginu prejdú | 2 dni |
+| F1 | Do jadra presunúť triedy bez WordPressu: `PayBySquare`, `Ical`, `Secrets`, podpis Stripe, `reminder_due`. Staré triedy volajú jadro | unit testy jadra, f-testy pluginu prejdú | 2 dni |
+| F2 | Porty z kap. 3 a ich implementácia pre WordPress. Objekt `Kernel` zostaví jadro pri štarte pluginu | plugin beží cez `Kernel`, správanie bez zmeny | 3 dni |
+| F3 | Úložisko: `Connection`, dialekty, repozitáre. SQL z tried prejde do repozitárov | repozitáre prejdú testami nad SQLite aj MySQL | 1–2 týždne |
+| F4 | Doména: `Slots`, `Pricing`, `Coupons`, `Loyalty`, `Addons`, `Fields`, `Skills`, `Customers`, `Booking`, `Payments`, `Vouchers`, `Waitlist`, `Ratings`, správy e-mailov, synchronizácia kalendárov. Kruhy nahradiť udalosťami | jadro nevolá žiadnu funkciu WordPressu (kontrola phpstan bez stubov WP) | 2 týždne |
+| F5 | API: verejné a admin trasy REST ako triedy jadra. Logiku z `class-rest.php` presunúť do jadra | `class-rest.php` je len zoznam trás | 1 týždeň |
+| F6 | Stránky: tlač poukážky, hodnotenie, QR platba, odber .ics | vrstva len pošle hlavičky a HTML z jadra | 3 dni |
+| F7 | Schéma a migrácie v jadre pre MySQL a SQLite. WordPress ich používa namiesto vlastného `create_tables` | čistá inštalácia aj aktualizácia z 0.6.0 prejdú | 3 dni |
+| F8 | Administrácia v JS nad REST (`admin-ui/`): kalendár (z `admin.js`), katalóg, nastavenia, platby a poukážky, štatistiky. Chýbajúce trasy REST do jadra | administrácia beží v prehliadači proti REST bez WordPressu | 3–4 týždne |
+| F9 | Grav plugin: jadro so SQLite v `user/data/prenota/`, trasy REST, Scheduler, účty Grav ako `Actor`, stránka s `admin-ui` | rezervácia, e-mail a administrácia fungujú v Grave bez WordPressu | 1–2 týždne |
+| F10 | Samostatné nasadenie: `index.php` s trasami, prihlásenie, SMTP, cron cez CLI, inštancia pre každú firmu (`firma.prenota.sk`) | firma sa zaregistruje a rezervuje bez WordPressu | 2 týždne |
+
+- Po F7 je WordPress plugin tenká vrstva. Vtedy vydať verziu 1.0.
+- F8 je najväčšia časť. Administrácia WordPressu (5 400 riadkov v PHP) sa pre Grav a app píše nanovo ako JS.
+- WordPress môže ostať pri obrazovkách v PHP. Prechod na `admin-ui` je voľba, nie podmienka.
+
+## 5. Pravidlá počas prestavby
+
+- Jedna fáza = jedna vetva a jeden alebo viac commitov. `main` vždy funguje.
+- Pred každým commitom: unit testy jadra, f-testy pluginu v Podmane, `composer check` (phpcs a phpstan).
+- Stará trieda ostáva ako fasáda, kým ju niečo volá. Mazať až keď `grep` nič nenájde.
+- Mená udalostí (`rezervacie_*`) a cesty REST sa nemenia.
+- Tabuľky a stĺpce sa nemenia. Aktualizácia na bs.japira.eu nepotrebuje migráciu dát.
+- Na bs.japira.eu nasadiť až vydanie s prejdenými testami a len so súhlasom.
+
+## 6. Riziká
+
+| Riziko | Opatrenie |
+|---|---|
+| Dvojitá rezervácia v SQLite (bez `GET_LOCK`) | `Lock` cez `BEGIN IMMEDIATE`, test s dvoma súbežnými procesmi |
+| Iné správanie SQL v SQLite (`GREATEST`, `IF`, dátumy) | metódy dialektu, každý repozitár testovaný na oboch DB |
+| Prechod letného času (časy bez posunu v DB) | test `Slots` pre posledný víkend v marci a októbri |
+| Regresia vo WordPresse počas F3–F5 | f-testy po každej triede, fasády |
+| Preklady z jadra nenájde `make-pot` | test v F2: POT obsahuje text z `core/src` |
+| Rozsah F8 | začať kalendárom, ktorý už je JS aplikácia |
+
+## 7. Rozhodnutia pred začiatkom
+
+| Otázka | Možnosti | Najistejšia voľba |
+|---|---|---|
+| Kde je jadro | rovnaký repozitár `materko/prenota` / samostatný repozitár | rovnaký repozitár (jeden commit pre jadro aj vrstvu) |
+| Minimálne PHP | 8.0 (dnes) / 8.1 (enum, readonly) | 8.1; testovací Grav beží na PHP 8.5, WordPress na bs.japira.eu overiť |
+| Poradie po F7 | F8 → F9 Grav → F10 app / F8 → F10 app → F9 Grav | podľa kap. 6 produktu: Grav pred app |
+| DB pre app | SQLite pre každú firmu / jedna MySQL s predponou | SQLite pre každú firmu (oddelené dáta, jednoduchá záloha) |

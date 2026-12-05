@@ -13,6 +13,33 @@ $ok = function ($cond, $msg) {
     echo ($cond ? '  OK   ' : '  FAIL ') . $msg . PHP_EOL;
 };
 global $wpdb;
+// Pondelok o dva týždne: termín je vždy v budúcnosti a v rozsahu „dni dopredu“.
+$day = fn(int $plus = 0) => (new DateTimeImmutable('monday next week', Db::tz()))->modify('+' . (7 + $plus) . ' day')->format('Y-m-d');
+// Zmaže rezervácie, platby a zákazníka testu (test sa dá spustiť znova).
+$clean = function (string $email) use ($wpdb) {
+    $cid = (int) $wpdb->get_var($wpdb->prepare('SELECT id FROM %i WHERE email = %s', Db::t('customers'), $email));
+    if (! $cid) {
+        return;
+    }
+    $ids = array_map('intval', $wpdb->get_col($wpdb->prepare('SELECT id FROM %i WHERE customer_id = %d', Db::t('bookings'), $cid)));
+    foreach ($ids as $id) {
+        $wpdb->delete(Db::t('payments'), ['booking_id' => $id]);
+        $wpdb->delete(Db::t('voucher_uses'), ['booking_id' => $id]);
+        $wpdb->delete(Db::t('bookings'), ['id' => $id]);
+    }
+    $wpdb->delete(Db::t('customers'), ['id' => $cid]);
+};
+// E-maily sa nezachytávajú cez Mailpit, ale filtrom (test nepotrebuje poštový server).
+$mails = [];
+add_filter('pre_wp_mail', function ($r, $a) use (&$mails) {
+    $mails[] = $a;
+    return true;
+}, 10, 2);
+$to_customer = function () use (&$mails) {
+    return count(array_filter($mails, fn($m) => in_array('online@example.test', (array) $m['to'], true)));
+};
+$d = $day();
+$clean('online@example.test');
 
 $orig = Settings::all();
 Settings::set('online_enabled', 1);
@@ -22,18 +49,17 @@ $wpdb->update(Db::t('services'), ['deposit' => 10], ['id' => 2]);
 
 try {
     $person = ['first_name' => 'Online', 'last_name' => 'Platba', 'email' => 'online@example.test', 'phone' => '0905333444'];
-    $b = Booking::create($person + ['service_id' => 2, 'worker_id' => 1, 'date' => '2026-11-18', 'time' => '09:00']);
+    $b = Booking::create($person + ['service_id' => 2, 'worker_id' => 1, 'date' => $d, 'time' => '09:00']);
     $ok(!is_wp_error($b) && $b['status'] === 'awaiting_payment' && (float) $b['pay_online'] === 10.0 && $b['expires_at'],
         'rezervácia so zálohou: ' . ($b['status'] ?? '?') . ', online ' . ($b['pay_online'] ?? '?') . ', do ' . ($b['expires_at'] ?? '?'));
 
     // termín je počas čakania na platbu obsadený
     $s = Slots::make(2, [], 1);
-    $s->load('2026-11-18', '2026-11-18');
-    $ok(!isset($s->day('2026-11-18')['09:00']), 'termín 09:00 počas čakania na platbu obsadený');
+    $s->load($d, $d);
+    $ok(!isset($s->day($d)['09:00']), 'termín 09:00 počas čakania na platbu obsadený');
 
     // žiadny e-mail zákazníkovi pred zaplatením
-    $mails = json_decode(wp_remote_retrieve_body(wp_remote_get('http://mailpit:8025/api/v1/search?query=to:online@example.test')), true);
-    $ok(($mails['messages_count'] ?? 0) === 0, 'pred zaplatením zákazník nedostal e-mail');
+    $ok(0 === $to_customer(), 'pred zaplatením zákazník nedostal e-mail');
 
     // Stripe s neplatným kľúčom → chyba, nie pád
     $ins = Payments::for_booking_due($b);
@@ -46,20 +72,19 @@ try {
     $b2 = Booking::get((int) $b['id']);
     $ok($b2['status'] === 'cancelled', 'po expirácii: ' . $b2['status']);
     $s = Slots::make(2, [], 1);
-    $s->load('2026-11-18', '2026-11-18');
-    $ok(isset($s->day('2026-11-18')['09:00']), 'termín 09:00 je opäť voľný');
+    $s->load($d, $d);
+    $ok(isset($s->day($d)['09:00']), 'termín 09:00 je opäť voľný');
 
     // zaplatenie (simulácia webhooku) → potvrdenie + e-maily
-    $b = Booking::create($person + ['service_id' => 2, 'worker_id' => 1, 'date' => '2026-11-18', 'time' => '10:00']);
+    $b = Booking::create($person + ['service_id' => 2, 'worker_id' => 1, 'date' => $d, 'time' => '10:00']);
     $ins = Payments::for_booking_due($b);
     Payments::mark_paid((int) $ins['payment_id'], 'stripe', 'pi_test_123');
     Payments::mark_paid((int) $ins['payment_id'], 'stripe', 'pi_test_123'); // duplicitný webhook
     $b = Booking::get((int) $b['id']);
     $ok($b['status'] === 'confirmed' && (float) $b['paid'] === 10.0 && !$b['expires_at'], "po zaplatení: {$b['status']}, zaplatené {$b['paid']}, zostáva " . \Rezervacie\Pricing::due($b));
-    sleep(1);
-    $mails = json_decode(wp_remote_retrieve_body(wp_remote_get('http://mailpit:8025/api/v1/search?query=to:online@example.test')), true);
-    $ok(($mails['messages_count'] ?? 0) === 1, 'po zaplatení presne 1 e-mail zákazníkovi (' . ($mails['messages_count'] ?? 0) . ')');
+    $ok(1 === $to_customer(), 'po zaplatení presne 1 e-mail zákazníkovi (' . $to_customer() . '; všetky: ' . implode(', ', array_map(fn($m) => implode('/', (array) $m['to']) . ' ' . $m['subject'], $mails)) . ')');
 } finally {
     Settings::save($orig);
     $wpdb->update(Db::t('services'), ['deposit' => 0], ['id' => 2]);
+    $clean('online@example.test');
 }

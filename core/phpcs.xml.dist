@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="Prenota core">
+    <description>Jadro je knižnica bez frameworku, preto používa štandard PSR-12.</description>
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+    <rule ref="PSR12"/>
+</ruleset>

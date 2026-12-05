@@ -9,6 +9,10 @@ use Rezervacie\Skills;
 
 global $wpdb;
 wp_set_current_user(1);
+if (! Cennik::available()) {
+    echo "Listino (bs-cennik) nie je aktívny – demo dáta preskočené\n";
+    return;
+}
 $tree = bs_cennik_get_tree();
 if (! $tree['kategorie']) {
     $i = fn($n, $p, $c, $t = '') => ['nazov' => $n, 'popis' => $p, 'cena' => $c, 'trvanie' => $t];

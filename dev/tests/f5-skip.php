@@ -6,6 +6,10 @@ use Rezervacie\Tree;
 use Rezervacie\Health;
 global $wpdb;
 wp_set_current_user( 1 );
+if ( ! Cennik::available() ) {
+	echo "Listino (bs-cennik) nie je aktívny – test preskočený\n";
+	return;
+}
 $ok  = function ( $c, $m ) { echo ( $c ? '  OK   ' : '  FAIL ' ) . $m . "\n"; };
 $cfg = Cennik::config();
 $cfg['enabled'] = 1; $cfg['direction'] = 'both'; $cfg['auto_new'] = 1; $cfg['skip'] = array();

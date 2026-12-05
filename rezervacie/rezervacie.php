@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Prenota
  * Description: Online booking system – services, staff, rentals, booking form, calendar, e-mails, cancellations, waitlist, discount codes, vouchers and passes, QR and online payments, reviews, loyalty program, statistics, calendar sync (Google, CalDAV, .ics).
- * Version: 0.5.11
+ * Version: 0.6.0
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * Author: Parmigiana
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REZERVACIE_VERSION', '0.5.11' );
+define( 'REZERVACIE_VERSION', '0.6.0' );
 define( 'REZERVACIE_DB_VERSION', 7 );
 define( 'REZERVACIE_FILE', __FILE__ );
 define( 'REZERVACIE_DIR', plugin_dir_path( __FILE__ ) );
