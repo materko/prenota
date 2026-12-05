@@ -418,10 +418,11 @@ class Manager {
 	 * Pravidelná synchronizácia: zápis čakajúcich udalostí a prevzatie zmien zo všetkých kalendárov.
 	 */
 	public static function run(): void {
-		if ( get_transient( 'rzv_sync_lock' ) ) {
+		$cache = \Rezervacie\Bridge\Wp::kernel()->cache();
+		if ( $cache->get( 'rzv_sync_lock' ) ) {
 			return;
 		}
-		set_transient( 'rzv_sync_lock', 1, 5 * MINUTE_IN_SECONDS );
+		$cache->set( 'rzv_sync_lock', 1, 5 * MINUTE_IN_SECONDS );
 		try {
 			self::push();
 			foreach ( self::calendars( true ) as $cal ) {
@@ -429,7 +430,7 @@ class Manager {
 			}
 			self::push();
 		} finally {
-			delete_transient( 'rzv_sync_lock' );
+			$cache->delete( 'rzv_sync_lock' );
 		}
 	}
 

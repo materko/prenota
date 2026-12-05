@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -44,6 +44,8 @@ materko/prenota
 - Plugin načíta jadro z `rezervacie/core/`. Pri vývoji sa tam pripojí `core/src` (docker-compose, podman), zip ho tam skopíruje.
 - Očakávané hodnoty pre testy jadra vytvára pôvodný kód pluginu (`core/tests/fixtures/`). Výstup jadra sa s nimi zhoduje bajt po bajte.
 - Zip pluginu pre WordPress obsahuje kópiu `core/src`. Inštalácia nepotrebuje Composer.
+- Plugin zostaví jadro cez `Rezervacie\Bridge\Wp::kernel()` pri prvom použití. Triedy v `includes/bridge/` implementujú porty cez funkcie WordPressu.
+- Súbor jadra s textami importuje funkcie: `use function Prenota\Core\__;`. `dev/i18n/build.sh` zlúči texty z `core/src` do `rezervacie.pot`.
 - Formulár `widget.js` a `embed.js` ostávajú bez zmeny. Cesty REST `rzv/v1/...` ostávajú rovnaké vo všetkých vrstvách.
 - Integrácia s Listino (`class-cennik.php`) ostáva len vo vrstve WordPress.
 
@@ -108,7 +110,7 @@ materko/prenota
 | Iné správanie SQL v SQLite (`GREATEST`, `IF`, dátumy) | metódy dialektu, každý repozitár testovaný na oboch DB |
 | Prechod letného času (časy bez posunu v DB) | test `Slots` pre posledný víkend v marci a októbri |
 | Regresia vo WordPresse počas F3–F5 | f-testy po každej triede, fasády |
-| Preklady z jadra nenájde `make-pot` | test v F2: POT obsahuje text z `core/src` |
+| Preklady z jadra nenájde `make-pot` | overené v F2: `build.sh` zlúči POT z `core/src` (skúšobné texty `__`, `_x`, `_n` sa v POT objavili) |
 | Rozsah F8 | začať kalendárom, ktorý už je JS aplikácia |
 
 ## 7. Rozhodnutia pred začiatkom

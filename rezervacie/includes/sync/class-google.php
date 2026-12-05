@@ -301,29 +301,31 @@ class Google extends Provider {
 	 */
 	private static function token_request( array $params ): array {
 		$opt = Manager::options();
-		$res = wp_remote_post(
-			self::TOKEN_URL,
-			array(
-				'timeout' => 20,
-				'body'    => $params + array(
-					'client_id'     => $opt['google_client_id'],
-					'client_secret' => Secrets::decrypt( $opt['google_client_secret'] ),
-				),
-			)
-		);
-		if ( is_wp_error( $res ) ) {
+		try {
+			$res = \Rezervacie\Bridge\Wp::kernel()->http()->request(
+				'POST',
+				self::TOKEN_URL,
+				array(
+					'timeout' => 20,
+					'body'    => $params + array(
+						'client_id'     => $opt['google_client_id'],
+						'client_secret' => Secrets::decrypt( $opt['google_client_secret'] ),
+					),
+				)
+			);
+		} catch ( \Prenota\Core\Http\HttpError $e ) {
 			throw new \RuntimeException(
 				esc_html(
 					sprintf(
 						/* translators: %s: connection error message. */
 						__( 'Connection to Google failed: %s', 'rezervacie' ),
-						$res->get_error_message()
+						$e->getMessage()
 					)
 				)
 			);
 		}
-		$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
-		if ( 200 !== (int) wp_remote_retrieve_response_code( $res ) || empty( $data['access_token'] ) ) {
+		$data = $res->json();
+		if ( 200 !== $res->status || empty( $data['access_token'] ) ) {
 			$why = is_array( $data ) ? (string) ( $data['error_description'] ?? $data['error'] ?? '' ) : '';
 			throw new \RuntimeException(
 				esc_html(

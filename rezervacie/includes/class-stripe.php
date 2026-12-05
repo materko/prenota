@@ -55,7 +55,6 @@ class Stripe {
 	 */
 	private static function request( string $method, string $path, array $body = array() ) {
 		$args = array(
-			'method'  => $method,
 			'timeout' => 20,
 			'headers' => array(
 				'Authorization'  => 'Bearer ' . Settings::get( 'stripe_secret' ),
@@ -65,12 +64,13 @@ class Stripe {
 		if ( $body ) {
 			$args['body'] = $body;
 		}
-		$res = wp_remote_request( self::API . $path, $args );
-		if ( is_wp_error( $res ) ) {
-			return $res;
+		try {
+			$res = Bridge\Wp::kernel()->http()->request( $method, self::API . $path, $args );
+		} catch ( \Prenota\Core\Http\HttpError $e ) {
+			return new \WP_Error( 'http_request_failed', $e->getMessage() );
 		}
-		$json = json_decode( wp_remote_retrieve_body( $res ), true );
-		$code = wp_remote_retrieve_response_code( $res );
+		$json = $res->json();
+		$code = $res->status;
 		if ( $code >= 300 ) {
 			return new \WP_Error( 'rzv_stripe', 'Stripe: ' . ( $json['error']['message'] ?? 'HTTP ' . $code ) );
 		}
@@ -197,6 +197,6 @@ class Stripe {
 	 * @return bool True pri platnom podpise.
 	 */
 	public static function verify_signature( string $payload, string $header, string $secret, int $tolerance = 300 ): bool {
-		return \Prenota\Core\Payment\StripeSignature::verify( $payload, $header, $secret, $tolerance );
+		return \Prenota\Core\Payment\StripeSignature::verify( $payload, $header, $secret, $tolerance, Bridge\Wp::kernel()->clock()->now() );
 	}
 }

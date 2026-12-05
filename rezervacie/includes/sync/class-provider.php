@@ -97,34 +97,32 @@ abstract class Provider {
 	 * @throws \RuntimeException Ak sa spojenie nepodarí.
 	 */
 	protected function request( string $method, string $url, array $args = array() ): array {
-		$res = wp_remote_request(
-			$url,
-			$args + array(
-				'method'      => $method,
-				'timeout'     => 20,
-				'redirection' => 3,
-				'user-agent'  => 'Rezervacie/' . REZERVACIE_VERSION . '; ' . home_url(),
-			)
-		);
-		if ( is_wp_error( $res ) ) {
+		$k = \Rezervacie\Bridge\Wp::kernel();
+		try {
+			$res = $k->http()->request(
+				$method,
+				$url,
+				$args + array(
+					'timeout'     => 20,
+					'redirection' => 3,
+					'user-agent'  => 'Rezervacie/' . REZERVACIE_VERSION . '; ' . $k->urls()->home( '' ),
+				)
+			);
+		} catch ( \Prenota\Core\Http\HttpError $e ) {
 			throw new \RuntimeException(
 				esc_html(
 					sprintf(
 						/* translators: %s: connection error message. */
 						__( 'Connection failed: %s', 'rezervacie' ),
-						$res->get_error_message()
+						$e->getMessage()
 					)
 				)
 			);
 		}
-		$headers = array();
-		foreach ( wp_remote_retrieve_headers( $res ) as $k => $v ) {
-			$headers[ strtolower( (string) $k ) ] = is_array( $v ) ? (string) end( $v ) : (string) $v;
-		}
 		return array(
-			'code'    => (int) wp_remote_retrieve_response_code( $res ),
-			'body'    => (string) wp_remote_retrieve_body( $res ),
-			'headers' => $headers,
+			'code'    => $res->status,
+			'body'    => $res->body,
+			'headers' => $res->headers,
 		);
 	}
 

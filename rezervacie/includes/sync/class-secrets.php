@@ -38,11 +38,11 @@ class Secrets {
 	}
 
 	/**
-	 * Šifrovanie jadra s kľúčom zo soli WordPressu.
+	 * Šifrovanie jadra s kľúčom zo soli WordPressu (Bridge\Wp).
 	 *
 	 * @return \Prenota\Core\Security\Secrets
 	 */
 	private static function core(): \Prenota\Core\Security\Secrets {
-		return new \Prenota\Core\Security\Secrets( wp_salt( 'auth' ) );
+		return \Rezervacie\Bridge\Wp::kernel()->secrets();
 	}
 }

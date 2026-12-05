@@ -739,11 +739,12 @@ class Rest {
 		}
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		$t  = 'rzv_thr_' . $key . '_' . md5( $ip );
-		$n  = (int) get_transient( $t );
+		$c  = Bridge\Wp::kernel()->cache();
+		$n  = (int) $c->get( $t );
 		if ( $n >= $per_hour ) {
 			return new \WP_Error( 'rzv_throttle', __( 'Too many attempts. Please try again later.', 'rezervacie' ), array( 'status' => 429 ) );
 		}
-		set_transient( $t, $n + 1, HOUR_IN_SECONDS );
+		$c->set( $t, $n + 1, HOUR_IN_SECONDS );
 		return null;
 	}
 }

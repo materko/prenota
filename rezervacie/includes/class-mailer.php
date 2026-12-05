@@ -388,7 +388,7 @@ class Mailer {
 			$headers[] = 'Reply-To: ' . $reply;
 		}
 		$body = apply_filters( 'rezervacie_mail_body', $body, $subject, $to );
-		return (bool) wp_mail( $to, $subject, $body, $headers, $attachments );
+		return Bridge\Wp::kernel()->mail()->send( is_array( $to ) ? array_values( $to ) : $to, $subject, $body, $headers, array_values( $attachments ) );
 	}
 
 	/**
@@ -399,7 +399,8 @@ class Mailer {
 	 * @return int Nová hodnota reminder_sent alebo 0.
 	 */
 	public static function reminder_due( array $b, int $now ): int {
-		return \Prenota\Core\Booking\Reminder::due( (string) $b['start_at'], (int) $b['reminder_sent'], $now, Db::tz(), Settings::all() );
+		$k = Bridge\Wp::kernel();
+		return \Prenota\Core\Booking\Reminder::due( (string) $b['start_at'], (int) $b['reminder_sent'], $now, $k->clock()->timezone(), $k->config()->all() );
 	}
 
 	/**
@@ -408,7 +409,7 @@ class Mailer {
 	public static function cron(): void {
 		global $wpdb;
 		if ( Settings::get( 'reminder' ) ) {
-			$now  = time();
+			$now  = Bridge\Wp::kernel()->clock()->now();
 			$span = max( (int) Settings::get( 'reminder_hours', 24 ), ( (int) Settings::get( 'reminder_days', 1 ) + 1 ) * 24, (int) Settings::get( 'reminder2_hours', 2 ) );
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(

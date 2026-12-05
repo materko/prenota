@@ -48,6 +48,7 @@ spl_autoload_register(
 		}
 	}
 );
+require_once REZERVACIE_DIR . 'core/functions.php';
 
 add_filter(
 	'cron_schedules',

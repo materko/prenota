@@ -128,7 +128,7 @@ class Db {
 	 * @return string Čas 'Y-m-d H:i:s'.
 	 */
 	public static function now(): string {
-		return current_time( 'mysql' );
+		return Bridge\Wp::kernel()->localNow();
 	}
 
 	/**
@@ -137,7 +137,7 @@ class Db {
 	 * @return \DateTimeZone Časová zóna stránky.
 	 */
 	public static function tz(): \DateTimeZone {
-		return wp_timezone();
+		return Bridge\Wp::kernel()->clock()->timezone();
 	}
 
 	/**
