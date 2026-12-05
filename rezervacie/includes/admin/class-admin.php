@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Rezervacie\Access;
 use Rezervacie\Booking;
 use Rezervacie\Customers;
 use Rezervacie\Db;
@@ -339,7 +340,7 @@ class Admin {
 					'type'     => 'select',
 					'nullable' => true,
 					'options'  => fn() => self::users(),
-					'help'     => 'Prepojenie s účtom – pracovník uvidí svoj kalendár.',
+					'help'     => 'Používateľ s rolou „Pracovník (rezervácie)“ uvidí po prihlásení len svoj kalendár a svoje rezervácie.',
 				),
 				array(
 					'key'     => 'skill_mode',
@@ -862,6 +863,13 @@ class Admin {
 	 * Zaregistruje hlavné menu a podstránky administrácie.
 	 */
 	public static function menu(): void {
+		if ( ! Access::manager() ) {
+			if ( Access::is_worker() ) {
+				// Pracovník: len vlastný kalendár, bez ostatných stránok.
+				add_menu_page( 'Môj kalendár', 'Môj kalendár', 'rzv_worker', 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
+			}
+			return;
+		}
 		$cap = 'rzv_manage';
 		add_menu_page( 'Rezervácie', 'Rezervácie', $cap, 'rzv-calendar', array( Calendar::class, 'render' ), 'dashicons-calendar-alt', 26 );
 		add_submenu_page( 'rzv-calendar', 'Kalendár', 'Kalendár', $cap, 'rzv-calendar', array( Calendar::class, 'render' ) );
@@ -920,6 +928,10 @@ class Admin {
 			),
 			Db::all( 'workers' )
 		);
+		$me        = Access::worker_id();
+		if ( $me > 0 ) {
+			$workers = array_values( array_filter( $workers, fn( $w ) => $w['id'] === $me ) );
+		}
 		$addon_map = Addons::map();
 		$services  = array_map(
 			fn( $s ) => array(
@@ -949,6 +961,7 @@ class Admin {
 			array(
 				'api'      => esc_url_raw( rest_url( 'rzv/v1' ) ),
 				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'me'       => max( 0, $me ), // 0 = správca, inak ID prihláseného pracovníka.
 				'workers'  => $workers,
 				'services' => $services,
 				'addons'   => $addons,

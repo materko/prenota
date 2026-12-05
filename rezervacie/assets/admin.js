@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var R = window.RZV || {};
+  var ME = +R.me || 0; // ID prihláseného pracovníka, 0 = správca (wp_localize_script posiela text).
 
   function h(tag, attrs, children) {
     var el = document.createElement(tag);
@@ -84,7 +85,7 @@
       if (b) {
         custBox.appendChild(h('div', {}, [
           h('strong', { text: b.customer_name }), ' · ', b.phone || '', ' · ', b.email || '', ' ',
-          h('a', { href: 'admin.php?page=rzv-customers&edit=' + b.customer_id, target: '_blank', text: 'karta zákazníka' })
+          ME ? null : h('a', { href: 'admin.php?page=rzv-customers&edit=' + b.customer_id, target: '_blank', text: 'karta zákazníka' })
         ]));
         if (b.tags && b.tags.length) custBox.appendChild(h('div', { class: 'rzv-ed-tags' }, tagEls(b.tags)));
         return;
@@ -129,7 +130,10 @@
     }
     renderCustomer();
 
-    var serviceSel = h('select', { name: 'service_id' }, R.services.filter(function (s) { return s.active || (b && s.id === b.service_id); }).map(function (s) {
+    var serviceSel = h('select', { name: 'service_id' }, R.services.filter(function (s) {
+      if (b && s.id === b.service_id) return true;
+      return s.active && (!ME || s.workers.indexOf(ME) >= 0); // Pracovník vidí len služby, ktoré robí.
+    }).map(function (s) {
       return h('option', { value: s.id, text: s.name + ' (' + s.duration + ' min, ' + money(s.price) + ')', selected: s.id === +st.service });
     }));
     var workerSel = h('select', { name: 'worker_id' });
@@ -152,8 +156,8 @@
       var s = svc(serviceSel.value) || { workers: [] };
       var list = R.workers.filter(function (w) { return s.workers.indexOf(w.id) >= 0 || w.id === +st.worker; });
       workerSel.innerHTML = '';
-      if (s.kind === 'rental') { workerSel.appendChild(h('option', { value: 0, text: '— prenájom bez pracovníka —' })); return; }
-      if (!b) workerSel.appendChild(h('option', { value: 0, text: 'Ktokoľvek voľný' }));
+      if (s.kind === 'rental' && !ME) { workerSel.appendChild(h('option', { value: 0, text: '— prenájom bez pracovníka —' })); return; }
+      if (!b && !ME) workerSel.appendChild(h('option', { value: 0, text: 'Ktokoľvek voľný' }));
       list.forEach(function (w) { workerSel.appendChild(h('option', { value: w.id, text: w.name, selected: w.id === +st.worker })); });
     }
     function renderAddons() {
@@ -259,14 +263,14 @@
         h('span', { class: 'rzv-badge rzv-badge--' + (p.status === 'paid' ? 'confirmed' : 'pending'), text: p.status_label }),
         p.reference ? h('small', { text: ' VS ' + p.reference }) : null
       ]);
-      if (p.status === 'pending') {
+      if (p.status === 'pending' && !ME) {
         it.appendChild(h('button', { type: 'button', class: 'button button-small', text: 'Prijatá', onclick: function () {
           api('/admin/payments/' + p.id + '/paid', { method: 'POST', body: { method: 'transfer' } }).then(reload).catch(function (e) { alert(e.message); });
         } }));
       }
       box.appendChild(it);
     });
-    if (+b.due > 0 && ['cancelled'].indexOf(b.status) < 0) {
+    if (+b.due > 0 && ['cancelled'].indexOf(b.status) < 0 && !ME) {
       var amt = h('input', { type: 'number', step: '0.01', min: '0.01', value: (+b.due).toFixed(2), class: 'small-text' });
       var meth = h('select', {}, Object.keys(R.methods).map(function (k) { return h('option', { value: k, text: R.methods[k] }); }));
       box.appendChild(h('div', { class: 'rzv-ed-payadd' }, [amt, ' ' + R.currency + ' ', meth, ' ',
@@ -290,7 +294,7 @@
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem('rzvCal') || '{}'); } catch (e) { /* noop */ }
     this.view = saved.view || 'week';
-    this.worker = saved.worker || 0;
+    this.worker = ME || saved.worker || 0; // Pracovník (ME) vidí len svoj kalendár.
     this.cancelled = false;
     this.date = new Date(); this.date.setHours(0, 0, 0, 0);
     var self = this;
@@ -353,7 +357,7 @@
       h('strong', { class: 'rzv-cal-title', text: title }),
       dateIn,
       h('span', { class: 'rzv-cal-spacer' }),
-      workerSel,
+      ME ? null : workerSel,
       h('label', {}, [h('input', { type: 'checkbox', checked: this.cancelled, onchange: function (e) { self.cancelled = e.target.checked; self.load(); } }), ' zrušené']),
       h('span', { class: 'button-group' }, [
         h('button', { type: 'button', class: 'button' + (this.view === 'day' ? ' button-primary' : ''), text: 'Deň', onclick: function () { self.view = 'day'; self.persist(); self.render(); } }),
@@ -455,6 +459,7 @@
           ]);
           el.addEventListener('click', function (e) {
             e.stopPropagation();
+            if (ME && (d.repeat || !d.worker_id)) return; // Opakované voľno a voľno prevádzky mení správca.
             if (d.repeat) { location.href = 'admin.php?page=rzv-blocked&edit=' + d.id; return; }
             if (confirm('Zrušiť blokáciu ' + d.start.slice(11, 16) + '–' + d.end.slice(11, 16) + '?')) api('/admin/blocked/' + d.id, { method: 'DELETE' }).then(function () { self.load(); });
           });
@@ -500,7 +505,7 @@
     var self = this;
     var form = h('form', { class: 'rzv-editor' });
     var m = modal('Blokovať čas', form);
-    var wSel = h('select', {}, [h('option', { value: 0, text: 'Celá prevádzka' })].concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === c.worker }); })));
+    var wSel = h('select', {}, (ME ? [] : [h('option', { value: 0, text: 'Celá prevádzka' })]).concat(R.workers.filter(function (w) { return w.active; }).map(function (w) { return h('option', { value: w.id, text: w.name, selected: w.id === c.worker }); })));
     var date = h('input', { type: 'date', value: c.date });
     var from = h('input', { type: 'time', value: hm(minute) });
     var to = h('input', { type: 'time', value: hm(Math.min(1439, minute + 60)) });
@@ -509,7 +514,7 @@
     [['Pre', wSel], ['Dátum', date], ['Od – do', h('span', {}, [from, ' – ', to])], ['Poznámka', note]].forEach(function (r) {
       form.appendChild(h('div', { class: 'rzv-ed-row' }, [h('label', { class: 'rzv-ed-label', text: r[0] }), r[1]]));
     });
-    form.appendChild(h('p', { class: 'description' }, ['Dlhšie alebo opakované blokácie (dovolenka, každý obed) nastavíte v ', h('a', { href: 'admin.php?page=rzv-blocked&new=1', text: 'Blokovaných časoch' }), '.']));
+    if (!ME) form.appendChild(h('p', { class: 'description' }, ['Dlhšie alebo opakované blokácie (dovolenka, každý obed) nastavíte v ', h('a', { href: 'admin.php?page=rzv-blocked&new=1', text: 'Blokovaných časoch' }), '.']));
     form.appendChild(msg);
     form.appendChild(h('div', { class: 'rzv-ed-actions' }, [h('button', { type: 'submit', class: 'button button-primary', text: 'Blokovať' })]));
     form.addEventListener('submit', function (e) {

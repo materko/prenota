@@ -27,6 +27,7 @@ class Rest {
 	public static function register(): void {
 		$pub = '__return_true';
 		$adm = fn() => current_user_can( 'rzv_manage' );
+		$cal = array( Access::class, 'calendar' ); // Správca alebo pracovník (len vlastný kalendár, pozri Access).
 
 		$routes = array(
 			array( '/catalog', 'GET', 'catalog', $pub ),
@@ -48,14 +49,14 @@ class Rest {
 			array( '/admin/payments/(?P<id>\d+)/paid', 'POST', 'admin_payment_paid', $adm ),
 			array( '/admin/vouchers/(?P<id>\d+)/paid', 'POST', 'admin_voucher_paid', $adm ),
 
-			array( '/admin/calendar', 'GET', 'admin_calendar', $adm ),
-			array( '/admin/times', 'GET', 'admin_times', $adm ),
-			array( '/admin/bookings', 'POST', 'admin_create', $adm ),
-			array( '/admin/bookings/(?P<id>\d+)', 'GET', 'admin_get', $adm ),
-			array( '/admin/bookings/(?P<id>\d+)', 'POST', 'admin_update', $adm ),
-			array( '/admin/customers', 'GET', 'admin_customers', $adm ),
-			array( '/admin/blocked', 'POST', 'admin_block', $adm ),
-			array( '/admin/blocked/(?P<id>\d+)', 'DELETE', 'admin_unblock', $adm ),
+			array( '/admin/calendar', 'GET', 'admin_calendar', $cal ),
+			array( '/admin/times', 'GET', 'admin_times', $cal ),
+			array( '/admin/bookings', 'POST', 'admin_create', $cal ),
+			array( '/admin/bookings/(?P<id>\d+)', 'GET', 'admin_get', $cal ),
+			array( '/admin/bookings/(?P<id>\d+)', 'POST', 'admin_update', $cal ),
+			array( '/admin/customers', 'GET', 'admin_customers', $cal ),
+			array( '/admin/blocked', 'POST', 'admin_block', $cal ),
+			array( '/admin/blocked/(?P<id>\d+)', 'DELETE', 'admin_unblock', $cal ),
 			array( '/admin/tree', 'GET', 'admin_tree_get', $adm ),
 			array( '/admin/tree', 'POST', 'admin_tree_save', $adm ),
 			array( '/admin/quickfix', 'POST', 'admin_quickfix', $adm ),
@@ -386,7 +387,10 @@ class Rest {
 		if ( ! $r['cancelled'] ) {
 			$f['status'] = array( 'awaiting_payment', 'pending', 'confirmed', 'completed', 'no_show' );
 		}
-		if ( $r['worker'] ) {
+		$me = Access::worker_id();
+		if ( $me > 0 ) {
+			$f['worker_id'] = $me;
+		} elseif ( $r['worker'] ) {
 			$f['worker_id'] = (int) $r['worker'];
 		}
 		$tags     = Tags::map();
@@ -419,6 +423,9 @@ class Rest {
 			),
 			ARRAY_A
 		) ?: array() as $bl ) {
+			if ( $me > 0 && $bl['worker_id'] && (int) $bl['worker_id'] !== $me ) {
+				continue; // Pracovník nevidí voľno kolegov.
+			}
 			if ( ! $bl['repeat_weekly'] ) {
 				$blocked[] = array(
 					'id'        => (int) $bl['id'],
@@ -461,7 +468,12 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function admin_times( \WP_REST_Request $r ) {
-		$slots = Slots::make( (int) $r['service'], self::ids( $r['addons'] ), (int) $r['worker'], (int) $r['exclude'], true );
+		$me     = Access::worker_id();
+		$worker = $me > 0 ? $me : (int) $r['worker'];
+		if ( $me > 0 && $r['exclude'] && ! self::own_booking( (int) $r['exclude'] ) ) {
+			return Access::denied();
+		}
+		$slots = Slots::make( (int) $r['service'], self::ids( $r['addons'] ), $worker, (int) $r['exclude'], true );
 		$date  = (string) $r['date'];
 		if ( ! $slots || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
 			return new \WP_Error( 'rzv_input', 'Neplatná požiadavka.', array( 'status' => 400 ) );
@@ -484,6 +496,9 @@ class Rest {
 		if ( ! $b ) {
 			return new \WP_Error( 'rzv_404', 'Neexistuje.', array( 'status' => 404 ) );
 		}
+		if ( Access::is_worker() && (int) $b['worker_id'] !== Access::worker_id() ) {
+			return Access::denied();
+		}
 		$b['payments']     = array_map(
 			fn( $p ) => $p + array(
 				'method_label' => Payments::METHODS[ $p['method'] ] ?? $p['method'],
@@ -505,7 +520,17 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function admin_create( \WP_REST_Request $r ) {
-		$b = Booking::create( $r->get_json_params() ?: array(), true );
+		$d  = $r->get_json_params() ?: array();
+		$me = Access::worker_id();
+		if ( $me > 0 ) {
+			// Pracovník zapisuje len k sebe a len služby, ktoré robí.
+			$d['worker_id'] = $me;
+			$slots          = Slots::make( (int) ( $d['service_id'] ?? 0 ), array_map( 'intval', (array) ( $d['addons'] ?? array() ) ), $me, 0, true );
+			if ( ! $slots || ! in_array( $me, $slots->worker_ids(), true ) ) {
+				return new \WP_Error( 'rzv_input', 'Túto službu nemáte priradenú.', array( 'status' => 400 ) );
+			}
+		}
+		$b = Booking::create( $d, true );
 		if ( is_wp_error( $b ) ) {
 			$b->add_data( array( 'status' => 400 ) );
 		}
@@ -519,7 +544,15 @@ class Rest {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function admin_update( \WP_REST_Request $r ) {
-		$b = Booking::update( (int) $r['id'], $r->get_json_params() ?: array() );
+		$d  = $r->get_json_params() ?: array();
+		$me = Access::worker_id();
+		if ( $me > 0 ) {
+			if ( ! self::own_booking( (int) $r['id'] ) ) {
+				return Access::denied();
+			}
+			$d['worker_id'] = $me; // Presun ku kolegovi robí správca.
+		}
+		$b = Booking::update( (int) $r['id'], $d );
 		if ( is_wp_error( $b ) ) {
 			$b->add_data( array( 'status' => 400 ) );
 		}
@@ -566,6 +599,9 @@ class Rest {
 	public static function admin_block( \WP_REST_Request $r ) {
 		global $wpdb;
 		$d = $r->get_json_params() ?: array();
+		if ( Access::is_worker() ) {
+			$d['worker_id'] = Access::worker_id(); // Pracovník blokuje len svoj čas, nie celú prevádzku.
+		}
 		$s = (string) ( $d['start'] ?? '' );
 		$e = (string) ( $d['end'] ?? '' );
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $s ) || ! preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/', $e ) || $e <= $s ) {
@@ -587,10 +623,16 @@ class Rest {
 	 * Administrácia: zrušenie blokovaného času.
 	 *
 	 * @param \WP_REST_Request $r Požiadavka REST.
-	 * @return array<string,bool> Potvrdenie.
+	 * @return array<string,bool>|\WP_Error Potvrdenie.
 	 */
 	public static function admin_unblock( \WP_REST_Request $r ) {
 		global $wpdb;
+		if ( Access::is_worker() ) {
+			$owner = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT worker_id FROM %i WHERE id = %d', Db::t( 'blocked' ), (int) $r['id'] ) );
+			if ( $owner !== Access::worker_id() ) {
+				return Access::denied();
+			}
+		}
 		$wpdb->delete( Db::t( 'blocked' ), array( 'id' => (int) $r['id'] ) );
 		return array( 'ok' => true );
 	}
@@ -653,6 +695,16 @@ class Rest {
 			return array_filter( array_map( 'intval', $v ) );
 		}
 		return array_filter( array_map( 'intval', explode( ',', (string) $v ) ) );
+	}
+
+	/**
+	 * Či rezervácia patrí prihlásenému pracovníkovi.
+	 *
+	 * @param int $id ID rezervácie.
+	 */
+	private static function own_booking( int $id ): bool {
+		$b = Booking::get( $id );
+		return $b && (int) $b['worker_id'] === Access::worker_id();
 	}
 
 	/**
