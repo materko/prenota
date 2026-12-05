@@ -21,8 +21,7 @@ class Db {
 	 * @return string Plný názov tabuľky.
 	 */
 	public static function t( string $name ): string {
-		global $wpdb;
-		return $wpdb->prefix . 'rzv_' . $name;
+		return Bridge\Wp::kernel()->db()->table( $name );
 	}
 
 	/**
@@ -33,9 +32,7 @@ class Db {
 	 * @return array<string,mixed>|null Riadok alebo null, ak neexistuje.
 	 */
 	public static function row( string $table, int $id ): ?array {
-		global $wpdb;
-		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', self::t( $table ), $id ), ARRAY_A );
-		return $r ?: null;
+		return self::tables()->row( $table, $id );
 	}
 
 	/**
@@ -49,9 +46,7 @@ class Db {
 	 * @return array<int,array<string,mixed>> Zoznam riadkov.
 	 */
 	public static function all( string $table, string $where = '1=1', string $order = 'priority DESC, id ASC' ): array {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $where a $order sú doslovné fragmenty z kódu volajúcich (hodnoty pretypované na int), názov tabuľky ide cez %i.
-		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE $where ORDER BY $order", self::t( $table ) ), ARRAY_A ) ?: array();
+		return self::tables()->all( $table, $where, $order );
 	}
 
 	/**
@@ -64,19 +59,7 @@ class Db {
 	 * @return int[] Zoznam ID.
 	 */
 	public static function pivot( string $table, string $key, int $id, string $other ): array {
-		global $wpdb;
-		return array_map(
-			'intval',
-			$wpdb->get_col(
-				$wpdb->prepare(
-					'SELECT %i FROM %i WHERE %i = %d',
-					$other,
-					self::t( $table ),
-					$key,
-					$id
-				)
-			)
-		);
+		return self::tables()->pivot( $table, $key, $id, $other );
 	}
 
 	/**
@@ -90,18 +73,7 @@ class Db {
 	 * @return void
 	 */
 	public static function set_pivot( string $table, string $key, int $id, string $other, array $ids ): void {
-		global $wpdb;
-		$t = self::t( $table );
-		$wpdb->delete( $t, array( $key => $id ) );
-		foreach ( array_unique( array_filter( array_map( 'intval', $ids ) ) ) as $o ) {
-			$wpdb->insert(
-				$t,
-				array(
-					$key   => $id,
-					$other => $o,
-				)
-			);
-		}
+		self::tables()->setPivot( $table, $key, $id, $other, $ids );
 	}
 
 	/**
@@ -113,13 +85,7 @@ class Db {
 	 * @return array<int,int[]> Mapa kľúč => zoznam ID.
 	 */
 	public static function pivot_map( string $table, string $key, string $other ): array {
-		global $wpdb;
-		$map  = array();
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT %i AS k, %i AS o FROM %i', $key, $other, self::t( $table ) ), ARRAY_A ) ?: array();
-		foreach ( $rows as $r ) {
-			$map[ (int) $r['k'] ][] = (int) $r['o'];
-		}
-		return $map;
+		return self::tables()->pivotMap( $table, $key, $other );
 	}
 
 	/**
@@ -169,5 +135,12 @@ class Db {
 	 */
 	public static function fmt( int $ts, string $format = 'Y-m-d H:i:s' ): string {
 		return wp_date( $format, $ts, self::tz() );
+	}
+
+	/**
+	 * Spoločné dotazy jadra nad tabuľkami.
+	 */
+	private static function tables(): \Prenota\Core\Storage\Repository\Tables {
+		return Bridge\Wp::repo( \Prenota\Core\Storage\Repository\Tables::class );
 	}
 }

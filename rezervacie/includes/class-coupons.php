@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Repository\CouponRepository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -45,13 +47,11 @@ class Coupons {
 	 * @return array<string,mixed>|null Riadok kupónu alebo null.
 	 */
 	public static function find( string $code ): ?array {
-		global $wpdb;
 		$code = self::normalize( $code );
 		if ( '' === $code ) {
 			return null;
 		}
-		$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code = %s', Db::t( 'coupons' ), $code ), ARRAY_A );
-		return $r ?: null;
+		return self::repo()->findByCode( $code );
 	}
 
 	/**
@@ -75,7 +75,6 @@ class Coupons {
 	 * @return float|\WP_Error Výška zľavy alebo chyba s dôvodom.
 	 */
 	public static function discount( array $c, string $scope, float $amount, int $service_id = 0, string $email = '' ) {
-		global $wpdb;
 		$today = wp_date( 'Y-m-d' );
 		if ( ! $c['active'] ) {
 			return new \WP_Error( 'rzv_coupon', __( 'Discount code is not valid.', 'rezervacie' ) );
@@ -100,24 +99,7 @@ class Coupons {
 			}
 		}
 		if ( null !== $c['per_customer'] && '' !== $c['per_customer'] && (int) $c['per_customer'] > 0 && $email ) {
-			$used  = (int) $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT COUNT(*) FROM %i b JOIN %i c ON c.id = b.customer_id
-                 WHERE b.coupon_code = %s AND c.email = %s AND b.status <> 'cancelled'",
-					Db::t( 'bookings' ),
-					Db::t( 'customers' ),
-					$c['code'],
-					$email
-				)
-			);
-			$used += (int) $wpdb->get_var(
-				$wpdb->prepare(
-					"SELECT COUNT(*) FROM %i WHERE coupon_code = %s AND buyer_email = %s AND status <> 'cancelled'",
-					Db::t( 'vouchers' ),
-					$c['code'],
-					$email
-				)
-			);
+			$used = self::repo()->customerUses( (string) $c['code'], $email );
 			if ( $used >= (int) $c['per_customer'] ) {
 				return new \WP_Error( 'rzv_coupon', __( 'You have already used this discount code.', 'rezervacie' ) );
 			}
@@ -134,11 +116,10 @@ class Coupons {
 	 * @return void
 	 */
 	public static function count_use( string $code, int $delta = 1 ): void {
-		global $wpdb;
 		if ( '' === $code ) {
 			return;
 		}
-		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET uses = GREATEST(0, uses + %d) WHERE code = %s', Db::t( 'coupons' ), $delta, $code ) );
+		self::repo()->addUses( $code, $delta );
 	}
 
 	/**
@@ -149,5 +130,12 @@ class Coupons {
 	 */
 	public static function label( array $c ): string {
 		return 'percent' === $c['type'] ? rtrim( rtrim( number_format( (float) $c['value'], 2, ',', '' ), '0' ), ',' ) . ' %' : Settings::money( $c['value'] );
+	}
+
+	/**
+	 * Repozitár zľavových kódov.
+	 */
+	private static function repo(): CouponRepository {
+		return Bridge\Wp::repo( CouponRepository::class );
 	}
 }

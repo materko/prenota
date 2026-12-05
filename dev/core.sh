@@ -16,5 +16,5 @@ fi
 "$CLI" image exists prenota-core-php 2>/dev/null || "$CLI" build -q -t prenota-core-php dev/core-php >/dev/null
 # shellcheck disable=SC2086
 MSYS_NO_PATHCONV=1 exec "$CLI" run --rm $CORE_NET -v "$REPO_MOUNT:/app" -w /app/core \
-  -e PRENOTA_TEST_MYSQL_DSN -e PRENOTA_TEST_MYSQL_USER -e PRENOTA_TEST_MYSQL_PASSWORD \
+  -e PRENOTA_TEST_MYSQL_DSN -e PRENOTA_TEST_MYSQL_USER -e PRENOTA_TEST_MYSQL_PASSWORD -e PRENOTA_TEST_MYSQL_PREFIX \
   prenota-core-php "$@"

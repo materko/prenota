@@ -40,4 +40,20 @@ final class Wp {
 		}
 		return Kernel::instance();
 	}
+
+	/**
+	 * Repozitár jadra nad databázou WordPressu (jeden objekt na triedu).
+	 *
+	 * @template T of \Prenota\Core\Storage\Repository\Repository
+	 * @param string $class_name Trieda repozitára.
+	 * @phpstan-param class-string<T> $class_name
+	 * @return T
+	 */
+	public static function repo( string $class_name ) {
+		static $cache = array();
+		if ( ! isset( $cache[ $class_name ] ) ) {
+			$cache[ $class_name ] = new $class_name( self::kernel()->db() );
+		}
+		return $cache[ $class_name ];
+	}
 }
