@@ -123,17 +123,7 @@ class Frontend {
 		self::enqueue();
 		[$class, $style] = self::look( $atts );
 
-		$cfg = array(
-			'api'     => esc_url_raw( rest_url( Rest::NS ) ),
-			'nonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-			'color'   => Settings::get( 'color_primary' ),
-			'preset'  => array_map( 'intval', array_intersect_key( $atts, array_flip( array( 'category', 'service', 'worker' ) ) ) ),
-			'manage'  => isset( $_GET['rzv_manage'] ) ? sanitize_text_field( wp_unslash( $_GET['rzv_manage'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odkaz so správou rezervácie (vlastný token), iba čítanie.
-			'paid'    => isset( $_GET['rzv_paid'] ) ? sanitize_key( wp_unslash( $_GET['rzv_paid'] ) ) : ( isset( $_GET['rzv_pay'] ) ? 'cancel' : '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- návrat z platobnej brány, iba čítanie stavu.
-			'locale'  => get_locale(),
-			'i18n'    => self::i18n(),
-			'modules' => apply_filters( 'rezervacie_widget_modules', array() ),
-		);
+		$cfg = self::config( $atts );
 		$id  = 'rzv-' . wp_generate_password( 6, false, false );
 		return sprintf(
 			'<div id="%1$s" class="%4$s" style="%2$s" data-config="%3$s"><noscript>Rezervácia vyžaduje JavaScript.</noscript><div class="rzv-loading">Načítavam…</div></div>',
@@ -141,6 +131,38 @@ class Frontend {
 			esc_attr( $style ),
 			esc_attr( wp_json_encode( $cfg ) ),
 			esc_attr( $class )
+		);
+	}
+
+	/**
+	 * Konfigurácia widgetu pre shortcode, vloženie na iný web (Embed) aj iframe.
+	 *
+	 * @param array<string,mixed>      $atts    Atribúty category, service, worker (ID).
+	 * @param string                   $mode    'booking' alebo 'vouchers'.
+	 * @param array<string,mixed>|null $request Parametre adresy (rzv_manage, rzv_paid, rzv_pay); predvolene $_GET.
+	 * @return array<string,mixed> Hodnota atribútu data-config.
+	 */
+	public static function config( array $atts, string $mode = 'booking', ?array $request = null ): array {
+		$q = $request ?? $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odkaz so správou rezervácie (vlastný token) a návrat z platobnej brány, iba čítanie.
+		if ( 'vouchers' === $mode ) {
+			return array(
+				'api'   => esc_url_raw( rest_url( Rest::NS ) ),
+				'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
+				'mode'  => 'vouchers',
+				'i18n'  => self::i18n(),
+			);
+		}
+		$ids = array_merge( array( 'category' => '', 'service' => '', 'worker' => '' ), array_intersect_key( $atts, array_flip( array( 'category', 'service', 'worker' ) ) ) );
+		return array(
+			'api'     => esc_url_raw( rest_url( Rest::NS ) ),
+			'nonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
+			'color'   => Settings::get( 'color_primary' ),
+			'preset'  => array_map( 'intval', $ids ),
+			'manage'  => isset( $q['rzv_manage'] ) ? sanitize_text_field( wp_unslash( $q['rzv_manage'] ) ) : '',
+			'paid'    => isset( $q['rzv_paid'] ) ? sanitize_key( wp_unslash( $q['rzv_paid'] ) ) : ( isset( $q['rzv_pay'] ) ? 'cancel' : '' ),
+			'locale'  => get_locale(),
+			'i18n'    => self::i18n(),
+			'modules' => apply_filters( 'rezervacie_widget_modules', array() ),
 		);
 	}
 
@@ -153,12 +175,7 @@ class Frontend {
 	public static function shortcode_vouchers( $atts ): string {
 		self::enqueue();
 		[$class, $style] = self::look( is_array( $atts ) ? $atts : array() );
-		$cfg             = array(
-			'api'   => esc_url_raw( rest_url( Rest::NS ) ),
-			'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-			'mode'  => 'vouchers',
-			'i18n'  => self::i18n(),
-		);
+		$cfg             = self::config( array(), 'vouchers' );
 		return sprintf(
 			'<div class="%3$s rzv-shop" style="%1$s" data-config="%2$s"><div class="rzv-loading">Načítavam…</div></div>',
 			esc_attr( $style ),

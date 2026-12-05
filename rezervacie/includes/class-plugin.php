@@ -41,6 +41,7 @@ final class Plugin {
 		Sync\Manager::init();
 		Cennik::init();
 		Consents::init();
+		Embed::init();
 		if ( is_admin() ) {
 			Admin\Admin::init();
 			Admin\Calendars::init();

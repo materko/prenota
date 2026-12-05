@@ -1,0 +1,34 @@
+name: Prenota
+slug: prenota
+type: plugin
+version: 0.1.0
+description: Rezervačný formulár Prenota na stránke Grav cez shortcode [prenota].
+icon: calendar
+author:
+  name: Parmigiana s.r.o.
+license: proprietary
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+  - { name: shortcode-core, version: '>=5.0.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: Zapnutý
+      default: 1
+      options: { 1: Áno, 0: Nie }
+      validate: { type: bool }
+    site:
+      type: url
+      label: Adresa webu s rezerváciami
+      placeholder: https://salon.prenota.sk
+      help: WordPress s pluginom Prenota, bez lomky na konci.
+      validate: { required: true }
+    frame:
+      type: toggle
+      label: Zobraziť v iframe
+      default: 0
+      options: { 1: Áno, 0: Nie }
+      validate: { type: bool }
