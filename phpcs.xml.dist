@@ -5,6 +5,7 @@
     <file>rezervacie</file>
     <exclude-pattern>*/assets/vendor/*</exclude-pattern>
     <exclude-pattern>*/languages/*</exclude-pattern>
+    <exclude-pattern>*/rezervacie/core/*</exclude-pattern>
 
     <arg name="extensions" value="php"/>
     <arg name="basepath" value="."/>

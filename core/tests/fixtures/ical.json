@@ -1,0 +1,887 @@
+{
+    "site_timezone_string": "Europe\/Bratislava",
+    "site_tz_name": "Europe\/Bratislava",
+    "parse": [
+        {
+            "name": "all_day_single",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:allday1\r\nDTSTART;VALUE=DATE:20260310\r\nDTEND;VALUE=DATE:20260311\r\nSUMMARY:Celodenna 1\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "allday1",
+                    "all_day": true,
+                    "summary": "Celodenna 1",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773097200,
+                    "end": 1773183600
+                }
+            ]
+        },
+        {
+            "name": "all_day_multi",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:allday2\r\nDTSTART;VALUE=DATE:20260320\r\nDTEND;VALUE=DATE:20260322\r\nSUMMARY:Dovolenka\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "allday2",
+                    "all_day": true,
+                    "summary": "Dovolenka",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773961200,
+                    "end": 1774134000
+                }
+            ]
+        },
+        {
+            "name": "tzid_bratislava",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:tzb1\r\nDTSTART;TZID=Europe\/Bratislava:20260312T090000\r\nDTEND;TZID=Europe\/Bratislava:20260312T100000\r\nSUMMARY:Masaz\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "tzb1",
+                    "all_day": false,
+                    "summary": "Masaz",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "utc_z",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:utc1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nSUMMARY:UTC udalost\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "utc1",
+                    "all_day": false,
+                    "summary": "UTC udalost",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "floating_time",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:float1\r\nDTSTART:20260312T140000\r\nDTEND:20260312T150000\r\nSUMMARY:Plavajuci cas\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "float1",
+                    "all_day": false,
+                    "summary": "Plavajuci cas",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773320400,
+                    "end": 1773324000
+                }
+            ]
+        },
+        {
+            "name": "duration_instead_of_dtend",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:dur1\r\nDTSTART:20260312T080000Z\r\nDURATION:PT1H30M\r\nSUMMARY:S trvanim\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "dur1",
+                    "all_day": false,
+                    "summary": "S trvanim",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773307800
+                }
+            ]
+        },
+        {
+            "name": "transp_transparent_is_free",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:free1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nTRANSP:TRANSPARENT\r\nSUMMARY:Volno\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "free1",
+                    "all_day": false,
+                    "summary": "Volno",
+                    "busy": false,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "microsoft_busystatus_free",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:msfree1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nX-MICROSOFT-CDO-BUSYSTATUS:FREE\r\nSUMMARY:Outlook volno\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "msfree1",
+                    "all_day": false,
+                    "summary": "Outlook volno",
+                    "busy": false,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "cancelled_status",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:canc1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nSTATUS:CANCELLED\r\nSUMMARY:Zrusene\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "canc1",
+                    "all_day": false,
+                    "summary": "Zrusene",
+                    "busy": true,
+                    "cancelled": true,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "booking_id_property",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:bid1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nX-REZERVACIE-BOOKING:123\r\nSUMMARY:S rezervaciou\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "bid1",
+                    "all_day": false,
+                    "summary": "S rezervaciou",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 123,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "rrule_daily_count",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:daily1\r\nDTSTART;TZID=Europe\/Bratislava:20260301T090000\r\nDTEND;TZID=Europe\/Bratislava:20260301T093000\r\nRRULE:FREQ=DAILY;COUNT=5\r\nSUMMARY:Denne\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "daily1",
+                    "all_day": false,
+                    "summary": "Denne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772352000",
+                    "start": 1772352000,
+                    "end": 1772353800
+                },
+                {
+                    "uid": "daily1",
+                    "all_day": false,
+                    "summary": "Denne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772438400",
+                    "start": 1772438400,
+                    "end": 1772440200
+                },
+                {
+                    "uid": "daily1",
+                    "all_day": false,
+                    "summary": "Denne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772524800",
+                    "start": 1772524800,
+                    "end": 1772526600
+                },
+                {
+                    "uid": "daily1",
+                    "all_day": false,
+                    "summary": "Denne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772611200",
+                    "start": 1772611200,
+                    "end": 1772613000
+                },
+                {
+                    "uid": "daily1",
+                    "all_day": false,
+                    "summary": "Denne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772697600",
+                    "start": 1772697600,
+                    "end": 1772699400
+                }
+            ]
+        },
+        {
+            "name": "rrule_weekly_byday_until_exdate",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:weekly1\r\nDTSTART;TZID=Europe\/Bratislava:20260302T090000\r\nDTEND;TZID=Europe\/Bratislava:20260302T100000\r\nRRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20260408T235959Z\r\nEXDATE;TZID=Europe\/Bratislava:20260311T090000\r\nSUMMARY:Trening\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772438400",
+                    "start": 1772438400,
+                    "end": 1772442000
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772611200",
+                    "start": 1772611200,
+                    "end": 1772614800
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773043200",
+                    "start": 1773043200,
+                    "end": 1773046800
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773648000",
+                    "start": 1773648000,
+                    "end": 1773651600
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773820800",
+                    "start": 1773820800,
+                    "end": 1773824400
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774252800",
+                    "start": 1774252800,
+                    "end": 1774256400
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774425600",
+                    "start": 1774425600,
+                    "end": 1774429200
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774854000",
+                    "start": 1774854000,
+                    "end": 1774857600
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1775026800",
+                    "start": 1775026800,
+                    "end": 1775030400
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1775458800",
+                    "start": 1775458800,
+                    "end": 1775462400
+                },
+                {
+                    "uid": "weekly1",
+                    "all_day": false,
+                    "summary": "Trening",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1775631600",
+                    "start": 1775631600,
+                    "end": 1775635200
+                }
+            ]
+        },
+        {
+            "name": "rrule_monthly_bymonthday",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:monthday1\r\nDTSTART;TZID=Europe\/Bratislava:20260115T100000\r\nDTEND;TZID=Europe\/Bratislava:20260115T110000\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=15,-1;COUNT=6\r\nSUMMARY:Mesacne podla dna\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1768467600",
+                    "start": 1768467600,
+                    "end": 1768471200
+                },
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1769850000",
+                    "start": 1769850000,
+                    "end": 1769853600
+                },
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1771146000",
+                    "start": 1771146000,
+                    "end": 1771149600
+                },
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772269200",
+                    "start": 1772269200,
+                    "end": 1772272800
+                },
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773565200",
+                    "start": 1773565200,
+                    "end": 1773568800
+                },
+                {
+                    "uid": "monthday1",
+                    "all_day": false,
+                    "summary": "Mesacne podla dna",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774944000",
+                    "start": 1774944000,
+                    "end": 1774947600
+                }
+            ]
+        },
+        {
+            "name": "rrule_monthly_byday_first_monday",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:monthly1\r\nDTSTART;TZID=Europe\/Bratislava:20260105T100000\r\nDTEND;TZID=Europe\/Bratislava:20260105T110000\r\nRRULE:FREQ=MONTHLY;BYDAY=1MO;COUNT=4\r\nSUMMARY:Porada\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "monthly1",
+                    "all_day": false,
+                    "summary": "Porada",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1767603600",
+                    "start": 1767603600,
+                    "end": 1767607200
+                },
+                {
+                    "uid": "monthly1",
+                    "all_day": false,
+                    "summary": "Porada",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1770022800",
+                    "start": 1770022800,
+                    "end": 1770026400
+                },
+                {
+                    "uid": "monthly1",
+                    "all_day": false,
+                    "summary": "Porada",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772442000",
+                    "start": 1772442000,
+                    "end": 1772445600
+                },
+                {
+                    "uid": "monthly1",
+                    "all_day": false,
+                    "summary": "Porada",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1775462400",
+                    "start": 1775462400,
+                    "end": 1775466000
+                }
+            ]
+        },
+        {
+            "name": "rrule_monthly_byday_last_friday",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:monthly2\r\nDTSTART;TZID=Europe\/Bratislava:20260130T100000\r\nDTEND;TZID=Europe\/Bratislava:20260130T110000\r\nRRULE:FREQ=MONTHLY;BYDAY=-1FR;COUNT=4\r\nSUMMARY:Posledny piatok\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "monthly2",
+                    "all_day": false,
+                    "summary": "Posledny piatok",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1769763600",
+                    "start": 1769763600,
+                    "end": 1769767200
+                },
+                {
+                    "uid": "monthly2",
+                    "all_day": false,
+                    "summary": "Posledny piatok",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772182800",
+                    "start": 1772182800,
+                    "end": 1772186400
+                },
+                {
+                    "uid": "monthly2",
+                    "all_day": false,
+                    "summary": "Posledny piatok",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774602000",
+                    "start": 1774602000,
+                    "end": 1774605600
+                },
+                {
+                    "uid": "monthly2",
+                    "all_day": false,
+                    "summary": "Posledny piatok",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1777017600",
+                    "start": 1777017600,
+                    "end": 1777021200
+                }
+            ]
+        },
+        {
+            "name": "rrule_yearly_interval",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:yearly1\r\nDTSTART;TZID=Europe\/Bratislava:20260214T180000\r\nDTEND;TZID=Europe\/Bratislava:20260214T200000\r\nRRULE:FREQ=YEARLY;INTERVAL=2;COUNT=3\r\nSUMMARY:Vyrocie\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1577836800,
+            "to": 1956528000,
+            "result": [
+                {
+                    "uid": "yearly1",
+                    "all_day": false,
+                    "summary": "Vyrocie",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1771088400",
+                    "start": 1771088400,
+                    "end": 1771095600
+                },
+                {
+                    "uid": "yearly1",
+                    "all_day": false,
+                    "summary": "Vyrocie",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1834160400",
+                    "start": 1834160400,
+                    "end": 1834167600
+                },
+                {
+                    "uid": "yearly1",
+                    "all_day": false,
+                    "summary": "Vyrocie",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1897318800",
+                    "start": 1897318800,
+                    "end": 1897326000
+                }
+            ]
+        },
+        {
+            "name": "rrule_weekly_interval_2",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:weekly2\r\nDTSTART;TZID=Europe\/Bratislava:20260302T090000\r\nDTEND;TZID=Europe\/Bratislava:20260302T100000\r\nRRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=4\r\nSUMMARY:Kazdy druhy tyzden\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "weekly2",
+                    "all_day": false,
+                    "summary": "Kazdy druhy tyzden",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772438400",
+                    "start": 1772438400,
+                    "end": 1772442000
+                },
+                {
+                    "uid": "weekly2",
+                    "all_day": false,
+                    "summary": "Kazdy druhy tyzden",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773648000",
+                    "start": 1773648000,
+                    "end": 1773651600
+                },
+                {
+                    "uid": "weekly2",
+                    "all_day": false,
+                    "summary": "Kazdy druhy tyzden",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774854000",
+                    "start": 1774854000,
+                    "end": 1774857600
+                },
+                {
+                    "uid": "weekly2",
+                    "all_day": false,
+                    "summary": "Kazdy druhy tyzden",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1776063600",
+                    "start": 1776063600,
+                    "end": 1776067200
+                }
+            ]
+        },
+        {
+            "name": "recurrence_id_override",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:rid1\r\nDTSTART;TZID=Europe\/Bratislava:20260302T090000\r\nDTEND;TZID=Europe\/Bratislava:20260302T100000\r\nRRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=4\r\nSUMMARY:Pravidelne\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:rid1\r\nRECURRENCE-ID;TZID=Europe\/Bratislava:20260309T090000\r\nDTSTART;TZID=Europe\/Bratislava:20260309T140000\r\nDTEND;TZID=Europe\/Bratislava:20260309T150000\r\nSUMMARY:Presunute\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1767225600,
+            "to": 1780272000,
+            "result": [
+                {
+                    "uid": "rid1",
+                    "all_day": false,
+                    "summary": "Pravidelne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1772438400",
+                    "start": 1772438400,
+                    "end": 1772442000
+                },
+                {
+                    "uid": "rid1",
+                    "all_day": false,
+                    "summary": "Pravidelne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773648000",
+                    "start": 1773648000,
+                    "end": 1773651600
+                },
+                {
+                    "uid": "rid1",
+                    "all_day": false,
+                    "summary": "Pravidelne",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1774252800",
+                    "start": 1774252800,
+                    "end": 1774256400
+                },
+                {
+                    "uid": "rid1",
+                    "all_day": false,
+                    "summary": "Presunute",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "1773043200",
+                    "start": 1773061200,
+                    "end": 1773064800
+                }
+            ]
+        },
+        {
+            "name": "folded_long_summary",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:fold1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nSUMMARY:Toto je velmi dlhy text ktory presahuje sedemdesiatpat oktetov na jednom\r\n riadku a mal by sa spravne rozlozit do viacerych fyzickych riadkov podla RFC\r\n 5545 a potom znova spojit\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "fold1",
+                    "all_day": false,
+                    "summary": "Toto je velmi dlhy text ktory presahuje sedemdesiatpat oktetov na jednomriadku a mal by sa spravne rozlozit do viacerych fyzickych riadkov podla RFC5545 a potom znova spojit",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "escaped_text",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:esc1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nSUMMARY:Cistenie\\; plet\\, telo\r\nDESCRIPTION:Riadok 1\\nRiadok 2\\nTretí riadok s \\\\ spätnou lomkou\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "esc1",
+                    "all_day": false,
+                    "summary": "Cistenie; plet, telo",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "outside_window",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:out1\r\nDTSTART:20260101T080000Z\r\nDTEND:20260101T090000Z\r\nSUMMARY:Pred oknom\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:out2\r\nDTSTART:20260501T080000Z\r\nDTEND:20260501T090000Z\r\nSUMMARY:Za oknom\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": []
+        },
+        {
+            "name": "valarm_nested_component_skipped",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:valarm1\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T090000Z\r\nSUMMARY:S alarmom\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT15M\r\nDESCRIPTION:Pripomienka\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "valarm1",
+                    "all_day": false,
+                    "summary": "S alarmom",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        },
+        {
+            "name": "windows_tzid",
+            "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:wintz1\r\nDTSTART;TZID=Central Europe Standard Time:20260312T090000\r\nDTEND;TZID=Central Europe Standard Time:20260312T100000\r\nSUMMARY:Windows pasmo\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+            "from": 1772323200,
+            "to": 1775001600,
+            "result": [
+                {
+                    "uid": "wintz1",
+                    "all_day": false,
+                    "summary": "Windows pasmo",
+                    "busy": true,
+                    "cancelled": false,
+                    "booking_id": 0,
+                    "occ": "",
+                    "start": 1773302400,
+                    "end": 1773306000
+                }
+            ]
+        }
+    ],
+    "build": [
+        {
+            "name": "single_simple",
+            "events": [
+                {
+                    "uid": "b-simple@rezervacie",
+                    "start": 1773136800,
+                    "end": 1773139500,
+                    "summary": "Hlbkove cistenie plet",
+                    "description": "Riadok 1\nRiadok 2 popisu",
+                    "location": "Salon Agata",
+                    "booking_id": 77
+                }
+            ],
+            "calendar_name": "",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b-simple@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260310T100000Z\r\nDTEND:20260310T104500Z\r\nSUMMARY:Hlbkove cistenie plet\r\nDESCRIPTION:Riadok 1\\nRiadok 2 popisu\r\nLOCATION:Salon Agata\r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nX-REZERVACIE-BOOKING:77\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+            "name": "multiple_events_with_calendar_name",
+            "events": [
+                {
+                    "uid": "b-multi-1@rezervacie",
+                    "start": 1773133200,
+                    "end": 1773135000,
+                    "summary": "Prva udalost"
+                },
+                {
+                    "uid": "b-multi-2@rezervacie",
+                    "start": 1773226800,
+                    "end": 1773230400,
+                    "summary": "Druha udalost"
+                }
+            ],
+            "calendar_name": "Rezervácie Salón Agáta",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Rezervácie Salón Agáta\r\nX-WR-TIMEZONE:Europe\/Bratislava\r\nBEGIN:VEVENT\r\nUID:b-multi-1@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260310T090000Z\r\nDTEND:20260310T093000Z\r\nSUMMARY:Prva udalost\r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:b-multi-2@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260311T110000Z\r\nDTEND:20260311T120000Z\r\nSUMMARY:Druha udalost\r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+            "name": "tentative_status",
+            "events": [
+                {
+                    "uid": "b-tentative@rezervacie",
+                    "start": 1773302400,
+                    "end": 1773304200,
+                    "summary": "Nepotvrdena rezervacia",
+                    "tentative": true
+                }
+            ],
+            "calendar_name": "",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b-tentative@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260312T080000Z\r\nDTEND:20260312T083000Z\r\nSUMMARY:Nepotvrdena rezervacia\r\nSTATUS:TENTATIVE\r\nTRANSP:OPAQUE\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+            "name": "long_text_diacritics_folding",
+            "events": [
+                {
+                    "uid": "b-long@rezervacie",
+                    "start": 1773414000,
+                    "end": 1773417600,
+                    "summary": "Čistenie pleti so zameraním na problematickú pokožku a hĺbkovú hydratáciu tváre",
+                    "description": "Veľmi dlhý popis s diakritikou: žltý kôň úpäl ďábelské ódy na lúke pri Žiline, opakovaný text opakovaný text opakovaný text opakovaný text opakovaný text opakovaný text opakovaný text opakovaný text ",
+                    "booking_id": 999
+                }
+            ],
+            "calendar_name": "",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b-long@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260313T150000Z\r\nDTEND:20260313T160000Z\r\nSUMMARY:Čistenie pleti so zameraním na problematickú pokožku a hĺbkov\r\n ú hydratáciu tváre\r\nDESCRIPTION:Veľmi dlhý popis s diakritikou: žltý kôň úpäl ďábelsk\r\n é ódy na lúke pri Žiline\\, opakovaný text opakovaný text opakovaný \r\n text opakovaný text opakovaný text opakovaný text opakovaný text opako\r\n vaný text \r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nX-REZERVACIE-BOOKING:999\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+            "name": "escaped_characters",
+            "events": [
+                {
+                    "uid": "b-escaped@rezervacie",
+                    "start": 1773482400,
+                    "end": 1773484200,
+                    "summary": "Čistenie; pleti, telo",
+                    "description": "Prvý riadok\nDruhý riadok\nTretí riadok s \\ spätnou lomkou",
+                    "location": "Miestnosť č. 2, poschodie"
+                }
+            ],
+            "calendar_name": "",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b-escaped@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260314T100000Z\r\nDTEND:20260314T103000Z\r\nSUMMARY:Čistenie\\; pleti\\, telo\r\nDESCRIPTION:Prvý riadok\\nDruhý riadok\\nTretí riadok s \\\\ spätnou lomkou\r\nLOCATION:Miestnosť č. 2\\, poschodie\r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+            "name": "minimal_fields",
+            "events": [
+                {
+                    "uid": "b-minimal@rezervacie",
+                    "start": 1773568800,
+                    "end": 1773570600
+                }
+            ],
+            "calendar_name": "",
+            "result": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-\/\/Rezervacie\/\/WordPress\/\/SK\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b-minimal@rezervacie\r\nDTSTAMP:20261205T171931Z\r\nDTSTART:20260315T100000Z\r\nDTEND:20260315T103000Z\r\nSUMMARY:\r\nSTATUS:CONFIRMED\r\nTRANSP:OPAQUE\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+    ]
+}

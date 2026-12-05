@@ -1,6 +1,6 @@
 <?php
 /**
- * Šifrovanie prístupových údajov ku kalendárom uložených v databáze.
+ * Šifrovanie hesiel a tokenov kalendárov – fasáda nad jadrom.
  *
  * @package Rezervacie
  */
@@ -11,12 +11,11 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Symetrické šifrovanie (libsodium) kľúčom odvodeným zo soli WordPressu.
- *
- * Záloha databázy bez wp-config.php tak neobsahuje čitateľné heslá ani tokeny.
+ * Kód je v jadre: Prenota\Core\Security\Secrets.
  */
 class Secrets {
 
-	const PREFIX = 'v1:';
+	const PREFIX = \Prenota\Core\Security\Secrets::PREFIX;
 
 	/**
 	 * Zašifruje hodnotu na uloženie.
@@ -25,12 +24,7 @@ class Secrets {
 	 * @return string Zašifrovaná hodnota s prefixom verzie, prázdny reťazec pre prázdny vstup.
 	 */
 	public static function encrypt( string $plain ): string {
-		if ( '' === $plain ) {
-			return '';
-		}
-		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binárny šifrovaný text do textového stĺpca.
-		return self::PREFIX . base64_encode( $nonce . sodium_crypto_secretbox( $plain, $nonce, self::key() ) );
+		return self::core()->encrypt( $plain );
 	}
 
 	/**
@@ -40,28 +34,15 @@ class Secrets {
 	 * @return string Čitateľná hodnota, prázdny reťazec ak sa nedá dešifrovať (napr. po zmene solí).
 	 */
 	public static function decrypt( string $stored ): string {
-		if ( 0 !== strpos( $stored, self::PREFIX ) ) {
-			return '';
-		}
-		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- opak encrypt().
-		$raw = base64_decode( substr( $stored, strlen( self::PREFIX ) ), true );
-		if ( false === $raw || strlen( $raw ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ) {
-			return '';
-		}
-		$plain = sodium_crypto_secretbox_open(
-			substr( $raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ),
-			substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ),
-			self::key()
-		);
-		return false === $plain ? '' : $plain;
+		return self::core()->decrypt( $stored );
 	}
 
 	/**
-	 * Kľúč odvodený zo soli WordPressu.
+	 * Šifrovanie jadra s kľúčom zo soli WordPressu.
 	 *
-	 * @return string 32 bajtov.
+	 * @return \Prenota\Core\Security\Secrets
 	 */
-	private static function key(): string {
-		return hash( 'sha256', 'rezervacie-sync|' . wp_salt( 'auth' ), true );
+	private static function core(): \Prenota\Core\Security\Secrets {
+		return new \Prenota\Core\Security\Secrets( wp_salt( 'auth' ) );
 	}
 }

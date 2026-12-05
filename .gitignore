@@ -9,3 +9,4 @@ Thumbs.db
 /core/vendor/
 /core/composer.lock
 /core/.phpunit.result.cache
+/rezervacie/core/

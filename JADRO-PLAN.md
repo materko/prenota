@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -41,6 +41,8 @@ materko/prenota
 ```
 
 - Jadro je v tom istom repozitári. Zmena jadra a vrstvy ide v jednom commite.
+- Plugin načíta jadro z `rezervacie/core/`. Pri vývoji sa tam pripojí `core/src` (docker-compose, podman), zip ho tam skopíruje.
+- Očakávané hodnoty pre testy jadra vytvára pôvodný kód pluginu (`core/tests/fixtures/`). Výstup jadra sa s nimi zhoduje bajt po bajte.
 - Zip pluginu pre WordPress obsahuje kópiu `core/src`. Inštalácia nepotrebuje Composer.
 - Formulár `widget.js` a `embed.js` ostávajú bez zmeny. Cesty REST `rzv/v1/...` ostávajú rovnaké vo všetkých vrstvách.
 - Integrácia s Listino (`class-cennik.php`) ostáva len vo vrstve WordPress.

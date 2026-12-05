@@ -197,28 +197,6 @@ class Stripe {
 	 * @return bool True pri platnom podpise.
 	 */
 	public static function verify_signature( string $payload, string $header, string $secret, int $tolerance = 300 ): bool {
-		if ( '' === $secret || '' === $header ) {
-			return false;
-		}
-		$t    = null;
-		$sigs = array();
-		foreach ( explode( ',', $header ) as $part ) {
-			[$k, $v] = array_pad( explode( '=', trim( $part ), 2 ), 2, '' );
-			if ( 't' === $k ) {
-				$t = (int) $v;
-			} elseif ( 'v1' === $k ) {
-				$sigs[] = $v;
-			}
-		}
-		if ( ! $t || ! $sigs || abs( time() - $t ) > $tolerance ) {
-			return false;
-		}
-		$expected = hash_hmac( 'sha256', $t . '.' . $payload, $secret );
-		foreach ( $sigs as $s ) {
-			if ( hash_equals( $expected, $s ) ) {
-				return true;
-			}
-		}
-		return false;
+		return \Prenota\Core\Payment\StripeSignature::verify( $payload, $header, $secret, $tolerance );
 	}
 }

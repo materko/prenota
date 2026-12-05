@@ -36,6 +36,19 @@ spl_autoload_register(
 	}
 );
 
+// Jadro bez WordPressu (PSR-4): v zipe je v core/, pri vývoji sa core/src pripojí na rovnaké miesto.
+spl_autoload_register(
+	function ( $class_name ) {
+		if ( strpos( $class_name, 'Prenota\\Core\\' ) !== 0 ) {
+			return;
+		}
+		$path = REZERVACIE_DIR . 'core/' . str_replace( '\\', '/', substr( $class_name, 13 ) ) . '.php';
+		if ( is_readable( $path ) ) {
+			require $path;
+		}
+	}
+);
+
 add_filter(
 	'cron_schedules',
 	function ( $s ) {

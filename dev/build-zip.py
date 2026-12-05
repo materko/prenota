@@ -11,9 +11,14 @@ dist.mkdir(exist_ok=True)
 out = dist / f'rezervacie-{version}.zip'
 
 skip = {'.DS_Store', 'Thumbs.db'}
+core = root / 'core' / 'src'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(src.rglob('*')):
-        if f.is_file() and f.name not in skip:
-            z.write(f, pathlib.PurePosixPath('rezervacie', *f.relative_to(src).parts))
+        rel = f.relative_to(src).parts
+        # rezervacie/core je pri vývoji len bod pripojenia; jadro sa berie z core/src.
+        if f.is_file() and f.name not in skip and rel[0] != 'core':
+            z.write(f, pathlib.PurePosixPath('rezervacie', *rel))
+    for f in sorted(core.rglob('*.php')):
+        z.write(f, pathlib.PurePosixPath('rezervacie', 'core', *f.relative_to(core).parts))
 
 print(out, f'{out.stat().st_size / 1024:.0f} kB')

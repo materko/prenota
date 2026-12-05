@@ -399,22 +399,7 @@ class Mailer {
 	 * @return int Nová hodnota reminder_sent alebo 0.
 	 */
 	public static function reminder_due( array $b, int $now ): int {
-		$start = Db::ts( (string) $b['start_at'] );
-		$sent  = (int) $b['reminder_sent'];
-		if ( $start <= $now || $sent >= 2 ) {
-			return 0;
-		}
-		if ( 'days' === Settings::get( 'reminder_mode', 'hours' ) ) {
-			$time  = preg_match( '/^([01]?\d|2[0-3])[:.]([0-5]\d)$/', trim( (string) Settings::get( 'reminder_time', '08:00' ) ), $m ) ? sprintf( '%02d:%02d', $m[1], $m[2] ) : '08:00';
-			$first = Db::dt( substr( (string) $b['start_at'], 0, 10 ) . ' ' . $time . ':00' )->modify( '-' . max( 0, (int) Settings::get( 'reminder_days', 1 ) ) . ' days' )->getTimestamp();
-		} else {
-			$first = $start - max( 1, (int) Settings::get( 'reminder_hours', 24 ) ) * HOUR_IN_SECONDS;
-		}
-		$second = Settings::get( 'reminder2' ) ? $start - max( 1, (int) Settings::get( 'reminder2_hours', 2 ) ) * HOUR_IN_SECONDS : null;
-		if ( null !== $second && $second > $first && $now >= $second ) {
-			return 2;
-		}
-		return ( 0 === $sent && $now >= $first ) ? 1 : 0;
+		return \Prenota\Core\Booking\Reminder::due( (string) $b['start_at'], (int) $b['reminder_sent'], $now, Db::tz(), Settings::all() );
 	}
 
 	/**

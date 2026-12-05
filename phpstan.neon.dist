@@ -5,7 +5,10 @@ parameters:
     excludePaths:
         - rezervacie/assets
         - rezervacie/languages
+        - rezervacie/core
     treatPhpDocTypesAsCertain: false
+    scanDirectories:
+        - core/src
     bootstrapFiles:
         - dev/phpstan-bootstrap.php
     dynamicConstantNames:

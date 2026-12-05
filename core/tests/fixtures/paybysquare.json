@@ -1,0 +1,122 @@
+{
+    "encode": [
+        {
+            "in": {
+                "iban": "SK31 1200 0000 1987 4263 7541",
+                "amount": 45,
+                "vs": "2026001",
+                "note": "Rezervácia č. 12 – Hĺbkové čistenie",
+                "name": "Salón Ďatelina s.r.o.",
+                "due": "2026-12-14"
+            },
+            "qr": "0808200028GFU97H3S4B1T4SGGC53D6A6FGSGJOI3F288TJD95N57PVL2VFCDRQRAEHBD678T548KT9C0AQ4D2F2H381JU3IDA76VD0C2NLJ59T06AQG24K59MB82LLBUHLKEATVDIAB3CHP3P3ORMSLQ61QHT30C323LUE8S0JCHVV9O1315ET7AUAPURV8Q7SF0CNQ1LG0"
+        },
+        {
+            "in": {
+                "iban": "sk3112000000198742637541",
+                "amount": 12.5,
+                "vs": "A-77",
+                "ks": "0308",
+                "ss": "123",
+                "note": "Tab\tnový\nriadok",
+                "name": "Žofia Ľubická",
+                "bic": "tatrskbx",
+                "currency": "eur"
+            },
+            "qr": "0806E000DSRBSCGCB9LRVECIP826M8DQ0SVDU5PSN4QPP0U2ESH4DJDK17CJSTNDFVOMDFGDR40FN53BUKKPTN60270VGP43B0DUS2DUP766LDCVPHA3B35VRVK5BVA9OSVSSGC715L9SUFHF90FVGE1IIDCBEFI2N400ET1J4TG"
+        },
+        {
+            "in": {
+                "iban": "CZ6508000000192000145399",
+                "amount": 1999.99,
+                "vs": "9876543210123",
+                "note": "Příliš žluťoučký kůň úpěl ďábelské ódy",
+                "name": "Kadeřnictví Řehoř",
+                "currency": "CZK"
+            },
+            "qr": "0807S0001INTK1EU8PSO83DTU1H9TMQNIOBASTNR8KNL6NFG7IV5ELMM26UDG89IEJGCNCCC24D824M1GTIPHKS73H9UAVSTB6PD82V9EE3QS7DRR68BP3702E4NSJM2JVD6582T5P596I81BH3UIO3ARI1EEV92O9B3HPTE8L6NN7PQLDMJU0IILIG21T9B1J5592IE"
+        },
+        {
+            "in": {
+                "iban": "",
+                "amount": 0,
+                "name": ""
+            },
+            "qr": "0801U0006EDCI8J16FOF4TLSJKLI4SEJ27QEGK3RCGKLCLMOL6PO22TBLSJMDLE8"
+        }
+    ],
+    "clean": [
+        {
+            "in": "Ľščťžýáíéúäôň ĽŠČŤŽÝÁÍÉÚÄÔŇ",
+            "out": "Lsctzyaieuaon LSCTZYAIEUAON"
+        },
+        {
+            "in": "ěřůĚŘŮ ďťňĎŤŇ",
+            "out": "eruERU dtnDTN"
+        },
+        {
+            "in": "äöüßÄÖÜ őűŐŰ",
+            "out": "aousAOU ouOU"
+        },
+        {
+            "in": "ąćęłńśźżĄĆĘŁŃŚŹŻ",
+            "out": "acelnszzACELNSZZ"
+        },
+        {
+            "in": "çñøåæœ€ – „úvodzovky“ …",
+            "out": "cnoaaeoeE --- ---uvodzovky--- ---"
+        }
+    ],
+    "iban": [
+        {
+            "in": "SK3112000000198742637541",
+            "ok": true
+        },
+        {
+            "in": "SK31 1200 0000 1987 4263 7542",
+            "ok": false
+        },
+        {
+            "in": "CZ6508000000192000145399",
+            "ok": true
+        },
+        {
+            "in": "DE89370400440532013000",
+            "ok": true
+        },
+        {
+            "in": "XX00",
+            "ok": false
+        },
+        {
+            "in": "",
+            "ok": false
+        }
+    ],
+    "amount": [
+        [
+            0,
+            "0"
+        ],
+        [
+            1,
+            "1"
+        ],
+        [
+            1.5,
+            "1.5"
+        ],
+        [
+            12.345,
+            "12.35"
+        ],
+        [
+            100,
+            "100"
+        ],
+        [
+            0.004,
+            "0"
+        ]
+    ]
+}
