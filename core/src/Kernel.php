@@ -17,6 +17,9 @@ use Prenota\Core\Port\Clock;
 use Prenota\Core\Port\Config;
 use Prenota\Core\Port\Connection;
 use Prenota\Core\Port\Events;
+use Prenota\Core\Port\Formatter;
+use Prenota\Core\Port\Options;
+use Prenota\Core\Storage\Repository\Repository;
 use Prenota\Core\Port\HttpClient;
 use Prenota\Core\Port\Lock;
 use Prenota\Core\Port\MailTransport;
@@ -30,6 +33,16 @@ final class Kernel
 
     private ?Secrets $secrets = null;
 
+    /**
+     * @var array<class-string,object>
+     */
+    private array $services = [];
+
+    /**
+     * @var array<class-string,Repository>
+     */
+    private array $repos = [];
+
     public function __construct(
         private Clock $clock,
         private Config $config,
@@ -42,8 +55,52 @@ final class Kernel
         private Cache $cache,
         private Connection $db,
         private Lock $lock,
+        private Formatter $formatter,
+        private Options $options,
         private string $secret
     ) {
+    }
+
+    /**
+     * Služba domény (jeden objekt na triedu). Trieda dostane jadro v konštruktore.
+     *
+     * @template T of object
+     * @param class-string<T> $class
+     * @return T
+     */
+    public function get(string $class): object
+    {
+        if (!isset($this->services[$class])) {
+            $this->services[$class] = new $class($this);
+        }
+        /** @var T */
+        return $this->services[$class];
+    }
+
+    /**
+     * Repozitár nad databázou jadra (jeden objekt na triedu).
+     *
+     * @template T of Repository
+     * @param class-string<T> $class
+     * @return T
+     */
+    public function repo(string $class): Repository
+    {
+        if (!isset($this->repos[$class])) {
+            $this->repos[$class] = new $class($this->db);
+        }
+        /** @var T */
+        return $this->repos[$class];
+    }
+
+    public function formatter(): Formatter
+    {
+        return $this->formatter;
+    }
+
+    public function options(): Options
+    {
+        return $this->options;
     }
 
     /**

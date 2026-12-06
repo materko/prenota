@@ -1,0 +1,632 @@
+{
+    "text": [
+        [
+            "",
+            ""
+        ],
+        [
+            "Ján Novák",
+            "Ján Novák"
+        ],
+        [
+            "  viac   medzier  ",
+            "viac medzier"
+        ],
+        [
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1 riadok 2 Tab"
+        ],
+        [
+            "<b>tučné</b> text",
+            "tučné text"
+        ],
+        [
+            "a < b a c > d",
+            "a < b a c > d"
+        ],
+        [
+            "<script>alert(1)</script>ok",
+            "ok"
+        ],
+        [
+            "x <a href=\"#\">odkaz</a> y",
+            "x odkaz y"
+        ],
+        [
+            "nový<\nriadok",
+            "nový&lt; riadok"
+        ],
+        [
+            "100%20 zľava %41",
+            "100 zľava"
+        ],
+        [
+            "50 % zľava",
+            "50 % zľava"
+        ],
+        [
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy"
+        ],
+        [
+            "b64:wyggbmVwbGF0bsOp",
+            ""
+        ],
+        [
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'",
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'"
+        ],
+        [
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €"
+        ],
+        [
+            "<p>odsek</p><style>p{}</style>",
+            "odsek"
+        ],
+        [
+            "tag <neuzavretý",
+            "tag &lt;neuzavretý"
+        ],
+        [
+            "  ",
+            ""
+        ],
+        [
+            "emoji 🎉 test",
+            "emoji 🎉 test"
+        ],
+        [
+            "a\u0000b",
+            "a\u0000b"
+        ]
+    ],
+    "textarea": [
+        [
+            "",
+            ""
+        ],
+        [
+            "Ján Novák",
+            "Ján Novák"
+        ],
+        [
+            "  viac   medzier  ",
+            "viac   medzier"
+        ],
+        [
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1\nriadok 2\r\n\tTab"
+        ],
+        [
+            "<b>tučné</b> text",
+            "tučné text"
+        ],
+        [
+            "a < b a c > d",
+            "a < b a c > d"
+        ],
+        [
+            "<script>alert(1)</script>ok",
+            "ok"
+        ],
+        [
+            "x <a href=\"#\">odkaz</a> y",
+            "x odkaz y"
+        ],
+        [
+            "nový<\nriadok",
+            "nový&lt;\nriadok"
+        ],
+        [
+            "100%20 zľava %41",
+            "100 zľava"
+        ],
+        [
+            "50 % zľava",
+            "50 % zľava"
+        ],
+        [
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy"
+        ],
+        [
+            "b64:wyggbmVwbGF0bsOp",
+            ""
+        ],
+        [
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'",
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'"
+        ],
+        [
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €"
+        ],
+        [
+            "<p>odsek</p><style>p{}</style>",
+            "odsek"
+        ],
+        [
+            "tag <neuzavretý",
+            "tag &lt;neuzavretý"
+        ],
+        [
+            "  ",
+            ""
+        ],
+        [
+            "emoji 🎉 test",
+            "emoji 🎉 test"
+        ],
+        [
+            "a\u0000b",
+            "a\u0000b"
+        ]
+    ],
+    "strip": [
+        [
+            "",
+            "",
+            ""
+        ],
+        [
+            "Ján Novák",
+            "Ján Novák",
+            "Ján Novák"
+        ],
+        [
+            "  viac   medzier  ",
+            "viac   medzier",
+            "viac medzier"
+        ],
+        [
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1 riadok 2 Tab"
+        ],
+        [
+            "<b>tučné</b> text",
+            "tučné text",
+            "tučné text"
+        ],
+        [
+            "a < b a c > d",
+            "a < b a c > d",
+            "a < b a c > d"
+        ],
+        [
+            "<script>alert(1)</script>ok",
+            "ok",
+            "ok"
+        ],
+        [
+            "x <a href=\"#\">odkaz</a> y",
+            "x odkaz y",
+            "x odkaz y"
+        ],
+        [
+            "nový<\nriadok",
+            "nový<\nriadok",
+            "nový< riadok"
+        ],
+        [
+            "100%20 zľava %41",
+            "100%20 zľava %41",
+            "100%20 zľava %41"
+        ],
+        [
+            "50 % zľava",
+            "50 % zľava",
+            "50 % zľava"
+        ],
+        [
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy"
+        ],
+        [
+            "b64:wyggbmVwbGF0bsOp",
+            "b64:wyggbmVwbGF0bsOp",
+            "b64:wyggbmVwbGF0bsOp"
+        ],
+        [
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'",
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'",
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'"
+        ],
+        [
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €"
+        ],
+        [
+            "<p>odsek</p><style>p{}</style>",
+            "odsek",
+            "odsek"
+        ],
+        [
+            "tag <neuzavretý",
+            "tag",
+            "tag"
+        ],
+        [
+            "  ",
+            "",
+            ""
+        ],
+        [
+            "emoji 🎉 test",
+            "emoji 🎉 test",
+            "emoji 🎉 test"
+        ],
+        [
+            "a\u0000b",
+            "ab",
+            "ab"
+        ]
+    ],
+    "esc": [
+        [
+            "",
+            "",
+            ""
+        ],
+        [
+            "Ján Novák",
+            "Ján Novák",
+            "Ján Novák"
+        ],
+        [
+            "  viac   medzier  ",
+            "  viac   medzier  ",
+            "  viac   medzier  "
+        ],
+        [
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1\nriadok 2\r\n\tTab",
+            "riadok 1\nriadok 2\r\n\tTab"
+        ],
+        [
+            "<b>tučné</b> text",
+            "&lt;b&gt;tučné&lt;/b&gt; text",
+            "&lt;b&gt;tučné&lt;/b&gt; text"
+        ],
+        [
+            "a < b a c > d",
+            "a &lt; b a c &gt; d",
+            "a &lt; b a c &gt; d"
+        ],
+        [
+            "<script>alert(1)</script>ok",
+            "&lt;script&gt;alert(1)&lt;/script&gt;ok",
+            "&lt;script&gt;alert(1)&lt;/script&gt;ok"
+        ],
+        [
+            "x <a href=\"#\">odkaz</a> y",
+            "x &lt;a href=&quot;#&quot;&gt;odkaz&lt;/a&gt; y",
+            "x &lt;a href=&quot;#&quot;&gt;odkaz&lt;/a&gt; y"
+        ],
+        [
+            "nový<\nriadok",
+            "nový&lt;\nriadok",
+            "nový&lt;\nriadok"
+        ],
+        [
+            "100%20 zľava %41",
+            "100%20 zľava %41",
+            "100%20 zľava %41"
+        ],
+        [
+            "50 % zľava",
+            "50 % zľava",
+            "50 % zľava"
+        ],
+        [
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy",
+            "Žltý kôň ÚPÄL ďábelské ódy"
+        ],
+        [
+            "b64:wyggbmVwbGF0bsOp",
+            "",
+            ""
+        ],
+        [
+            "&amp; &nbsp; & \"úvodzovky\" 'apostrof'",
+            "&amp; &nbsp; &amp; &quot;úvodzovky&quot; &#039;apostrof&#039;",
+            "&amp; &nbsp; &amp; &quot;úvodzovky&quot; &#039;apostrof&#039;"
+        ],
+        [
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €",
+            "čas 10:00–12:00 €"
+        ],
+        [
+            "<p>odsek</p><style>p{}</style>",
+            "&lt;p&gt;odsek&lt;/p&gt;&lt;style&gt;p{}&lt;/style&gt;",
+            "&lt;p&gt;odsek&lt;/p&gt;&lt;style&gt;p{}&lt;/style&gt;"
+        ],
+        [
+            "tag <neuzavretý",
+            "tag &lt;neuzavretý",
+            "tag &lt;neuzavretý"
+        ],
+        [
+            "  ",
+            "  ",
+            "  "
+        ],
+        [
+            "emoji 🎉 test",
+            "emoji 🎉 test",
+            "emoji 🎉 test"
+        ],
+        [
+            "a\u0000b",
+            "a\u0000b",
+            "a\u0000b"
+        ]
+    ],
+    "is_email": [
+        [
+            "jana@example.com",
+            "jana@example.com"
+        ],
+        [
+            "Jana.Novak+tag@example.co.uk",
+            "Jana.Novak+tag@example.co.uk"
+        ],
+        [
+            "a@b.c",
+            false
+        ],
+        [
+            "ab@c",
+            false
+        ],
+        [
+            "bez-zavinaca.sk",
+            false
+        ],
+        [
+            "@example.com",
+            false
+        ],
+        [
+            "jana@@example.com",
+            false
+        ],
+        [
+            "jana@example..com",
+            false
+        ],
+        [
+            "jana@.example.com",
+            false
+        ],
+        [
+            "jana@example.com.",
+            false
+        ],
+        [
+            "j ana@example.com",
+            false
+        ],
+        [
+            "jana@exa mple.com",
+            false
+        ],
+        [
+            "jana@-example.com",
+            false
+        ],
+        [
+            "jana@example-.com",
+            false
+        ],
+        [
+            "jána@example.com",
+            false
+        ],
+        [
+            "jana@exámple.com",
+            false
+        ],
+        [
+            "jana@localhost",
+            false
+        ],
+        [
+            "x@y.zz",
+            "x@y.zz"
+        ],
+        [
+            "jana@example.com\n",
+            false
+        ],
+        [
+            "JANA@EXAMPLE.COM",
+            "JANA@EXAMPLE.COM"
+        ],
+        [
+            "jana<script>@example.com",
+            false
+        ]
+    ],
+    "email": [
+        [
+            "jana@example.com",
+            "jana@example.com"
+        ],
+        [
+            "Jana.Novak+tag@example.co.uk",
+            "Jana.Novak+tag@example.co.uk"
+        ],
+        [
+            "a@b.c",
+            ""
+        ],
+        [
+            "ab@c",
+            ""
+        ],
+        [
+            "bez-zavinaca.sk",
+            ""
+        ],
+        [
+            "@example.com",
+            ""
+        ],
+        [
+            "jana@@example.com",
+            "jana@example.com"
+        ],
+        [
+            "jana@example..com",
+            ""
+        ],
+        [
+            "jana@.example.com",
+            "jana@example.com"
+        ],
+        [
+            "jana@example.com.",
+            "jana@example.com"
+        ],
+        [
+            "j ana@example.com",
+            "jana@example.com"
+        ],
+        [
+            "jana@exa mple.com",
+            "jana@example.com"
+        ],
+        [
+            "jana@-example.com",
+            "jana@example.com"
+        ],
+        [
+            "jana@example-.com",
+            "jana@example.com"
+        ],
+        [
+            "jána@example.com",
+            "jna@example.com"
+        ],
+        [
+            "jana@exámple.com",
+            "jana@exmple.com"
+        ],
+        [
+            "jana@localhost",
+            ""
+        ],
+        [
+            "x@y.zz",
+            "x@y.zz"
+        ],
+        [
+            "jana@example.com\n",
+            "jana@example.com"
+        ],
+        [
+            "JANA@EXAMPLE.COM",
+            "JANA@EXAMPLE.COM"
+        ],
+        [
+            "jana<script>@example.com",
+            "janascript@example.com"
+        ]
+    ],
+    "color": [
+        [
+            "",
+            ""
+        ],
+        [
+            "#fff",
+            "#fff"
+        ],
+        [
+            "#FFFFFF",
+            "#FFFFFF"
+        ],
+        [
+            "#abcd",
+            null
+        ],
+        [
+            "fff",
+            null
+        ],
+        [
+            "#ggg",
+            null
+        ],
+        [
+            "red",
+            null
+        ],
+        [
+            "#12345",
+            null
+        ],
+        [
+            "#123456",
+            "#123456"
+        ]
+    ],
+    "key": [
+        [
+            "Rzv_Key-1",
+            "rzv_key-1"
+        ],
+        [
+            "á b c",
+            "bc"
+        ],
+        [
+            "UPPER",
+            "upper"
+        ],
+        [
+            "a.b/c",
+            "abc"
+        ],
+        [
+            "  x  ",
+            "x"
+        ]
+    ],
+    "url": [
+        [
+            "https://web.example/",
+            {
+                "rzv_rate": "abc123"
+            },
+            "https://web.example/?rzv_rate=abc123"
+        ],
+        [
+            "https://web.example/rezervacia/?page_id=5",
+            {
+                "rzv_manage": "Tok3n"
+            },
+            "https://web.example/rezervacia/?page_id=5&rzv_manage=Tok3n"
+        ],
+        [
+            "https://web.example/x?a=1#kotva",
+            {
+                "b": "2"
+            },
+            "https://web.example/x?a=1&b=2#kotva"
+        ],
+        [
+            "https://web.example/x?a=1&b=2",
+            {
+                "a": "9"
+            },
+            "https://web.example/x?a=9&b=2"
+        ]
+    ]
+}

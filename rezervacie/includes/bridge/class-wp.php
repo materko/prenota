@@ -34,6 +34,8 @@ final class Wp {
 					new Cache(),
 					new Db(),
 					new Lock(),
+					new Formatter(),
+					new Options(),
 					wp_salt( 'auth' )
 				)
 			);
@@ -50,10 +52,6 @@ final class Wp {
 	 * @return T
 	 */
 	public static function repo( string $class_name ) {
-		static $cache = array();
-		if ( ! isset( $cache[ $class_name ] ) ) {
-			$cache[ $class_name ] = new $class_name( self::kernel()->db() );
-		}
-		return $cache[ $class_name ];
+		return self::kernel()->repo( $class_name );
 	}
 }

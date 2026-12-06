@@ -195,4 +195,22 @@ $real = array_filter($changes, function ($c) {
 });
 $ok('dbDelta nad existujúcimi tabuľkami nič podstatné nemení (' . implode('; ', $real) . ')', [] === $real);
 
+echo "Formát, voľby, chyby (F4)\n";
+$ok('formatter date = wp_date', wp_date('l j. n. Y H:i', 1800000000) === $k->formatter()->date('l j. n. Y H:i', 1800000000));
+$ok('formatter number = number_format_i18n', number_format_i18n(1234.5, 2) === $k->formatter()->number(1234.5, 2));
+$ok('Format::money = Settings::money', Settings::money('12.5') === $k->get(\Prenota\Core\Domain\Format::class)->money('12.5'));
+$k->options()->set('rzv_f8_option', ['a' => 1]);
+$ok('options set/get', ['a' => 1] === $k->options()->get('rzv_f8_option') && ['a' => 1] === get_option('rzv_f8_option'));
+delete_option('rzv_f8_option');
+$ok('options predvolená hodnota', 'x' === $k->options()->get('rzv_f8_option', 'x'));
+$w = \Rezervacie\Bridge\Errors::wp(new \Prenota\Core\DomainError('rzv_x', 'Správa', 409, ['field' => 'email']));
+$ok('DomainError → WP_Error', 'rzv_x' === $w->get_error_code() && 'Správa' === $w->get_error_message() && ['status' => 409, 'field' => 'email'] === $w->get_error_data());
+$w = \Rezervacie\Bridge\Errors::wp(new \Prenota\Core\DomainError('rzv_y', 'Bez stavu'));
+$ok('DomainError bez stavu → WP_Error bez údajov', null === $w->get_error_data());
+$r = \Rezervacie\Bridge\Errors::call(function () {
+    throw new \Prenota\Core\DomainError('rzv_z', 'z');
+});
+$ok('Errors::call vráti WP_Error', is_wp_error($r) && 'rzv_z' === $r->get_error_code());
+$ok('Errors::call vráti výsledok', 5 === \Rezervacie\Bridge\Errors::call(fn() => 5));
+
 echo $fail ? "\nZLYHALO: $fail\n" : "\nVšetko OK\n";
