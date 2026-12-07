@@ -26,6 +26,7 @@ final class SecretsTest extends TestCase
     public function testEmptyAndInvalid(): void
     {
         $s = new Secrets('test-secret');
+        self::assertSame(hash_hmac('sha256', 'rzv-pay-5', 'test-secret'), $s->hmac('rzv-pay-5'));
         self::assertSame('', $s->encrypt(''));
         self::assertSame('', $s->decrypt(''));
         self::assertSame('', $s->decrypt('bez-prefixu'));

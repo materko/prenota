@@ -1,7 +1,7 @@
 <?php
 
 /**
- * - Port pre adresy webu: titulná stránka, stránka rezervácie a trasy REST.
+ * - Port pre adresy webu: titulná stránka, stránka rezervácie, trasy REST a obrazovky administrácie.
  */
 
 declare(strict_types=1);
@@ -26,4 +26,11 @@ interface Urls
      * Trasa REST relatívne k základu API (rzv/v1), napr. rest('pay/5').
      */
     public function rest(string $path = ''): string;
+
+    /**
+     * Obrazovka administrácie, napr. admin('rzv-bookings', ['edit' => 5]).
+     *
+     * @param array<string,string|int> $query Ďalšie parametre adresy.
+     */
+    public function admin(string $page, array $query = []): string;
 }

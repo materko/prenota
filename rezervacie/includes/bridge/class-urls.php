@@ -36,6 +36,16 @@ final class Urls implements \Prenota\Core\Port\Urls {
 	}
 
 	/**
+	 * Obrazovka administrácie (admin.php?page=…).
+	 *
+	 * @param string                   $page  Stránka, napr. rzv-bookings.
+	 * @param array<string,string|int> $query Ďalšie parametre.
+	 */
+	public function admin( string $page, array $query = array() ): string {
+		return add_query_arg( array( 'page' => $page ) + $query, admin_url( 'admin.php' ) );
+	}
+
+	/**
 	 * Trasa REST relatívne k rzv/v1.
 	 *
 	 * @param string $path Cesta, napr. pay/5.

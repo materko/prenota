@@ -1,13 +1,11 @@
 <?php
 /**
- * Vernostný program – úrovne, priebeh zákazníka a popis.
+ * Vernostný program – fasáda nad Prenota\Core\Domain\Loyalty.
  *
  * @package Rezervacie
  */
 
 namespace Rezervacie;
-
-use Prenota\Core\Storage\Repository\LoyaltyRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +21,7 @@ class Loyalty {
 	 * @return bool True, ak je program aktívny.
 	 */
 	public static function enabled(): bool {
-		return (bool) Settings::get( 'loyalty_enabled' ) && self::levels();
+		return self::core()->enabled();
 	}
 
 	/**
@@ -32,9 +30,7 @@ class Loyalty {
 	 * @return array<int,array<string,mixed>> Zoznam úrovní (name, min, discount).
 	 */
 	public static function levels(): array {
-		$levels = array_values( array_filter( (array) Settings::get( 'loyalty_levels', array() ), fn( $l ) => ! empty( $l['name'] ) && (float) ( $l['min'] ?? 0 ) > 0 ) );
-		usort( $levels, fn( $a, $b ) => (float) $a['min'] <=> (float) $b['min'] );
-		return $levels;
+		return self::core()->levels();
 	}
 
 	/**
@@ -44,11 +40,7 @@ class Loyalty {
 	 * @return array{visits:int,spend:float} Počet návštev a súčet útraty.
 	 */
 	public static function progress( int $customer_id ): array {
-		$r = self::repo()->progress( $customer_id, Db::now() );
-		return array(
-			'visits' => (int) ( $r['visits'] ?? 0 ),
-			'spend'  => (float) ( $r['spend'] ?? 0 ),
-		);
+		return self::core()->progress( $customer_id );
 	}
 
 	/**
@@ -58,32 +50,7 @@ class Loyalty {
 	 * @return array<string,mixed>|null ['name','discount','value','visits','spend','next' => ['name','min','missing']|null] alebo null, ak program nie je aktívny.
 	 */
 	public static function for_customer( int $customer_id ): ?array {
-		if ( ! self::enabled() || ! $customer_id ) {
-			return null;
-		}
-		$p       = self::progress( $customer_id );
-		$value   = 'spend' === Settings::get( 'loyalty_basis' ) ? $p['spend'] : $p['visits'];
-		$current = null;
-		$next    = null;
-		foreach ( self::levels() as $l ) {
-			if ( $value >= (float) $l['min'] ) {
-				$current = $l;
-			} elseif ( ! $next ) {
-				$next = $l;
-			}
-		}
-		return array(
-			'name'     => $current['name'] ?? '',
-			'discount' => (float) ( $current['discount'] ?? 0 ),
-			'value'    => $value,
-			'visits'   => $p['visits'],
-			'spend'    => $p['spend'],
-			'next'     => $next ? array(
-				'name'    => $next['name'],
-				'min'     => (float) $next['min'],
-				'missing' => (float) $next['min'] - $value,
-			) : null,
-		);
+		return self::core()->forCustomer( $customer_id );
 	}
 
 	/**
@@ -93,11 +60,7 @@ class Loyalty {
 	 * @return array<string,mixed>|null Údaje ako vo for_customer() alebo null.
 	 */
 	public static function for_email( string $email ): ?array {
-		if ( ! self::enabled() || ! is_email( $email ) ) {
-			return null;
-		}
-		$c = Customers::find( $email, '' );
-		return $c ? self::for_customer( (int) $c['id'] ) : null;
+		return self::core()->forEmail( $email );
 	}
 
 	/**
@@ -107,21 +70,7 @@ class Loyalty {
 	 * @return string Popis alebo prázdny reťazec.
 	 */
 	public static function describe( ?array $l ): string {
-		if ( ! $l ) {
-			return '';
-		}
-		$unit = 'spend' === Settings::get( 'loyalty_basis' );
-		/* translators: %d: number of visits. */
-		$have = $unit ? Settings::money( $l['value'] ) : sprintf( _n( '%d visit', '%d visits', (int) $l['value'], 'rezervacie' ), (int) $l['value'] );
-		/* translators: %1$s: level name, %2$s: discount percentage, %3$s: current progress (visits or amount). */
-		$s = $l['name'] ? sprintf( __( 'Loyalty level %1$s - %2$s%% discount (%3$s).', 'rezervacie' ), $l['name'], self::num( $l['discount'] ), $have ) : sprintf( /* translators: %s: current progress (visits or amount). */ __( 'So far you have %s.', 'rezervacie' ), $have );
-		if ( $l['next'] ) {
-			/* translators: %d: number of visits still missing. */
-			$missing = $unit ? Settings::money( $l['next']['missing'] ) : sprintf( _n( '%d visit', '%d visits', (int) ceil( $l['next']['missing'] ), 'rezervacie' ), (int) ceil( $l['next']['missing'] ) );
-			/* translators: %1$s: next level name, %2$s: amount still missing to reach it. */
-			$s .= ' ' . sprintf( __( 'You need %2$s more to reach level %1$s.', 'rezervacie' ), $l['next']['name'], $missing );
-		}
-		return $s;
+		return self::core()->describe( $l );
 	}
 
 	/**
@@ -131,13 +80,13 @@ class Loyalty {
 	 * @return string Formátované číslo.
 	 */
 	public static function num( float $n ): string {
-		return rtrim( rtrim( number_format( $n, 2, ',', '' ), '0' ), ',' );
+		return self::core()->num( $n );
 	}
 
 	/**
-	 * Repozitár vernostného programu.
+	 * Doména vernostného programu v jadre.
 	 */
-	private static function repo(): LoyaltyRepository {
-		return Bridge\Wp::repo( LoyaltyRepository::class );
+	private static function core(): \Prenota\Core\Domain\Loyalty {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Loyalty::class );
 	}
 }

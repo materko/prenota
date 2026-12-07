@@ -212,5 +212,9 @@ $r = \Rezervacie\Bridge\Errors::call(function () {
 });
 $ok('Errors::call vráti WP_Error', is_wp_error($r) && 'rzv_z' === $r->get_error_code());
 $ok('Errors::call vráti výsledok', 5 === \Rezervacie\Bridge\Errors::call(fn() => 5));
+$ok('urls admin = admin_url', admin_url('admin.php?page=rzv-bookings&edit=5') === $k->urls()->admin('rzv-bookings', ['edit' => 5]));
+$ok('secrets hmac = hash_hmac s wp_salt', hash_hmac('sha256', 'rzv-pay-5', wp_salt('auth')) === $k->secrets()->hmac('rzv-pay-5'));
+$ok('actor userId = get_current_user_id', get_current_user_id() === $k->actor()->userId());
+$ok('translator siteLocale = get_locale', get_locale() === $k->translator()->siteLocale());
 
 echo $fail ? "\nZLYHALO: $fail\n" : "\nVšetko OK\n";

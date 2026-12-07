@@ -1,13 +1,11 @@
 <?php
 /**
- * Zákazníci – validácia vstupu, vyhľadanie, uloženie a štatistiky.
+ * Zákazníci – fasáda nad Prenota\Core\Domain\Customers.
  *
  * @package Rezervacie
  */
 
 namespace Rezervacie;
-
-use Prenota\Core\Storage\Repository\CustomerRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,34 +22,7 @@ class Customers {
 	 * @return array<string,mixed>|\WP_Error Vyčistené údaje zákazníka (s `id` ak už existuje) alebo chyba.
 	 */
 	public static function validate( array $d, bool $admin ) {
-		if ( $admin && ! empty( $d['customer_id'] ) ) {
-			$c = Db::row( 'customers', (int) $d['customer_id'] );
-			return $c ?: new \WP_Error( 'rzv_input', __( 'Customer does not exist.', 'rezervacie' ) );
-		}
-		$c = array(
-			'first_name' => sanitize_text_field( $d['first_name'] ?? '' ),
-			'last_name'  => sanitize_text_field( $d['last_name'] ?? '' ),
-			'email'      => sanitize_email( $d['email'] ?? '' ),
-			'phone'      => self::phone( $d['phone'] ?? '' ),
-			'marketing'  => ! empty( $d['marketing'] ) ? 1 : 0,
-		);
-		if ( '' === $c['first_name'] || ( '' === $c['last_name'] && ! $admin ) ) {
-			return new \WP_Error( 'rzv_input', __( 'Enter your first and last name.', 'rezervacie' ) );
-		}
-		if ( ! $admin ) {
-			if ( ! is_email( $c['email'] ) ) {
-				return new \WP_Error( 'rzv_input', __( 'Enter a valid email address.', 'rezervacie' ) );
-			}
-			if ( Settings::get( 'require_phone' ) && strlen( preg_replace( '/\D/', '', $c['phone'] ) ) < 9 ) {
-				return new \WP_Error( 'rzv_input', __( 'Enter a valid phone number.', 'rezervacie' ) );
-			}
-		}
-		$existing = self::find( $c['email'], $c['phone'] );
-		if ( $existing ) {
-			$c['id']      = (int) $existing['id'];
-			$c['blocked'] = (int) $existing['blocked'];
-		}
-		return $c;
+		return Bridge\Errors::call( fn() => self::core()->validate( $d, $admin ) );
 	}
 
 	/**
@@ -62,7 +33,7 @@ class Customers {
 	 * @return array<string,mixed>|null Riadok zákazníka alebo null.
 	 */
 	public static function find( string $email, string $phone ): ?array {
-		return self::repo()->find( $email, $phone );
+		return self::core()->find( $email, $phone );
 	}
 
 	/**
@@ -72,34 +43,7 @@ class Customers {
 	 * @return int ID zákazníka.
 	 */
 	public static function upsert( array $c ): int {
-		$data = array_intersect_key( $c, array_flip( array( 'first_name', 'last_name', 'email', 'phone' ) ) );
-		// Jazyk e-mailov: pri rezervácii zákazníkom jazyk formulára, pri zápise v administrácii jazyk webu (len pri novom zákazníkovi).
-		$public = ! current_user_can( 'rzv_manage' ) && ! Access::is_worker();
-		if ( $public ) {
-			$data['locale'] = I18n::current();
-		}
-		if ( ! empty( $c['id'] ) ) {
-			$data = array_filter( $data, fn( $v ) => '' !== $v );
-			if ( ! empty( $c['marketing'] ) ) {
-				$data['marketing'] = 1;
-				// Dátum udelenia súhlasu sa zapíše len pri prvom udelení.
-				self::repo()->markMarketingConsent( (int) $c['id'], Db::now() );
-			}
-			if ( $data ) {
-				self::repo()->update( (int) $c['id'], $data );
-			}
-			return (int) $c['id'];
-		}
-		$data['locale']   ??= get_locale();
-		$data['marketing']  = (int) ( $c['marketing'] ?? 0 );
-		$data['created_at'] = Db::now();
-		if ( $data['marketing'] ) {
-			$data['marketing_at'] = Db::now();
-		}
-		if ( is_user_logged_in() && ! current_user_can( 'rzv_manage' ) ) {
-			$data['user_id'] = get_current_user_id();
-		}
-		return self::repo()->insert( $data );
+		return self::core()->upsert( $c );
 	}
 
 	/**
@@ -109,13 +53,7 @@ class Customers {
 	 * @return string Normalizované číslo.
 	 */
 	public static function phone( string $p ): string {
-		$p = preg_replace( '/[^\d+]/', '', $p );
-		if ( str_starts_with( $p, '00' ) ) {
-			$p = '+' . substr( $p, 2 );
-		} elseif ( str_starts_with( $p, '0' ) && 10 === strlen( $p ) ) {
-			$p = '+421' . substr( $p, 1 );
-		}
-		return $p;
+		return self::core()->phone( $p );
 	}
 
 	/**
@@ -125,13 +63,13 @@ class Customers {
 	 * @return array<string,mixed> Riadok so súčtami (total, completed, no_show, cancelled, revenue, last_visit).
 	 */
 	public static function stats( int $id ): array {
-		return self::repo()->stats( $id );
+		return self::core()->stats( $id );
 	}
 
 	/**
-	 * Repozitár zákazníkov.
+	 * Doména zákazníkov v jadre.
 	 */
-	private static function repo(): CustomerRepository {
-		return Bridge\Wp::repo( CustomerRepository::class );
+	private static function core(): \Prenota\Core\Domain\Customers {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Customers::class );
 	}
 }

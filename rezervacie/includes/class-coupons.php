@@ -1,13 +1,11 @@
 <?php
 /**
- * Zľavové kódy – overenie, výpočet zľavy a evidencia použitia.
+ * Zľavové kódy – fasáda nad Prenota\Core\Domain\Coupons.
  *
  * @package Rezervacie
  */
 
 namespace Rezervacie;
-
-use Prenota\Core\Storage\Repository\CouponRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,10 +20,7 @@ class Coupons {
 	 * @return array<int|string,string>
 	 */
 	public static function types(): array {
-		return array(
-			'percent' => __( 'Percentage', 'rezervacie' ),
-			'fixed'   => __( 'Fixed amount', 'rezervacie' ),
-		);
+		return self::core()->types();
 	}
 	/**
 	 * Popisy hodnôt (SCOPES) v jazyku používateľa.
@@ -33,11 +28,7 @@ class Coupons {
 	 * @return array<int|string,string>
 	 */
 	public static function scopes(): array {
-		return array(
-			'all'      => __( 'Bookings and vouchers', 'rezervacie' ),
-			'bookings' => __( 'Bookings only', 'rezervacie' ),
-			'vouchers' => __( 'Vouchers only', 'rezervacie' ),
-		);
+		return self::core()->scopes();
 	}
 
 	/**
@@ -47,11 +38,7 @@ class Coupons {
 	 * @return array<string,mixed>|null Riadok kupónu alebo null.
 	 */
 	public static function find( string $code ): ?array {
-		$code = self::normalize( $code );
-		if ( '' === $code ) {
-			return null;
-		}
-		return self::repo()->findByCode( $code );
+		return self::core()->find( $code );
 	}
 
 	/**
@@ -61,7 +48,7 @@ class Coupons {
 	 * @return string Normalizovaný kód.
 	 */
 	public static function normalize( string $code ): string {
-		return strtoupper( preg_replace( '/\s+/', '', $code ) );
+		return self::core()->normalize( $code );
 	}
 
 	/**
@@ -75,37 +62,7 @@ class Coupons {
 	 * @return float|\WP_Error Výška zľavy alebo chyba s dôvodom.
 	 */
 	public static function discount( array $c, string $scope, float $amount, int $service_id = 0, string $email = '' ) {
-		$today = wp_date( 'Y-m-d' );
-		if ( ! $c['active'] ) {
-			return new \WP_Error( 'rzv_coupon', __( 'Discount code is not valid.', 'rezervacie' ) );
-		}
-		if ( 'all' !== $c['scope'] && $c['scope'] !== $scope ) {
-			return new \WP_Error( 'rzv_coupon', 'bookings' === $scope ? __( 'This code is valid only for buying vouchers.', 'rezervacie' ) : __( 'This code is valid only for bookings.', 'rezervacie' ) );
-		}
-		if ( ( $c['valid_from'] && $today < $c['valid_from'] ) || ( $c['valid_to'] && $today > $c['valid_to'] ) ) {
-			return new \WP_Error( 'rzv_coupon', __( 'The discount code has expired.', 'rezervacie' ) );
-		}
-		if ( null !== $c['max_uses'] && '' !== $c['max_uses'] && (int) $c['uses'] >= (int) $c['max_uses'] ) {
-			return new \WP_Error( 'rzv_coupon', __( 'The discount code has already been used up.', 'rezervacie' ) );
-		}
-		if ( (float) $c['min_amount'] > 0 && $amount < (float) $c['min_amount'] ) {
-			/* translators: %s: minimum amount. */
-			return new \WP_Error( 'rzv_coupon', sprintf( __( 'The discount code is valid from an amount of %s.', 'rezervacie' ), Settings::money( $c['min_amount'] ) ) );
-		}
-		if ( 'bookings' === $scope && $service_id ) {
-			$services = Db::pivot( 'coupon_service', 'coupon_id', (int) $c['id'], 'service_id' );
-			if ( $services && ! in_array( $service_id, $services, true ) ) {
-				return new \WP_Error( 'rzv_coupon', __( 'The discount code is not valid for the selected service.', 'rezervacie' ) );
-			}
-		}
-		if ( null !== $c['per_customer'] && '' !== $c['per_customer'] && (int) $c['per_customer'] > 0 && $email ) {
-			$used = self::repo()->customerUses( (string) $c['code'], $email );
-			if ( $used >= (int) $c['per_customer'] ) {
-				return new \WP_Error( 'rzv_coupon', __( 'You have already used this discount code.', 'rezervacie' ) );
-			}
-		}
-		$d = 'percent' === $c['type'] ? $amount * (float) $c['value'] / 100 : (float) $c['value'];
-		return round( min( $amount, max( 0, $d ) ), 2 );
+		return Bridge\Errors::call( fn() => self::core()->discount( $c, $scope, $amount, $service_id, $email ) );
 	}
 
 	/**
@@ -116,10 +73,7 @@ class Coupons {
 	 * @return void
 	 */
 	public static function count_use( string $code, int $delta = 1 ): void {
-		if ( '' === $code ) {
-			return;
-		}
-		self::repo()->addUses( $code, $delta );
+		self::core()->countUse( $code, $delta );
 	}
 
 	/**
@@ -129,13 +83,13 @@ class Coupons {
 	 * @return string Popis, napr. "10 %" alebo "5,00 €".
 	 */
 	public static function label( array $c ): string {
-		return 'percent' === $c['type'] ? rtrim( rtrim( number_format( (float) $c['value'], 2, ',', '' ), '0' ), ',' ) . ' %' : Settings::money( $c['value'] );
+		return self::core()->label( $c );
 	}
 
 	/**
-	 * Repozitár zľavových kódov.
+	 * Doména zľavových kódov v jadre.
 	 */
-	private static function repo(): CouponRepository {
-		return Bridge\Wp::repo( CouponRepository::class );
+	private static function core(): \Prenota\Core\Domain\Coupons {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Coupons::class );
 	}
 }

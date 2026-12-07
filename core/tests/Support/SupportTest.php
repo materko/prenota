@@ -116,6 +116,8 @@ final class SupportTest extends TestCase
         self::assertSame('https://firma.example/rezervacia/?rzv_manage=t%26k', $u->booking(['rzv_manage' => 't&k']));
         self::assertSame('https://firma.example/api/rzv/v1', $u->rest());
         self::assertSame('https://firma.example/api/rzv/v1/pay/5', $u->rest('/pay/5'));
+        $admin = $u->admin('rzv-bookings', ['edit' => 5]);
+        self::assertSame('https://firma.example/admin/?page=rzv-bookings&edit=5', $admin);
         $q = new StaticUrls('https://firma.example', '/?page=7');
         self::assertSame('https://firma.example/?page=7&a=1', $q->booking(['a' => '1']));
     }

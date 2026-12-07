@@ -7,8 +7,6 @@
 
 namespace Rezervacie;
 
-use Prenota\Core\Storage\Repository\SkillRepository;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -28,12 +26,7 @@ class Skills {
 	 * @return array<int|string,string>
 	 */
 	public static function modes(): array {
-		return array(
-			'all'    => __( 'Does all services (including new ones)', 'rezervacie' ),
-			'allow'  => __( 'Does only selected categories and services', 'rezervacie' ),
-			'deny'   => __( 'Does everything except the selected ones', 'rezervacie' ),
-			'manual' => __( 'Manually – tick individual services', 'rezervacie' ),
-		);
+		return self::core()->modes();
 	}
 
 	/**
@@ -43,16 +36,7 @@ class Skills {
 	 * @return array{cat:int[],svc:int[]} ID kategórií a služieb.
 	 */
 	public static function rules( int $worker_id ): array {
-		$out = array(
-			'cat' => array(),
-			'svc' => array(),
-		);
-		foreach ( self::repo()->rulesFor( $worker_id ) as $r ) {
-			if ( isset( $out[ $r['kind'] ] ) ) {
-				$out[ $r['kind'] ][] = (int) $r['ref_id'];
-			}
-		}
-		return $out;
+		return self::core()->rules( $worker_id );
 	}
 
 	/**
@@ -63,7 +47,7 @@ class Skills {
 	 * @param int[] $svcs      ID služieb.
 	 */
 	public static function set_rules( int $worker_id, array $cats, array $svcs ): void {
-		self::repo()->setRules( $worker_id, $cats, $svcs );
+		self::core()->setRules( $worker_id, $cats, $svcs );
 	}
 
 	/**
@@ -72,26 +56,7 @@ class Skills {
 	 * Volá sa po uložení pracovníka, služby, kategórie, stromu aj po synchronizácii s cenníkom.
 	 */
 	public static function rebuild(): void {
-		$services = Db::all( 'services', "kind = 'service'", 'id ASC' );
-		$parent   = array();
-		foreach ( Db::all( 'categories', '1=1', 'id ASC' ) as $c ) {
-			$parent[ (int) $c['id'] ] = (int) $c['parent_id'];
-		}
-		foreach ( Db::all( 'workers', "skill_mode <> 'manual'", 'id ASC' ) as $w ) {
-			$rules = self::rules( (int) $w['id'] );
-			$ids   = array();
-			foreach ( $services as $s ) {
-				$cat    = (int) $s['category_id'];
-				$listed = in_array( (int) $s['id'], $rules['svc'], true )
-					|| ( $cat && in_array( $cat, $rules['cat'], true ) )
-					|| ( $cat && ! empty( $parent[ $cat ] ) && in_array( $parent[ $cat ], $rules['cat'], true ) );
-				$does   = 'all' === $w['skill_mode'] || ( 'allow' === $w['skill_mode'] ? $listed : ! $listed );
-				if ( $does ) {
-					$ids[] = (int) $s['id'];
-				}
-			}
-			Db::set_pivot( 'service_worker', 'worker_id', (int) $w['id'], 'service_id', $ids );
-		}
+		self::core()->rebuild();
 	}
 
 	/**
@@ -101,27 +66,13 @@ class Skills {
 	 * @return string Popis (neescapovaný text).
 	 */
 	public static function describe( array $w ): string {
-		$n = count( Db::pivot( 'service_worker', 'worker_id', (int) $w['id'], 'service_id' ) );
-		switch ( $w['skill_mode'] ?? 'manual' ) {
-			case 'all':
-				/* translators: %d: number of services. */
-				return sprintf( __( 'everything (%d)', 'rezervacie' ), $n );
-			case 'allow':
-				/* translators: %d: number of services. */
-				return sprintf( __( 'only selected (%d)', 'rezervacie' ), $n );
-			case 'deny':
-				/* translators: %d: number of services. */
-				return sprintf( __( 'everything except selected (%d)', 'rezervacie' ), $n );
-			default:
-				/* translators: %d: number of services. */
-				return sprintf( __( 'manual (%d)', 'rezervacie' ), $n );
-		}
+		return self::core()->describe( $w );
 	}
 
 	/**
-	 * Repozitár pravidiel pracovníka.
+	 * Doména pravidiel pracovníkov v jadre.
 	 */
-	private static function repo(): SkillRepository {
-		return Bridge\Wp::repo( SkillRepository::class );
+	private static function core(): \Prenota\Core\Domain\Skills {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Skills::class );
 	}
 }

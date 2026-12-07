@@ -4,6 +4,7 @@
  * - Symetrické šifrovanie hesiel a tokenov (libsodium secretbox).
  * - Kľúč sa odvodí z tajnej hodnoty aplikácie, ktorú dodá vrstva (vo WordPresse soľ auth).
  * - Záloha databázy bez tejto hodnoty neobsahuje čitateľné heslá ani tokeny.
+ * - hmac() podpíše údaje tajnou hodnotou (vo WordPresse rovnaký podpis ako so soľou auth).
  */
 
 declare(strict_types=1);
@@ -16,6 +17,8 @@ final class Secrets
 
     private string $key;
 
+    private string $secret;
+
     /**
      * @param string $secret Tajná hodnota aplikácie (nie prázdna).
      */
@@ -24,7 +27,16 @@ final class Secrets
         if ('' === $secret) {
             throw new \InvalidArgumentException('Secrets: missing application secret.');
         }
-        $this->key = hash('sha256', 'rezervacie-sync|' . $secret, true);
+        $this->key    = hash('sha256', 'rezervacie-sync|' . $secret, true);
+        $this->secret = $secret;
+    }
+
+    /**
+     * Podpis HMAC-SHA256 (hex) tajnou hodnotou aplikácie.
+     */
+    public function hmac(string $data): string
+    {
+        return hash_hmac('sha256', $data, $this->secret);
     }
 
     /**
