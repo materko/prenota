@@ -14,3 +14,5 @@ parameters:
     dynamicConstantNames:
         - REZERVACIE_VERSION
         - REZERVACIE_DB_VERSION
+    # Plugin beží od PHP 8.0 (Requires PHP). phpstan hlási prvky novších verzií.
+    phpVersion: 80000

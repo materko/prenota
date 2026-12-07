@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * - Zoznam trás API jadra pod základom rzv/v1 (cesty a mená sa nemenia).
+ * - Strom katalógu a rýchlu opravu z Kontroly zatiaľ obsluhuje vrstva (napojenie na Listino).
+ * - Stránku QR platby zatiaľ obsluhuje vrstva (F6).
+ */
+
+declare(strict_types=1);
+
+namespace Prenota\Core\Api;
+
+final class Routes
+{
+    /**
+     * @return list<Route>
+     */
+    public static function all(): array
+    {
+        $p = Route::PUBLIC;
+        $m = Route::MANAGER;
+        $c = Route::CALENDAR;
+        $t = [
+            ['/catalog', 'GET', PublicApi::class, 'catalog', $p],
+            ['/days', 'GET', PublicApi::class, 'days', $p],
+            ['/times', 'GET', PublicApi::class, 'times', $p],
+            ['/bookings', 'POST', PublicApi::class, 'book', $p],
+            ['/waitlist', 'POST', PublicApi::class, 'waitlist', $p],
+            ['/manage/(?P<token>[a-zA-Z0-9]+)', 'GET', PublicApi::class, 'manageGet', $p],
+            ['/manage/(?P<token>[a-zA-Z0-9]+)/cancel', 'POST', PublicApi::class, 'manageCancel', $p],
+            ['/manage/(?P<token>[a-zA-Z0-9]+)/pay', 'POST', PaymentApi::class, 'managePay', $p],
+            ['/quote', 'POST', PaymentApi::class, 'quote', $p],
+            ['/pay/(?P<id>\d+)', 'GET', PaymentApi::class, 'payRedirect', $p],
+            ['/stripe/return', 'GET', PaymentApi::class, 'stripeReturn', $p],
+            ['/stripe/webhook', 'POST', PaymentApi::class, 'stripeWebhook', $p],
+            ['/voucher-types', 'GET', PaymentApi::class, 'voucherTypes', $p],
+            ['/vouchers/order', 'POST', PaymentApi::class, 'voucherOrder', $p],
+            ['/admin/payments', 'POST', PaymentApi::class, 'adminPayment', $m],
+            ['/admin/payments/(?P<id>\d+)/paid', 'POST', PaymentApi::class, 'adminPaymentPaid', $m],
+            ['/admin/vouchers/(?P<id>\d+)/paid', 'POST', PaymentApi::class, 'adminVoucherPaid', $m],
+            ['/admin/calendar', 'GET', AdminApi::class, 'calendar', $c],
+            ['/admin/times', 'GET', AdminApi::class, 'times', $c],
+            ['/admin/bookings', 'POST', AdminApi::class, 'create', $c],
+            ['/admin/bookings/(?P<id>\d+)', 'GET', AdminApi::class, 'get', $c],
+            ['/admin/bookings/(?P<id>\d+)', 'POST', AdminApi::class, 'update', $c],
+            ['/admin/customers', 'GET', AdminApi::class, 'customers', $c],
+            ['/admin/blocked', 'POST', AdminApi::class, 'block', $c],
+            ['/admin/blocked/(?P<id>\d+)', 'DELETE', AdminApi::class, 'unblock', $c],
+        ];
+        return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
+    }
+}

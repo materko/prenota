@@ -6,3 +6,5 @@ parameters:
         - tests
     # Repozitáre čítajú databázu: rovnaké volanie môže vrátiť inú hodnotu.
     rememberPossiblyImpureFunctionValues: false
+    # Jadro beží od PHP 8.0 (composer.json). phpstan hlási prvky novších verzií.
+    phpVersion: 80000

@@ -10,3 +10,6 @@ Thumbs.db
 /core/composer.lock
 /core/.phpunit.result.cache
 /rezervacie/core/
+
+# Snímok odpovedí REST z dev/tests/f10-rest.php (porovnanie pred a po zmene).
+dev/_rest-snapshot.json

@@ -352,9 +352,10 @@ final class Booking
      * Zistí, či môže zákazník rezerváciu ešte sám zrušiť (stav, nastavenie, lehota).
      *
      * @param array<string,mixed> $b Riadok rezervácie.
+     * @return true
      * @throws DomainError Ak zrušenie nie je (už) možné, s dôvodom.
      */
-    public function canCustomerCancel(array $b): true
+    public function canCustomerCancel(array $b): bool
     {
         if (!in_array($b['status'], ['pending', 'confirmed', 'awaiting_payment'], true)) {
             throw new DomainError('rzv_state', __('This booking can no longer be cancelled.', 'rezervacie'));
