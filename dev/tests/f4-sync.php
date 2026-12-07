@@ -85,7 +85,7 @@ try {
     $other = Booking::create($person + ['service_id' => 1, 'worker_id' => 2, 'date' => $date, 'time' => '10:00'], true);
     $created['bookings'][] = (int) $other['id'];
     $ok(Manager::push() === 1, 'do kalendára pracovníka 1 ide len jeho rezervácia');
-    $list = $prov->list_events($ts('00:00'), $ts('23:59'));
+    $list = $prov->listEvents($ts('00:00'), $ts('23:59'));
     $ok(count($list) === 1 && $list[0]['start'] === $ts('10:00') && $list[0]['end'] === $ts('10:45') && $list[0]['booking_id'] === (int) $b['id'] && strpos($list[0]['summary'], 'Sync Test') !== false,
         'udalosť je v kalendári: ' . ($list[0]['summary'] ?? '-'));
     $href = $list[0]['id'];
@@ -93,7 +93,7 @@ try {
     // zmena v plugine → kalendár
     Booking::update((int) $b['id'], ['date' => $date, 'time' => '11:00', 'force' => 1]);
     Manager::push();
-    $list = $prov->list_events($ts('00:00'), $ts('23:59'));
+    $list = $prov->listEvents($ts('00:00'), $ts('23:59'));
     $ok(count($list) === 1 && $list[0]['start'] === $ts('11:00') && $list[0]['id'] === $href, 'presun v plugine na 11:00 sa zapísal do tej istej udalosti');
 
     // cudzia udalosť → blokovaný čas
@@ -131,17 +131,17 @@ try {
     $b2 = Booking::create($person + ['service_id' => 2, 'worker_id' => 1, 'date' => $date, 'time' => '09:00'], true);
     $created['bookings'][] = (int) $b2['id'];
     Manager::push();
-    $list = $prov->list_events($ts('00:00'), $ts('23:59'));
+    $list = $prov->listEvents($ts('00:00'), $ts('23:59'));
     $http('DELETE', 'http://radicale:5232' . $list[0]['id']);
     Manager::pull(Manager::get($cid));
     Manager::push();
-    $list = $prov->list_events($ts('00:00'), $ts('23:59'));
+    $list = $prov->listEvents($ts('00:00'), $ts('23:59'));
     $ok(count($list) === 1 && Booking::get((int) $b2['id'])['status'] === 'confirmed', 'bez prenosu zmien sa zmazaná udalosť obnoví a rezervácia zostáva');
 
     // storno v plugine → udalosť zmizne
     Booking::set_status((int) $b2['id'], 'cancelled', false);
     Manager::push();
-    $ok(count($prov->list_events($ts('00:00'), $ts('23:59'))) === 0, 'storno rezervácie zmazalo udalosť v kalendári');
+    $ok(count($prov->listEvents($ts('00:00'), $ts('23:59'))) === 0, 'storno rezervácie zmazalo udalosť v kalendári');
 
     // chyba servera nesmie nič zrušiť
     Manager::save($cid, ['pull_changes' => 1, 'config' => ['url' => 'http://radicale:5232/test/neexistuje/'] + $cfg]);

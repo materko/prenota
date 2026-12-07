@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL). F4 hotová 7. 12. (doména v `core/src/Domain` a `core/src/Calendar/Sync`, `DomainError`, porty Formatter, Options, Scheduler, 638 testov jadra).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -96,6 +96,10 @@ materko/prenota
 - Po F7 je WordPress plugin tenká vrstva. Vtedy vydať verziu 1.0.
 - F8 je najväčšia časť. Administrácia WordPressu (5 400 riadkov v PHP) sa pre Grav a app píše nanovo ako JS.
 - WordPress môže ostať pri obrazovkách v PHP. Prechod na `admin-ui` je voľba, nie podmienka.
+- F4: triedy pluginu sú fasády s rovnakými metódami. Chyby jadra sú `DomainError`, fasáda ich vráti ako `WP_Error` (`Bridge\Errors::call`).
+- F4: kruhy medzi triedami ostali ako priame volania. `Kernel::get()` vytvorí službu až pri prvom volaní, preto kruh nevadí. Udalosti sa nepridali.
+- F4: `Tree`, `Cennik` (napojenie na plugin Listino) a `Health` (administrácia) ostali vo WordPresse. Stránky (tlač poukážky, hodnotenie, odber .ics) idú do jadra v F6.
+- F4: návratová adresa OAuth Google je koncový bod WordPressu. Jadro ju dostane ako parameter.
 
 ## 5. Pravidlá počas prestavby
 

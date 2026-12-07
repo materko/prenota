@@ -7,6 +7,7 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Calendar\Sync\Google as CoreGoogle;
 use Rezervacie\Db;
 use Rezervacie\Sync\Caldav;
 use Rezervacie\Sync\Google;
@@ -373,7 +374,7 @@ class Calendars {
 		} elseif ( 'google' === $provider && $cal ) {
 			try {
 				$select = '<select name="calendar_id">';
-				foreach ( ( new Google( $cal ) )->calendars() as $c ) {
+				foreach ( ( new CoreGoogle( \Rezervacie\Bridge\Wp::kernel(), $cal ) )->calendars() as $c ) {
 					$select .= '<option value="' . esc_attr( $c['id'] ) . '"' . selected( $config['calendar_id'] ?? '', $c['id'], false ) . '>' . esc_html( $c['name'] ) . '</option>';
 				}
 				self::row( __( 'Calendar', 'rezervacie' ), $select . '</select>' );
