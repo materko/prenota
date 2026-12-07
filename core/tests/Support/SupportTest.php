@@ -56,6 +56,8 @@ final class SupportTest extends TestCase
         $inside = $t->withLocale('cs_CZ', fn (): string => $t->locale());
         self::assertSame('cs_CZ', $inside);
         self::assertSame('en_US', $t->locale(), 'jazyk sa vráti');
+        self::assertSame('en_US', $t->siteLocale(), 'jazyk webu = jazyk textov');
+        self::assertSame('sk_SK', (new NullTranslator('cs_CZ', 'sk_SK'))->siteLocale());
         self::assertSame('en_US', $t->withLocale('', fn (): string => $t->locale()));
         try {
             $t->withLocale('sk_SK', function (): void {
@@ -133,6 +135,10 @@ final class SupportTest extends TestCase
         self::assertSame('guest', $g->role());
         self::assertSame(-1, $g->workerId());
         self::assertFalse($g->calendar());
+        self::assertSame(0, $g->userId());
+        self::assertSame(12, Actor::guest(12)->userId());
+        self::assertSame(3, Actor::manager(3)->userId());
+        self::assertSame(4, Actor::worker(7, 4)->userId());
         $p = new StaticActor($g);
         $p->set($w);
         self::assertSame($w, $p->current());

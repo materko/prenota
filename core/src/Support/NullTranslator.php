@@ -13,7 +13,7 @@ use Prenota\Core\Port\Translator;
 
 final class NullTranslator implements Translator
 {
-    public function __construct(private string $locale = 'en_US')
+    public function __construct(private string $locale = 'en_US', private string $site = '')
     {
     }
 
@@ -30,6 +30,11 @@ final class NullTranslator implements Translator
     public function locale(): string
     {
         return $this->locale;
+    }
+
+    public function siteLocale(): string
+    {
+        return '' !== $this->site ? $this->site : $this->locale;
     }
 
     public function withLocale(string $locale, callable $callback): mixed

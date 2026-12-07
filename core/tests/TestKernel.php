@@ -13,6 +13,7 @@ use Prenota\Core\Auth\Actor;
 use Prenota\Core\Http\HttpError;
 use Prenota\Core\Http\HttpResponse;
 use Prenota\Core\Kernel;
+use Prenota\Core\Port\Connection;
 use Prenota\Core\Port\HttpClient;
 use Prenota\Core\Port\MailTransport;
 use Prenota\Core\Port\Translator;
@@ -51,8 +52,9 @@ final class TestKernel implements MailTransport, HttpClient
 
     /**
      * @param array<string,mixed> $config Nastavenia.
+     * @param Connection|null      $db     Databáza (predvolene prázdna SQLite v pamäti).
      */
-    public function __construct(array $config = [], ?Translator $translator = null)
+    public function __construct(array $config = [], ?Translator $translator = null, ?Connection $db = null)
     {
         $this->clock  = FixedClock::at('2027-03-10 14:00:00', 'Europe/Bratislava');
         $this->actor  = new StaticActor(Actor::guest());
@@ -66,7 +68,7 @@ final class TestKernel implements MailTransport, HttpClient
             new StaticUrls('https://firma.example'),
             $this->actor,
             new ArrayCache($this->clock),
-            PdoConnection::sqlite(':memory:'),
+            $db ?? PdoConnection::sqlite(':memory:'),
             new FileLock(sys_get_temp_dir()),
             new PlainFormatter($this->clock),
             new ArrayOptions(),

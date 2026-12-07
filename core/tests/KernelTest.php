@@ -107,6 +107,11 @@ final class KernelTest extends TestCase
                 return 'sk_SK';
             }
 
+            public function siteLocale(): string
+            {
+                return 'sk_SK';
+            }
+
             public function withLocale(string $locale, callable $callback): mixed
             {
                 return $callback();

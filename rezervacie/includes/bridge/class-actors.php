@@ -21,10 +21,11 @@ final class Actors implements \Prenota\Core\Port\ActorProvider {
 	 * Aktuálny používateľ.
 	 */
 	public function current(): Actor {
-		$id = Access::worker_id();
+		$id  = Access::worker_id();
+		$uid = get_current_user_id();
 		if ( 0 === $id ) {
-			return Actor::manager();
+			return Actor::manager( $uid );
 		}
-		return $id > 0 ? Actor::worker( $id ) : Actor::guest();
+		return $id > 0 ? Actor::worker( $id, $uid ) : Actor::guest( $uid );
 	}
 }

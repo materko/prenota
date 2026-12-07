@@ -3,6 +3,7 @@
 /**
  * - Kto volá jadro: správca, pracovník s ID alebo hosť.
  * - Hosť je verejnosť aj prihlásený používateľ bez prístupu k rezerváciám.
+ * - userId() je ID prihláseného používateľa systému (0 = neprihlásený).
  * - workerId() vracia rovnaké hodnoty ako Access::worker_id() pluginu: 0 správca, kladné ID pracovník, -1 hosť.
  */
 
@@ -16,26 +17,26 @@ final class Actor
     public const WORKER  = 'worker';
     public const GUEST   = 'guest';
 
-    private function __construct(private string $role, private int $worker)
+    private function __construct(private string $role, private int $worker, private int $user = 0)
     {
     }
 
-    public static function manager(): self
+    public static function manager(int $userId = 0): self
     {
-        return new self(self::MANAGER, 0);
+        return new self(self::MANAGER, 0, $userId);
     }
 
-    public static function worker(int $workerId): self
+    public static function worker(int $workerId, int $userId = 0): self
     {
         if ($workerId <= 0) {
             throw new \InvalidArgumentException('Worker ID must be positive.');
         }
-        return new self(self::WORKER, $workerId);
+        return new self(self::WORKER, $workerId, $userId);
     }
 
-    public static function guest(): self
+    public static function guest(int $userId = 0): self
     {
-        return new self(self::GUEST, -1);
+        return new self(self::GUEST, -1, $userId);
     }
 
     public function role(): string
@@ -51,6 +52,14 @@ final class Actor
     public function isWorker(): bool
     {
         return self::WORKER === $this->role;
+    }
+
+    /**
+     * ID prihláseného používateľa systému, 0 = neprihlásený.
+     */
+    public function userId(): int
+    {
+        return $this->user;
     }
 
     /**

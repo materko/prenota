@@ -56,6 +56,13 @@ final class Translator implements \Prenota\Core\Port\Translator {
 	}
 
 	/**
+	 * Jazyk webu.
+	 */
+	public function siteLocale(): string { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- Meno určuje rozhranie jadra.
+		return get_locale();
+	}
+
+	/**
 	 * Spustí $callback s textami v danom jazyku a potom vráti pôvodný jazyk.
 	 *
 	 * @param string   $locale   Jazyk; prázdny = bez zmeny.

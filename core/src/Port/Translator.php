@@ -27,6 +27,11 @@ interface Translator
     public function locale(): string;
 
     /**
+     * Jazyk webu (nastavenie prevádzky), napr. sk_SK.
+     */
+    public function siteLocale(): string;
+
+    /**
      * Spustí $callback s textami v danom jazyku a potom vráti pôvodný jazyk.
      *
      * @param string   $locale   Jazyk; prázdny = bez zmeny.
