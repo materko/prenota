@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Prenota\Core\Api;
 
+use Prenota\Core\Core;
 use Prenota\Core\Domain\Booking;
 use Prenota\Core\Domain\Format;
 use Prenota\Core\Domain\Payments;
@@ -20,10 +21,12 @@ use Prenota\Core\DomainError;
 use Prenota\Core\Kernel;
 use Prenota\Core\Storage\Repository\CouponRepository;
 use Prenota\Core\Storage\Repository\Tables;
+use Prenota\Core\Text\Html;
 use Prenota\Core\Text\Sanitize;
 use Prenota\Core\Text\Url;
 
 use function Prenota\Core\__;
+use function Prenota\Core\_x;
 
 final class PaymentApi
 {
@@ -113,6 +116,60 @@ final class PaymentApi
             throw new DomainError($e->errorCode(), $e->getMessage(), 400);
         }
         return Response::redirect($url);
+    }
+
+    /**
+     * Jednoduchá stránka s QR kódom na úhradu platby (odkaz z e-mailu).
+     */
+    public function qrPage(Request $r): Response
+    {
+        $id = (int) $r->param('id');
+        $p  = $this->k->get(Payments::class)->get($id);
+        if (!$p || !$this->checkSig($r, $id) || !$this->k->config()->get('qr_enabled')) {
+            throw new DomainError('rzv_404', __('Payment does not exist.', 'rezervacie'), 404);
+        }
+        $note = $p['booking_id']
+            ? sprintf(
+                /* translators: %d: booking ID. Bank payment note - keep short and ASCII-safe. */
+                _x('Booking %d', 'payment note', 'rezervacie'),
+                $p['booking_id']
+            )
+            : sprintf(
+                /* translators: %d: voucher ID. Bank payment note - keep short and ASCII-safe. */
+                _x('Voucher %d', 'payment note', 'rezervacie'),
+                $p['voucher_id']
+            );
+        $ins = $this->k->get(Payments::class)->instructions($p, $note, null);
+
+        $h = '<!doctype html><html lang="' . Html::attr(str_replace('_', '-', $this->k->translator()->locale()))
+            . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            . '<title>' . Html::esc(__('QR payment', 'rezervacie')) . '</title>'
+            . '<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:30px auto;padding:0 16px;'
+            . 'color:#222;text-align:center}#qr svg{width:260px;height:260px}'
+            . 'dl{text-align:left;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{color:#777}'
+            . 'dd{margin:0;font-weight:600}</style></head><body>';
+        $h .= '<h1>' . Html::esc((string) $this->k->config()->get('business_name')) . '</h1>';
+        if ('paid' === $p['status']) {
+            $h .= '<p>&#10003; ' . Html::esc(__('This payment is already settled. Thank you.', 'rezervacie')) . '</p>';
+        } elseif ('pending' !== $p['status']) {
+            $h .= '<p>' . Html::esc(__('This payment is no longer valid.', 'rezervacie')) . '</p>';
+        } else {
+            $h .= '<p>' . Html::esc(__('Scan the QR code in your banking app.', 'rezervacie')) . '</p>'
+                . '<div id="qr" data-qr="' . Html::attr((string) ($ins['qr'] ?? '')) . '"></div>';
+            $h .= '<dl><dt>' . Html::esc(__('Amount', 'rezervacie')) . '</dt><dd>'
+                . Html::esc($this->k->get(Format::class)->money($p['amount'])) . '</dd><dt>IBAN</dt><dd>'
+                . Html::esc((string) ($ins['iban'] ?? '')) . '</dd><dt>' . Html::esc(__('Reference', 'rezervacie'))
+                . '</dt><dd>' . Html::esc($p['reference']) . '</dd><dt>' . Html::esc(__('Beneficiary', 'rezervacie'))
+                . '</dt><dd>' . Html::esc((string) ($ins['beneficiary'] ?? '')) . '</dd></dl>';
+            $h .= '<script src="'
+                . Html::url($this->k->urls()->asset('assets/vendor/qrcode.js') . '?ver=' . Core::VERSION)
+                . '"></script>';
+            $h .= '<script>var e=document.getElementById("qr"),q=qrcode(0,"M");q.addData(e.getAttribute("data-qr"));'
+                . 'q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});</script>';
+        }
+        $h .= '</body></html>';
+
+        return Response::page($h, 'text/html; charset=utf-8', 200, ['X-Robots-Tag' => 'noindex']);
     }
 
     /**

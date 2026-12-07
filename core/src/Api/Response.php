@@ -3,6 +3,7 @@
 /**
  * - Odpoveď trasy API, keď nestačí vrátiť pole: iný stav HTTP, presmerovanie alebo hlavičky.
  * - Obsluha trasy vráti pole (JSON so stavom 200) alebo Response. Chybu hodí ako DomainError.
+ * - page() je celá stránka (HTML, ICS) bez JSON. Vrstva pošle hlavičky a telo tak, ako sú.
  */
 
 declare(strict_types=1);
@@ -18,7 +19,8 @@ final class Response
         private int $status,
         private mixed $data,
         private array $headers = [],
-        private string $redirect = ''
+        private string $redirect = '',
+        private ?string $body = null
     ) {
     }
 
@@ -38,6 +40,36 @@ final class Response
     public static function redirect(string $url, int $status = 303): self
     {
         return new self($status, null, ['Location' => $url], $url);
+    }
+
+    /**
+     * Celá stránka: telo, typ obsahu a ďalšie hlavičky. Stránka sa neukladá do vyrovnávacej pamäte.
+     *
+     * @param array<string,string> $headers Ďalšie hlavičky (napr. X-Robots-Tag).
+     */
+    public static function page(
+        string $body,
+        string $contentType = 'text/html; charset=utf-8',
+        int $status = 200,
+        array $headers = []
+    ): self {
+        return new self($status, null, ['Content-Type' => $contentType] + $headers, '', $body);
+    }
+
+    /**
+     * Či je odpoveď celá stránka (page()).
+     */
+    public function isPage(): bool
+    {
+        return null !== $this->body;
+    }
+
+    /**
+     * Telo stránky, prázdny reťazec pri JSON alebo presmerovaní.
+     */
+    public function body(): string
+    {
+        return $this->body ?? '';
     }
 
     public function status(): int

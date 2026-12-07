@@ -24,7 +24,7 @@ class Feed {
 	}
 
 	/**
-	 * Ak požiadavka obsahuje platný token odberu, vypíše kalendár a skončí.
+	 * Ak požiadavka obsahuje token odberu, vypíše kalendár (alebo 404 pri neplatnom tvare/tokene) a skončí.
 	 */
 	public static function serve(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odber chránený vlastným tajným tokenom.
@@ -32,20 +32,6 @@ class Feed {
 		if ( '' === $raw ) {
 			return;
 		}
-		if ( ! preg_match( '/^(\d+)-([a-f0-9]{32})(\.ics)?$/', $raw, $m ) ) {
-			status_header( 404 );
-			exit;
-		}
-		$ics = Manager::feed( (int) $m[1], $m[2] );
-		if ( null === $ics ) {
-			status_header( 404 );
-			exit;
-		}
-		nocache_headers();
-		header( 'Content-Type: text/calendar; charset=utf-8' );
-		header( 'Content-Disposition: inline; filename="rezervacie.ics"' );
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/calendar, hodnoty escapuje Ical::build() podľa RFC 5545.
-		echo $ics;
-		exit;
+		\Rezervacie\Bridge\Page::send( Manager::feed_page( $raw ) );
 	}
 }

@@ -48,6 +48,14 @@ final class ApiTest extends TestCase
         self::assertSame(['ok' => true], $j->data());
         self::assertSame(['X-A' => '1'], $j->headers());
         self::assertSame('', $j->redirectUrl());
+        self::assertFalse($j->isPage());
+        self::assertSame('', $j->body());
+        $p = Response::page('<p>x</p>', 'text/html; charset=utf-8', 404, ['X-Robots-Tag' => 'noindex']);
+        self::assertTrue($p->isPage());
+        self::assertSame('<p>x</p>', $p->body());
+        self::assertSame(404, $p->status());
+        self::assertSame(['Content-Type' => 'text/html; charset=utf-8', 'X-Robots-Tag' => 'noindex'], $p->headers());
+        self::assertTrue(Response::page('')->isPage(), 'aj prázdna stránka je stránka');
         $r = Response::redirect('https://checkout.example/x');
         self::assertSame(303, $r->status());
         self::assertSame('https://checkout.example/x', $r->redirectUrl());
@@ -81,7 +89,7 @@ final class ApiTest extends TestCase
             self::assertArrayNotHasKey($key, $seen, 'trasa dvakrát: ' . $key);
             $seen[$key] = true;
         }
-        self::assertCount(25, $seen);
+        self::assertCount(26, $seen);
     }
 
     public function testRouterFindAndHandle(): void

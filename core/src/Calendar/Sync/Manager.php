@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Prenota\Core\Calendar\Sync;
 
+use Prenota\Core\Api\Response;
 use Prenota\Core\Calendar\Ical;
 use Prenota\Core\Domain\Booking;
 use Prenota\Core\Domain\Format;
@@ -512,6 +513,28 @@ final class Manager
         /* translators: %s: business (and, if set, staff member) name used as the calendar title. */
         $calendarTitle = sprintf(__('%s – bookings', 'rezervacie'), $name);
         return Ical::build($events, $calendarTitle, $tz);
+    }
+
+    /**
+     * Verejný koncový bod odberu (?rzv_ical=<raw>): overí tvar vstupu a vráti kalendár alebo 404.
+     *
+     * @param string $raw Hodnota parametra rzv_ical (pracovník-token, voliteľne s koncovkou .ics).
+     */
+    public function feedPage(string $raw): Response
+    {
+        if (!preg_match('/^(\d+)-([a-f0-9]{32})(\.ics)?$/', $raw, $m)) {
+            return Response::page('', 'text/html; charset=utf-8', 404);
+        }
+        $ics = $this->feed((int) $m[1], $m[2]);
+        if (null === $ics) {
+            return Response::page('', 'text/html; charset=utf-8', 404);
+        }
+        return Response::page(
+            $ics,
+            'text/calendar; charset=utf-8',
+            200,
+            ['Content-Disposition' => 'inline; filename="rezervacie.ics"']
+        );
     }
 
     /**

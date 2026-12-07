@@ -184,6 +184,102 @@ final class PaymentApiTest extends DomainTestCase
     /**
      * @dataProvider databases
      */
+    public function testQrPageShowsPendingInstructionsWithQrAndIban(string $driver): void
+    {
+        $t = $this->kernel($driver, [
+            'qr_enabled' => true, 'iban' => 'SK8975000000000012345671', 'business_name' => 'Krása s.r.o.',
+        ]);
+        $p  = $t->kernel->get(Payments::class);
+        $id = $p->create(['booking_id' => 7, 'method' => 'pending', 'amount' => 20]);
+
+        [$route, $args] = $this->findRoute($t, 'GET', '/qr/' . $id);
+        $req = (new Request('GET', '/qr/' . $id, ['k' => $p->sign($id)]))->withParams($args);
+        $res = $t->kernel->get(Router::class)->handle($route, $req);
+
+        self::assertSame(200, $res->status());
+        self::assertSame(
+            ['Content-Type' => 'text/html; charset=utf-8', 'X-Robots-Tag' => 'noindex'],
+            $res->headers()
+        );
+        $body = $res->body();
+        self::assertStringContainsString('Scan the QR code in your banking app.', $body);
+        self::assertStringContainsString('data-qr="', $body);
+        self::assertStringContainsString('IBAN', $body);
+        self::assertStringContainsString($t->kernel->get(Format::class)->money(20), $body);
+        self::assertStringContainsString('Krása s.r.o.', $body);
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testQrPageShowsAlreadySettledMessageWhenPaid(string $driver): void
+    {
+        $t  = $this->kernel($driver, ['qr_enabled' => true]);
+        $p  = $t->kernel->get(Payments::class);
+        $id = $p->create(['voucher_id' => 3, 'method' => 'pending', 'amount' => 10, 'status' => 'paid']);
+
+        $body = $t->kernel->get(PaymentApi::class)->qrPage(
+            new Request('GET', '', ['id' => (string) $id, 'k' => $p->sign($id)])
+        )->body();
+
+        self::assertStringContainsString('This payment is already settled. Thank you.', $body);
+        self::assertStringNotContainsString('data-qr="', $body);
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testQrPageShowsNoLongerValidWhenCancelled(string $driver): void
+    {
+        $t  = $this->kernel($driver, ['qr_enabled' => true]);
+        $p  = $t->kernel->get(Payments::class);
+        $id = $p->create(['booking_id' => 1, 'method' => 'pending', 'amount' => 10, 'status' => 'cancelled']);
+
+        $body = $t->kernel->get(PaymentApi::class)->qrPage(
+            new Request('GET', '', ['id' => (string) $id, 'k' => $p->sign($id)])
+        )->body();
+
+        self::assertStringContainsString('This payment is no longer valid.', $body);
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testQrPageThrows404WhenSignatureInvalid(string $driver): void
+    {
+        $t  = $this->kernel($driver, ['qr_enabled' => true]);
+        $id = $t->kernel->get(Payments::class)->create(['booking_id' => 1, 'method' => 'pending', 'amount' => 10]);
+        try {
+            $t->kernel->get(PaymentApi::class)->qrPage(new Request('GET', '', ['id' => (string) $id, 'k' => 'bad']));
+            self::fail('Expected DomainError for an invalid signature.');
+        } catch (DomainError $e) {
+            self::assertSame('rzv_404', $e->errorCode());
+            self::assertSame(404, $e->status());
+        }
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testQrPageThrows404WhenQrDisabled(string $driver): void
+    {
+        $t  = $this->kernel($driver); // bez qr_enabled.
+        $p  = $t->kernel->get(Payments::class);
+        $id = $p->create(['booking_id' => 1, 'method' => 'pending', 'amount' => 10]);
+        try {
+            $t->kernel->get(PaymentApi::class)->qrPage(
+                new Request('GET', '', ['id' => (string) $id, 'k' => $p->sign($id)])
+            );
+            self::fail('Expected DomainError when qr_enabled is off.');
+        } catch (DomainError $e) {
+            self::assertSame('rzv_404', $e->errorCode());
+            self::assertSame(404, $e->status());
+        }
+    }
+
+    /**
+     * @dataProvider databases
+     */
     public function testStripeReturnVerifiesSessionAndRedirectsWithPaidFlag(string $driver): void
     {
         $t = $this->kernel($driver);

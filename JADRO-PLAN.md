@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL). F4 hotová 7. 12. (doména v `core/src/Domain` a `core/src/Calendar/Sync`, `DomainError`, porty Formatter, Options, Scheduler, 638 testov jadra). F5 hotová 7. 12. (`core/src/Api`: Request, Response, Routes, Router, PublicApi, AdminApi, PaymentApi; vrstva `Bridge\Rest`; snímok odpovedí f10-rest pred a po zhodný).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL). F4 hotová 7. 12. (doména v `core/src/Domain` a `core/src/Calendar/Sync`, `DomainError`, porty Formatter, Options, Scheduler, 638 testov jadra). F5 hotová 7. 12. (`core/src/Api`: Request, Response, Routes, Router, PublicApi, AdminApi, PaymentApi; vrstva `Bridge\Rest`; snímok odpovedí f10-rest pred a po zhodný). F6 hotová 7. 12. (`core/src/Page`: VoucherPage, RatingPage; QR stránka v `PaymentApi`, odber .ics v `Calendar\Sync\Manager::feedPage`; `Response::page`, `Bridge\Page`, `Html::url`; 17 stránok f11-pages pred a po zhodných, 808 testov jadra).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -102,6 +102,8 @@ materko/prenota
 - F4: návratová adresa OAuth Google je koncový bod WordPressu. Jadro ju dostane ako parameter.
 - F5: `class-rest.php` je zoznam trás. Trasy `/admin/tree`, `/admin/quickfix` (Listino) a `/qr/{id}` (stránka, F6) obsluhuje `RestLocal` vo WordPresse.
 - F5: jadro a plugin kontroluje phpstan s `phpVersion: 80000`. Kontrola našla typ `true` (PHP 8.2) v `Booking::canCustomerCancel`.
+- F6: stránku zostaví jadro ako `Response::page`. Vrstva zostaví `Request` z `$_GET`, `$_POST` a metódy, `Bridge\Page::send` pošle stav, `nocache_headers`, hlavičky a telo.
+- F6: pri neznámom tokene jadro vráti `null` a WordPress zobrazí bežnú stránku (ako predtým). Trasa `/qr/{id}` je v jadre, `RestLocal` obsluhuje len strom a rýchlu opravu.
 
 ## 5. Pravidlá počas prestavby
 

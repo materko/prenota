@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Prenota\Core\Tests\Calendar\Sync;
 
+use Prenota\Core\Api\Response;
 use Prenota\Core\Calendar\Sync\Manager;
 use Prenota\Core\Http\HttpResponse;
 use Prenota\Core\Storage\Repository\CalendarRepository;
@@ -54,6 +55,57 @@ final class ManagerTest extends DomainTestCase
     {
         $m = (new TestKernel())->kernel->get(Manager::class);
         self::assertNull($m->feed(0, 'nieje-to-platny-token'));
+    }
+
+    public function testFeedPageReturns404ForInvalidShape(): void
+    {
+        $m   = (new TestKernel())->kernel->get(Manager::class);
+        $res = $m->feedPage('nieje-to-platny-tvar');
+        self::assertTrue($res->isPage());
+        self::assertSame(404, $res->status());
+        self::assertSame('', $res->body());
+    }
+
+    public function testFeedPageReturns404ForValidShapeButWrongToken(): void
+    {
+        $m   = (new TestKernel())->kernel->get(Manager::class);
+        $res = $m->feedPage('3-' . str_repeat('a', 32));
+        self::assertSame(404, $res->status());
+        self::assertSame('', $res->body());
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testFeedPageReturnsIcsForValidTokenWithOrWithoutExtension(string $driver): void
+    {
+        $t  = $this->kernel($driver, ['business_name' => 'Salón Jana']);
+        $db = $t->kernel->db();
+
+        $worker = Fixtures::insert($db, 'workers', ['name' => 'Peter']);
+        Fixtures::insert(
+            $db,
+            'bookings',
+            [
+                'worker_id' => $worker,
+                'status'    => 'confirmed',
+                'start_at'  => '2027-03-15 10:00:00',
+                'end_at'    => '2027-03-15 11:00:00',
+            ]
+        );
+
+        $m     = $t->kernel->get(Manager::class);
+        $token = $m->feedToken($worker);
+
+        $res = $m->feedPage($worker . '-' . $token);
+        self::assertInstanceOf(Response::class, $res);
+        self::assertSame(200, $res->status());
+        self::assertSame('text/calendar; charset=utf-8', $res->headers()['Content-Type']);
+        self::assertSame('inline; filename="rezervacie.ics"', $res->headers()['Content-Disposition']);
+        self::assertStringContainsString('BEGIN:VCALENDAR', $res->body());
+
+        $resIcs = $m->feedPage($worker . '-' . $token . '.ics');
+        self::assertSame($res->body(), $resIcs->body());
     }
 
     /**

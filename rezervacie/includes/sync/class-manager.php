@@ -211,6 +211,15 @@ class Manager {
 	}
 
 	/**
+	 * Verejný koncový bod odberu (?rzv_ical=<raw>): overí tvar vstupu a vráti kalendár alebo 404.
+	 *
+	 * @param string $raw Hodnota parametra rzv_ical (pracovník-token, voliteľne s koncovkou .ics).
+	 */
+	public static function feed_page( string $raw ): \Prenota\Core\Api\Response {
+		return self::core()->feedPage( $raw );
+	}
+
+	/**
 	 * Udalosť kalendára pre rezerváciu.
 	 *
 	 * @param array<string,mixed> $b   Rezervácia.

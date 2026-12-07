@@ -33,4 +33,9 @@ interface Urls
      * @param array<string,string|int> $query Ďalšie parametre adresy.
      */
     public function admin(string $page, array $query = []): string;
+
+    /**
+     * Verejný súbor aplikácie, napr. asset('assets/vendor/qrcode.js').
+     */
+    public function asset(string $path): string;
 }

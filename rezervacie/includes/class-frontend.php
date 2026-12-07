@@ -202,12 +202,12 @@ class Frontend {
 		if ( empty( $_GET['rzv_voucher'] ) ) {
 			return;
 		}
-		$v = Vouchers::by_token( sanitize_text_field( wp_unslash( $_GET['rzv_voucher'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- viď vyššie.
-		if ( ! $v ) {
+		$token = sanitize_text_field( wp_unslash( $_GET['rzv_voucher'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- viď vyššie.
+		$res   = Bridge\Wp::kernel()->get( \Prenota\Core\Page\VoucherPage::class )->render( $token );
+		if ( null === $res ) {
 			return;
 		}
-		Vouchers::render_print( $v );
-		exit;
+		Bridge\Page::send( $res );
 	}
 
 	/**

@@ -46,6 +46,15 @@ final class Urls implements \Prenota\Core\Port\Urls {
 	}
 
 	/**
+	 * Verejný súbor pluginu.
+	 *
+	 * @param string $path Cesta v plugine, napr. assets/vendor/qrcode.js.
+	 */
+	public function asset( string $path ): string {
+		return REZERVACIE_URL . ltrim( $path, '/' );
+	}
+
+	/**
 	 * Trasa REST relatívne k rzv/v1.
 	 *
 	 * @param string $path Cesta, napr. pay/5.

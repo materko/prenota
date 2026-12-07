@@ -26,10 +26,8 @@ class Rest {
 		add_filter( 'rest_request_before_callbacks', array( RestLocal::class, 'request_locale' ), 10, 3 );
 		Bridge\Rest::register( self::NS );
 
-		$pub    = '__return_true';
 		$adm    = fn() => current_user_can( 'rzv_manage' );
 		$routes = array(
-			array( '/qr/(?P<id>\d+)', 'GET', 'qr_page', $pub ),
 			array( '/admin/tree', 'GET', 'tree_get', $adm ),
 			array( '/admin/tree', 'POST', 'tree_save', $adm ),
 			array( '/admin/quickfix', 'POST', 'quickfix', $adm ),

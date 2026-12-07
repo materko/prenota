@@ -23,7 +23,15 @@ $urls   = [
     ['https://web.example/x?a=1#kotva', ['b' => '2']],
     ['https://web.example/x?a=1&b=2', ['a' => '9']],
 ];
-$out = ['text' => [], 'textarea' => [], 'strip' => [], 'esc' => [], 'is_email' => [], 'email' => [], 'color' => [], 'key' => [], 'url' => []];
+$urlEsc = [
+    '', 'https://web.example/x?a=1&b=2', 'http://web.example/a&b', 'web.example/a?b=1&c=2',
+    '/rezervacia/?a=1&b=2', '#kotva&x', '?a=1&b=2', "mailto:jana@example.com?subject=Ahoj a vitaj & dakujem",
+    'tel:+421900123456', 'javascript:alert(1)', 'data:text/html,<script>alert(1)</script>',
+    'http://web.example/<script>\'xss\'</script>', 'http://web.example/path with spaces',
+    "http://web.example/\r\nInjected: header", 'http://web.example/caf%C3%A9', 'https://web.example/café',
+    'ftp://web.example/f.txt', '  https://web.example/trim  ', 'http://web.example:8080/x?a=1',
+];
+$out = ['text' => [], 'textarea' => [], 'strip' => [], 'esc' => [], 'is_email' => [], 'email' => [], 'color' => [], 'key' => [], 'url' => [], 'url_esc' => []];
 foreach ($inputs as $s) {
     $out['text'][]     = [$s, sanitize_text_field($s)];
     $out['textarea'][] = [$s, sanitize_textarea_field($s)];
@@ -42,6 +50,9 @@ foreach ($keys as $k) {
 }
 foreach ($urls as [$u, $args]) {
     $out['url'][] = [$u, $args, add_query_arg($args, $u)];
+}
+foreach ($urlEsc as $u) {
+    $out['url_esc'][] = [$u, esc_url($u)];
 }
 // Neplatné UTF-8 sa do JSON nedá zapísať, preto vstupy idú v base64.
 array_walk_recursive($out, function (&$v) {

@@ -628,5 +628,83 @@
             },
             "https://web.example/x?a=9&b=2"
         ]
+    ],
+    "url_esc": [
+        [
+            "",
+            ""
+        ],
+        [
+            "https://web.example/x?a=1&b=2",
+            "https://web.example/x?a=1&#038;b=2"
+        ],
+        [
+            "http://web.example/a&b",
+            "http://web.example/a&#038;b"
+        ],
+        [
+            "web.example/a?b=1&c=2",
+            "http://web.example/a?b=1&#038;c=2"
+        ],
+        [
+            "/rezervacia/?a=1&b=2",
+            "/rezervacia/?a=1&#038;b=2"
+        ],
+        [
+            "#kotva&x",
+            "#kotva&#038;x"
+        ],
+        [
+            "?a=1&b=2",
+            "?a=1&#038;b=2"
+        ],
+        [
+            "mailto:jana@example.com?subject=Ahoj a vitaj & dakujem",
+            "mailto:jana@example.com?subject=Ahoj%20a%20vitaj%20&#038;%20dakujem"
+        ],
+        [
+            "tel:+421900123456",
+            "tel:+421900123456"
+        ],
+        [
+            "javascript:alert(1)",
+            ""
+        ],
+        [
+            "data:text/html,<script>alert(1)</script>",
+            ""
+        ],
+        [
+            "http://web.example/<script>'xss'</script>",
+            "http://web.example/script&#039;xss&#039;/script"
+        ],
+        [
+            "http://web.example/path with spaces",
+            "http://web.example/path%20with%20spaces"
+        ],
+        [
+            "http://web.example/\r\nInjected: header",
+            "http://web.example/Injected:%20header"
+        ],
+        [
+            "http://web.example/caf%C3%A9",
+            "http://web.example/caf%C3%A9"
+        ],
+        [
+            "https://web.example/café",
+            "https://web.example/café"
+        ],
+        [
+            "ftp://web.example/f.txt",
+            "ftp://web.example/f.txt"
+        ],
+        [
+            "  https://web.example/trim  ",
+            "https://web.example/trim%20%20"
+        ],
+        [
+            "http://web.example:8080/x?a=1",
+            "http://web.example:8080/x?a=1"
+        ]
     ]
 }

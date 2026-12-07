@@ -38,6 +38,11 @@ final class StaticUrls implements Urls
         return $query ? $url . (str_contains($url, '?') ? '&' : '?') . http_build_query($query) : $url;
     }
 
+    public function asset(string $path): string
+    {
+        return $this->home('/' . ltrim($path, '/'));
+    }
+
     public function admin(string $page, array $query = []): string
     {
         return $this->home('/admin/') . '?' . http_build_query(['page' => $page] + $query);

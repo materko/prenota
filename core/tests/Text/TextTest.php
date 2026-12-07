@@ -86,6 +86,18 @@ final class TextTest extends TestCase
         self::assertSame('https://a.example/', Url::withQuery('https://a.example/?a=1', ['a' => null]));
     }
 
+    public function testEscUrl(): void
+    {
+        foreach (self::fixture()['url_esc'] as [$in, $out]) {
+            // ftp je vo WordPresse povolená schéma, Html::url ju zámerne nepovoľuje (mimo rozsahu pluginu).
+            if (str_starts_with($in, 'ftp:')) {
+                self::assertSame('', Html::url($in), 'esc_url (schéma mimo rozsahu): ' . $in);
+                continue;
+            }
+            self::assertSame($out, Html::url($in), 'esc_url: ' . $in);
+        }
+    }
+
     public function testToken(): void
     {
         $t = Token::random(24);

@@ -51,6 +51,9 @@ final class Rest {
 		} catch ( DomainError $e ) {
 			return Errors::wp( $e );
 		}
+		if ( $res->isPage() ) {
+			Page::send( $res );
+		}
 		if ( '' !== $res->redirectUrl() ) {
 			// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- cieľom je aj externá Stripe Checkout URL, preto wp_safe_redirect nie je použiteľný.
 			wp_redirect( $res->redirectUrl(), $res->status() );

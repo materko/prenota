@@ -13,3 +13,6 @@ Thumbs.db
 
 # Snímok odpovedí REST z dev/tests/f10-rest.php (porovnanie pred a po zmene).
 dev/_rest-snapshot.json
+
+# Snímok výstupu samostatných stránok z dev/tests/f11-pages.php (porovnanie pred a po zmene).
+dev/_pages/

@@ -3,7 +3,6 @@
 /**
  * - Zoznam trás API jadra pod základom rzv/v1 (cesty a mená sa nemenia).
  * - Strom katalógu a rýchlu opravu z Kontroly zatiaľ obsluhuje vrstva (napojenie na Listino).
- * - Stránku QR platby zatiaľ obsluhuje vrstva (F6).
  */
 
 declare(strict_types=1);
@@ -31,6 +30,7 @@ final class Routes
             ['/manage/(?P<token>[a-zA-Z0-9]+)/pay', 'POST', PaymentApi::class, 'managePay', $p],
             ['/quote', 'POST', PaymentApi::class, 'quote', $p],
             ['/pay/(?P<id>\d+)', 'GET', PaymentApi::class, 'payRedirect', $p],
+            ['/qr/(?P<id>\d+)', 'GET', PaymentApi::class, 'qrPage', $p],
             ['/stripe/return', 'GET', PaymentApi::class, 'stripeReturn', $p],
             ['/stripe/webhook', 'POST', PaymentApi::class, 'stripeWebhook', $p],
             ['/voucher-types', 'GET', PaymentApi::class, 'voucherTypes', $p],
