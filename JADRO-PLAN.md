@@ -1,6 +1,6 @@
 # Prenota – plán oddelenia jadra od WordPressu
 
-- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL). F4 hotová 7. 12. (doména v `core/src/Domain` a `core/src/Calendar/Sync`, `DomainError`, porty Formatter, Options, Scheduler, 638 testov jadra). F5 hotová 7. 12. (`core/src/Api`: Request, Response, Routes, Router, PublicApi, AdminApi, PaymentApi; vrstva `Bridge\Rest`; snímok odpovedí f10-rest pred a po zhodný). F6 hotová 7. 12. (`core/src/Page`: VoucherPage, RatingPage; QR stránka v `PaymentApi`, odber .ics v `Calendar\Sync\Manager::feedPage`; `Response::page`, `Bridge\Page`, `Html::url`; 17 stránok f11-pages pred a po zhodných, 808 testov jadra).
+- Stav: návrh z 5. 12. 2026. F0 hotová 5. 12. (verzia 0.6.0, `core/`, opravené testy). F1 hotová 5. 12. (PayBySquare, Ical, Secrets, podpis Stripe, pripomienky v jadre). F2 hotová 5. 12. (porty v `core/src/Port`, `Kernel`, vrstva `includes/bridge`, preklady jadra v POT). F3 hotová 5. 12. (Connection, dialekty, Lock, schéma v jadre, 22 repozitárov, testy nad SQLite aj MySQL). F4 hotová 7. 12. (doména v `core/src/Domain` a `core/src/Calendar/Sync`, `DomainError`, porty Formatter, Options, Scheduler, 638 testov jadra). F5 hotová 7. 12. (`core/src/Api`: Request, Response, Routes, Router, PublicApi, AdminApi, PaymentApi; vrstva `Bridge\Rest`; snímok odpovedí f10-rest pred a po zhodný). F6 hotová 7. 12. (`core/src/Page`: VoucherPage, RatingPage; QR stránka v `PaymentApi`, odber .ics v `Calendar\Sync\Manager::feedPage`; `Response::page`, `Bridge\Page`, `Html::url`; 17 stránok f11-pages pred a po zhodných, 808 testov jadra). F7 hotová 7. 12. (`Storage\Migrator` namiesto `dbDelta` a `migrate_v5`; aktualizácia z 0.3.0, 0.4.0, 0.5.11 a 0.6.0 aj čistá inštalácia dajú rovnaké tabuľky a dáta ako s dbDelta, f-test f12-migrate; 816 testov jadra).
 - Cieľ: jedno jadro v PHP bez WordPressu a nad ním tenká vrstva pre WordPress, Grav a samostatné nasadenie.
 - Postup: jadro rastie po častiach vnútri dnešného pluginu. Plugin po každej fáze funguje a prejde testami.
 - Súvisí: `PRODUKT-REZERVACIE.md` kap. 6 (poradie platforiem), `EMBED.md` (vložený formulár).
@@ -46,8 +46,8 @@ materko/prenota
 - Zip pluginu pre WordPress obsahuje kópiu `core/src`. Inštalácia nepotrebuje Composer.
 - Plugin zostaví jadro cez `Rezervacie\Bridge\Wp::kernel()` pri prvom použití. Triedy v `includes/bridge/` implementujú porty cez funkcie WordPressu.
 - Súbor jadra s textami importuje funkcie: `use function Prenota\Core\__;`. `dev/i18n/build.sh` zlúči texty z `core/src` do `rezervacie.pot`.
-- SQL pluginu je v `core/src/Storage/Repository/`. Plugin ho volá cez `Bridge\Wp::repo( X::class )`. `$wpdb` ostáva len v `bridge/` a v jednorazovej migrácii `Install::migrate_v5` (patrí do F7).
-- Tabuľky sú v `Prenota\Core\Storage\Schema`. WordPress ich zakladá cez `dbDelta( Schema::mysql(…) )`, SQLite cez `Schema::sqlite()`.
+- SQL pluginu je v `core/src/Storage/Repository/`. Plugin ho volá cez `Bridge\Wp::repo( X::class )`. `$wpdb` ostáva len v `bridge/`.
+- Tabuľky sú v `Prenota\Core\Storage\Schema`. `Storage\Migrator` ich založí a aktualizuje v MySQL aj SQLite. WordPress volá `Migrator::schema()` a `migrateV5()`.
 - Testy úložiska bežia nad SQLite v pamäti aj nad MySQL. MySQL potrebuje obraz `prenota-core-php` (`dev/core-php`) a premenné `PRENOTA_TEST_MYSQL_*` (pozri `dev/core.sh`).
 - SQLite triedi text podľa bajtov (Č, Š za Z). MySQL triedi podľa jazyka. Riešiť pri F9 (Grav), napr. vlastným triedením.
 - Formulár `widget.js` a `embed.js` ostávajú bez zmeny. Cesty REST `rzv/v1/...` ostávajú rovnaké vo všetkých vrstvách.
@@ -104,6 +104,10 @@ materko/prenota
 - F5: jadro a plugin kontroluje phpstan s `phpVersion: 80000`. Kontrola našla typ `true` (PHP 8.2) v `Booking::canCustomerCancel`.
 - F6: stránku zostaví jadro ako `Response::page`. Vrstva zostaví `Request` z `$_GET`, `$_POST` a metódy, `Bridge\Page::send` pošle stav, `nocache_headers`, hlavičky a telo.
 - F6: pri neznámom tokene jadro vráti `null` a WordPress zobrazí bežnú stránku (ako predtým). Trasa `/qr/{id}` je v jadre, `RestLocal` obsluhuje len strom a rýchlu opravu.
+- F7: `Migrator` opakuje pravidlá dbDelta pre MySQL: pridá tabuľku, stĺpec (na koniec) a index, zmení typ a predvolenú hodnotu v úvodzovkách. Nič nezmaže.
+- F7: na MariaDB `Migrator` aj dbDelta pri každej aktualizácii prepíšu celočíselné stĺpce (`bigint(20)` proti `BIGINT`). Výsledok je rovnaký, správanie sa nemení.
+- F7: SQLite dostane chýbajúcu tabuľku, stĺpec a index. Typ stĺpca SQLite nemení. `Migrator::run()` je vstup pre Grav a app (schéma, v5, verzia v `rzv_db_version`).
+- F7: chyba príkazu nezastaví migráciu. WordPress chyby zapíše cez `error_log`, rovnako ako dbDelta. Oprávnenia, stránky, cron a predvolené nastavenia ostali v `Install`.
 
 ## 5. Pravidlá počas prestavby
 

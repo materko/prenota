@@ -1,9 +1,10 @@
 <?php
 
 /**
- * - Tabuľky Prenota v jazyku MySQL (zdroj pre WordPress dbDelta aj pre app s MySQL).
+ * - Tabuľky Prenota v jazyku MySQL sú zdroj pre Migrator (WordPress, Grav aj app).
  * - sqlite() prevedie rovnaké tabuľky pre SQLite (Grav, app, testy jadra).
- * - Tabuľky sa nemenia bez migrácie. Formát riadkov (dve medzery za PRIMARY KEY) vyžaduje dbDelta.
+ * - Migrator porovná existujúce tabuľky s týmito príkazmi a doplní rozdiely.
+ * - Formát riadkov ostáva podľa dbDelta: jeden stĺpec alebo index na riadok, dve medzery za PRIMARY KEY.
  */
 
 declare(strict_types=1);
@@ -455,11 +456,44 @@ final class Schema
     }
 
     /**
-     * Prevedie jeden CREATE TABLE z MySQL do SQLite.
+     * Rozloží jeden CREATE TABLE na meno tabuľky, stĺpce a indexy (rovnako ako dbDelta).
+     *
+     * @return array{table:string,columns:array<string,string>,indexes:list<array{line:string,sig:string}>}
+     */
+    public static function parse(string $ddl): array
+    {
+        if (!preg_match('/CREATE TABLE (\w+) \((.*)\)[^)]*$/s', $ddl, $m)) {
+            throw new \LogicException('Unknown DDL: ' . substr($ddl, 0, 60));
+        }
+        $columns = [];
+        $indexes = [];
+        foreach (preg_split('/,\s*\n/', trim($m[2])) ?: [] as $line) {
+            $line = trim($line, " \t\n\r\0\x0B,");
+            if (preg_match('/^(PRIMARY KEY|UNIQUE KEY|KEY)\s+(\w+)?\s*\((.+)\)$/', $line, $k)) {
+                $name      = 'PRIMARY KEY' === $k[1] ? '' : strtolower($k[2]);
+                $cols      = (string) preg_replace('/\(\d+\)/', '', str_replace(' ', '', $k[3]));
+                $indexes[] = ['line' => $line, 'sig' => self::indexSig($k[1], $name, $cols)];
+                continue;
+            }
+            $columns[strtolower((string) strtok($line, ' '))] = $line;
+        }
+        return ['table' => $m[1], 'columns' => $columns, 'indexes' => $indexes];
+    }
+
+    /**
+     * Porovnávací tvar indexu: typ, meno a stĺpce bez dĺžky kľúča.
+     */
+    public static function indexSig(string $type, string $name, string $columns): string
+    {
+        return $type . ' ' . $name . ' (' . $columns . ')';
+    }
+
+    /**
+     * Prevedie jeden CREATE TABLE z MySQL do SQLite (tabuľka a jej indexy).
      *
      * @return list<string>
      */
-    private static function toSqlite(string $ddl): array
+    public static function toSqlite(string $ddl): array
     {
         if (!preg_match('/CREATE TABLE (\w+) \((.*)\)[^)]*$/s', $ddl, $m)) {
             throw new \LogicException('Unknown DDL: ' . substr($ddl, 0, 60));

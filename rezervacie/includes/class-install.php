@@ -7,6 +7,8 @@
 
 namespace Rezervacie;
 
+use Prenota\Core\Storage\Migrator;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -84,34 +86,7 @@ class Install {
 	 * Prechod na DB v5: rozsah otázok, štítky zákazníkov z textu do tabuľky, predvolené štítky.
 	 */
 	public static function migrate_v5(): void {
-		global $wpdb;
-		if ( get_option( 'rzv_migrated_v5' ) ) {
-			return;
-		}
-		$wpdb->query( $wpdb->prepare( "UPDATE %i SET applies = 'selected' WHERE all_services = 0", Db::t( 'fields' ) ) );
-		if ( ! (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', Db::t( 'tags' ) ) ) ) {
-			foreach ( array(
-				array( __( 'VIP', 'rezervacie' ), '#b8860b', 0, __( 'Regular or important customer.', 'rezervacie' ) ),
-				array( __( 'Forgetful', 'rezervacie' ), '#d9534f', 1, __( 'Forgets appointments - worth a reminder call.', 'rezervacie' ) ),
-				array( __( 'Allergy', 'rezervacie' ), '#7b1fa2', 1, __( 'Watch for allergies / contraindications - see note.', 'rezervacie' ) ),
-			) as $i => $t ) {
-				$wpdb->insert(
-					Db::t( 'tags' ),
-					array(
-						'name'     => $t[0],
-						'color'    => $t[1],
-						'alert'    => $t[2],
-						'note'     => $t[3],
-						'priority' => 10 - $i,
-					)
-				);
-			}
-		}
-		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT id, tags FROM %i WHERE tags IS NOT NULL AND tags <> ''", Db::t( 'customers' ) ), ARRAY_A ) ?: array() as $c ) {
-			$names = array_filter( array_map( 'trim', preg_split( '/[,;]+/', (string) $c['tags'] ) ) );
-			Tags::set_names( (int) $c['id'], $names );
-		}
-		update_option( 'rzv_migrated_v5', 1 );
+		Bridge\Wp::kernel()->get( Migrator::class )->migrateV5();
 	}
 
 	/**
@@ -161,16 +136,15 @@ class Install {
 	}
 
 	/**
-	 * Vytvorí alebo aktualizuje všetky tabuľky pluginu cez dbDelta.
+	 * Vytvorí alebo aktualizuje všetky tabuľky pluginu (Migrator v jadre, rovnaký postup ako dbDelta).
 	 */
 	public static function create_tables(): void {
 		global $wpdb;
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		// Tabuľky sú v jadre (Prenota\Core\Storage\Schema), aby ich mali aj Grav a app.
-		$sql = \Prenota\Core\Storage\Schema::mysql( $wpdb->prefix . 'rzv_', $wpdb->get_charset_collate() );
-
-		foreach ( $sql as $q ) {
-			dbDelta( $q );
+		$migrator = Bridge\Wp::kernel()->get( Migrator::class );
+		$migrator->schema( $wpdb->get_charset_collate() );
+		foreach ( $migrator->errors() as $error ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- chybu úpravy tabuľky zapíše aj dbDelta.
+			error_log( 'Rezervacie: ' . $error );
 		}
 	}
 }

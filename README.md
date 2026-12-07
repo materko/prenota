@@ -58,6 +58,7 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f8-kernel.php   # ja
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f9-admin-pages.php   # obrazovky administrácie bez chyby DB
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f10-rest.php   # všetky trasy REST, snímok do dev/_rest-snapshot.json
 sh dev/tests/f11-pages.sh   # samostatné stránky (poukážka, hodnotenie, QR, .ics) do dev/_pages/ na porovnanie pred a po
+sh dev/tests/f12-migrate.sh new.zip after fresh old-<commit>.zip   # aktualizácia zo starej verzie; zipy v C:\tmp\f7, výpis tabuliek do C:\tmp\f7\after
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
