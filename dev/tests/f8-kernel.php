@@ -216,5 +216,11 @@ $ok('urls admin = admin_url', admin_url('admin.php?page=rzv-bookings&edit=5') ==
 $ok('secrets hmac = hash_hmac s wp_salt', hash_hmac('sha256', 'rzv-pay-5', wp_salt('auth')) === $k->secrets()->hmac('rzv-pay-5'));
 $ok('actor userId = get_current_user_id', get_current_user_id() === $k->actor()->userId());
 $ok('translator siteLocale = get_locale', get_locale() === $k->translator()->siteLocale());
+wp_clear_scheduled_hook('rzv_f8_once');
+$k->scheduler()->once('rzv_f8_once');
+$first = wp_next_scheduled('rzv_f8_once');
+$k->scheduler()->once('rzv_f8_once', time() + 3600);
+$ok('scheduler once = wp_schedule_single_event, druhýkrát nič', $first && $first === wp_next_scheduled('rzv_f8_once'));
+wp_clear_scheduled_hook('rzv_f8_once');
 
 echo $fail ? "\nZLYHALO: $fail\n" : "\nVšetko OK\n";

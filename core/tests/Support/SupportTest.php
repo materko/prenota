@@ -122,6 +122,23 @@ final class SupportTest extends TestCase
         self::assertSame('https://firma.example/?page=7&a=1', $q->booking(['a' => '1']));
     }
 
+    public function testListScheduler(): void
+    {
+        $s = new \Prenota\Core\Support\ListScheduler();
+        $s->once('rezervacie_x');
+        $s->once('rezervacie_x', 99);
+        $s->once('rezervacie_y', 50);
+        self::assertSame(['rezervacie_x' => 0, 'rezervacie_y' => 50], $s->queued, 'druhé naplánovanie sa ignoruje');
+        $e   = new ListenerEvents();
+        $ran = [];
+        $e->listen('rezervacie_x', function () use (&$ran): void {
+            $ran[] = 'x';
+        });
+        $s->run($e);
+        self::assertSame(['x'], $ran);
+        self::assertSame([], $s->queued);
+    }
+
     public function testActor(): void
     {
         $m = Actor::manager();

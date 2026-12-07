@@ -21,6 +21,7 @@ use Prenota\Core\Storage\FileLock;
 use Prenota\Core\Storage\PdoConnection;
 use Prenota\Core\Support\ArrayCache;
 use Prenota\Core\Support\ArrayOptions;
+use Prenota\Core\Support\ListScheduler;
 use Prenota\Core\Support\PlainFormatter;
 use Prenota\Core\Support\ArrayConfig;
 use Prenota\Core\Support\FixedClock;
@@ -48,6 +49,7 @@ final class TestKernel implements MailTransport, HttpClient
 
     public FixedClock $clock;
     public StaticActor $actor;
+    public ListScheduler $scheduler;
     public Kernel $kernel;
 
     /**
@@ -56,9 +58,10 @@ final class TestKernel implements MailTransport, HttpClient
      */
     public function __construct(array $config = [], ?Translator $translator = null, ?Connection $db = null)
     {
-        $this->clock  = FixedClock::at('2027-03-10 14:00:00', 'Europe/Bratislava');
-        $this->actor  = new StaticActor(Actor::guest());
-        $this->kernel = new Kernel(
+        $this->clock     = FixedClock::at('2027-03-10 14:00:00', 'Europe/Bratislava');
+        $this->actor     = new StaticActor(Actor::guest());
+        $this->scheduler = new ListScheduler();
+        $this->kernel    = new Kernel(
             $this->clock,
             new ArrayConfig($config),
             $translator ?? new NullTranslator(),
@@ -72,6 +75,7 @@ final class TestKernel implements MailTransport, HttpClient
             new FileLock(sys_get_temp_dir()),
             new PlainFormatter($this->clock),
             new ArrayOptions(),
+            $this->scheduler,
             'test-secret'
         );
     }

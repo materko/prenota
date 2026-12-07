@@ -19,6 +19,7 @@ use Prenota\Core\Port\Connection;
 use Prenota\Core\Port\Events;
 use Prenota\Core\Port\Formatter;
 use Prenota\Core\Port\Options;
+use Prenota\Core\Port\Scheduler;
 use Prenota\Core\Storage\Repository\Repository;
 use Prenota\Core\Port\HttpClient;
 use Prenota\Core\Port\Lock;
@@ -57,6 +58,7 @@ final class Kernel
         private Lock $lock,
         private Formatter $formatter,
         private Options $options,
+        private Scheduler $scheduler,
         private string $secret
     ) {
     }
@@ -101,6 +103,11 @@ final class Kernel
     public function options(): Options
     {
         return $this->options;
+    }
+
+    public function scheduler(): Scheduler
+    {
+        return $this->scheduler;
     }
 
     /**

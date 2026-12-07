@@ -36,6 +36,7 @@ final class Wp {
 					new Lock(),
 					new Formatter(),
 					new Options(),
+					new Scheduler(),
 					wp_salt( 'auth' )
 				)
 			);
