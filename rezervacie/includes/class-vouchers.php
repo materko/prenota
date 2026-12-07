@@ -7,8 +7,6 @@
 
 namespace Rezervacie;
 
-use Prenota\Core\Storage\Repository\VoucherRepository;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -25,11 +23,7 @@ class Vouchers {
 	 * @return array<int|string,string>
 	 */
 	public static function kinds(): array {
-		return array(
-			'value'   => __( 'Value (amount)', 'rezervacie' ),
-			'service' => __( 'For a service', 'rezervacie' ),
-			'pass'    => __( 'Pass (number of visits)', 'rezervacie' ),
-		);
+		return self::core()->kinds();
 	}
 	/**
 	 * Popisy hodnôt (STATUSES) v jazyku používateľa.
@@ -37,13 +31,7 @@ class Vouchers {
 	 * @return array<int|string,string>
 	 */
 	public static function statuses(): array {
-		return array(
-			'unpaid'    => _x( 'Unpaid', 'voucher status', 'rezervacie' ),
-			'active'    => __( 'Active', 'rezervacie' ),
-			'used'      => __( 'Used up', 'rezervacie' ),
-			'expired'   => __( 'Expired', 'rezervacie' ),
-			'cancelled' => _x( 'Cancelled', 'voucher status', 'rezervacie' ),
-		);
+		return self::core()->statuses();
 	}
 
 	/**
@@ -53,11 +41,7 @@ class Vouchers {
 	 * @return array<string,mixed>|null Riadok poukážky alebo null.
 	 */
 	public static function find( string $code ): ?array {
-		$code = Coupons::normalize( $code );
-		if ( '' === $code ) {
-			return null;
-		}
-		return self::repo()->findByCode( $code );
+		return self::core()->find( $code );
 	}
 
 	/**
@@ -67,10 +51,7 @@ class Vouchers {
 	 * @return array<string,mixed>|null Riadok poukážky alebo null.
 	 */
 	public static function by_token( string $token ): ?array {
-		if ( ! preg_match( '/^[a-zA-Z0-9]{20,64}$/', $token ) ) {
-			return null;
-		}
-		return self::repo()->findByToken( $token );
+		return self::core()->byToken( $token );
 	}
 
 	/**
@@ -83,38 +64,7 @@ class Vouchers {
 	 * @return array<string,mixed>|\WP_Error Pole ['amount' => float, 'entries' => int] alebo chyba.
 	 */
 	public static function check_for_booking( array $v, int $service_id, float $service_price, float $remaining ) {
-		if ( 'unpaid' === $v['status'] ) {
-			return new \WP_Error( 'rzv_voucher', __( 'The voucher has not been paid yet.', 'rezervacie' ) );
-		}
-		if ( 'active' !== $v['status'] ) {
-			// translators: %s: voucher status.
-			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher is no longer valid (%s).', 'rezervacie' ), self::statuses()[ $v['status'] ] ?? $v['status'] ) );
-		}
-		if ( $v['valid_to'] && wp_date( 'Y-m-d' ) > $v['valid_to'] ) {
-			// translators: %s: expiry date.
-			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher expired on %s.', 'rezervacie' ), self::date( $v['valid_to'] ) ) );
-		}
-		if ( 'value' === $v['kind'] ) {
-			if ( (float) $v['balance'] <= 0 ) {
-				return new \WP_Error( 'rzv_voucher', __( 'The voucher has been used up.', 'rezervacie' ) );
-			}
-			return array(
-				'amount'  => round( min( (float) $v['balance'], $remaining ), 2 ),
-				'entries' => 0,
-			);
-		}
-		if ( (int) $v['service_id'] !== $service_id ) {
-			$s = Db::row( 'services', (int) $v['service_id'] );
-			// translators: %s: service name.
-			return new \WP_Error( 'rzv_voucher', sprintf( __( 'The voucher is valid only for the service: %s.', 'rezervacie' ), $s['name'] ?? '?' ) );
-		}
-		if ( (int) $v['entries_left'] <= 0 ) {
-			return new \WP_Error( 'rzv_voucher', __( 'The voucher has been used up.', 'rezervacie' ) );
-		}
-		return array(
-			'amount'  => round( min( $service_price, $remaining ), 2 ),
-			'entries' => 1,
-		);
+		return Bridge\Errors::call( fn() => self::core()->checkForBooking( $v, $service_id, $service_price, $remaining ) );
 	}
 
 	/**
@@ -127,18 +77,7 @@ class Vouchers {
 	 * @param string   $note       Poznámka.
 	 */
 	public static function redeem( int $voucher_id, ?int $booking_id, float $amount, int $entries, string $note = '' ): void {
-		self::repo()->insertUse(
-			array(
-				'voucher_id' => $voucher_id,
-				'booking_id' => $booking_id,
-				'amount'     => $amount,
-				'entries'    => $entries,
-				'note'       => $note,
-				'created_at' => Db::now(),
-			)
-		);
-		self::repo()->reduceBalance( $voucher_id, $amount, $entries );
-		self::repo()->markUsedIfDepleted( $voucher_id );
+		self::core()->redeem( $voucher_id, $booking_id, $amount, $entries, $note );
 	}
 
 	/**
@@ -147,10 +86,7 @@ class Vouchers {
 	 * @param int $booking_id ID rezervácie.
 	 */
 	public static function refund_booking( int $booking_id ): void {
-		foreach ( self::repo()->usesForBooking( $booking_id ) as $u ) {
-			self::repo()->refundUse( (int) $u['voucher_id'], (float) $u['amount'], (int) $u['entries'] );
-			self::repo()->deleteUse( (int) $u['id'] );
-		}
+		self::core()->refundBooking( $booking_id );
 	}
 
 	/**
@@ -160,69 +96,7 @@ class Vouchers {
 	 * @return array<string,mixed>|\WP_Error Riadok poukážky alebo chyba.
 	 */
 	public static function order( array $d ) {
-		$type = Db::row( 'voucher_types', (int) ( $d['type_id'] ?? 0 ) );
-		if ( ! $type || ! $type['active'] || ! $type['sell_online'] ) {
-			return new \WP_Error( 'rzv_input', __( 'This voucher is not available.', 'rezervacie' ) );
-		}
-		$name  = sanitize_text_field( $d['buyer_name'] ?? '' );
-		$email = sanitize_email( $d['buyer_email'] ?? '' );
-		if ( '' === $name || ! is_email( $email ) ) {
-			return new \WP_Error( 'rzv_input', __( 'Enter a name and a valid e-mail address.', 'rezervacie' ) );
-		}
-		$price       = (float) $type['price'];
-		$discount    = 0.0;
-		$coupon_code = null;
-		if ( ! empty( $d['coupon'] ) ) {
-			$c = Coupons::find( (string) $d['coupon'] );
-			if ( ! $c ) {
-				return new \WP_Error( 'rzv_coupon', __( 'This discount code does not exist.', 'rezervacie' ) );
-			}
-			$disc = Coupons::discount( $c, 'vouchers', $price, 0, $email );
-			if ( is_wp_error( $disc ) ) {
-				return $disc;
-			}
-			$discount    = $disc;
-			$coupon_code = $c['code'];
-		}
-		$v = self::create_from_type(
-			$type,
-			array(
-				'price'       => $price,
-				'discount'    => $discount,
-				'coupon_code' => $coupon_code,
-				'buyer_name'  => $name,
-				'buyer_email' => $email,
-				'buyer_phone' => Customers::phone( $d['buyer_phone'] ?? '' ),
-				'recipient'   => sanitize_text_field( $d['recipient'] ?? '' ),
-				'message'     => sanitize_textarea_field( $d['message'] ?? '' ),
-				'status'      => 'unpaid',
-				'source'      => 'web',
-			)
-		);
-		if ( $coupon_code ) {
-			Coupons::count_use( $coupon_code );
-		}
-		$to_pay = round( $price - $discount, 2 );
-		if ( $to_pay <= 0 ) {
-			self::activate( (int) $v['id'] );
-			return self::get( (int) $v['id'] );
-		}
-		Payments::create(
-			array(
-				'voucher_id' => (int) $v['id'],
-				'method'     => 'pending',
-				'amount'     => $to_pay,
-			)
-		);
-		$v = self::get( (int) $v['id'] );
-		Mailer::voucher_order( $v );
-		Mailer::admin_text(
-			/* translators: %s: voucher code. */
-			sprintf( __( 'Voucher order %s', 'rezervacie' ), $v['code'] ),
-			$v['name'] . ' – ' . Settings::money( $to_pay ) . "\n" . $name . ' ' . $email
-			. "\n\n" . admin_url( 'admin.php?page=rzv-vouchers&edit=' . $v['id'] )
-		);
-		return $v;
+		return Bridge\Errors::call( fn() => self::core()->order( $d ) );
 	}
 
 	/**
@@ -233,24 +107,7 @@ class Vouchers {
 	 * @return array<string,mixed> Riadok vytvorenej poukážky.
 	 */
 	public static function create_from_type( array $type, array $extra ): array {
-		$row                 = array(
-			'code'          => self::generate_code(),
-			'token'         => Booking::token(),
-			'type_id'       => (int) $type['id'],
-			'kind'          => $type['kind'],
-			'name'          => $type['name'],
-			'service_id'    => 'value' === $type['kind'] ? null : (int) $type['service_id'],
-			'initial_value' => 'value' === $type['kind'] ? (float) $type['value'] : (float) $type['price'],
-			'balance'       => 'value' === $type['kind'] ? (float) $type['value'] : 0,
-			'entries_total' => 'pass' === $type['kind'] ? max( 1, (int) $type['entries'] ) : ( 'service' === $type['kind'] ? 1 : 0 ),
-			'price'         => (float) $type['price'],
-			'locale'        => I18n::current(),
-			'created_at'    => Db::now(),
-		);
-		$row['entries_left'] = $row['entries_total'];
-		$row                 = array_merge( $row, $extra );
-		$id                  = self::repo()->insert( $row );
-		return self::get( $id );
+		return self::core()->createFromType( $type, $extra );
 	}
 
 	/**
@@ -261,26 +118,7 @@ class Vouchers {
 	 * @return array<string,mixed>|null Aktuálny riadok poukážky.
 	 */
 	public static function activate( int $id, bool $send = true ): ?array {
-		$v = self::get( $id );
-		if ( ! $v || 'unpaid' !== $v['status'] ) {
-			return $v;
-		}
-		$type = $v['type_id'] ? Db::row( 'voucher_types', (int) $v['type_id'] ) : null;
-		$days = $type ? (int) $type['validity_days'] : 365;
-		self::repo()->update(
-			$id,
-			array(
-				'status'       => 'active',
-				'activated_at' => Db::now(),
-				'valid_to'     => $v['valid_to'] ?: wp_date( 'Y-m-d', time() + max( 1, $days ) * DAY_IN_SECONDS ),
-			)
-		);
-		$v = self::get( $id );
-		do_action( 'rezervacie_voucher_activated', $v );
-		if ( $send && $v['buyer_email'] ) {
-			Mailer::voucher( $v );
-		}
-		return $v;
+		return self::core()->activate( $id, $send );
 	}
 
 	/**
@@ -290,7 +128,7 @@ class Vouchers {
 	 * @return array<string,mixed>|null Riadok poukážky alebo null.
 	 */
 	public static function get( int $id ): ?array {
-		return Db::row( 'vouchers', $id );
+		return self::core()->get( $id );
 	}
 
 	/**
@@ -299,16 +137,7 @@ class Vouchers {
 	 * @return string Kód v tvare PREDPONA-XXXX-XXXX.
 	 */
 	public static function generate_code(): string {
-		$alpha  = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-		$prefix = Coupons::normalize( (string) Settings::get( 'voucher_prefix', 'DAR' ) );
-		do {
-			$s = '';
-			for ( $i = 0; $i < 8; $i++ ) {
-				$s .= $alpha[ random_int( 0, strlen( $alpha ) - 1 ) ];
-			}
-			$code = ( $prefix ? $prefix . '-' : '' ) . substr( $s, 0, 4 ) . '-' . substr( $s, 4 );
-		} while ( self::find( $code ) );
-		return $code;
+		return self::core()->generateCode();
 	}
 
 	/**
@@ -318,7 +147,7 @@ class Vouchers {
 	 * @return string URL s tokenom poukážky.
 	 */
 	public static function url( array $v ): string {
-		return add_query_arg( 'rzv_voucher', $v['token'], home_url( '/' ) );
+		return self::core()->url( $v );
 	}
 
 	/**
@@ -328,12 +157,7 @@ class Vouchers {
 	 * @return string Popis hodnoty.
 	 */
 	public static function value_label( array $v ): string {
-		if ( 'value' === $v['kind'] ) {
-			return Settings::money( $v['initial_value'] );
-		}
-		$s    = Db::row( 'services', (int) $v['service_id'] );
-		$name = $s['name'] ?? __( 'service', 'rezervacie' );
-		return 'pass' === $v['kind'] ? $v['entries_total'] . '× ' . $name : $name;
+		return self::core()->valueLabel( $v );
 	}
 
 	/**
@@ -343,8 +167,7 @@ class Vouchers {
 	 * @return string Popis zostatku.
 	 */
 	public static function remaining_label( array $v ): string {
-		// translators: 1: entries left, 2: total entries.
-		return 'value' === $v['kind'] ? Settings::money( $v['balance'] ) : sprintf( __( '%1$d / %2$d entries', 'rezervacie' ), (int) $v['entries_left'], (int) $v['entries_total'] );
+		return self::core()->remainingLabel( $v );
 	}
 
 	/**
@@ -353,7 +176,7 @@ class Vouchers {
 	 * @return bool True, ak existuje aktívna poukážka.
 	 */
 	public static function has_active(): bool {
-		return self::repo()->hasActive();
+		return self::core()->hasActive();
 	}
 
 	/**
@@ -363,23 +186,14 @@ class Vouchers {
 	 * @return string Formátovaný dátum.
 	 */
 	public static function date( ?string $d ): string {
-		return $d ? wp_date( _x( 'n/j/Y', 'date format', 'rezervacie' ), Db::ts( $d . ' 12:00:00' ), Db::tz() ) : '—';
+		return self::core()->date( $d );
 	}
 
 	/**
 	 * Zruší nezaplatené objednávky staršie ako voucher_pay_days a expiruje staré poukážky.
 	 */
 	public static function cron(): void {
-		$days = max( 1, (int) Settings::get( 'voucher_pay_days', 7 ) );
-		$old  = self::repo()->staleUnpaid( Db::fmt( time() - $days * DAY_IN_SECONDS ) );
-		foreach ( $old as $v ) {
-			self::repo()->update( $v['id'], array( 'status' => 'cancelled' ) );
-			Payments::cancel_pending_for_voucher( $v['id'] );
-			if ( $v['coupon_code'] ) {
-				Coupons::count_use( $v['coupon_code'], -1 );
-			}
-		}
-		self::repo()->expireOld( wp_date( 'Y-m-d' ) );
+		self::core()->cron();
 	}
 
 	/**
@@ -496,9 +310,9 @@ endif;
 	}
 
 	/**
-	 * Repozitár poukážok.
+	 * Doména poukážok v jadre.
 	 */
-	private static function repo(): VoucherRepository {
-		return Bridge\Wp::repo( VoucherRepository::class );
+	private static function core(): \Prenota\Core\Domain\Vouchers {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Vouchers::class );
 	}
 }

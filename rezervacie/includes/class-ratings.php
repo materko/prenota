@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Hodnotenia po návšteve – e-mail so žiadosťou, formulár (?rzv_rate=token), zverejnenie, shortcode.
+ * Logika (url, cron, send_request, for_booking, save, summary, statuses) je v Prenota\Core\Domain\Ratings.
  */
 class Ratings {
 
@@ -22,11 +23,7 @@ class Ratings {
 	 * @return array<int|string,string>
 	 */
 	public static function statuses(): array {
-		return array(
-			'pending'   => __( 'Awaiting approval', 'rezervacie' ),
-			'published' => __( 'Published', 'rezervacie' ),
-			'hidden'    => __( 'Hidden', 'rezervacie' ),
-		);
+		return self::core()->statuses();
 	}
 
 	/**
@@ -44,43 +41,14 @@ class Ratings {
 	 * @return string URL s tokenom rezervácie.
 	 */
 	public static function url( array $b ): string {
-		return add_query_arg( 'rzv_rate', $b['token'], home_url( '/' ) );
+		return self::core()->url( $b );
 	}
 
 	/**
 	 * Cron: dokončenie prebehnutých rezervácií a rozoslanie žiadostí o hodnotenie.
 	 */
 	public static function cron(): void {
-		if ( Settings::get( 'auto_complete' ) ) {
-			self::repo()->completeOverdue( Db::now(), Db::fmt( time() - HOUR_IN_SECONDS ) );
-		}
-		if ( ! Settings::get( 'ratings_enabled' ) ) {
-			return;
-		}
-		$mode = Settings::get( 'ratings_mode', 'internal' );
-		if ( 'external' === $mode && ! Settings::get( 'ratings_external_url' ) ) {
-			return;
-		}
-		$delay = max( 0, (float) Settings::get( 'ratings_delay_hours', 2 ) ) * HOUR_IN_SECONDS;
-		$ids   = self::repo()->pendingRatingRequests(
-			Db::fmt( time() - (int) $delay ),
-			Db::fmt( time() - 7 * DAY_IN_SECONDS ),
-			30
-		);
-		foreach ( $ids as $id ) {
-			self::repo()->markRatingSent( $id, 1 );
-			$b = Booking::get( $id );
-			if ( ! $b || ! $b['email'] ) {
-				continue;
-			}
-			// Jeden zákazník max. jedna žiadosť za 14 dní.
-			$recent = self::repo()->recentRequestCount( (int) $b['customer_id'], Db::fmt( time() - 14 * DAY_IN_SECONDS ) );
-			if ( $recent ) {
-				continue;
-			}
-			self::repo()->markRatingSent( $id, 2 ); // 2 = e-mail odoslaný.
-			self::send_request( $b );
-		}
+		self::core()->cron();
 	}
 
 	/**
@@ -89,12 +57,7 @@ class Ratings {
 	 * @param array<string,mixed> $b Riadok rezervácie.
 	 */
 	public static function send_request( array $b ): void {
-		$mode                 = Settings::get( 'ratings_mode', 'internal' );
-		$link                 = 'external' === $mode ? (string) Settings::get( 'ratings_external_url' ) : self::url( $b );
-		$vars                 = Mailer::vars( $b );
-		$vars['{hodnotenie}'] = $link;
-		$vars['{platba}']     = '';
-		I18n::with( $b['locale'] ?? '', fn() => Mailer::send( $b['email'], strtr( Settings::get( 'tpl_rating_subject' ), $vars ), strtr( Settings::get( 'tpl_rating_body' ), $vars ) ) );
+		self::core()->sendRequest( $b );
 	}
 
 	/**
@@ -104,7 +67,7 @@ class Ratings {
 	 * @return array<string,mixed>|null Riadok hodnotenia alebo null.
 	 */
 	public static function for_booking( int $booking_id ): ?array {
-		return self::repo()->findByBooking( $booking_id );
+		return self::core()->forBooking( $booking_id );
 	}
 
 	/**
@@ -116,36 +79,7 @@ class Ratings {
 	 * @return array<string,mixed>|\WP_Error|null Uložené hodnotenie alebo chyba.
 	 */
 	public static function save( array $b, int $stars, string $comment ) {
-		if ( $stars < 1 || $stars > 5 ) {
-			return new \WP_Error( 'rzv_input', __( 'Please select a star rating.', 'rezervacie' ) );
-		}
-		if ( self::for_booking( (int) $b['id'] ) ) {
-			return new \WP_Error( 'rzv_input', __( 'You have already rated this visit. Thank you!', 'rezervacie' ) );
-		}
-		if ( ! in_array( $b['status'], array( 'completed', 'confirmed' ), true ) || Db::ts( $b['start_at'] ) > time() ) {
-			return new \WP_Error( 'rzv_input', __( 'You can only rate after the visit.', 'rezervacie' ) );
-		}
-		$positive = $stars >= (int) Settings::get( 'ratings_threshold', 4 );
-		self::repo()->insert(
-			array(
-				'booking_id'  => (int) $b['id'],
-				'customer_id' => (int) $b['customer_id'],
-				'service_id'  => (int) $b['service_id'],
-				'worker_id'   => (int) $b['worker_id'] ?: null,
-				'stars'       => $stars,
-				'comment'     => mb_substr( sanitize_textarea_field( $comment ), 0, 2000 ),
-				'status'      => $positive && Settings::get( 'ratings_autopublish' ) ? 'published' : 'pending',
-				'created_at'  => Db::now(),
-			)
-		);
-		$r = self::for_booking( (int) $b['id'] );
-		Mailer::admin_text(
-			/* translators: 1: stars as ★/☆ characters, 2: service name. */
-			sprintf( __( 'New rating %1$s – %2$s', 'rezervacie' ), str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ), $b['service_name'] ),
-			$b['customer_name'] . ' · ' . $b['service_name'] . ' · ' . $b['worker_name'] . "\n\n" . ( $comment ?: __( '(no comment)', 'rezervacie' ) ) . "\n\n" . admin_url( 'admin.php?page=rzv-ratings' )
-		);
-		do_action( 'rezervacie_rating_saved', $r, $b );
-		return $r;
+		return Bridge\Errors::call( fn() => self::core()->save( $b, $stars, $comment ) );
 	}
 
 	/**
@@ -155,11 +89,7 @@ class Ratings {
 	 * @return array<string,mixed> Pole s kľúčmi count (int) a avg (float).
 	 */
 	public static function summary( array $where = array() ): array {
-		$r = self::repo()->summary( $where ) ?: array( 'n' => 0 );
-		return array(
-			'count' => (int) $r['n'],
-			'avg'   => $r['n'] ? round( (float) $r['avg'], 1 ) : 0.0,
-		);
+		return self::core()->summary( $where );
 	}
 
 	/**
@@ -321,6 +251,13 @@ textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px 12
 	public static function stars_html( int $n ): string {
 		// translators: %d: number of stars (0-5).
 		return '<span class="rzv-stars" aria-label="' . esc_attr( sprintf( __( '%d out of 5', 'rezervacie' ), $n ) ) . '">' . str_repeat( '★', $n ) . '<span class="rzv-stars__off">' . str_repeat( '★', 5 - $n ) . '</span></span>';
+	}
+
+	/**
+	 * Doména hodnotení v jadre.
+	 */
+	private static function core(): \Prenota\Core\Domain\Ratings {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Domain\Ratings::class );
 	}
 
 	/**
