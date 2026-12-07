@@ -460,6 +460,44 @@ final class AdminApiTest extends DomainTestCase
     }
 
     /**
+     * @dataProvider databases
+     */
+    public function testBootstrapForManagerAndWorker(string $driver): void
+    {
+        $t  = $this->kernel($driver, ['hours' => ['1' => [['09:00', '17:00']]], 'interval' => '15', 'currency' => '€']);
+        $db = $t->kernel->db();
+        [$w1, $w2, $svc] = $this->worker2AndService($t);
+        $db->update('workers', ['color' => '#123456'], ['id' => $w1]);
+        $addon = Fixtures::insert($db, 'addons', ['name' => 'Masáž', 'price' => 10, 'duration' => 15, 'active' => 1]);
+        $db->insert('service_addon', ['service_id' => $svc, 'addon_id' => $addon]);
+        $t->actor->set(Actor::manager());
+        $d = $this->call($t, 'GET', '/admin/bootstrap')->data();
+        $keys = ['me', 'workers', 'services', 'addons', 'statuses', 'hours', 'interval', 'currency', 'methods'];
+        self::assertSame($keys, array_keys($d));
+        self::assertSame(0, $d['me']);
+        self::assertSame([
+            ['id' => $w1, 'name' => 'Jana', 'color' => '#123456', 'active' => 1],
+            ['id' => $w2, 'name' => 'Peter', 'color' => '', 'active' => 1],
+        ], $d['workers']);
+        self::assertSame([[
+            'id' => $svc, 'name' => 'Strihanie', 'duration' => 60, 'price' => 0.0, 'active' => 1, 'kind' => 'service',
+            'workers' => [$w1], 'addons' => [$addon],
+        ]], $d['services']);
+        self::assertSame([['id' => $addon, 'name' => 'Masáž', 'price' => 10.0, 'duration' => 15]], $d['addons']);
+        self::assertArrayHasKey('awaiting_payment', $d['statuses']);
+        self::assertSame(['1' => [['09:00', '17:00']]], $d['hours']);
+        self::assertSame(15, $d['interval']);
+        self::assertSame('€', $d['currency']);
+        $methods = ['transfer', 'cash', 'card', 'other'];
+        self::assertSame($methods, array_keys($d['methods']), 'bez pending, stripe a voucher');
+
+        $t->actor->set(Actor::worker($w2));
+        $d = $this->call($t, 'GET', '/admin/bootstrap')->data();
+        self::assertSame($w2, $d['me']);
+        self::assertSame([$w2], array_column($d['workers'], 'id'), 'pracovník vidí len seba');
+    }
+
+    /**
      * Dvaja aktívni pracovníci a služba, ktorú robí len prvý z nich.
      *
      * @return array{0:int,1:int,2:int} [worker1, worker2, service]

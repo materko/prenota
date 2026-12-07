@@ -89,7 +89,7 @@ final class ApiTest extends TestCase
             self::assertArrayNotHasKey($key, $seen, 'trasa dvakrát: ' . $key);
             $seen[$key] = true;
         }
-        self::assertCount(26, $seen);
+        self::assertCount(27, $seen);
     }
 
     public function testRouterFindAndHandle(): void

@@ -12,7 +12,8 @@ if [ -z "$REPO_MOUNT" ]; then
   REPO_MOUNT="$(pwd)"
   case "$REPO_MOUNT" in /[a-z]/*) REPO_MOUNT="/mnt$REPO_MOUNT" ;; esac
 fi
-wp() { MSYS_NO_PATHCONV=1 "$CLI" run --rm -v "$REPO_MOUNT:/repo" -w /repo/rezervacie wordpress:cli-php8.3 wp "$@"; }
+# admin-ui sa pripojí do pluginu ako pri behu, aby JSON prekladov mal cestu admin-ui/calendar.js.
+wp() { MSYS_NO_PATHCONV=1 "$CLI" run --rm -v "$REPO_MOUNT:/repo" -v "$REPO_MOUNT/admin-ui:/repo/rezervacie/admin-ui:ro" -w /repo/rezervacie wordpress:cli-php8.3 wp "$@"; }
 
 # Texty jadra (core/src, funkcie Prenota\Core\__ a ďalšie) sa zlúčia do jedného POT.
 wp i18n make-pot ../core/src languages/_core.pot --domain=rezervacie --package-name=Prenota --skip-js --skip-audit

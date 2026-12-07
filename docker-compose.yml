@@ -33,6 +33,7 @@ services:
       - wp:/var/www/html
       - ./rezervacie:/var/www/html/wp-content/plugins/rezervacie
       - ./core/src:/var/www/html/wp-content/plugins/rezervacie/core:ro
+      - ./admin-ui:/var/www/html/wp-content/plugins/rezervacie/admin-ui:ro
       - ../web_page/bscv/wp-dev/bs-cennik:/var/www/html/wp-content/plugins/bs-cennik
       - ./dev/mu-plugins:/var/www/html/wp-content/mu-plugins
 
@@ -50,6 +51,7 @@ services:
       - wp:/var/www/html
       - ./rezervacie:/var/www/html/wp-content/plugins/rezervacie
       - ./core/src:/var/www/html/wp-content/plugins/rezervacie/core:ro
+      - ./admin-ui:/var/www/html/wp-content/plugins/rezervacie/admin-ui:ro
       - ../web_page/bscv/wp-dev/bs-cennik:/var/www/html/wp-content/plugins/bs-cennik
       - ./dev/mu-plugins:/var/www/html/wp-content/mu-plugins
       - ./dev:/dev-scripts:ro

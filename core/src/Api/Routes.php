@@ -38,6 +38,7 @@ final class Routes
             ['/admin/payments', 'POST', PaymentApi::class, 'adminPayment', $m],
             ['/admin/payments/(?P<id>\d+)/paid', 'POST', PaymentApi::class, 'adminPaymentPaid', $m],
             ['/admin/vouchers/(?P<id>\d+)/paid', 'POST', PaymentApi::class, 'adminVoucherPaid', $m],
+            ['/admin/bootstrap', 'GET', AdminApi::class, 'bootstrap', $c],
             ['/admin/calendar', 'GET', AdminApi::class, 'calendar', $c],
             ['/admin/times', 'GET', AdminApi::class, 'times', $c],
             ['/admin/bookings', 'POST', AdminApi::class, 'create', $c],

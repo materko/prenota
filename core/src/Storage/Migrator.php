@@ -107,9 +107,19 @@ final class Migrator
         $db->execute('UPDATE ' . $db->table('fields') . " SET applies = 'selected' WHERE all_services = 0");
         if (!(int) $db->value('SELECT COUNT(*) FROM ' . $db->table('tags'))) {
             $defaults = [
-                [__('VIP'), '#b8860b', 0, __('Regular or important customer.')],
-                [__('Forgetful'), '#d9534f', 1, __('Forgets appointments - worth a reminder call.')],
-                [__('Allergy'), '#7b1fa2', 1, __('Watch for allergies / contraindications - see note.')],
+                [__('VIP', 'rezervacie'), '#b8860b', 0, __('Regular or important customer.', 'rezervacie')],
+                [
+                    __('Forgetful', 'rezervacie'),
+                    '#d9534f',
+                    1,
+                    __('Forgets appointments - worth a reminder call.', 'rezervacie'),
+                ],
+                [
+                    __('Allergy', 'rezervacie'),
+                    '#7b1fa2',
+                    1,
+                    __('Watch for allergies / contraindications - see note.', 'rezervacie'),
+                ],
             ];
             foreach ($defaults as $i => $t) {
                 $row = ['name' => $t[0], 'color' => $t[1], 'alert' => $t[2], 'note' => $t[3], 'priority' => 10 - $i];

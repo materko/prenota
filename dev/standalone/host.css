@@ -1,0 +1,14 @@
+/*
+ * - Vývojový hostiteľ admin-ui: základné písmo, tlačidlá a polia, ktoré vo WordPresse dodá administrácia.
+ */
+body { margin: 0; padding: 16px 24px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2327; background: #f0f0f1; }
+h1 { font-size: 23px; font-weight: 400; display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
+.rzv-dev-note { color: #646970; margin: 0 0 8px; }
+.button { display: inline-block; padding: 0 10px; min-height: 30px; line-height: 28px; border: 1px solid #2271b1; border-radius: 3px; background: #f6f7f7; color: #2271b1; font-size: 13px; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+.button:hover { background: #f0f0f1; }
+.button-primary { background: #2271b1; color: #fff; }
+.button-primary:hover { background: #135e96; }
+.button-link-delete { color: #b32d2e; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.button:disabled { opacity: .5; cursor: default; }
+input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], input[type=number], select, textarea { font: inherit; padding: 2px 6px; min-height: 30px; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; }
+.description { color: #646970; }

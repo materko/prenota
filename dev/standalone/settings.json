@@ -1,0 +1,178 @@
+{
+    "business_name": "Demo",
+    "business_email": "demo@example.test",
+    "business_phone": "",
+    "business_address": "",
+    "booking_page": 0,
+    "currency": "€",
+    "hours_before": 1,
+    "days_ahead": 30,
+    "interval": 15,
+    "allow_worker_choice": 1,
+    "waitlist": 0,
+    "waitlist_auto": 1,
+    "require_phone": 1,
+    "terms_url": "",
+    "privacy_url": "",
+    "hours": {
+        "1": {
+            "open": true,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "2": {
+            "open": true,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "3": {
+            "open": true,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "4": {
+            "open": true,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "5": {
+            "open": true,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "6": {
+            "open": false,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        },
+        "7": {
+            "open": false,
+            "intervals": [
+                [
+                    "09:00",
+                    "17:00"
+                ]
+            ]
+        }
+    },
+    "cancel_allowed": 1,
+    "cancel_hours_before": 24,
+    "cancel_policy": "",
+    "email_from_name": "Demo",
+    "email_from": "demo@example.test",
+    "notify_admin": 1,
+    "notify_emails": "",
+    "reminder": 1,
+    "reminder_hours": 24,
+    "reminder_mode": "hours",
+    "reminder_days": 1,
+    "reminder_time": "08:00",
+    "reminder2": 0,
+    "reminder2_hours": 2,
+    "email_footer": "",
+    "tpl_pending_subject": "Rezervácia prijatá – čaká na potvrdenie",
+    "tpl_pending_body": "Dobrý deň {meno},\n\nďakujeme za rezerváciu. Vaša požiadavka čaká na potvrdenie.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
+    "tpl_confirmed_subject": "Rezervácia potvrdená – {sluzba} {datum} {cas}",
+    "tpl_confirmed_body": "Dobrý deň {meno},\n\nvaša rezervácia je potvrdená.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
+    "tpl_cancelled_subject": "Rezervácia zrušená – {sluzba} {datum} {cas}",
+    "tpl_cancelled_body": "Dobrý deň {meno},\n\nvaša rezervácia bola zrušená.\n\n{detail}\n\n{prevadzka}",
+    "tpl_changed_subject": "Zmena rezervácie – {sluzba} {datum} {cas}",
+    "tpl_changed_body": "Dobrý deň {meno},\n\nvaša rezervácia bola zmenená.\n\n{detail}\n\nSpravovať / zrušiť: {odkaz}\n\n{prevadzka}",
+    "tpl_reminder_subject": "Pripomienka: {sluzba} {datum} o {cas}",
+    "tpl_reminder_body": "Dobrý deň {meno},\n\npripomíname vašu rezerváciu.\n\n{detail}\n\nAk nemôžete prísť, zrušte ju prosím: {odkaz}\n\n{prevadzka}",
+    "tpl_waitlist_subject": "Uvoľnil sa termín – {sluzba} {datum}",
+    "tpl_waitlist_body": "Dobrý deň {meno},\n\nuvoľnil sa termín, o ktorý ste mali záujem ({sluzba}, {datum}).\nRezervujte si ho čo najskôr: {rezervacia}\n\n{prevadzka}",
+    "qr_enabled": 0,
+    "iban": "",
+    "bic": "",
+    "beneficiary": "Demo",
+    "qr_due_days": 0,
+    "online_enabled": 0,
+    "stripe_secret": "",
+    "stripe_webhook_secret": "",
+    "payment_mode": "deposit",
+    "payment_timeout": 30,
+    "tpl_payment_text": "Platba prevodom:\nIBAN: {iban}\nSuma: {suma}\nVariabilný symbol: {vs}\nQR platba: {qr_odkaz}",
+    "voucher_page": 0,
+    "voucher_prefix": "DAR",
+    "voucher_intro": "Darujte zážitok – poukážku pošleme e-mailom hneď po zaplatení.",
+    "voucher_terms": "Poukážku je možné uplatniť pri online rezervácii zadaním kódu alebo na prevádzke.",
+    "voucher_pay_days": 7,
+    "tpl_voucher_order_subject": "Objednávka poukážky {kod}",
+    "tpl_voucher_order_body": "Dobrý deň {meno},\n\nďakujeme za objednávku poukážky „{poukazka}“ ({cena}).\nPo pripísaní platby vám ju pošleme e-mailom.\n\n{platba}\n\n{prevadzka}",
+    "tpl_voucher_subject": "Vaša darčeková poukážka {kod}",
+    "tpl_voucher_body": "Dobrý deň {meno},\n\nposielame vašu poukážku „{poukazka}“.\nKód: {kod}\nPlatnosť do: {platnost}\n\nPoukážku si môžete vytlačiť alebo preposlať: {odkaz}\n\n{prevadzka}",
+    "ratings_enabled": 0,
+    "ratings_delay_hours": 2,
+    "ratings_mode": "internal",
+    "ratings_external_url": "",
+    "ratings_external_name": "Google",
+    "ratings_threshold": 4,
+    "ratings_autopublish": 1,
+    "tpl_rating_subject": "Ako ste boli spokojní? – {sluzba}",
+    "tpl_rating_body": "Dobrý deň {meno},\n\nďakujeme za návštevu. Budeme radi, ak nám dáte vedieť, ako ste boli spokojní – zaberie to pár sekúnd:\n{hodnotenie}\n\n{prevadzka}",
+    "loyalty_enabled": 0,
+    "loyalty_basis": "visits",
+    "loyalty_levels": [
+        {
+            "name": "Bronze",
+            "min": 3,
+            "discount": 5
+        },
+        {
+            "name": "Silver",
+            "min": 8,
+            "discount": 10
+        },
+        {
+            "name": "Gold",
+            "min": 15,
+            "discount": 15
+        }
+    ],
+    "loyalty_combine": 0,
+    "auto_complete": 1,
+    "color_primary": "#c2185b",
+    "show_prices": 1,
+    "show_duration": 1,
+    "look_preset": "theme",
+    "look_custom_color": 0,
+    "look_color_bg": "#ffffff",
+    "look_color_text": "#222222",
+    "look_radius": 14,
+    "look_buttons": "pill",
+    "look_layout": "cards",
+    "look_steps": 1,
+    "look_width": 880,
+    "look_css": "",
+    "consent_all": 1,
+    "terms_text": "## 1. Úvodné ustanovenia\n\nTieto podmienky upravujú online rezerváciu termínov v prevádzke {prevadzka}, {adresa} (ďalej len „prevádzka“). Odoslaním rezervácie zákazník potvrdzuje, že sa s nimi oboznámil a súhlasí s nimi.\n\n## 2. Rezervácia termínu\n\nRezervácia vzniká odoslaním rezervačného formulára. Prevádzka ju potvrdí e-mailom na adresu, ktorú zákazník uviedol. Zákazník je povinný uviesť pravdivé a úplné kontaktné údaje.\n\nPrevádzka môže rezerváciu z prevádzkových alebo zdravotných dôvodov zmeniť alebo zrušiť. Zákazníka o tom bez zbytočného odkladu informuje a ponúkne mu náhradný termín.\n\n## 3. Ceny a platba\n\nCeny služieb sa riadia cenníkom platným v deň rezervácie. Cena označená „od“ je orientačná; konečnú cenu určí prevádzka podľa rozsahu ošetrenia a zákazníkovi ju oznámi pred jeho začatím. Ak nie je uvedené inak, platí sa na prevádzke po ošetrení.\n\n## 4. Zrušenie a zmena rezervácie\n\nRezerváciu možno bezplatne zrušiť alebo zmeniť najneskôr {storno_hodin} hodín pred termínom, a to odkazom v rezervačnom e-maile alebo telefonicky na čísle {telefon}.\n\n{storno}\n\n## 5. Meškanie\n\nAk zákazník mešká, prevádzka môže ošetrenie primerane skrátiť alebo ho presunúť na iný termín, aby neobmedzila ďalších zákazníkov.\n\n## 6. Zdravotný stav a kontraindikácie\n\nZákazník je povinný pred ošetrením pravdivo informovať o svojom zdravotnom stave, tehotenstve, užívaných liekoch a alergiách. Prevádzka môže ošetrenie odmietnuť alebo prerušiť, ak by mohlo ohroziť zdravie zákazníka.\n\n## 7. Reklamácie\n\nReklamáciu služby možno uplatniť bez zbytočného odkladu osobne na prevádzke alebo e-mailom na {email}. Prevádzka ju vybaví najneskôr do 30 dní. Spotrebiteľ sa môže obrátiť aj na Slovenskú obchodnú inšpekciu (www.soi.sk) so žiadosťou o alternatívne riešenie sporu.\n\n## 8. Ochrana osobných údajov\n\nSpracúvanie osobných údajov sa riadi Zásadami ochrany osobných údajov, ktoré sú dostupné v rezervačnom formulári.\n\n## 9. Záverečné ustanovenia\n\nTieto podmienky sú platné odo dňa ich zverejnenia. Prevádzka ich môže meniť; pre rezerváciu platí znenie účinné v čase jej odoslania. Vzťahy neupravené týmito podmienkami sa riadia právnym poriadkom Slovenskej republiky.",
+    "privacy_text": "## Prevádzkovateľ\n\n{prevadzka}, {adresa}, e-mail {email}, telefón {telefon}.\n\n## Aké údaje spracúvame\n\nMeno a priezvisko, e-mail, telefónne číslo, údaje o rezervácii (služba, termín, poznámka) a odpovede na otázky v rezervačnom formulári. Tie môžu obsahovať aj údaje o zdravotnom stave potrebné na posúdenie, či je ošetrenie pre vás vhodné.\n\n## Na aký účel a na akom právnom základe\n\nVybavenie rezervácie a poskytnutie služby vrátane potvrdení a pripomienok termínu – plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR).\n\nÚčtovné a daňové povinnosti – plnenie zákonnej povinnosti (čl. 6 ods. 1 písm. c) GDPR).\n\nZasielanie noviniek a ponúk – len na základe vášho súhlasu (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať.\n\nÚdaje o zdravotnom stave – na základe vášho výslovného súhlasu, ktorý dávate ich uvedením vo formulári (čl. 9 ods. 2 písm. a) GDPR).\n\n## Ako dlho údaje uchovávame\n\nÚdaje o rezerváciách 3 roky od poslednej návštevy, účtovné doklady 10 rokov, údaje na marketing do odvolania súhlasu.\n\n## Komu údaje poskytujeme\n\nÚdaje spracúvame sami. Prístup k nim môžu mať len poskytovatelia technických služieb, ktoré na prevádzku rezervačného systému používame (webhosting, e-mail, kalendár). Údaje nepredávame a neposkytujeme tretím stranám na ich vlastné účely.\n\n## Vaše práva\n\nMáte právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania a prenosnosť, právo namietať proti spracúvaniu a právo kedykoľvek odvolať súhlas. Stačí napísať na {email}. Máte tiež právo podať sťažnosť na Úrad na ochranu osobných údajov SR (www.dataprotection.gov.sk).",
+    "marketing_enabled": 1,
+    "marketing_label": "Súhlasím so spracovaním osobných údajov pre {prevadzka} na marketingové účely a s ich použitím na účely priameho marketingu",
+    "marketing_detail": "Súhlas udeľujete prevádzke {prevadzka} na zasielanie noviniek, akciových ponúk a informácií o službách e-mailom alebo SMS na kontakty, ktoré ste uviedli pri rezervácii.\n\nSúhlas je dobrovoľný a rezervácia od neho nezávisí. Platí do odvolania – odvolať ho môžete kedykoľvek e-mailom na {email} alebo telefonicky na čísle {telefon}.\n\nViac sa dočítate v Zásadách ochrany osobných údajov."
+}

@@ -15,10 +15,13 @@ core = root / 'core' / 'src'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(src.rglob('*')):
         rel = f.relative_to(src).parts
-        # rezervacie/core je pri vývoji len bod pripojenia; jadro sa berie z core/src.
-        if f.is_file() and f.name not in skip and rel[0] != 'core':
+        # rezervacie/core a rezervacie/admin-ui sú pri vývoji len body pripojenia; obsah sa berie z core/src a admin-ui.
+        if f.is_file() and f.name not in skip and rel[0] not in ('core', 'admin-ui'):
             z.write(f, pathlib.PurePosixPath('rezervacie', *rel))
     for f in sorted(core.rglob('*.php')):
         z.write(f, pathlib.PurePosixPath('rezervacie', 'core', *f.relative_to(core).parts))
+    for f in sorted((root / 'admin-ui').rglob('*')):
+        if f.is_file() and f.name not in skip:
+            z.write(f, pathlib.PurePosixPath('rezervacie', 'admin-ui', *f.relative_to(root / 'admin-ui').parts))
 
 print(out, f'{out.stat().st_size / 1024:.0f} kB')

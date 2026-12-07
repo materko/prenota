@@ -7,8 +7,11 @@
 
 namespace Rezervacie\Admin;
 
+use Prenota\Core\Api\AdminApi;
+use Prenota\Core\Api\Request;
 use Rezervacie\Access;
 use Rezervacie\Booking;
+use Rezervacie\Bridge\Wp;
 use Rezervacie\Customers;
 use Rezervacie\Db;
 use Rezervacie\Addons;
@@ -950,68 +953,24 @@ class Admin {
 		if ( 0 !== strpos( $page, 'rzv-' ) ) {
 			return;
 		}
-		wp_enqueue_style( 'rzv-admin', REZERVACIE_URL . 'assets/admin.css', array(), REZERVACIE_VERSION );
+		wp_enqueue_style( 'rzv-calendar', REZERVACIE_URL . 'admin-ui/calendar.css', array(), REZERVACIE_VERSION );
+		wp_enqueue_style( 'rzv-admin', REZERVACIE_URL . 'assets/admin.css', array( 'rzv-calendar' ), REZERVACIE_VERSION );
 		wp_enqueue_media();
-		wp_enqueue_script( 'rzv-admin', REZERVACIE_URL . 'assets/admin.js', array( 'wp-i18n' ), REZERVACIE_VERSION, true );
+		wp_enqueue_script( 'rzv-calendar', REZERVACIE_URL . 'admin-ui/calendar.js', array( 'wp-i18n' ), REZERVACIE_VERSION, true );
+		wp_set_script_translations( 'rzv-calendar', 'rezervacie', REZERVACIE_DIR . 'languages' );
+		wp_enqueue_script( 'rzv-admin', REZERVACIE_URL . 'assets/admin.js', array( 'rzv-calendar', 'wp-i18n' ), REZERVACIE_VERSION, true );
 		wp_set_script_translations( 'rzv-admin', 'rezervacie', REZERVACIE_DIR . 'languages' );
-		$workers = array_map(
-			fn( $w ) => array(
-				'id'     => (int) $w['id'],
-				'name'   => $w['name'],
-				'color'  => $w['color'] ?: '',
-				'active' => (int) $w['active'],
-			),
-			Db::all( 'workers' )
-		);
-		$me      = Access::worker_id();
-		if ( $me > 0 ) {
-			$workers = array_values( array_filter( $workers, fn( $w ) => $w['id'] === $me ) );
-		}
-		$addon_map = Addons::map();
-		$services  = array_map(
-			fn( $s ) => array(
-				'id'       => (int) $s['id'],
-				'name'     => $s['name'],
-				'duration' => (int) $s['duration'],
-				'price'    => (float) $s['price'],
-				'active'   => (int) $s['active'],
-				'kind'     => $s['kind'],
-				'workers'  => Db::pivot( 'service_worker', 'service_id', (int) $s['id'], 'worker_id' ),
-				'addons'   => $addon_map[ (int) $s['id'] ] ?? array(),
-			),
-			Db::all( 'services' )
-		);
-		$addons    = array_map(
-			fn( $a ) => array(
-				'id'       => (int) $a['id'],
-				'name'     => $a['name'],
-				'price'    => (float) $a['price'],
-				'duration' => (int) $a['duration'],
-			),
-			Db::all( 'addons' )
-		);
+		// Dáta kalendára zostaví jadro (rovnaké ako GET /admin/bootstrap); WordPress pridá adresu API a nonce.
+		$data = Wp::kernel()->get( AdminApi::class )->bootstrap( new Request( 'GET', '/admin/bootstrap' ) );
 		wp_localize_script(
-			'rzv-admin',
+			'rzv-calendar',
 			'RZV',
-			array(
-				'api'      => esc_url_raw( rest_url( 'rzv/v1' ) ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
-				'me'       => max( 0, $me ), // 0 = správca, inak ID prihláseného pracovníka.
-				'workers'  => $workers,
-				'services' => $services,
-				'addons'   => $addons,
-				'statuses' => Booking::statuses(),
-				'hours'    => Settings::get( 'hours' ),
-				'interval' => (int) Settings::get( 'interval' ),
-				'currency' => Settings::get( 'currency' ),
-				'methods'  => array_diff_key(
-					\Rezervacie\Payments::methods(),
-					array(
-						'pending' => 1,
-						'stripe'  => 1,
-						'voucher' => 1,
-					)
+			array_merge(
+				array(
+					'api'   => esc_url_raw( rest_url( 'rzv/v1' ) ),
+					'nonce' => wp_create_nonce( 'wp_rest' ),
 				),
+				$data
 			)
 		);
 	}

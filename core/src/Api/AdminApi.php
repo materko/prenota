@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Prenota\Core\Api;
 
 use Prenota\Core\DomainError;
+use Prenota\Core\Domain\Addons;
 use Prenota\Core\Domain\Booking;
 use Prenota\Core\Domain\Format;
 use Prenota\Core\Domain\Payments;
@@ -20,6 +21,7 @@ use Prenota\Core\Domain\Tags;
 use Prenota\Core\Domain\Vouchers;
 use Prenota\Core\Kernel;
 use Prenota\Core\Storage\Repository\RestRepository;
+use Prenota\Core\Storage\Repository\Tables;
 use Prenota\Core\Text\Sanitize;
 
 use function Prenota\Core\__;
@@ -28,6 +30,65 @@ final class AdminApi
 {
     public function __construct(private Kernel $k)
     {
+    }
+
+    /**
+     * Údaje pre kalendár administrácie (admin-ui): pracovníci, služby, doplnky, stavy, hodiny a meny.
+     *
+     * @return array<string,mixed>
+     */
+    public function bootstrap(Request $r): array
+    {
+        $t       = $this->k->repo(Tables::class);
+        $workers = array_map(
+            fn(array $w): array => [
+                'id'     => (int) $w['id'],
+                'name'   => $w['name'],
+                'color'  => $w['color'] ?: '',
+                'active' => (int) $w['active'],
+            ],
+            $t->all('workers')
+        );
+        $me      = $this->k->actor()->workerId();
+        if ($me > 0) {
+            $workers = array_values(array_filter($workers, fn(array $w): bool => $w['id'] === $me));
+        }
+        $addonMap = $this->k->get(Addons::class)->map();
+        $services = array_map(
+            fn(array $s): array => [
+                'id'       => (int) $s['id'],
+                'name'     => $s['name'],
+                'duration' => (int) $s['duration'],
+                'price'    => (float) $s['price'],
+                'active'   => (int) $s['active'],
+                'kind'     => $s['kind'],
+                'workers'  => $t->pivot('service_worker', 'service_id', (int) $s['id'], 'worker_id'),
+                'addons'   => $addonMap[(int) $s['id']] ?? [],
+            ],
+            $t->all('services')
+        );
+        $addons   = array_map(
+            fn(array $a): array => [
+                'id'       => (int) $a['id'],
+                'name'     => $a['name'],
+                'price'    => (float) $a['price'],
+                'duration' => (int) $a['duration'],
+            ],
+            $t->all('addons')
+        );
+        $config   = $this->k->config();
+        $methods  = $this->k->get(Payments::class)->methods();
+        return [
+            'me'       => max(0, $me),
+            'workers'  => $workers,
+            'services' => $services,
+            'addons'   => $addons,
+            'statuses' => $this->k->get(Booking::class)->statuses(),
+            'hours'    => $config->get('hours'),
+            'interval' => (int) $config->get('interval'),
+            'currency' => $config->get('currency'),
+            'methods'  => array_diff_key($methods, ['pending' => 1, 'stripe' => 1, 'voucher' => 1]),
+        ];
     }
 
     /**
