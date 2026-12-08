@@ -35,4 +35,13 @@ final class Config implements \Prenota\Core\Port\Config {
 	public function all(): array {
 		return Settings::all();
 	}
+
+	/**
+	 * Uloží všetky nastavenia (Settings::save vynechá predvolené texty).
+	 *
+	 * @param array<string,mixed> $all Kompletné nastavenia.
+	 */
+	public function save( array $all ): void {
+		Settings::save( $all );
+	}
 }

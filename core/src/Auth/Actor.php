@@ -5,6 +5,8 @@
  * - Hosť je verejnosť aj prihlásený používateľ bez prístupu k rezerváciám.
  * - userId() je ID prihláseného používateľa systému (0 = neprihlásený).
  * - workerId() vracia rovnaké hodnoty ako Access::worker_id() pluginu: 0 správca, kladné ID pracovník, -1 hosť.
+ * - settings() hovorí, či smie meniť nastavenia firmy (predvolene len správca).
+ * - Vrstva prístup k nastaveniam určí cez withSettings().
  */
 
 declare(strict_types=1);
@@ -16,6 +18,8 @@ final class Actor
     public const MANAGER = 'manager';
     public const WORKER  = 'worker';
     public const GUEST   = 'guest';
+
+    private ?bool $settings = null;
 
     private function __construct(private string $role, private int $worker, private int $user = 0)
     {
@@ -76,5 +80,23 @@ final class Actor
     public function calendar(): bool
     {
         return $this->worker >= 0;
+    }
+
+    /**
+     * Či smie meniť nastavenia firmy (vo WordPresse oprávnenie manage_options).
+     */
+    public function settings(): bool
+    {
+        return $this->settings ?? $this->isManager();
+    }
+
+    /**
+     * Kópia s výslovne určeným prístupom k nastaveniam.
+     */
+    public function withSettings(bool $allowed): self
+    {
+        $copy           = clone $this;
+        $copy->settings = $allowed;
+        return $copy;
     }
 }

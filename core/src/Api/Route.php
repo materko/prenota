@@ -4,6 +4,7 @@
  * - Jedna trasa API: cesta, metóda HTTP, obsluha v triede jadra a prístup.
  * - Cesta je regulárny výraz v tvare WordPressu, napr. /manage/(?P<token>[a-zA-Z0-9]+).
  * - Prístup: public (každý), manager (správca), calendar (správca alebo pracovník).
+ * - Prístup settings má ten, kto smie meniť nastavenia firmy (Actor::settings, vo WordPresse manage_options).
  */
 
 declare(strict_types=1);
@@ -17,6 +18,7 @@ final class Route
     public const PUBLIC   = 'public';
     public const MANAGER  = 'manager';
     public const CALENDAR = 'calendar';
+    public const SETTINGS = 'settings';
 
     /**
      * @param class-string $class  Trieda obsluhy (služba jadra, $k->get()).
@@ -68,6 +70,7 @@ final class Route
             self::PUBLIC   => true,
             self::MANAGER  => $actor->isManager(),
             self::CALENDAR => $actor->calendar(),
+            self::SETTINGS => $actor->settings(),
             default        => false,
         };
     }

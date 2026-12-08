@@ -1,0 +1,9 @@
+/*
+ * - admin-ui: štýly obrazovky „Nastavenia rezervácií“.
+ * - Záložky (.nav-tab), tabuľku .form-table, hlášky (.notice) a tlačidlá dodá hostiteľ; WordPress ich má v administrácii.
+ * - Pravidlá .rzv-hours-table sú aj v assets/admin.css, lebo editor pracovného času používa aj obrazovka pracovníka.
+ */
+.rzv-hours-table th { text-align: left; padding: 4px 12px 4px 0; width: 90px; font-weight: 600; }
+.rzv-hours-table td { padding: 4px 8px 4px 0; }
+.rzv-placeholders { columns: 2; }
+.rzv-levels th { text-align: left; font-weight: 600; padding: 2px 8px 2px 0; }

@@ -45,6 +45,9 @@ final class SupportTest extends TestCase
         self::assertSame('x', $c->get('chyba', 'x'));
         self::assertSame('x', $c->get('n', 'x'), 'null ako chýbajúci kľúč (rovnako ako Settings::get)');
         self::assertSame(['a' => 1, 'n' => null], $c->all());
+        $c->save(['b' => 2]);
+        self::assertSame(['b' => 2], $c->all(), 'save nahradí všetky nastavenia');
+        self::assertNull($c->get('a'));
     }
 
     public function testNullTranslator(): void
@@ -159,6 +162,15 @@ final class SupportTest extends TestCase
         self::assertSame(12, Actor::guest(12)->userId());
         self::assertSame(3, Actor::manager(3)->userId());
         self::assertSame(4, Actor::worker(7, 4)->userId());
+        self::assertTrue($m->settings(), 'správca smie meniť nastavenia');
+        self::assertFalse($w->settings());
+        self::assertFalse($g->settings());
+        $m2 = $m->withSettings(false);
+        self::assertFalse($m2->settings());
+        self::assertTrue($m->settings(), 'withSettings vráti kópiu');
+        self::assertTrue($m2->isManager());
+        self::assertTrue(Actor::worker(7, 4)->withSettings(true)->settings());
+        self::assertSame(4, Actor::worker(7, 4)->withSettings(true)->userId());
         $p = new StaticActor($g);
         $p->set($w);
         self::assertSame($w, $p->current());

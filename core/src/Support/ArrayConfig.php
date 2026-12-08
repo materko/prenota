@@ -2,6 +2,7 @@
 
 /**
  * - Nastavenia v poli (testy, app s nastaveniami zo súboru).
+ * - save() ich nahradí len v pamäti. Zápis do súboru rieši volajúci.
  */
 
 declare(strict_types=1);
@@ -27,5 +28,10 @@ final class ArrayConfig implements Config
     public function all(): array
     {
         return $this->values;
+    }
+
+    public function save(array $all): void
+    {
+        $this->values = $all;
     }
 }

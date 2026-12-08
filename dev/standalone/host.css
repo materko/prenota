@@ -25,3 +25,16 @@ input[type=text], input[type=email], input[type=tel], input[type=date], input[ty
 .dashicons-tag::before { content: "\1F3F7"; font-size: 13px; }
 .dashicons-trash::before { content: "\2715"; }
 .dashicons-warning::before { content: "\26A0"; }
+/* Nastavenia: záložky, tabuľka formulára, hlášky a šírky polí ako v administrácii WordPressu. */
+.nav-tab-wrapper { border-bottom: 1px solid #c3c4c7; margin: 0 0 12px; padding-top: 9px; }
+.nav-tab { display: inline-block; margin-left: .5em; padding: 5px 10px; font-size: 14px; line-height: 1.7; font-weight: 600; background: #dcdcde; color: #50575e; border: 1px solid #c3c4c7; border-bottom: 0; text-decoration: none; margin-bottom: -1px; }
+.nav-tab-active { background: #f0f0f1; color: #000; border-bottom: 1px solid #f0f0f1; }
+.form-table { border-collapse: collapse; width: 100%; margin-top: .5em; }
+.form-table th { width: 200px; padding: 20px 10px 20px 0; text-align: left; vertical-align: top; font-weight: 600; }
+.form-table td { padding: 15px 10px; vertical-align: middle; }
+.notice { background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #72aee6; margin: 5px 0 15px; padding: 1px 12px; }
+.notice-success { border-left-color: #00a32a; }
+.notice-error { border-left-color: #d63638; }
+.regular-text { width: 25em; }
+.small-text { width: 65px; }
+.large-text { width: 99%; }

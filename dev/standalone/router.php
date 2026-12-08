@@ -5,8 +5,8 @@
  * - Spustenie z koreňa repozitára: php -S 0.0.0.0:8090 dev/standalone/router.php (PHP 8.0+, pdo_sqlite).
  * - Databáza je v dev/_standalone/prenota.sqlite; pri prvom spustení vznikne s ukážkovými dátami.
  * - Prihlásenie nie je; každá požiadavka beží ako správca. Pracovníka vyberie parameter ?worker=ID na stránke.
- * - Stránky: / je kalendár, /catalog sú služby a kategórie.
- * - Nastavenia sú v dev/standalone/settings.json (predvolené hodnoty pluginu). E-maily sa nezasielajú.
+ * - Stránky: / je kalendár, /catalog sú služby a kategórie, /settings sú nastavenia.
+ * - Predvolené nastavenia sú v dev/standalone/settings.json, uložené zmeny v dev/_standalone/settings.json. E-maily sa nezasielajú.
  */
 
 declare(strict_types=1);
@@ -19,13 +19,13 @@ use Prenota\Core\DomainError;
 use Prenota\Core\Http\HttpError;
 use Prenota\Core\Http\HttpResponse;
 use Prenota\Core\Kernel;
+use Prenota\Core\Port\Config;
 use Prenota\Core\Port\HttpClient;
 use Prenota\Core\Port\MailTransport;
 use Prenota\Core\Storage\FileLock;
 use Prenota\Core\Storage\Migrator;
 use Prenota\Core\Storage\PdoConnection;
 use Prenota\Core\Support\ArrayCache;
-use Prenota\Core\Support\ArrayConfig;
 use Prenota\Core\Support\ArrayOptions;
 use Prenota\Core\Support\ListenerEvents;
 use Prenota\Core\Support\ListScheduler;
@@ -79,6 +79,39 @@ final class NoHttp implements HttpClient
     }
 }
 
+/** Nastavenia: predvolené zo settings.json, uložené zmeny v dev/_standalone/settings.json. */
+final class FileConfig implements Config
+{
+    /** @var array<string,mixed> */
+    private array $values;
+
+    public function __construct(string $defaults, private string $file)
+    {
+        $base         = json_decode((string) file_get_contents($defaults), true);
+        $saved        = is_file($file) ? json_decode((string) file_get_contents($file), true) : [];
+        $this->values = array_merge(is_array($base) ? $base : [], is_array($saved) ? $saved : []);
+    }
+
+    public function get(string $key, mixed $default = null): mixed
+    {
+        return $this->values[$key] ?? $default;
+    }
+
+    public function all(): array
+    {
+        return $this->values;
+    }
+
+    /**
+     * @param array<string,mixed> $all Všetky nastavenia.
+     */
+    public function save(array $all): void
+    {
+        $this->values = $all;
+        file_put_contents($this->file, json_encode($all, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+}
+
 $data   = $root . '/dev/_standalone';
 $fresh  = !is_file($data . '/prenota.sqlite');
 if (!is_dir($data)) {
@@ -87,10 +120,9 @@ if (!is_dir($data)) {
 $clock  = new SystemClock(new \DateTimeZone('Europe/Bratislava'));
 $worker = (int) ($_GET['worker'] ?? $_COOKIE['f8_worker'] ?? 0);
 $actor  = new StaticActor($worker > 0 ? Actor::worker($worker) : Actor::manager(1));
-$config = json_decode((string) file_get_contents(__DIR__ . '/settings.json'), true);
 $kernel = new Kernel(
     $clock,
-    new ArrayConfig(is_array($config) ? $config : []),
+    new FileConfig(__DIR__ . '/settings.json', $data . '/settings.json'),
     new NullTranslator('en_US'),
     new LogMail(),
     new NoHttp(),
@@ -150,14 +182,15 @@ if (str_starts_with($path, '/api/rzv/v1/')) {
     return true;
 }
 
-// Stránky administrácie z admin-ui: kalendár (/) a služby a kategórie (/catalog).
-if ('/' !== $path && '/catalog' !== $path) {
+// Stránky administrácie z admin-ui: kalendár (/), služby a kategórie (/catalog) a nastavenia (/settings).
+if (!in_array($path, ['/', '/catalog', '/settings'], true)) {
     http_response_code(404);
     return true;
 }
 setcookie('f8_worker', (string) $worker);
-$ver     = (string) max(filemtime($root . '/admin-ui/calendar.js'), filemtime($root . '/admin-ui/catalog.js'));
+$ver     = (string) max(array_map('filemtime', glob($root . '/admin-ui/*.{js,css}', GLOB_BRACE) ?: [__FILE__]));
 $catalog = '/catalog' === $path;
+$screen  = '/settings' === $path ? 'settings' : ($catalog ? 'catalog' : 'calendar');
 $workers = $kernel->repo(Prenota\Core\Storage\Repository\Tables::class)->all('workers');
 header('Content-Type: text/html; charset=utf-8');
 ?>
@@ -168,12 +201,17 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prenota – admin-ui (dev)</title>
 <link rel="stylesheet" href="/host.css?ver=<?= $ver ?>">
-<link rel="stylesheet" href="/admin-ui/<?= $catalog ? 'catalog' : 'calendar' ?>.css?ver=<?= $ver ?>">
+<link rel="stylesheet" href="/admin-ui/<?= $screen ?>.css?ver=<?= $ver ?>">
 </head>
 <body>
-<p class="rzv-dev-note">Dev host without WordPress · <a href="/">Calendar</a> · <a href="/catalog">Services and categories</a> ·
+<p class="rzv-dev-note">Dev host without WordPress · <a href="/">Calendar</a> · <a href="/catalog">Services and categories</a> · <a href="/settings">Settings</a> ·
   <?= $worker > 0 ? 'staff member #' . $worker : 'manager' ?> · <a href="?worker=0">manager</a><?php foreach ($workers as $w) : ?> · <a href="?worker=<?= (int) $w['id'] ?>"><?= htmlspecialchars((string) $w['name']) ?></a><?php endforeach; ?></p>
-<?php if ($catalog) : ?>
+<?php if ('settings' === $screen) : ?>
+<?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass()]; ?>
+<div class="wrap rzv-admin" id="rzv-settings"><h1>Booking settings</h1><p>Loading…</p></div>
+<script>window.rzvSettingsHost = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script src="/admin-ui/settings.js?ver=<?= $ver ?>"></script>
+<?php elseif ($catalog) : ?>
 <?php
     $tree = $kernel->get(Prenota\Core\Catalog\Tree::class)->get();
     $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'links' => new \stdClass()];

@@ -41,6 +41,8 @@ final class Wp {
 				)
 			);
 			$kernel->bind( \Prenota\Core\Catalog\CatalogExtras::class, new CatalogExtras() );
+			$kernel->bind( \Prenota\Core\Settings\SettingsExtras::class, new SettingsExtras() );
+			$kernel->bind( \Prenota\Core\Settings\Sanitizer::class, new Sanitizer() );
 		}
 		return Kernel::instance();
 	}

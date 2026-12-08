@@ -940,7 +940,7 @@ class Admin {
 		Catalog::menu( 'bottom' );
 		do_action( 'rezervacie_admin_menu', 'rzv-calendar' );
 		$hook = add_submenu_page( 'rzv-calendar', __( 'Settings', 'rezervacie' ), __( 'Settings', 'rezervacie' ), 'manage_options', 'rzv-settings', array( SettingsPage::class, 'render' ) );
-		add_action( 'load-' . $hook, array( SettingsPage::class, 'save' ) );
+		add_action( 'load-' . $hook, array( SettingsPage::class, 'assets' ) );
 	}
 
 	/**

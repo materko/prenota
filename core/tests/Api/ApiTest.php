@@ -76,6 +76,10 @@ final class ApiTest extends TestCase
         self::assertFalse($m->allows(Actor::worker(3)));
         self::assertTrue($c->allows(Actor::worker(3)));
         self::assertFalse($c->allows(Actor::guest()));
+        $s = new Route('/a', 'GET', Router::class, 'x', Route::SETTINGS);
+        self::assertTrue($s->allows(Actor::manager()));
+        self::assertFalse($s->allows(Actor::manager()->withSettings(false)));
+        self::assertFalse($s->allows(Actor::worker(3)));
         self::assertFalse((new Route('/a', 'GET', Router::class, 'x', 'iné'))->allows(Actor::manager()));
     }
 
@@ -84,12 +88,12 @@ final class ApiTest extends TestCase
         $seen = [];
         foreach (Routes::all() as $r) {
             self::assertTrue(method_exists($r->handlerClass(), $r->action()), $r->handlerClass() . '::' . $r->action());
-            self::assertContains($r->access(), [Route::PUBLIC, Route::MANAGER, Route::CALENDAR]);
+            self::assertContains($r->access(), [Route::PUBLIC, Route::MANAGER, Route::CALENDAR, Route::SETTINGS]);
             $key = $r->method() . ' ' . $r->path();
             self::assertArrayNotHasKey($key, $seen, 'trasa dvakrát: ' . $key);
             $seen[$key] = true;
         }
-        self::assertCount(29, $seen);
+        self::assertCount(31, $seen);
     }
 
     public function testRouterFindAndHandle(): void

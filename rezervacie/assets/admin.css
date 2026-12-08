@@ -8,7 +8,6 @@
 .rzv-hours-table th { text-align: left; padding: 4px 12px 4px 0; width: 90px; font-weight: 600; }
 .rzv-hours-table td { padding: 4px 8px 4px 0; }
 .rzv-hours-table.is-disabled { opacity: .45; pointer-events: none; }
-.rzv-placeholders { columns: 2; }
 
 /* F3: štatistiky, hodnotenia */
 .rzv-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
@@ -32,7 +31,6 @@
 .rzv-badge--r-published { background: #d1e7dd; color: #0f5132; }
 .rzv-badge--r-pending { background: #fff3cd; color: #7a5b00; }
 .rzv-badge--r-hidden { background: #e2e3e5; color: #41464b; }
-.rzv-levels th { text-align: left; font-weight: 600; padding: 2px 8px 2px 0; }
 
 /* F5: štítky zákazníkov, zdroj z cenníka, pravidlá pracovníka, kontrola */
 .rzv-src { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #e5f5f6; color: #0e7f87; vertical-align: 1px; }

@@ -19,6 +19,7 @@ final class Routes
         $p = Route::PUBLIC;
         $m = Route::MANAGER;
         $c = Route::CALENDAR;
+        $s = Route::SETTINGS;
         $t = [
             ['/catalog', 'GET', PublicApi::class, 'catalog', $p],
             ['/days', 'GET', PublicApi::class, 'days', $p],
@@ -49,6 +50,8 @@ final class Routes
             ['/admin/blocked/(?P<id>\d+)', 'DELETE', AdminApi::class, 'unblock', $c],
             ['/admin/tree', 'GET', CatalogApi::class, 'tree', $m],
             ['/admin/tree', 'POST', CatalogApi::class, 'saveTree', $m],
+            ['/admin/settings', 'GET', SettingsApi::class, 'get', $s],
+            ['/admin/settings', 'POST', SettingsApi::class, 'save', $s],
         ];
         return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
     }

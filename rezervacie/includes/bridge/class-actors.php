@@ -13,7 +13,7 @@ use Rezervacie\Access;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Používateľ podľa oprávnení rzv_manage a rzv_worker (trieda Access).
+ * Používateľ podľa oprávnení rzv_manage a rzv_worker (trieda Access), nastavenia podľa manage_options.
  */
 final class Actors implements \Prenota\Core\Port\ActorProvider {
 
@@ -24,8 +24,10 @@ final class Actors implements \Prenota\Core\Port\ActorProvider {
 		$id  = Access::worker_id();
 		$uid = get_current_user_id();
 		if ( 0 === $id ) {
-			return Actor::manager( $uid );
+			$actor = Actor::manager( $uid );
+		} else {
+			$actor = $id > 0 ? Actor::worker( $id, $uid ) : Actor::guest( $uid );
 		}
-		return $id > 0 ? Actor::worker( $id, $uid ) : Actor::guest( $uid );
+		return $actor->withSettings( current_user_can( 'manage_options' ) );
 	}
 }

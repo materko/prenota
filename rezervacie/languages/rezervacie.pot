@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T07:03:39+00:00\n"
+"POT-Creation-Date: 2026-12-08T07:47:43+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -20,6 +20,7 @@ msgstr ""
 
 #: Api/AdminApi.php:204
 #: Api/PublicApi.php:200
+#: Settings/Saver.php:41
 #: includes/class-restlocal.php:47
 msgid "Invalid request."
 msgstr ""
@@ -237,6 +238,8 @@ msgstr ""
 
 #: Calendar/Sync/Google.php:337
 #: admin-ui/catalog.js:430
+#: admin-ui/settings.js:293
+#: admin-ui/settings.js:325
 msgid "unknown error"
 msgstr ""
 
@@ -460,7 +463,7 @@ msgid "Awaiting confirmation"
 msgstr ""
 
 #: Domain/Booking.php:39
-#: includes/admin/class-settingspage.php:230
+#: Settings/Tabs.php:307
 msgid "Confirmed"
 msgstr ""
 
@@ -1492,6 +1495,733 @@ msgstr ""
 msgid "Print / save as PDF"
 msgstr ""
 
+#: Settings/Saver.php:53
+msgid "The IBAN is not valid – please check it."
+msgstr ""
+
+#: Settings/Saver.php:58
+msgid "The Stripe Secret key must start with sk_test_ or sk_live_."
+msgstr ""
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: Settings/Tabs.php:84
+#, php-format
+msgid "%s – Subject"
+msgstr ""
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: Settings/Tabs.php:89
+#, php-format
+msgid "%s – Body"
+msgstr ""
+
+#: Settings/Tabs.php:107
+msgid "Business"
+msgstr ""
+
+#: Settings/Tabs.php:111
+msgid "Business name"
+msgstr ""
+
+#: Settings/Tabs.php:115
+#: includes/admin/class-calendars.php:350
+msgid "Address"
+msgstr ""
+
+#: Settings/Tabs.php:119
+#: includes/admin/class-admin.php:316
+#: includes/admin/class-admin.php:334
+#: includes/admin/class-admin.php:716
+#: includes/admin/class-admin.php:748
+#: includes/admin/class-admin.php:1007
+#: includes/admin/class-admin.php:1013
+#: includes/admin/class-commerce.php:448
+#: includes/class-frontend.php:245
+#: admin-ui/calendar.js:120
+msgid "Phone"
+msgstr ""
+
+#: Settings/Tabs.php:123
+msgid "Business email"
+msgstr ""
+
+#: Settings/Tabs.php:128
+#: includes/class-health.php:207
+msgid "Booking page"
+msgstr ""
+
+#: Settings/Tabs.php:131
+msgid "Page with the shortcode <code>[rezervacie]</code>. Email links point here."
+msgstr ""
+
+#: Settings/Tabs.php:138
+msgid "Currency"
+msgstr ""
+
+#. translators: %d: total number of bookings, including cancelled
+#: Settings/Tabs.php:144
+#: includes/admin/class-admin.php:719
+#: includes/admin/class-admin.php:911
+#: includes/admin/class-admin.php:913
+#: includes/admin/class-bookings.php:58
+#: includes/admin/class-stats.php:127
+#: includes/admin/class-stats.php:182
+msgid "Bookings"
+msgstr ""
+
+#: Settings/Tabs.php:148
+msgid "Create booking at the latest"
+msgstr ""
+
+#: Settings/Tabs.php:151
+#: Settings/Tabs.php:297
+#: Settings/Tabs.php:399
+msgid "hours before the appointment"
+msgstr ""
+
+#: Settings/Tabs.php:155
+msgid "Bookings in advance"
+msgstr ""
+
+#: Settings/Tabs.php:157
+#: Settings/Tabs.php:539
+#: includes/class-frontend.php:324
+msgid "days"
+msgstr ""
+
+#: Settings/Tabs.php:161
+msgid "Time interval"
+msgstr ""
+
+#: Settings/Tabs.php:172
+msgid "The step at which times are offered to customers."
+msgstr ""
+
+#: Settings/Tabs.php:176
+msgid "Staff member selection"
+msgstr ""
+
+#: Settings/Tabs.php:178
+msgid "Customer can choose a staff member"
+msgstr ""
+
+#: Settings/Tabs.php:182
+msgid "Phone required"
+msgstr ""
+
+#: Settings/Tabs.php:187
+#: includes/admin/class-bookings.php:200
+msgid "Waitlist (substitutes)"
+msgstr ""
+
+#: Settings/Tabs.php:189
+msgid "When a day is full, the customer can join the waitlist"
+msgstr ""
+
+#: Settings/Tabs.php:193
+msgid "Automatically completed"
+msgstr ""
+
+#: Settings/Tabs.php:195
+msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
+msgstr ""
+
+#: Settings/Tabs.php:203
+msgid "Notify waitlist"
+msgstr ""
+
+#: Settings/Tabs.php:205
+msgid "Automatically email the waitlist when a booking is cancelled"
+msgstr ""
+
+#: Settings/Tabs.php:210
+#: Settings/Tabs.php:214
+msgid "Business hours"
+msgstr ""
+
+#: Settings/Tabs.php:216
+msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
+msgstr ""
+
+#: Settings/Tabs.php:225
+msgid "Emails"
+msgstr ""
+
+#: Settings/Tabs.php:230
+msgid "Sender name"
+msgstr ""
+
+#: Settings/Tabs.php:234
+msgid "Sender email"
+msgstr ""
+
+#: Settings/Tabs.php:239
+msgid "Notifications to business"
+msgstr ""
+
+#: Settings/Tabs.php:241
+msgid "Send an email about new / cancelled bookings"
+msgstr ""
+
+#: Settings/Tabs.php:245
+msgid "Copy to emails"
+msgstr ""
+
+#: Settings/Tabs.php:246
+msgid "Comma-separated. Leave empty to use the business email."
+msgstr ""
+
+#: Settings/Tabs.php:250
+msgid "Reminder to customer"
+msgstr ""
+
+#: Settings/Tabs.php:255
+msgid "When to remind"
+msgstr ""
+
+#: Settings/Tabs.php:258
+msgid "A set number of hours before the appointment"
+msgstr ""
+
+#: Settings/Tabs.php:259
+msgid "A set number of days in advance, at a fixed time"
+msgstr ""
+
+#: Settings/Tabs.php:264
+msgid "Hours before the appointment"
+msgstr ""
+
+#: Settings/Tabs.php:266
+msgid "hours (for the \"number of hours\" option)"
+msgstr ""
+
+#: Settings/Tabs.php:270
+msgid "Days in advance"
+msgstr ""
+
+#: Settings/Tabs.php:272
+msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
+msgstr ""
+
+#: Settings/Tabs.php:279
+msgid "At what time"
+msgstr ""
+
+#: Settings/Tabs.php:281
+msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
+msgstr ""
+
+#: Settings/Tabs.php:289
+msgid "Repeat reminder"
+msgstr ""
+
+#: Settings/Tabs.php:291
+msgid "Send another reminder shortly before the appointment"
+msgstr ""
+
+#: Settings/Tabs.php:295
+msgid "Second reminder"
+msgstr ""
+
+#: Settings/Tabs.php:301
+msgid "Email footer"
+msgstr ""
+
+#: Settings/Tabs.php:306
+msgid "Pending (awaiting)"
+msgstr ""
+
+#: Settings/Tabs.php:308
+msgid "Changed"
+msgstr ""
+
+#. translators: %d: number of cancelled bookings
+#: Settings/Tabs.php:309
+#: includes/admin/class-stats.php:134
+msgid "Cancelled"
+msgstr ""
+
+#: Settings/Tabs.php:310
+msgid "Reminder"
+msgstr ""
+
+#: Settings/Tabs.php:311
+msgid "Waitlist – slot available"
+msgstr ""
+
+#: Settings/Tabs.php:315
+msgid "Consents"
+msgstr ""
+
+#: Settings/Tabs.php:319
+msgid "Select all"
+msgstr ""
+
+#: Settings/Tabs.php:321
+msgid "Show a \"Select all\" option above the consents"
+msgstr ""
+
+#: Settings/Tabs.php:325
+msgid "Terms and conditions"
+msgstr ""
+
+#: Settings/Tabs.php:328
+msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
+msgstr ""
+
+#: Settings/Tabs.php:338
+msgid "Terms and conditions – link"
+msgstr ""
+
+#: Settings/Tabs.php:340
+msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
+msgstr ""
+
+#: Settings/Tabs.php:348
+#: includes/class-frontend.php:248
+msgid "Privacy policy"
+msgstr ""
+
+#: Settings/Tabs.php:351
+msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+msgstr ""
+
+#: Settings/Tabs.php:359
+msgid "Privacy policy – link"
+msgstr ""
+
+#: Settings/Tabs.php:361
+msgid "Optional. If filled in, it is used instead of the text above."
+msgstr ""
+
+#: Settings/Tabs.php:365
+#: includes/admin/class-admin.php:771
+msgid "Marketing consent"
+msgstr ""
+
+#: Settings/Tabs.php:367
+msgid "Ask for optional marketing consent in the form"
+msgstr ""
+
+#: Settings/Tabs.php:371
+msgid "Marketing consent – wording"
+msgstr ""
+
+#: Settings/Tabs.php:376
+msgid "Marketing consent – details"
+msgstr ""
+
+#: Settings/Tabs.php:379
+msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
+msgstr ""
+
+#: Settings/Tabs.php:387
+msgid "Cancellation"
+msgstr ""
+
+#: Settings/Tabs.php:391
+msgid "Online cancellation"
+msgstr ""
+
+#: Settings/Tabs.php:393
+msgid "Customer can cancel the booking via the link in the email"
+msgstr ""
+
+#: Settings/Tabs.php:397
+msgid "Cancel at the latest"
+msgstr ""
+
+#: Settings/Tabs.php:403
+msgid "Cancellation policy (text shown in the form)"
+msgstr ""
+
+#: Settings/Tabs.php:410
+#: includes/admin/class-admin.php:936
+#: includes/admin/class-commerce.php:547
+#: includes/admin/class-commerce.php:627
+#: admin-ui/calendar.js:228
+msgid "Payments"
+msgstr ""
+
+#: Settings/Tabs.php:414
+msgid "QR payments"
+msgstr ""
+
+#: Settings/Tabs.php:416
+msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
+msgstr ""
+
+#: Settings/Tabs.php:423
+msgid "IBAN"
+msgstr ""
+
+#: Settings/Tabs.php:424
+msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
+msgstr ""
+
+#: Settings/Tabs.php:432
+msgid "BIC/SWIFT (optional)"
+msgstr ""
+
+#: Settings/Tabs.php:437
+msgid "Beneficiary (name on account)"
+msgstr ""
+
+#: Settings/Tabs.php:441
+msgid "Due date"
+msgstr ""
+
+#: Settings/Tabs.php:443
+msgid "days from creation (0 = day of the appointment)"
+msgstr ""
+
+#: Settings/Tabs.php:447
+msgid "Online card payments"
+msgstr ""
+
+#: Settings/Tabs.php:449
+msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
+msgstr ""
+
+#: Settings/Tabs.php:453
+msgid "Stripe Secret key"
+msgstr ""
+
+#: Settings/Tabs.php:455
+msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
+msgstr ""
+
+#: Settings/Tabs.php:462
+msgid "Stripe Webhook secret"
+msgstr ""
+
+#. translators: %s: webhook URL
+#: Settings/Tabs.php:466
+#, php-format
+msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
+msgstr ""
+
+#: Settings/Tabs.php:477
+msgid "When to pay online"
+msgstr ""
+
+#: Settings/Tabs.php:480
+msgid "Only services set to \"pay in advance\" (deposit)"
+msgstr ""
+
+#: Settings/Tabs.php:481
+msgid "Always the full amount at booking"
+msgstr ""
+
+#: Settings/Tabs.php:482
+msgid "Optional – deposits are required, the rest can be paid online"
+msgstr ""
+
+#: Settings/Tabs.php:490
+msgid "Time to pay"
+msgstr ""
+
+#: Settings/Tabs.php:492
+msgid "minutes (the slot is then released; Stripe minimum 30)"
+msgstr ""
+
+#: Settings/Tabs.php:496
+msgid "Payment text in email"
+msgstr ""
+
+#: Settings/Tabs.php:499
+msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
+msgstr ""
+
+#. translators: %d: number of vouchers sold
+#: Settings/Tabs.php:508
+#: includes/admin/class-stats.php:139
+msgid "Vouchers"
+msgstr ""
+
+#: Settings/Tabs.php:512
+#: includes/admin/class-commerce.php:203
+msgid "Sales page"
+msgstr ""
+
+#: Settings/Tabs.php:515
+msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
+msgstr ""
+
+#: Settings/Tabs.php:519
+msgid "Code prefix"
+msgstr ""
+
+#: Settings/Tabs.php:521
+msgid "E.g. DAR → DAR-7KQ2-M9XA"
+msgstr ""
+
+#: Settings/Tabs.php:525
+msgid "Intro text on the sales page"
+msgstr ""
+
+#: Settings/Tabs.php:531
+msgid "Terms on the voucher"
+msgstr ""
+
+#: Settings/Tabs.php:537
+msgid "Cancel unpaid orders after"
+msgstr ""
+
+#: Settings/Tabs.php:543
+msgid "Order – subject"
+msgstr ""
+
+#: Settings/Tabs.php:547
+msgid "Order – body"
+msgstr ""
+
+#: Settings/Tabs.php:550
+msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+msgstr ""
+
+#: Settings/Tabs.php:554
+msgid "Voucher – subject"
+msgstr ""
+
+#: Settings/Tabs.php:558
+msgid "Voucher – body"
+msgstr ""
+
+#: Settings/Tabs.php:561
+msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+msgstr ""
+
+#: Settings/Tabs.php:569
+#: includes/admin/class-admin.php:937
+msgid "Ratings"
+msgstr ""
+
+#: Settings/Tabs.php:573
+msgid "Collect ratings"
+msgstr ""
+
+#: Settings/Tabs.php:575
+msgid "Send the customer an email requesting a rating after the visit"
+msgstr ""
+
+#: Settings/Tabs.php:582
+msgid "Where to rate"
+msgstr ""
+
+#: Settings/Tabs.php:585
+msgid "On our site (stars + comment)"
+msgstr ""
+
+#: Settings/Tabs.php:586
+msgid "On our site, and invite to a public portal for a good rating"
+msgstr ""
+
+#: Settings/Tabs.php:590
+msgid "Directly on a public portal (e.g. Google)"
+msgstr ""
+
+#: Settings/Tabs.php:595
+msgid "Link to public reviews"
+msgstr ""
+
+#: Settings/Tabs.php:597
+msgid "E.g. the \"Write a review\" link from the Google Business Profile."
+msgstr ""
+
+#: Settings/Tabs.php:601
+msgid "Portal name"
+msgstr ""
+
+#: Settings/Tabs.php:606
+msgid "Positive from"
+msgstr ""
+
+#: Settings/Tabs.php:608
+msgid "stars"
+msgstr ""
+
+#: Settings/Tabs.php:612
+msgid "Publishing"
+msgstr ""
+
+#: Settings/Tabs.php:614
+msgid "Automatically publish positive ratings (others wait for approval)"
+msgstr ""
+
+#: Settings/Tabs.php:621
+msgid "Send after"
+msgstr ""
+
+#: Settings/Tabs.php:624
+msgid "hours after the end of the visit"
+msgstr ""
+
+#: Settings/Tabs.php:628
+msgid "Email – subject"
+msgstr ""
+
+#: Settings/Tabs.php:632
+msgid "Email – body"
+msgstr ""
+
+#: Settings/Tabs.php:635
+msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
+msgstr ""
+
+#: Settings/Tabs.php:643
+#: Settings/Tabs.php:647
+msgid "Loyalty program"
+msgstr ""
+
+#: Settings/Tabs.php:649
+msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
+msgstr ""
+
+#: Settings/Tabs.php:657
+msgid "Level based on"
+msgstr ""
+
+#: Settings/Tabs.php:660
+msgid "Number of visits"
+msgstr ""
+
+#: Settings/Tabs.php:661
+msgid "Spending (€)"
+msgstr ""
+
+#: Settings/Tabs.php:666
+msgid "Levels"
+msgstr ""
+
+#: Settings/Tabs.php:668
+msgid "A visit = a completed booking. An empty name means the level is not used."
+msgstr ""
+
+#: Settings/Tabs.php:675
+msgid "With discount code"
+msgstr ""
+
+#: Settings/Tabs.php:677
+msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
+msgstr ""
+
+#: Settings/Tabs.php:686
+msgid "Form appearance"
+msgstr ""
+
+#: Settings/Tabs.php:690
+msgid "Style"
+msgstr ""
+
+#: Settings/Tabs.php:693
+msgid "Match the site theme (colors and fonts are taken from the site)"
+msgstr ""
+
+#: Settings/Tabs.php:697
+msgid "Light (white background, accent color from the theme)"
+msgstr ""
+
+#: Settings/Tabs.php:698
+msgid "Dark"
+msgstr ""
+
+#: Settings/Tabs.php:699
+msgid "Custom colors (below)"
+msgstr ""
+
+#: Settings/Tabs.php:701
+msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
+msgstr ""
+
+#: Settings/Tabs.php:712
+msgid "Accent color"
+msgstr ""
+
+#: Settings/Tabs.php:714
+msgid "Use the \"Primary color\" below instead of the theme color"
+msgstr ""
+
+#: Settings/Tabs.php:718
+msgid "Primary color"
+msgstr ""
+
+#: Settings/Tabs.php:720
+msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
+msgstr ""
+
+#: Settings/Tabs.php:728
+msgid "Background (custom colors)"
+msgstr ""
+
+#: Settings/Tabs.php:733
+msgid "Text (custom colors)"
+msgstr ""
+
+#: Settings/Tabs.php:738
+msgid "Corner radius"
+msgstr ""
+
+#: Settings/Tabs.php:740
+msgid "px (0 = square)"
+msgstr ""
+
+#: Settings/Tabs.php:744
+msgid "Button shape"
+msgstr ""
+
+#: Settings/Tabs.php:747
+msgid "Fully rounded"
+msgstr ""
+
+#: Settings/Tabs.php:748
+msgid "Slightly rounded"
+msgstr ""
+
+#: Settings/Tabs.php:749
+msgid "Square"
+msgstr ""
+
+#: Settings/Tabs.php:754
+msgid "Category selection"
+msgstr ""
+
+#: Settings/Tabs.php:757
+msgid "Tiles with service count"
+msgstr ""
+
+#: Settings/Tabs.php:758
+msgid "Simple tags in a row"
+msgstr ""
+
+#: Settings/Tabs.php:763
+msgid "Step indicator"
+msgstr ""
+
+#: Settings/Tabs.php:765
+msgid "Show progress (Service → Time → Your details)"
+msgstr ""
+
+#: Settings/Tabs.php:769
+msgid "Maximum width"
+msgstr ""
+
+#: Settings/Tabs.php:775
+msgid "Custom CSS"
+msgstr ""
+
+#: Settings/Tabs.php:778
+msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+msgstr ""
+
+#: Settings/Tabs.php:785
+msgid "Show prices"
+msgstr ""
+
+#: Settings/Tabs.php:790
+msgid "Show duration"
+msgstr ""
+
 #: Storage/Migrator.php:110
 msgid "VIP"
 msgstr ""
@@ -1571,8 +2301,8 @@ msgstr ""
 #: includes/admin/class-commerce.php:377
 #: includes/admin/class-extras.php:57
 #: includes/admin/class-extras.php:67
-#: includes/admin/class-settingspage.php:781
 #: admin-ui/catalog.js:478
+#: admin-ui/settings.js:142
 msgid "Name"
 msgstr ""
 
@@ -1808,19 +2538,6 @@ msgstr ""
 #: includes/class-frontend.php:244
 #: admin-ui/calendar.js:121
 msgid "Email"
-msgstr ""
-
-#: includes/admin/class-admin.php:316
-#: includes/admin/class-admin.php:334
-#: includes/admin/class-admin.php:716
-#: includes/admin/class-admin.php:748
-#: includes/admin/class-admin.php:1007
-#: includes/admin/class-admin.php:1013
-#: includes/admin/class-commerce.php:448
-#: includes/admin/class-settingspage.php:60
-#: includes/class-frontend.php:245
-#: admin-ui/calendar.js:120
-msgid "Phone"
 msgstr ""
 
 #: includes/admin/class-admin.php:317
@@ -2110,17 +2827,6 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#. translators: %d: total number of bookings, including cancelled
-#: includes/admin/class-admin.php:719
-#: includes/admin/class-admin.php:911
-#: includes/admin/class-admin.php:913
-#: includes/admin/class-bookings.php:58
-#: includes/admin/class-settingspage.php:82
-#: includes/admin/class-stats.php:127
-#: includes/admin/class-stats.php:182
-msgid "Bookings"
-msgstr ""
-
 #. translators: %d: number of no-shows
 #: includes/admin/class-admin.php:724
 #, php-format
@@ -2163,11 +2869,6 @@ msgstr ""
 #: includes/admin/class-commerce.php:101
 #: admin-ui/calendar.js:231
 msgid "Internal note"
-msgstr ""
-
-#: includes/admin/class-admin.php:771
-#: includes/admin/class-settingspage.php:274
-msgid "Marketing consent"
 msgstr ""
 
 #: includes/admin/class-admin.php:776
@@ -2275,19 +2976,6 @@ msgstr ""
 msgid "Waitlist"
 msgstr ""
 
-#: includes/admin/class-admin.php:936
-#: includes/admin/class-commerce.php:547
-#: includes/admin/class-commerce.php:627
-#: includes/admin/class-settingspage.php:316
-#: admin-ui/calendar.js:228
-msgid "Payments"
-msgstr ""
-
-#: includes/admin/class-admin.php:937
-#: includes/admin/class-settingspage.php:447
-msgid "Ratings"
-msgstr ""
-
 #: includes/admin/class-admin.php:939
 #: includes/admin/class-stats.php:104
 msgid "Statistics"
@@ -2308,7 +2996,6 @@ msgstr ""
 #: includes/admin/class-commerce.php:580
 #: includes/admin/class-commerce.php:608
 #: includes/admin/class-crud.php:167
-#: includes/admin/class-settingspage.php:648
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -2473,11 +3160,6 @@ msgstr ""
 
 #: includes/admin/class-bookings.php:198
 msgid "Booked"
-msgstr ""
-
-#: includes/admin/class-bookings.php:200
-#: includes/admin/class-settingspage.php:125
-msgid "Waitlist (substitutes)"
 msgstr ""
 
 #. translators: %s: link to the Settings page
@@ -2672,11 +3354,6 @@ msgstr ""
 
 #: includes/admin/class-calendars.php:347
 msgid "Calendars found"
-msgstr ""
-
-#: includes/admin/class-calendars.php:350
-#: includes/admin/class-settingspage.php:56
-msgid "Address"
 msgstr ""
 
 #. translators: %1$s: Nextcloud server address example, %2$s: iCloud server address example, %3$s: Fastmail server address example.
@@ -2903,7 +3580,7 @@ msgstr ""
 #: includes/admin/class-catalog.php:293
 #: includes/admin/class-crud.php:302
 #: includes/admin/class-extras.php:300
-#: includes/admin/class-settingspage.php:827
+#: admin-ui/settings.js:242
 msgid "Save"
 msgstr ""
 
@@ -3288,11 +3965,6 @@ msgstr ""
 msgid "What you are selling. Sales page: shortcode %s."
 msgstr ""
 
-#: includes/admin/class-commerce.php:203
-#: includes/admin/class-settingspage.php:393
-msgid "Sales page"
-msgstr ""
-
 #: includes/admin/class-commerce.php:207
 #: includes/admin/class-commerce.php:232
 #: includes/admin/class-commerce.php:381
@@ -3548,8 +4220,8 @@ msgid "Save and continue"
 msgstr ""
 
 #: includes/admin/class-crud.php:334
-#: includes/admin/class-settingspage.php:752
 #: includes/class-frontend.php:301
+#: admin-ui/settings.js:152
 msgid "Yes"
 msgstr ""
 
@@ -3566,30 +4238,37 @@ msgid "Select"
 msgstr ""
 
 #: includes/admin/class-crud.php:386
+#: admin-ui/settings.js:27
 msgid "Monday"
 msgstr ""
 
 #: includes/admin/class-crud.php:387
+#: admin-ui/settings.js:28
 msgid "Tuesday"
 msgstr ""
 
 #: includes/admin/class-crud.php:388
+#: admin-ui/settings.js:29
 msgid "Wednesday"
 msgstr ""
 
 #: includes/admin/class-crud.php:389
+#: admin-ui/settings.js:30
 msgid "Thursday"
 msgstr ""
 
 #: includes/admin/class-crud.php:390
+#: admin-ui/settings.js:31
 msgid "Friday"
 msgstr ""
 
 #: includes/admin/class-crud.php:391
+#: admin-ui/settings.js:32
 msgid "Saturday"
 msgstr ""
 
 #: includes/admin/class-crud.php:392
+#: admin-ui/settings.js:33
 msgid "Sunday"
 msgstr ""
 
@@ -3598,10 +4277,12 @@ msgid "Custom hours (otherwise the business hours apply)"
 msgstr ""
 
 #: includes/admin/class-crud.php:424
+#: admin-ui/settings.js:119
 msgid "open"
 msgstr ""
 
 #: includes/admin/class-crud.php:430
+#: admin-ui/settings.js:125
 msgid "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM."
 msgstr ""
 
@@ -3712,708 +4393,16 @@ msgstr ""
 msgid "Reply: %s"
 msgstr ""
 
-#: includes/admin/class-settingspage.php:26
-msgid "— None —"
-msgstr ""
-
-#. translators: %s: name of the email template, e.g. "Confirmed"
-#: includes/admin/class-settingspage.php:35
-#, php-format
-msgid "%s – Subject"
-msgstr ""
-
-#. translators: %s: name of the email template, e.g. "Confirmed"
-#: includes/admin/class-settingspage.php:40
-#, php-format
-msgid "%s – Body"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:48
-msgid "Business"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:52
-msgid "Business name"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:64
-msgid "Business email"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:69
-#: includes/class-health.php:207
-msgid "Booking page"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:72
-msgid "Page with the shortcode <code>[rezervacie]</code>. Email links point here."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:76
-msgid "Currency"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:86
-msgid "Create booking at the latest"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:89
-#: includes/admin/class-settingspage.php:220
-#: includes/admin/class-settingspage.php:305
-msgid "hours before the appointment"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:93
-msgid "Bookings in advance"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:95
-#: includes/admin/class-settingspage.php:420
-#: includes/class-frontend.php:324
-msgid "days"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:99
-msgid "Time interval"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:110
-msgid "The step at which times are offered to customers."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:114
-msgid "Staff member selection"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:116
-msgid "Customer can choose a staff member"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:120
-msgid "Phone required"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:127
-msgid "When a day is full, the customer can join the waitlist"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:131
-msgid "Automatically completed"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:133
-msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:137
-msgid "Notify waitlist"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:139
-msgid "Automatically email the waitlist when a booking is cancelled"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:144
-#: includes/admin/class-settingspage.php:148
-msgid "Business hours"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:150
-msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:155
-msgid "Emails"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:160
-msgid "Sender name"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:164
-msgid "Sender email"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:169
-msgid "Notifications to business"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:171
-msgid "Send an email about new / cancelled bookings"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:175
-msgid "Copy to emails"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:176
-msgid "Comma-separated. Leave empty to use the business email."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:180
-msgid "Reminder to customer"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:185
-msgid "When to remind"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:188
-msgid "A set number of hours before the appointment"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:189
-msgid "A set number of days in advance, at a fixed time"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:194
-msgid "Hours before the appointment"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:196
-msgid "hours (for the \"number of hours\" option)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:200
-msgid "Days in advance"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:202
-msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:206
-msgid "At what time"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:208
-msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:212
-msgid "Repeat reminder"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:214
-msgid "Send another reminder shortly before the appointment"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:218
-msgid "Second reminder"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:224
-msgid "Email footer"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:229
-msgid "Pending (awaiting)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:231
-msgid "Changed"
-msgstr ""
-
-#. translators: %d: number of cancelled bookings
-#: includes/admin/class-settingspage.php:232
-#: includes/admin/class-stats.php:134
-msgid "Cancelled"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:233
-msgid "Reminder"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:234
-msgid "Waitlist – slot available"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:238
-msgid "Consents"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:242
-msgid "Select all"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:244
-msgid "Show a \"Select all\" option above the consents"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:248
-msgid "Terms and conditions"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:251
-msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:255
-msgid "Terms and conditions – link"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:257
-msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:261
-#: includes/class-frontend.php:248
-msgid "Privacy policy"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:264
-msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:268
-msgid "Privacy policy – link"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:270
-msgid "Optional. If filled in, it is used instead of the text above."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:276
-msgid "Ask for optional marketing consent in the form"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:280
-msgid "Marketing consent – wording"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:285
-msgid "Marketing consent – details"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:288
-msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:293
-msgid "Cancellation"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:297
-msgid "Online cancellation"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:299
-msgid "Customer can cancel the booking via the link in the email"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:303
-msgid "Cancel at the latest"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:309
-msgid "Cancellation policy (text shown in the form)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:320
-msgid "QR payments"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:322
-msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:326
-msgid "IBAN"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:327
-msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:331
-msgid "BIC/SWIFT (optional)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:336
-msgid "Beneficiary (name on account)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:340
-msgid "Due date"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:342
-msgid "days from creation (0 = day of the appointment)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:346
-msgid "Online card payments"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:348
-msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:352
-msgid "Stripe Secret key"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:354
-msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:358
-msgid "Stripe Webhook secret"
-msgstr ""
-
-#. translators: %s: webhook URL
-#: includes/admin/class-settingspage.php:361
-#, php-format
-msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:365
-msgid "When to pay online"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:368
-msgid "Only services set to \"pay in advance\" (deposit)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:369
-msgid "Always the full amount at booking"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:370
-msgid "Optional – deposits are required, the rest can be paid online"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:375
-msgid "Time to pay"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:377
-msgid "minutes (the slot is then released; Stripe minimum 30)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:381
-msgid "Payment text in email"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:384
-msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
-msgstr ""
-
-#. translators: %d: number of vouchers sold
-#: includes/admin/class-settingspage.php:389
-#: includes/admin/class-stats.php:139
-msgid "Vouchers"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:396
-msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:400
-msgid "Code prefix"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:402
-msgid "E.g. DAR → DAR-7KQ2-M9XA"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:406
-msgid "Intro text on the sales page"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:412
-msgid "Terms on the voucher"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:418
-msgid "Cancel unpaid orders after"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:424
-msgid "Order – subject"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:428
-msgid "Order – body"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:431
-msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:435
-msgid "Voucher – subject"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:439
-msgid "Voucher – body"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:442
-msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:451
-msgid "Collect ratings"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:453
-msgid "Send the customer an email requesting a rating after the visit"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:457
-msgid "Where to rate"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:460
-msgid "On our site (stars + comment)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:461
-msgid "On our site, and invite to a public portal for a good rating"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:462
-msgid "Directly on a public portal (e.g. Google)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:467
-msgid "Link to public reviews"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:469
-msgid "E.g. the \"Write a review\" link from the Google Business Profile."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:473
-msgid "Portal name"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:478
-msgid "Positive from"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:480
-msgid "stars"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:484
-msgid "Publishing"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:486
-msgid "Automatically publish positive ratings (others wait for approval)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:490
-msgid "Send after"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:493
-msgid "hours after the end of the visit"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:497
-msgid "Email – subject"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:501
-msgid "Email – body"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:504
-msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:509
-#: includes/admin/class-settingspage.php:513
-msgid "Loyalty program"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:515
-msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:519
-msgid "Level based on"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:522
-msgid "Number of visits"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:523
-msgid "Spending (€)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:528
-msgid "Levels"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:530
-msgid "A visit = a completed booking. An empty name means the level is not used."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:534
-msgid "With discount code"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:536
-msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:541
-msgid "Form appearance"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:545
-msgid "Style"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:548
-msgid "Match the site theme (colors and fonts are taken from the site)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:549
-msgid "Light (white background, accent color from the theme)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:550
-msgid "Dark"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:551
-msgid "Custom colors (below)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:553
-msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:557
-msgid "Accent color"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:559
-msgid "Use the \"Primary color\" below instead of the theme color"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:563
-msgid "Primary color"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:565
-msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:569
-msgid "Background (custom colors)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:574
-msgid "Text (custom colors)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:579
-msgid "Corner radius"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:581
-msgid "px (0 = square)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:585
-msgid "Button shape"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:588
-msgid "Fully rounded"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:589
-msgid "Slightly rounded"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:590
-msgid "Square"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:595
-msgid "Category selection"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:598
-msgid "Tiles with service count"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:599
-msgid "Simple tags in a row"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:604
-msgid "Step indicator"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:606
-msgid "Show progress (Service → Time → Your details)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:610
-msgid "Maximum width"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:616
-msgid "Custom CSS"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:619
-msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:623
-msgid "Show prices"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:628
-msgid "Show duration"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:705
-msgid "The IBAN is not valid – please check it."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:709
-msgid "The Stripe Secret key must start with sk_test_ or sk_live_."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:729
+#: includes/admin/class-settingspage.php:41
+#: admin-ui/settings.js:206
 msgid "Booking settings"
 msgstr ""
 
-#: includes/admin/class-settingspage.php:731
-msgid "Settings saved."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:781
-msgid "From (visits / €)"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:781
-msgid "Discount %"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:811
-msgid "Template variables"
-msgstr ""
-
-#: includes/admin/class-settingspage.php:818
-msgid "Embedding on the site"
-msgstr ""
-
-#. translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode
-#: includes/admin/class-settingspage.php:820
-#, php-format
-msgid "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s."
+#: includes/admin/class-settingspage.php:41
+#: includes/class-embed.php:151
+#: includes/class-frontend.php:135
+#: includes/class-frontend.php:193
+msgid "Loading…"
 msgstr ""
 
 #: includes/admin/class-stats.php:32
@@ -4600,6 +4589,20 @@ msgstr ""
 msgid "Top customers"
 msgstr ""
 
+#: includes/bridge/class-settingsextras.php:23
+msgid "— None —"
+msgstr ""
+
+#: includes/bridge/class-settingsextras.php:38
+msgid "Embedding on the site"
+msgstr ""
+
+#. translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode
+#: includes/bridge/class-settingsextras.php:41
+#, php-format
+msgid "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s."
+msgstr ""
+
 #: includes/class-cennik.php:33
 msgid "Add-on services"
 msgstr ""
@@ -4630,12 +4633,6 @@ msgstr ""
 
 #: includes/class-cennik.php:590
 msgid "The price list did not accept the row."
-msgstr ""
-
-#: includes/class-embed.php:151
-#: includes/class-frontend.php:135
-#: includes/class-frontend.php:193
-msgid "Loading…"
 msgstr ""
 
 #: includes/class-frontend.php:134
@@ -5724,6 +5721,7 @@ msgstr ""
 
 #. translators: %s: error message
 #: admin-ui/catalog.js:430
+#: admin-ui/settings.js:293
 #, js-format
 msgid "Could not save: %s"
 msgstr ""
@@ -5817,6 +5815,22 @@ msgstr ""
 
 #: admin-ui/catalog.js:491
 msgid "Discard changes"
+msgstr ""
+
+#: admin-ui/settings.js:142
+msgid "From (visits / €)"
+msgstr ""
+
+#: admin-ui/settings.js:142
+msgid "Discount %"
+msgstr ""
+
+#: admin-ui/settings.js:193
+msgid "Template variables"
+msgstr ""
+
+#: admin-ui/settings.js:302
+msgid "Settings saved."
 msgstr ""
 
 #: assets/admin.js:14

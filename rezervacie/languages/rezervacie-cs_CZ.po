@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T07:03:39+00:00\n"
+"POT-Creation-Date: 2026-12-08T07:47:43+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -21,6 +21,7 @@ msgstr "Neplatný rozsah."
 
 #: Api/AdminApi.php:204
 #: Api/PublicApi.php:200
+#: Settings/Saver.php:41
 #: includes/class-restlocal.php:47
 msgid "Invalid request."
 msgstr "Neplatný požadavek."
@@ -238,6 +239,8 @@ msgstr "Google odmítl přihlášení: %s"
 
 #: Calendar/Sync/Google.php:337
 #: admin-ui/catalog.js:430
+#: admin-ui/settings.js:293
+#: admin-ui/settings.js:325
 msgid "unknown error"
 msgstr "neznámá chyba"
 
@@ -461,7 +464,7 @@ msgid "Awaiting confirmation"
 msgstr "Čeká na potvrzení"
 
 #: Domain/Booking.php:39
-#: includes/admin/class-settingspage.php:230
+#: Settings/Tabs.php:307
 msgid "Confirmed"
 msgstr "Potvrzená"
 
@@ -1495,6 +1498,733 @@ msgstr "Variabilní symbol:"
 msgid "Print / save as PDF"
 msgstr "Vytisknout / uložit jako PDF"
 
+#: Settings/Saver.php:53
+msgid "The IBAN is not valid – please check it."
+msgstr "IBAN není platný – zkontrolujte ho."
+
+#: Settings/Saver.php:58
+msgid "The Stripe Secret key must start with sk_test_ or sk_live_."
+msgstr "Stripe Secret key musí začínat sk_test_ nebo sk_live_."
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: Settings/Tabs.php:84
+#, php-format
+msgid "%s – Subject"
+msgstr "%s – předmět"
+
+#. translators: %s: name of the email template, e.g. "Confirmed"
+#: Settings/Tabs.php:89
+#, php-format
+msgid "%s – Body"
+msgstr "%s – text"
+
+#: Settings/Tabs.php:107
+msgid "Business"
+msgstr "Provozovna"
+
+#: Settings/Tabs.php:111
+msgid "Business name"
+msgstr "Název provozovny"
+
+#: Settings/Tabs.php:115
+#: includes/admin/class-calendars.php:350
+msgid "Address"
+msgstr "Adresa"
+
+#: Settings/Tabs.php:119
+#: includes/admin/class-admin.php:316
+#: includes/admin/class-admin.php:334
+#: includes/admin/class-admin.php:716
+#: includes/admin/class-admin.php:748
+#: includes/admin/class-admin.php:1007
+#: includes/admin/class-admin.php:1013
+#: includes/admin/class-commerce.php:448
+#: includes/class-frontend.php:245
+#: admin-ui/calendar.js:120
+msgid "Phone"
+msgstr "Telefon"
+
+#: Settings/Tabs.php:123
+msgid "Business email"
+msgstr "E-mail provozovny"
+
+#: Settings/Tabs.php:128
+#: includes/class-health.php:207
+msgid "Booking page"
+msgstr "Stránka s rezervací"
+
+#: Settings/Tabs.php:131
+msgid "Page with the shortcode <code>[rezervacie]</code>. Email links point here."
+msgstr "Stránka se shortcode <code>[rezervacie]</code>. Sem vedou odkazy z e-mailů."
+
+#: Settings/Tabs.php:138
+msgid "Currency"
+msgstr "Měna"
+
+#. translators: %d: total number of bookings, including cancelled
+#: Settings/Tabs.php:144
+#: includes/admin/class-admin.php:719
+#: includes/admin/class-admin.php:911
+#: includes/admin/class-admin.php:913
+#: includes/admin/class-bookings.php:58
+#: includes/admin/class-stats.php:127
+#: includes/admin/class-stats.php:182
+msgid "Bookings"
+msgstr "Rezervace"
+
+#: Settings/Tabs.php:148
+msgid "Create booking at the latest"
+msgstr "Vytvoření rezervace nejpozději"
+
+#: Settings/Tabs.php:151
+#: Settings/Tabs.php:297
+#: Settings/Tabs.php:399
+msgid "hours before the appointment"
+msgstr "hodin před termínem"
+
+#: Settings/Tabs.php:155
+msgid "Bookings in advance"
+msgstr "Rezervace dopředu"
+
+#: Settings/Tabs.php:157
+#: Settings/Tabs.php:539
+#: includes/class-frontend.php:324
+msgid "days"
+msgstr "dní"
+
+#: Settings/Tabs.php:161
+msgid "Time interval"
+msgstr "Časový interval"
+
+#: Settings/Tabs.php:172
+msgid "The step at which times are offered to customers."
+msgstr "Krok, po kterém se zákazníkům nabízejí časy."
+
+#: Settings/Tabs.php:176
+msgid "Staff member selection"
+msgstr "Výběr pracovníka"
+
+#: Settings/Tabs.php:178
+msgid "Customer can choose a staff member"
+msgstr "Zákazník si může vybrat pracovníka"
+
+#: Settings/Tabs.php:182
+msgid "Phone required"
+msgstr "Telefon povinný"
+
+#: Settings/Tabs.php:187
+#: includes/admin/class-bookings.php:200
+msgid "Waitlist (substitutes)"
+msgstr "Čekací listina (náhradníci)"
+
+#: Settings/Tabs.php:189
+msgid "When a day is full, the customer can join the waitlist"
+msgstr "Pokud je den plně obsazený, může se zákazník přihlásit jako náhradník"
+
+#: Settings/Tabs.php:193
+msgid "Automatically completed"
+msgstr "Automaticky zrealizováno"
+
+#: Settings/Tabs.php:195
+msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
+msgstr "Potvrzené rezervace hodinu po skončení označit jako zrealizované (nedostavil se označíte ručně)"
+
+#: Settings/Tabs.php:203
+msgid "Notify waitlist"
+msgstr "Upozornit náhradníky"
+
+#: Settings/Tabs.php:205
+msgid "Automatically email the waitlist when a booking is cancelled"
+msgstr "Při zrušení rezervace automaticky poslat e-mail náhradníkům"
+
+#: Settings/Tabs.php:210
+#: Settings/Tabs.php:214
+msgid "Business hours"
+msgstr "Provozní doba provozovny"
+
+#: Settings/Tabs.php:216
+msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
+msgstr "Určuje dostupné časy pro online rezervace. Pracovník může mít vlastní čas. Přestávky a dovolené zadejte v Blokovaných časech."
+
+#: Settings/Tabs.php:225
+msgid "Emails"
+msgstr "E-maily"
+
+#: Settings/Tabs.php:230
+msgid "Sender name"
+msgstr "Odesílatel – jméno"
+
+#: Settings/Tabs.php:234
+msgid "Sender email"
+msgstr "Odesílatel – e-mail"
+
+#: Settings/Tabs.php:239
+msgid "Notifications to business"
+msgstr "Upozornění provozovně"
+
+#: Settings/Tabs.php:241
+msgid "Send an email about new / cancelled bookings"
+msgstr "Zasílat e-mail o nových / zrušených rezervacích"
+
+#: Settings/Tabs.php:245
+msgid "Copy to emails"
+msgstr "Kopie na e-maily"
+
+#: Settings/Tabs.php:246
+msgid "Comma-separated. Leave empty to use the business email."
+msgstr "Oddělené čárkou. Prázdné = e-mail provozovny."
+
+#: Settings/Tabs.php:250
+msgid "Reminder to customer"
+msgstr "Připomínka zákazníkovi"
+
+#: Settings/Tabs.php:255
+msgid "When to remind"
+msgstr "Kdy připomenout"
+
+#: Settings/Tabs.php:258
+msgid "A set number of hours before the appointment"
+msgstr "Určený počet hodin před termínem"
+
+#: Settings/Tabs.php:259
+msgid "A set number of days in advance, at a fixed time"
+msgstr "Určený počet dní předem v pevnou hodinu"
+
+#: Settings/Tabs.php:264
+msgid "Hours before the appointment"
+msgstr "Hodin před termínem"
+
+#: Settings/Tabs.php:266
+msgid "hours (for the \"number of hours\" option)"
+msgstr "hodin (při volbě „počet hodin“)"
+
+#: Settings/Tabs.php:270
+msgid "Days in advance"
+msgstr "Dní předem"
+
+#: Settings/Tabs.php:272
+msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
+msgstr "dní (při volbě „počet dní“; 0 = v den termínu)"
+
+#: Settings/Tabs.php:279
+msgid "At what time"
+msgstr "V kolik hodin"
+
+#: Settings/Tabs.php:281
+msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
+msgstr "Čas odeslání při volbě „počet dní“, např. 08:00. Odesílá se do 15 minut od tohoto času."
+
+#: Settings/Tabs.php:289
+msgid "Repeat reminder"
+msgstr "Opakovat připomínku"
+
+#: Settings/Tabs.php:291
+msgid "Send another reminder shortly before the appointment"
+msgstr "Poslat ještě jednu připomínku krátce před termínem"
+
+#: Settings/Tabs.php:295
+msgid "Second reminder"
+msgstr "Druhá připomínka"
+
+#: Settings/Tabs.php:301
+msgid "Email footer"
+msgstr "Patička e-mailů"
+
+#: Settings/Tabs.php:306
+msgid "Pending (awaiting)"
+msgstr "Přijatá (čeká)"
+
+#: Settings/Tabs.php:308
+msgid "Changed"
+msgstr "Změněná"
+
+#. translators: %d: number of cancelled bookings
+#: Settings/Tabs.php:309
+#: includes/admin/class-stats.php:134
+msgid "Cancelled"
+msgstr "Zrušená"
+
+#: Settings/Tabs.php:310
+msgid "Reminder"
+msgstr "Připomínka"
+
+#: Settings/Tabs.php:311
+msgid "Waitlist – slot available"
+msgstr "Náhradník – uvolněný termín"
+
+#: Settings/Tabs.php:315
+msgid "Consents"
+msgstr "Souhlasy"
+
+#: Settings/Tabs.php:319
+msgid "Select all"
+msgstr "Označit vše"
+
+#: Settings/Tabs.php:321
+msgid "Show a \"Select all\" option above the consents"
+msgstr "Zobrazit nad souhlasy volbu „Označit všechny možnosti“"
+
+#: Settings/Tabs.php:325
+msgid "Terms and conditions"
+msgstr "Všeobecné obchodní podmínky"
+
+#: Settings/Tabs.php:328
+msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
+msgstr "Zákazník s nimi musí souhlasit. Ve formuláři se otevřou v okně. Odstavce oddělte prázdným řádkem, nadpis začněte „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text ze záložky Storno). Na samostatnou stránku je vložíte shortcodem [rezervacie_dokument typ=\"vop\"]."
+
+#: Settings/Tabs.php:338
+msgid "Terms and conditions – link"
+msgstr "Obchodní podmínky – odkaz"
+
+#: Settings/Tabs.php:340
+msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
+msgstr "Nepovinné. Pokud je vyplněný, formulář odkazuje na tuto adresu (stránka nebo PDF) místo textu výše."
+
+#: Settings/Tabs.php:348
+#: includes/class-frontend.php:248
+msgid "Privacy policy"
+msgstr "Zásady ochrany osobních údajů"
+
+#: Settings/Tabs.php:351
+msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+msgstr "Stejný zápis a značky jako u podmínek. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
+
+#: Settings/Tabs.php:359
+msgid "Privacy policy – link"
+msgstr "Ochrana osobních údajů – odkaz"
+
+#: Settings/Tabs.php:361
+msgid "Optional. If filled in, it is used instead of the text above."
+msgstr "Nepovinné. Pokud je vyplněný, použije se místo textu výše."
+
+#: Settings/Tabs.php:365
+#: includes/admin/class-admin.php:771
+msgid "Marketing consent"
+msgstr "Souhlas s marketingem"
+
+#: Settings/Tabs.php:367
+msgid "Ask for optional marketing consent in the form"
+msgstr "Vyžádat ve formuláři nepovinný souhlas s marketingem"
+
+#: Settings/Tabs.php:371
+msgid "Marketing consent – wording"
+msgstr "Souhlas s marketingem – znění"
+
+#: Settings/Tabs.php:376
+msgid "Marketing consent – details"
+msgstr "Souhlas s marketingem – podrobnosti"
+
+#: Settings/Tabs.php:379
+msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
+msgstr "Rozbalí se po kliknutí na „Podrobnosti“. Datum udělení souhlasu se ukládá u zákazníka."
+
+#: Settings/Tabs.php:387
+msgid "Cancellation"
+msgstr "Storno"
+
+#: Settings/Tabs.php:391
+msgid "Online cancellation"
+msgstr "Online zrušení"
+
+#: Settings/Tabs.php:393
+msgid "Customer can cancel the booking via the link in the email"
+msgstr "Zákazník může zrušit rezervaci přes odkaz v e-mailu"
+
+#: Settings/Tabs.php:397
+msgid "Cancel at the latest"
+msgstr "Zrušení nejpozději"
+
+#: Settings/Tabs.php:403
+msgid "Cancellation policy (text shown in the form)"
+msgstr "Storno podmínky (text ve formuláři)"
+
+#: Settings/Tabs.php:410
+#: includes/admin/class-admin.php:936
+#: includes/admin/class-commerce.php:547
+#: includes/admin/class-commerce.php:627
+#: admin-ui/calendar.js:228
+msgid "Payments"
+msgstr "Platby"
+
+#: Settings/Tabs.php:414
+msgid "QR payments"
+msgstr "QR platby"
+
+#: Settings/Tabs.php:416
+msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
+msgstr "Zobrazovat QR kód (PAY by square) a údaje k převodu v potvrzení a e-mailech"
+
+#: Settings/Tabs.php:423
+msgid "IBAN"
+msgstr "IBAN"
+
+#: Settings/Tabs.php:424
+msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
+msgstr "Peníze jdou přímo na váš účet. Přijetí platby si ověříte v bance a potvrdíte v seznamu Platby."
+
+#: Settings/Tabs.php:432
+msgid "BIC/SWIFT (optional)"
+msgstr "BIC/SWIFT (nepovinné)"
+
+#: Settings/Tabs.php:437
+msgid "Beneficiary (name on account)"
+msgstr "Příjemce (jméno na účtu)"
+
+#: Settings/Tabs.php:441
+msgid "Due date"
+msgstr "Splatnost"
+
+#: Settings/Tabs.php:443
+msgid "days from creation (0 = day of the appointment)"
+msgstr "dní od vytvoření (0 = den termínu)"
+
+#: Settings/Tabs.php:447
+msgid "Online card payments"
+msgstr "Online platby kartou"
+
+#: Settings/Tabs.php:449
+msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
+msgstr "Stripe Checkout (karta, Apple Pay, Google Pay)"
+
+#: Settings/Tabs.php:453
+msgid "Stripe Secret key"
+msgstr "Stripe Secret key"
+
+#: Settings/Tabs.php:455
+msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
+msgstr "sk_test_… pro zkoušení, sk_live_… pro ostrý provoz. Stripe → Developers → API keys."
+
+#: Settings/Tabs.php:462
+msgid "Stripe Webhook secret"
+msgstr "Stripe Webhook secret"
+
+#. translators: %s: webhook URL
+#: Settings/Tabs.php:466
+#, php-format
+msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
+msgstr "whsec_… Webhook URL: <code>%s</code>, události <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku se platba ověří při návratu zákazníka ze Stripe."
+
+#: Settings/Tabs.php:477
+msgid "When to pay online"
+msgstr "Kdy platit online"
+
+#: Settings/Tabs.php:480
+msgid "Only services set to \"pay in advance\" (deposit)"
+msgstr "Jen služby s nastavenou „platbou předem“ (záloha)"
+
+#: Settings/Tabs.php:481
+msgid "Always the full amount at booking"
+msgstr "Vždy celou částku při rezervaci"
+
+#: Settings/Tabs.php:482
+msgid "Optional – deposits are required, the rest can be paid online"
+msgstr "Dobrovolně – zálohy povinné, zbytek může zaplatit online"
+
+#: Settings/Tabs.php:490
+msgid "Time to pay"
+msgstr "Čas na zaplacení"
+
+#: Settings/Tabs.php:492
+msgid "minutes (the slot is then released; Stripe minimum 30)"
+msgstr "minut (potom se termín uvolní; Stripe min. 30)"
+
+#: Settings/Tabs.php:496
+msgid "Payment text in email"
+msgstr "Text platby v e-mailu"
+
+#: Settings/Tabs.php:499
+msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
+msgstr "Proměnné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablon e-mailů se vkládá jako {platba}."
+
+#. translators: %d: number of vouchers sold
+#: Settings/Tabs.php:508
+#: includes/admin/class-stats.php:139
+msgid "Vouchers"
+msgstr "Poukazy"
+
+#: Settings/Tabs.php:512
+#: includes/admin/class-commerce.php:203
+msgid "Sales page"
+msgstr "Prodejní stránka"
+
+#: Settings/Tabs.php:515
+msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
+msgstr "Stránka se shortcode <code>[rezervacie_poukazky]</code>."
+
+#: Settings/Tabs.php:519
+msgid "Code prefix"
+msgstr "Předpona kódu"
+
+#: Settings/Tabs.php:521
+msgid "E.g. DAR → DAR-7KQ2-M9XA"
+msgstr "Např. DAR → DAR-7KQ2-M9XA"
+
+#: Settings/Tabs.php:525
+msgid "Intro text on the sales page"
+msgstr "Úvodní text na prodejní stránce"
+
+#: Settings/Tabs.php:531
+msgid "Terms on the voucher"
+msgstr "Podmínky na poukazu"
+
+#: Settings/Tabs.php:537
+msgid "Cancel unpaid orders after"
+msgstr "Nezaplacené objednávky zrušit po"
+
+#: Settings/Tabs.php:543
+msgid "Order – subject"
+msgstr "Objednávka – předmět"
+
+#: Settings/Tabs.php:547
+msgid "Order – body"
+msgstr "Objednávka – text"
+
+#: Settings/Tabs.php:550
+msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+msgstr "Proměnné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
+
+#: Settings/Tabs.php:554
+msgid "Voucher – subject"
+msgstr "Poukaz – předmět"
+
+#: Settings/Tabs.php:558
+msgid "Voucher – body"
+msgstr "Poukaz – text"
+
+#: Settings/Tabs.php:561
+msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+msgstr "Proměnné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
+
+#: Settings/Tabs.php:569
+#: includes/admin/class-admin.php:937
+msgid "Ratings"
+msgstr "Hodnocení"
+
+#: Settings/Tabs.php:573
+msgid "Collect ratings"
+msgstr "Sběr hodnocení"
+
+#: Settings/Tabs.php:575
+msgid "Send the customer an email requesting a rating after the visit"
+msgstr "Po návštěvě poslat zákazníkovi e-mail se žádostí o hodnocení"
+
+#: Settings/Tabs.php:582
+msgid "Where to rate"
+msgstr "Kde hodnotit"
+
+#: Settings/Tabs.php:585
+msgid "On our site (stars + comment)"
+msgstr "U nás (hvězdičky + komentář)"
+
+#: Settings/Tabs.php:586
+msgid "On our site, and invite to a public portal for a good rating"
+msgstr "U nás a při dobrém hodnocení pozvat i na veřejný portál"
+
+#: Settings/Tabs.php:590
+msgid "Directly on a public portal (e.g. Google)"
+msgstr "Přímo na veřejném portálu (např. Google)"
+
+#: Settings/Tabs.php:595
+msgid "Link to public reviews"
+msgstr "Odkaz na veřejné recenze"
+
+#: Settings/Tabs.php:597
+msgid "E.g. the \"Write a review\" link from the Google Business Profile."
+msgstr "Např. odkaz „Napsat recenzi“ z profilu firmy na Google."
+
+#: Settings/Tabs.php:601
+msgid "Portal name"
+msgstr "Název portálu"
+
+#: Settings/Tabs.php:606
+msgid "Positive from"
+msgstr "Pozitivní od"
+
+#: Settings/Tabs.php:608
+msgid "stars"
+msgstr "hvězdiček"
+
+#: Settings/Tabs.php:612
+msgid "Publishing"
+msgstr "Zveřejňování"
+
+#: Settings/Tabs.php:614
+msgid "Automatically publish positive ratings (others wait for approval)"
+msgstr "Pozitivní hodnocení zveřejnit automaticky (ostatní čekají na schválení)"
+
+#: Settings/Tabs.php:621
+msgid "Send after"
+msgstr "Poslat po"
+
+#: Settings/Tabs.php:624
+msgid "hours after the end of the visit"
+msgstr "hodinách od konce návštěvy"
+
+#: Settings/Tabs.php:628
+msgid "Email – subject"
+msgstr "E-mail – předmět"
+
+#: Settings/Tabs.php:632
+msgid "Email – body"
+msgstr "E-mail – text"
+
+#: Settings/Tabs.php:635
+msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
+msgstr "Proměnné jako u rezervací + {hodnotenie} (odkaz na hodnocení)."
+
+#: Settings/Tabs.php:643
+#: Settings/Tabs.php:647
+msgid "Loyalty program"
+msgstr "Věrnostní program"
+
+#: Settings/Tabs.php:649
+msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
+msgstr "Zapnout – zákazník dostane slevu podle úrovně automaticky (rozpozná se podle e-mailu)"
+
+#: Settings/Tabs.php:657
+msgid "Level based on"
+msgstr "Úroveň podle"
+
+#: Settings/Tabs.php:660
+msgid "Number of visits"
+msgstr "Počtu návštěv"
+
+#: Settings/Tabs.php:661
+msgid "Spending (€)"
+msgstr "Útraty (€)"
+
+#: Settings/Tabs.php:666
+msgid "Levels"
+msgstr "Úrovně"
+
+#: Settings/Tabs.php:668
+msgid "A visit = a completed booking. An empty name means the level is not used."
+msgstr "Návštěva = zrealizovaná rezervace. Prázdný název = úroveň se nepoužije."
+
+#: Settings/Tabs.php:675
+msgid "With discount code"
+msgstr "Se slevovým kódem"
+
+#: Settings/Tabs.php:677
+msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
+msgstr "Věrnostní slevu sečíst se slevovým kódem (jinak se při kódu nepoužije)"
+
+#: Settings/Tabs.php:686
+msgid "Form appearance"
+msgstr "Vzhled formuláře"
+
+#: Settings/Tabs.php:690
+msgid "Style"
+msgstr "Styl"
+
+#: Settings/Tabs.php:693
+msgid "Match the site theme (colors and fonts are taken from the site)"
+msgstr "Podle tématu webu (barvy a písma se převezmou ze stránky)"
+
+#: Settings/Tabs.php:697
+msgid "Light (white background, accent color from the theme)"
+msgstr "Světlý (bílé pozadí, barva zvýraznění z tématu)"
+
+#: Settings/Tabs.php:698
+msgid "Dark"
+msgstr "Tmavý"
+
+#: Settings/Tabs.php:699
+msgid "Custom colors (below)"
+msgstr "Vlastní barvy (níže)"
+
+#: Settings/Tabs.php:701
+msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
+msgstr "Pro jednu stránku lze styl změnit i v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. Téma může formulář doladit proměnnými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> nebo souborem <code>rezervacie/widget.css</code> ve složce tématu."
+
+#: Settings/Tabs.php:712
+msgid "Accent color"
+msgstr "Barva zvýraznění"
+
+#: Settings/Tabs.php:714
+msgid "Use the \"Primary color\" below instead of the theme color"
+msgstr "Použít „Hlavní barvu“ níže místo barvy z tématu"
+
+#: Settings/Tabs.php:718
+msgid "Primary color"
+msgstr "Hlavní barva"
+
+#: Settings/Tabs.php:720
+msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
+msgstr "Použije se u stylu „Vlastní barvy“, při zaškrtnuté volbě výše a jako náhrada, když téma barvu neposkytuje. Používá se i v e-mailech a na poukazech."
+
+#: Settings/Tabs.php:728
+msgid "Background (custom colors)"
+msgstr "Pozadí (vlastní barvy)"
+
+#: Settings/Tabs.php:733
+msgid "Text (custom colors)"
+msgstr "Text (vlastní barvy)"
+
+#: Settings/Tabs.php:738
+msgid "Corner radius"
+msgstr "Zaoblení rohů"
+
+#: Settings/Tabs.php:740
+msgid "px (0 = square)"
+msgstr "px (0 = hranaté)"
+
+#: Settings/Tabs.php:744
+msgid "Button shape"
+msgstr "Tvar tlačítek"
+
+#: Settings/Tabs.php:747
+msgid "Fully rounded"
+msgstr "Úplně zaoblené"
+
+#: Settings/Tabs.php:748
+msgid "Slightly rounded"
+msgstr "Mírně zaoblené"
+
+#: Settings/Tabs.php:749
+msgid "Square"
+msgstr "Hranaté"
+
+#: Settings/Tabs.php:754
+msgid "Category selection"
+msgstr "Výběr kategorie"
+
+#: Settings/Tabs.php:757
+msgid "Tiles with service count"
+msgstr "Dlaždice s počtem služeb"
+
+#: Settings/Tabs.php:758
+msgid "Simple tags in a row"
+msgstr "Jednoduché štítky v řádku"
+
+#: Settings/Tabs.php:763
+msgid "Step indicator"
+msgstr "Ukazatel kroků"
+
+#: Settings/Tabs.php:765
+msgid "Show progress (Service → Time → Your details)"
+msgstr "Zobrazit průběh (Služba → Termín → Vaše údaje)"
+
+#: Settings/Tabs.php:769
+msgid "Maximum width"
+msgstr "Největší šířka"
+
+#: Settings/Tabs.php:775
+msgid "Custom CSS"
+msgstr "Vlastní CSS"
+
+#: Settings/Tabs.php:778
+msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+msgstr "Nepovinné. Např. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
+
+#: Settings/Tabs.php:785
+msgid "Show prices"
+msgstr "Zobrazovat ceny"
+
+#: Settings/Tabs.php:790
+msgid "Show duration"
+msgstr "Zobrazovat trvání"
+
 #: Storage/Migrator.php:110
 msgid "VIP"
 msgstr "VIP"
@@ -1574,8 +2304,8 @@ msgstr "Služby a kategorie"
 #: includes/admin/class-commerce.php:377
 #: includes/admin/class-extras.php:57
 #: includes/admin/class-extras.php:67
-#: includes/admin/class-settingspage.php:781
 #: admin-ui/catalog.js:478
+#: admin-ui/settings.js:142
 msgid "Name"
 msgstr "Název"
 
@@ -1812,19 +2542,6 @@ msgstr "pracovník"
 #: admin-ui/calendar.js:121
 msgid "Email"
 msgstr "E-mail"
-
-#: includes/admin/class-admin.php:316
-#: includes/admin/class-admin.php:334
-#: includes/admin/class-admin.php:716
-#: includes/admin/class-admin.php:748
-#: includes/admin/class-admin.php:1007
-#: includes/admin/class-admin.php:1013
-#: includes/admin/class-commerce.php:448
-#: includes/admin/class-settingspage.php:60
-#: includes/class-frontend.php:245
-#: admin-ui/calendar.js:120
-msgid "Phone"
-msgstr "Telefon"
 
 #: includes/admin/class-admin.php:317
 #: includes/admin/class-admin.php:358
@@ -2113,17 +2830,6 @@ msgstr "blokovaný"
 msgid "Tags"
 msgstr "Štítky"
 
-#. translators: %d: total number of bookings, including cancelled
-#: includes/admin/class-admin.php:719
-#: includes/admin/class-admin.php:911
-#: includes/admin/class-admin.php:913
-#: includes/admin/class-bookings.php:58
-#: includes/admin/class-settingspage.php:82
-#: includes/admin/class-stats.php:127
-#: includes/admin/class-stats.php:182
-msgid "Bookings"
-msgstr "Rezervace"
-
 #. translators: %d: number of no-shows
 #: includes/admin/class-admin.php:724
 #, php-format
@@ -2167,11 +2873,6 @@ msgstr "Rezervace → Štítky zákazníků"
 #: admin-ui/calendar.js:231
 msgid "Internal note"
 msgstr "Interní poznámka"
-
-#: includes/admin/class-admin.php:771
-#: includes/admin/class-settingspage.php:274
-msgid "Marketing consent"
-msgstr "Souhlas s marketingem"
 
 #: includes/admin/class-admin.php:776
 msgid "Block online bookings"
@@ -2278,19 +2979,6 @@ msgstr "Prodané poukazy"
 msgid "Waitlist"
 msgstr "Čekací listina"
 
-#: includes/admin/class-admin.php:936
-#: includes/admin/class-commerce.php:547
-#: includes/admin/class-commerce.php:627
-#: includes/admin/class-settingspage.php:316
-#: admin-ui/calendar.js:228
-msgid "Payments"
-msgstr "Platby"
-
-#: includes/admin/class-admin.php:937
-#: includes/admin/class-settingspage.php:447
-msgid "Ratings"
-msgstr "Hodnocení"
-
 #: includes/admin/class-admin.php:939
 #: includes/admin/class-stats.php:104
 msgid "Statistics"
@@ -2311,7 +2999,6 @@ msgstr "Nastavení"
 #: includes/admin/class-commerce.php:580
 #: includes/admin/class-commerce.php:608
 #: includes/admin/class-crud.php:167
-#: includes/admin/class-settingspage.php:648
 msgid "Insufficient permissions."
 msgstr "Nedostatečná oprávnění."
 
@@ -2478,11 +3165,6 @@ msgstr "Vypršelo"
 #: includes/admin/class-bookings.php:198
 msgid "Booked"
 msgstr "Zarezervoval"
-
-#: includes/admin/class-bookings.php:200
-#: includes/admin/class-settingspage.php:125
-msgid "Waitlist (substitutes)"
-msgstr "Čekací listina (náhradníci)"
 
 #. translators: %s: link to the Settings page
 #: includes/admin/class-bookings.php:205
@@ -2677,11 +3359,6 @@ msgstr "– vyberte kalendář –"
 #: includes/admin/class-calendars.php:347
 msgid "Calendars found"
 msgstr "Nalezené kalendáře"
-
-#: includes/admin/class-calendars.php:350
-#: includes/admin/class-settingspage.php:56
-msgid "Address"
-msgstr "Adresa"
 
 #. translators: %1$s: Nextcloud server address example, %2$s: iCloud server address example, %3$s: Fastmail server address example.
 #: includes/admin/class-calendars.php:355
@@ -2907,7 +3584,7 @@ msgstr "Doplnit"
 #: includes/admin/class-catalog.php:293
 #: includes/admin/class-crud.php:302
 #: includes/admin/class-extras.php:300
-#: includes/admin/class-settingspage.php:827
+#: admin-ui/settings.js:242
 msgid "Save"
 msgstr "Uložit"
 
@@ -3292,11 +3969,6 @@ msgstr "poukaz"
 msgid "What you are selling. Sales page: shortcode %s."
 msgstr "Co prodáváte. Prodejní stránka: shortcode %s."
 
-#: includes/admin/class-commerce.php:203
-#: includes/admin/class-settingspage.php:393
-msgid "Sales page"
-msgstr "Prodejní stránka"
-
 #: includes/admin/class-commerce.php:207
 #: includes/admin/class-commerce.php:232
 #: includes/admin/class-commerce.php:381
@@ -3555,8 +4227,8 @@ msgid "Save and continue"
 msgstr "Uložit a pokračovat"
 
 #: includes/admin/class-crud.php:334
-#: includes/admin/class-settingspage.php:752
 #: includes/class-frontend.php:301
+#: admin-ui/settings.js:152
 msgid "Yes"
 msgstr "Ano"
 
@@ -3573,30 +4245,37 @@ msgid "Select"
 msgstr "Vybrat"
 
 #: includes/admin/class-crud.php:386
+#: admin-ui/settings.js:27
 msgid "Monday"
 msgstr "Pondělí"
 
 #: includes/admin/class-crud.php:387
+#: admin-ui/settings.js:28
 msgid "Tuesday"
 msgstr "Úterý"
 
 #: includes/admin/class-crud.php:388
+#: admin-ui/settings.js:29
 msgid "Wednesday"
 msgstr "Středa"
 
 #: includes/admin/class-crud.php:389
+#: admin-ui/settings.js:30
 msgid "Thursday"
 msgstr "Čtvrtek"
 
 #: includes/admin/class-crud.php:390
+#: admin-ui/settings.js:31
 msgid "Friday"
 msgstr "Pátek"
 
 #: includes/admin/class-crud.php:391
+#: admin-ui/settings.js:32
 msgid "Saturday"
 msgstr "Sobota"
 
 #: includes/admin/class-crud.php:392
+#: admin-ui/settings.js:33
 msgid "Sunday"
 msgstr "Neděle"
 
@@ -3605,10 +4284,12 @@ msgid "Custom hours (otherwise the business hours apply)"
 msgstr "Vlastní pracovní doba (jinak platí pracovní doba provozovny)"
 
 #: includes/admin/class-crud.php:424
+#: admin-ui/settings.js:119
 msgid "open"
 msgstr "otevřeno"
 
 #: includes/admin/class-crud.php:430
+#: admin-ui/settings.js:125
 msgid "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM."
 msgstr "Více intervalů oddělte čárkou (např. polední pauza). Formát HH:MM-HH:MM."
 
@@ -3719,709 +4400,17 @@ msgstr "Odpovědět"
 msgid "Reply: %s"
 msgstr "Odpověď: %s"
 
-#: includes/admin/class-settingspage.php:26
-msgid "— None —"
-msgstr "— žádná —"
-
-#. translators: %s: name of the email template, e.g. "Confirmed"
-#: includes/admin/class-settingspage.php:35
-#, php-format
-msgid "%s – Subject"
-msgstr "%s – předmět"
-
-#. translators: %s: name of the email template, e.g. "Confirmed"
-#: includes/admin/class-settingspage.php:40
-#, php-format
-msgid "%s – Body"
-msgstr "%s – text"
-
-#: includes/admin/class-settingspage.php:48
-msgid "Business"
-msgstr "Provozovna"
-
-#: includes/admin/class-settingspage.php:52
-msgid "Business name"
-msgstr "Název provozovny"
-
-#: includes/admin/class-settingspage.php:64
-msgid "Business email"
-msgstr "E-mail provozovny"
-
-#: includes/admin/class-settingspage.php:69
-#: includes/class-health.php:207
-msgid "Booking page"
-msgstr "Stránka s rezervací"
-
-#: includes/admin/class-settingspage.php:72
-msgid "Page with the shortcode <code>[rezervacie]</code>. Email links point here."
-msgstr "Stránka se shortcode <code>[rezervacie]</code>. Sem vedou odkazy z e-mailů."
-
-#: includes/admin/class-settingspage.php:76
-msgid "Currency"
-msgstr "Měna"
-
-#: includes/admin/class-settingspage.php:86
-msgid "Create booking at the latest"
-msgstr "Vytvoření rezervace nejpozději"
-
-#: includes/admin/class-settingspage.php:89
-#: includes/admin/class-settingspage.php:220
-#: includes/admin/class-settingspage.php:305
-msgid "hours before the appointment"
-msgstr "hodin před termínem"
-
-#: includes/admin/class-settingspage.php:93
-msgid "Bookings in advance"
-msgstr "Rezervace dopředu"
-
-#: includes/admin/class-settingspage.php:95
-#: includes/admin/class-settingspage.php:420
-#: includes/class-frontend.php:324
-msgid "days"
-msgstr "dní"
-
-#: includes/admin/class-settingspage.php:99
-msgid "Time interval"
-msgstr "Časový interval"
-
-#: includes/admin/class-settingspage.php:110
-msgid "The step at which times are offered to customers."
-msgstr "Krok, po kterém se zákazníkům nabízejí časy."
-
-#: includes/admin/class-settingspage.php:114
-msgid "Staff member selection"
-msgstr "Výběr pracovníka"
-
-#: includes/admin/class-settingspage.php:116
-msgid "Customer can choose a staff member"
-msgstr "Zákazník si může vybrat pracovníka"
-
-#: includes/admin/class-settingspage.php:120
-msgid "Phone required"
-msgstr "Telefon povinný"
-
-#: includes/admin/class-settingspage.php:127
-msgid "When a day is full, the customer can join the waitlist"
-msgstr "Pokud je den plně obsazený, může se zákazník přihlásit jako náhradník"
-
-#: includes/admin/class-settingspage.php:131
-msgid "Automatically completed"
-msgstr "Automaticky zrealizováno"
-
-#: includes/admin/class-settingspage.php:133
-msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
-msgstr "Potvrzené rezervace hodinu po skončení označit jako zrealizované (nedostavil se označíte ručně)"
-
-#: includes/admin/class-settingspage.php:137
-msgid "Notify waitlist"
-msgstr "Upozornit náhradníky"
-
-#: includes/admin/class-settingspage.php:139
-msgid "Automatically email the waitlist when a booking is cancelled"
-msgstr "Při zrušení rezervace automaticky poslat e-mail náhradníkům"
-
-#: includes/admin/class-settingspage.php:144
-#: includes/admin/class-settingspage.php:148
-msgid "Business hours"
-msgstr "Provozní doba provozovny"
-
-#: includes/admin/class-settingspage.php:150
-msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
-msgstr "Určuje dostupné časy pro online rezervace. Pracovník může mít vlastní čas. Přestávky a dovolené zadejte v Blokovaných časech."
-
-#: includes/admin/class-settingspage.php:155
-msgid "Emails"
-msgstr "E-maily"
-
-#: includes/admin/class-settingspage.php:160
-msgid "Sender name"
-msgstr "Odesílatel – jméno"
-
-#: includes/admin/class-settingspage.php:164
-msgid "Sender email"
-msgstr "Odesílatel – e-mail"
-
-#: includes/admin/class-settingspage.php:169
-msgid "Notifications to business"
-msgstr "Upozornění provozovně"
-
-#: includes/admin/class-settingspage.php:171
-msgid "Send an email about new / cancelled bookings"
-msgstr "Zasílat e-mail o nových / zrušených rezervacích"
-
-#: includes/admin/class-settingspage.php:175
-msgid "Copy to emails"
-msgstr "Kopie na e-maily"
-
-#: includes/admin/class-settingspage.php:176
-msgid "Comma-separated. Leave empty to use the business email."
-msgstr "Oddělené čárkou. Prázdné = e-mail provozovny."
-
-#: includes/admin/class-settingspage.php:180
-msgid "Reminder to customer"
-msgstr "Připomínka zákazníkovi"
-
-#: includes/admin/class-settingspage.php:185
-msgid "When to remind"
-msgstr "Kdy připomenout"
-
-#: includes/admin/class-settingspage.php:188
-msgid "A set number of hours before the appointment"
-msgstr "Určený počet hodin před termínem"
-
-#: includes/admin/class-settingspage.php:189
-msgid "A set number of days in advance, at a fixed time"
-msgstr "Určený počet dní předem v pevnou hodinu"
-
-#: includes/admin/class-settingspage.php:194
-msgid "Hours before the appointment"
-msgstr "Hodin před termínem"
-
-#: includes/admin/class-settingspage.php:196
-msgid "hours (for the \"number of hours\" option)"
-msgstr "hodin (při volbě „počet hodin“)"
-
-#: includes/admin/class-settingspage.php:200
-msgid "Days in advance"
-msgstr "Dní předem"
-
-#: includes/admin/class-settingspage.php:202
-msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
-msgstr "dní (při volbě „počet dní“; 0 = v den termínu)"
-
-#: includes/admin/class-settingspage.php:206
-msgid "At what time"
-msgstr "V kolik hodin"
-
-#: includes/admin/class-settingspage.php:208
-msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
-msgstr "Čas odeslání při volbě „počet dní“, např. 08:00. Odesílá se do 15 minut od tohoto času."
-
-#: includes/admin/class-settingspage.php:212
-msgid "Repeat reminder"
-msgstr "Opakovat připomínku"
-
-#: includes/admin/class-settingspage.php:214
-msgid "Send another reminder shortly before the appointment"
-msgstr "Poslat ještě jednu připomínku krátce před termínem"
-
-#: includes/admin/class-settingspage.php:218
-msgid "Second reminder"
-msgstr "Druhá připomínka"
-
-#: includes/admin/class-settingspage.php:224
-msgid "Email footer"
-msgstr "Patička e-mailů"
-
-#: includes/admin/class-settingspage.php:229
-msgid "Pending (awaiting)"
-msgstr "Přijatá (čeká)"
-
-#: includes/admin/class-settingspage.php:231
-msgid "Changed"
-msgstr "Změněná"
-
-#. translators: %d: number of cancelled bookings
-#: includes/admin/class-settingspage.php:232
-#: includes/admin/class-stats.php:134
-msgid "Cancelled"
-msgstr "Zrušená"
-
-#: includes/admin/class-settingspage.php:233
-msgid "Reminder"
-msgstr "Připomínka"
-
-#: includes/admin/class-settingspage.php:234
-msgid "Waitlist – slot available"
-msgstr "Náhradník – uvolněný termín"
-
-#: includes/admin/class-settingspage.php:238
-msgid "Consents"
-msgstr "Souhlasy"
-
-#: includes/admin/class-settingspage.php:242
-msgid "Select all"
-msgstr "Označit vše"
-
-#: includes/admin/class-settingspage.php:244
-msgid "Show a \"Select all\" option above the consents"
-msgstr "Zobrazit nad souhlasy volbu „Označit všechny možnosti“"
-
-#: includes/admin/class-settingspage.php:248
-msgid "Terms and conditions"
-msgstr "Všeobecné obchodní podmínky"
-
-#: includes/admin/class-settingspage.php:251
-msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
-msgstr "Zákazník s nimi musí souhlasit. Ve formuláři se otevřou v okně. Odstavce oddělte prázdným řádkem, nadpis začněte „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text ze záložky Storno). Na samostatnou stránku je vložíte shortcodem [rezervacie_dokument typ=\"vop\"]."
-
-#: includes/admin/class-settingspage.php:255
-msgid "Terms and conditions – link"
-msgstr "Obchodní podmínky – odkaz"
-
-#: includes/admin/class-settingspage.php:257
-msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
-msgstr "Nepovinné. Pokud je vyplněný, formulář odkazuje na tuto adresu (stránka nebo PDF) místo textu výše."
-
-#: includes/admin/class-settingspage.php:261
-#: includes/class-frontend.php:248
-msgid "Privacy policy"
-msgstr "Zásady ochrany osobních údajů"
-
-#: includes/admin/class-settingspage.php:264
-msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
-msgstr "Stejný zápis a značky jako u podmínek. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
-
-#: includes/admin/class-settingspage.php:268
-msgid "Privacy policy – link"
-msgstr "Ochrana osobních údajů – odkaz"
-
-#: includes/admin/class-settingspage.php:270
-msgid "Optional. If filled in, it is used instead of the text above."
-msgstr "Nepovinné. Pokud je vyplněný, použije se místo textu výše."
-
-#: includes/admin/class-settingspage.php:276
-msgid "Ask for optional marketing consent in the form"
-msgstr "Vyžádat ve formuláři nepovinný souhlas s marketingem"
-
-#: includes/admin/class-settingspage.php:280
-msgid "Marketing consent – wording"
-msgstr "Souhlas s marketingem – znění"
-
-#: includes/admin/class-settingspage.php:285
-msgid "Marketing consent – details"
-msgstr "Souhlas s marketingem – podrobnosti"
-
-#: includes/admin/class-settingspage.php:288
-msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
-msgstr "Rozbalí se po kliknutí na „Podrobnosti“. Datum udělení souhlasu se ukládá u zákazníka."
-
-#: includes/admin/class-settingspage.php:293
-msgid "Cancellation"
-msgstr "Storno"
-
-#: includes/admin/class-settingspage.php:297
-msgid "Online cancellation"
-msgstr "Online zrušení"
-
-#: includes/admin/class-settingspage.php:299
-msgid "Customer can cancel the booking via the link in the email"
-msgstr "Zákazník může zrušit rezervaci přes odkaz v e-mailu"
-
-#: includes/admin/class-settingspage.php:303
-msgid "Cancel at the latest"
-msgstr "Zrušení nejpozději"
-
-#: includes/admin/class-settingspage.php:309
-msgid "Cancellation policy (text shown in the form)"
-msgstr "Storno podmínky (text ve formuláři)"
-
-#: includes/admin/class-settingspage.php:320
-msgid "QR payments"
-msgstr "QR platby"
-
-#: includes/admin/class-settingspage.php:322
-msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
-msgstr "Zobrazovat QR kód (PAY by square) a údaje k převodu v potvrzení a e-mailech"
-
-#: includes/admin/class-settingspage.php:326
-msgid "IBAN"
-msgstr "IBAN"
-
-#: includes/admin/class-settingspage.php:327
-msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
-msgstr "Peníze jdou přímo na váš účet. Přijetí platby si ověříte v bance a potvrdíte v seznamu Platby."
-
-#: includes/admin/class-settingspage.php:331
-msgid "BIC/SWIFT (optional)"
-msgstr "BIC/SWIFT (nepovinné)"
-
-#: includes/admin/class-settingspage.php:336
-msgid "Beneficiary (name on account)"
-msgstr "Příjemce (jméno na účtu)"
-
-#: includes/admin/class-settingspage.php:340
-msgid "Due date"
-msgstr "Splatnost"
-
-#: includes/admin/class-settingspage.php:342
-msgid "days from creation (0 = day of the appointment)"
-msgstr "dní od vytvoření (0 = den termínu)"
-
-#: includes/admin/class-settingspage.php:346
-msgid "Online card payments"
-msgstr "Online platby kartou"
-
-#: includes/admin/class-settingspage.php:348
-msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
-msgstr "Stripe Checkout (karta, Apple Pay, Google Pay)"
-
-#: includes/admin/class-settingspage.php:352
-msgid "Stripe Secret key"
-msgstr "Stripe Secret key"
-
-#: includes/admin/class-settingspage.php:354
-msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
-msgstr "sk_test_… pro zkoušení, sk_live_… pro ostrý provoz. Stripe → Developers → API keys."
-
-#: includes/admin/class-settingspage.php:358
-msgid "Stripe Webhook secret"
-msgstr "Stripe Webhook secret"
-
-#. translators: %s: webhook URL
-#: includes/admin/class-settingspage.php:361
-#, php-format
-msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
-msgstr "whsec_… Webhook URL: <code>%s</code>, události <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku se platba ověří při návratu zákazníka ze Stripe."
-
-#: includes/admin/class-settingspage.php:365
-msgid "When to pay online"
-msgstr "Kdy platit online"
-
-#: includes/admin/class-settingspage.php:368
-msgid "Only services set to \"pay in advance\" (deposit)"
-msgstr "Jen služby s nastavenou „platbou předem“ (záloha)"
-
-#: includes/admin/class-settingspage.php:369
-msgid "Always the full amount at booking"
-msgstr "Vždy celou částku při rezervaci"
-
-#: includes/admin/class-settingspage.php:370
-msgid "Optional – deposits are required, the rest can be paid online"
-msgstr "Dobrovolně – zálohy povinné, zbytek může zaplatit online"
-
-#: includes/admin/class-settingspage.php:375
-msgid "Time to pay"
-msgstr "Čas na zaplacení"
-
-#: includes/admin/class-settingspage.php:377
-msgid "minutes (the slot is then released; Stripe minimum 30)"
-msgstr "minut (potom se termín uvolní; Stripe min. 30)"
-
-#: includes/admin/class-settingspage.php:381
-msgid "Payment text in email"
-msgstr "Text platby v e-mailu"
-
-#: includes/admin/class-settingspage.php:384
-msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
-msgstr "Proměnné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablon e-mailů se vkládá jako {platba}."
-
-#. translators: %d: number of vouchers sold
-#: includes/admin/class-settingspage.php:389
-#: includes/admin/class-stats.php:139
-msgid "Vouchers"
-msgstr "Poukazy"
-
-#: includes/admin/class-settingspage.php:396
-msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
-msgstr "Stránka se shortcode <code>[rezervacie_poukazky]</code>."
-
-#: includes/admin/class-settingspage.php:400
-msgid "Code prefix"
-msgstr "Předpona kódu"
-
-#: includes/admin/class-settingspage.php:402
-msgid "E.g. DAR → DAR-7KQ2-M9XA"
-msgstr "Např. DAR → DAR-7KQ2-M9XA"
-
-#: includes/admin/class-settingspage.php:406
-msgid "Intro text on the sales page"
-msgstr "Úvodní text na prodejní stránce"
-
-#: includes/admin/class-settingspage.php:412
-msgid "Terms on the voucher"
-msgstr "Podmínky na poukazu"
-
-#: includes/admin/class-settingspage.php:418
-msgid "Cancel unpaid orders after"
-msgstr "Nezaplacené objednávky zrušit po"
-
-#: includes/admin/class-settingspage.php:424
-msgid "Order – subject"
-msgstr "Objednávka – předmět"
-
-#: includes/admin/class-settingspage.php:428
-msgid "Order – body"
-msgstr "Objednávka – text"
-
-#: includes/admin/class-settingspage.php:431
-msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
-msgstr "Proměnné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
-
-#: includes/admin/class-settingspage.php:435
-msgid "Voucher – subject"
-msgstr "Poukaz – předmět"
-
-#: includes/admin/class-settingspage.php:439
-msgid "Voucher – body"
-msgstr "Poukaz – text"
-
-#: includes/admin/class-settingspage.php:442
-msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
-msgstr "Proměnné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
-
-#: includes/admin/class-settingspage.php:451
-msgid "Collect ratings"
-msgstr "Sběr hodnocení"
-
-#: includes/admin/class-settingspage.php:453
-msgid "Send the customer an email requesting a rating after the visit"
-msgstr "Po návštěvě poslat zákazníkovi e-mail se žádostí o hodnocení"
-
-#: includes/admin/class-settingspage.php:457
-msgid "Where to rate"
-msgstr "Kde hodnotit"
-
-#: includes/admin/class-settingspage.php:460
-msgid "On our site (stars + comment)"
-msgstr "U nás (hvězdičky + komentář)"
-
-#: includes/admin/class-settingspage.php:461
-msgid "On our site, and invite to a public portal for a good rating"
-msgstr "U nás a při dobrém hodnocení pozvat i na veřejný portál"
-
-#: includes/admin/class-settingspage.php:462
-msgid "Directly on a public portal (e.g. Google)"
-msgstr "Přímo na veřejném portálu (např. Google)"
-
-#: includes/admin/class-settingspage.php:467
-msgid "Link to public reviews"
-msgstr "Odkaz na veřejné recenze"
-
-#: includes/admin/class-settingspage.php:469
-msgid "E.g. the \"Write a review\" link from the Google Business Profile."
-msgstr "Např. odkaz „Napsat recenzi“ z profilu firmy na Google."
-
-#: includes/admin/class-settingspage.php:473
-msgid "Portal name"
-msgstr "Název portálu"
-
-#: includes/admin/class-settingspage.php:478
-msgid "Positive from"
-msgstr "Pozitivní od"
-
-#: includes/admin/class-settingspage.php:480
-msgid "stars"
-msgstr "hvězdiček"
-
-#: includes/admin/class-settingspage.php:484
-msgid "Publishing"
-msgstr "Zveřejňování"
-
-#: includes/admin/class-settingspage.php:486
-msgid "Automatically publish positive ratings (others wait for approval)"
-msgstr "Pozitivní hodnocení zveřejnit automaticky (ostatní čekají na schválení)"
-
-#: includes/admin/class-settingspage.php:490
-msgid "Send after"
-msgstr "Poslat po"
-
-#: includes/admin/class-settingspage.php:493
-msgid "hours after the end of the visit"
-msgstr "hodinách od konce návštěvy"
-
-#: includes/admin/class-settingspage.php:497
-msgid "Email – subject"
-msgstr "E-mail – předmět"
-
-#: includes/admin/class-settingspage.php:501
-msgid "Email – body"
-msgstr "E-mail – text"
-
-#: includes/admin/class-settingspage.php:504
-msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
-msgstr "Proměnné jako u rezervací + {hodnotenie} (odkaz na hodnocení)."
-
-#: includes/admin/class-settingspage.php:509
-#: includes/admin/class-settingspage.php:513
-msgid "Loyalty program"
-msgstr "Věrnostní program"
-
-#: includes/admin/class-settingspage.php:515
-msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
-msgstr "Zapnout – zákazník dostane slevu podle úrovně automaticky (rozpozná se podle e-mailu)"
-
-#: includes/admin/class-settingspage.php:519
-msgid "Level based on"
-msgstr "Úroveň podle"
-
-#: includes/admin/class-settingspage.php:522
-msgid "Number of visits"
-msgstr "Počtu návštěv"
-
-#: includes/admin/class-settingspage.php:523
-msgid "Spending (€)"
-msgstr "Útraty (€)"
-
-#: includes/admin/class-settingspage.php:528
-msgid "Levels"
-msgstr "Úrovně"
-
-#: includes/admin/class-settingspage.php:530
-msgid "A visit = a completed booking. An empty name means the level is not used."
-msgstr "Návštěva = zrealizovaná rezervace. Prázdný název = úroveň se nepoužije."
-
-#: includes/admin/class-settingspage.php:534
-msgid "With discount code"
-msgstr "Se slevovým kódem"
-
-#: includes/admin/class-settingspage.php:536
-msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
-msgstr "Věrnostní slevu sečíst se slevovým kódem (jinak se při kódu nepoužije)"
-
-#: includes/admin/class-settingspage.php:541
-msgid "Form appearance"
-msgstr "Vzhled formuláře"
-
-#: includes/admin/class-settingspage.php:545
-msgid "Style"
-msgstr "Styl"
-
-#: includes/admin/class-settingspage.php:548
-msgid "Match the site theme (colors and fonts are taken from the site)"
-msgstr "Podle tématu webu (barvy a písma se převezmou ze stránky)"
-
-#: includes/admin/class-settingspage.php:549
-msgid "Light (white background, accent color from the theme)"
-msgstr "Světlý (bílé pozadí, barva zvýraznění z tématu)"
-
-#: includes/admin/class-settingspage.php:550
-msgid "Dark"
-msgstr "Tmavý"
-
-#: includes/admin/class-settingspage.php:551
-msgid "Custom colors (below)"
-msgstr "Vlastní barvy (níže)"
-
-#: includes/admin/class-settingspage.php:553
-msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
-msgstr "Pro jednu stránku lze styl změnit i v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. Téma může formulář doladit proměnnými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> nebo souborem <code>rezervacie/widget.css</code> ve složce tématu."
-
-#: includes/admin/class-settingspage.php:557
-msgid "Accent color"
-msgstr "Barva zvýraznění"
-
-#: includes/admin/class-settingspage.php:559
-msgid "Use the \"Primary color\" below instead of the theme color"
-msgstr "Použít „Hlavní barvu“ níže místo barvy z tématu"
-
-#: includes/admin/class-settingspage.php:563
-msgid "Primary color"
-msgstr "Hlavní barva"
-
-#: includes/admin/class-settingspage.php:565
-msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
-msgstr "Použije se u stylu „Vlastní barvy“, při zaškrtnuté volbě výše a jako náhrada, když téma barvu neposkytuje. Používá se i v e-mailech a na poukazech."
-
-#: includes/admin/class-settingspage.php:569
-msgid "Background (custom colors)"
-msgstr "Pozadí (vlastní barvy)"
-
-#: includes/admin/class-settingspage.php:574
-msgid "Text (custom colors)"
-msgstr "Text (vlastní barvy)"
-
-#: includes/admin/class-settingspage.php:579
-msgid "Corner radius"
-msgstr "Zaoblení rohů"
-
-#: includes/admin/class-settingspage.php:581
-msgid "px (0 = square)"
-msgstr "px (0 = hranaté)"
-
-#: includes/admin/class-settingspage.php:585
-msgid "Button shape"
-msgstr "Tvar tlačítek"
-
-#: includes/admin/class-settingspage.php:588
-msgid "Fully rounded"
-msgstr "Úplně zaoblené"
-
-#: includes/admin/class-settingspage.php:589
-msgid "Slightly rounded"
-msgstr "Mírně zaoblené"
-
-#: includes/admin/class-settingspage.php:590
-msgid "Square"
-msgstr "Hranaté"
-
-#: includes/admin/class-settingspage.php:595
-msgid "Category selection"
-msgstr "Výběr kategorie"
-
-#: includes/admin/class-settingspage.php:598
-msgid "Tiles with service count"
-msgstr "Dlaždice s počtem služeb"
-
-#: includes/admin/class-settingspage.php:599
-msgid "Simple tags in a row"
-msgstr "Jednoduché štítky v řádku"
-
-#: includes/admin/class-settingspage.php:604
-msgid "Step indicator"
-msgstr "Ukazatel kroků"
-
-#: includes/admin/class-settingspage.php:606
-msgid "Show progress (Service → Time → Your details)"
-msgstr "Zobrazit průběh (Služba → Termín → Vaše údaje)"
-
-#: includes/admin/class-settingspage.php:610
-msgid "Maximum width"
-msgstr "Největší šířka"
-
-#: includes/admin/class-settingspage.php:616
-msgid "Custom CSS"
-msgstr "Vlastní CSS"
-
-#: includes/admin/class-settingspage.php:619
-msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
-msgstr "Nepovinné. Např. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
-
-#: includes/admin/class-settingspage.php:623
-msgid "Show prices"
-msgstr "Zobrazovat ceny"
-
-#: includes/admin/class-settingspage.php:628
-msgid "Show duration"
-msgstr "Zobrazovat trvání"
-
-#: includes/admin/class-settingspage.php:705
-msgid "The IBAN is not valid – please check it."
-msgstr "IBAN není platný – zkontrolujte ho."
-
-#: includes/admin/class-settingspage.php:709
-msgid "The Stripe Secret key must start with sk_test_ or sk_live_."
-msgstr "Stripe Secret key musí začínat sk_test_ nebo sk_live_."
-
-#: includes/admin/class-settingspage.php:729
+#: includes/admin/class-settingspage.php:41
+#: admin-ui/settings.js:206
 msgid "Booking settings"
 msgstr "Nastavení rezervací"
 
-#: includes/admin/class-settingspage.php:731
-msgid "Settings saved."
-msgstr "Nastavení uloženo."
-
-#: includes/admin/class-settingspage.php:781
-msgid "From (visits / €)"
-msgstr "Od (návštěv / €)"
-
-#: includes/admin/class-settingspage.php:781
-msgid "Discount %"
-msgstr "Sleva %"
-
-#: includes/admin/class-settingspage.php:811
-msgid "Template variables"
-msgstr "Proměnné v šablonách"
-
-#: includes/admin/class-settingspage.php:818
-msgid "Embedding on the site"
-msgstr "Vložení na web"
-
-#. translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode
-#: includes/admin/class-settingspage.php:820
-#, php-format
-msgid "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s."
-msgstr "Shortcode: %1$s, jen kategorie: %2$s, jen služba: %3$s, konkrétní pracovník: %4$s."
+#: includes/admin/class-settingspage.php:41
+#: includes/class-embed.php:151
+#: includes/class-frontend.php:135
+#: includes/class-frontend.php:193
+msgid "Loading…"
+msgstr "Načítám…"
 
 #: includes/admin/class-stats.php:32
 msgid "This month"
@@ -4609,6 +4598,20 @@ msgstr "Stav rezervací"
 msgid "Top customers"
 msgstr "Nejlepší zákazníci"
 
+#: includes/bridge/class-settingsextras.php:23
+msgid "— None —"
+msgstr "— žádná —"
+
+#: includes/bridge/class-settingsextras.php:38
+msgid "Embedding on the site"
+msgstr "Vložení na web"
+
+#. translators: 1: base shortcode, 2: category shortcode, 3: service shortcode, 4: staff member shortcode
+#: includes/bridge/class-settingsextras.php:41
+#, php-format
+msgid "Shortcode: %1$s, category only: %2$s, service only: %3$s, specific staff member: %4$s."
+msgstr "Shortcode: %1$s, jen kategorie: %2$s, jen služba: %3$s, konkrétní pracovník: %4$s."
+
 #: includes/class-cennik.php:33
 msgid "Add-on services"
 msgstr "Doplňkové služby"
@@ -4640,12 +4643,6 @@ msgstr "Službu nelze přidat do ceníku – její kategorie není propojená s 
 #: includes/class-cennik.php:590
 msgid "The price list did not accept the row."
 msgstr "Ceník řádek nepřijal."
-
-#: includes/class-embed.php:151
-#: includes/class-frontend.php:135
-#: includes/class-frontend.php:193
-msgid "Loading…"
-msgstr "Načítám…"
 
 #: includes/class-frontend.php:134
 msgid "Booking requires JavaScript."
@@ -5815,6 +5812,7 @@ msgstr "Není co uložit. Vše je aktuální."
 
 #. translators: %s: error message
 #: admin-ui/catalog.js:430
+#: admin-ui/settings.js:293
 #, js-format
 msgid "Could not save: %s"
 msgstr "Nepodařilo se uložit: %s"
@@ -5910,6 +5908,22 @@ msgstr "Zahodit všechny neuložené změny?"
 #: admin-ui/catalog.js:491
 msgid "Discard changes"
 msgstr "Zahodit změny"
+
+#: admin-ui/settings.js:142
+msgid "From (visits / €)"
+msgstr "Od (návštěv / €)"
+
+#: admin-ui/settings.js:142
+msgid "Discount %"
+msgstr "Sleva %"
+
+#: admin-ui/settings.js:193
+msgid "Template variables"
+msgstr "Proměnné v šablonách"
+
+#: admin-ui/settings.js:302
+msgid "Settings saved."
+msgstr "Nastavení uloženo."
 
 #: assets/admin.js:14
 msgid "Select image"
