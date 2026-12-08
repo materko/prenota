@@ -38,3 +38,23 @@ input[type=text], input[type=email], input[type=tel], input[type=date], input[ty
 .regular-text { width: 25em; }
 .small-text { width: 65px; }
 .large-text { width: 99%; }
+/* CRUD a platby: nadpis s tlačidlom, tabuľka zoznamu, filter stavu a stránkovanie ako v administrácii WordPressu. */
+h1.wp-heading-inline { display: inline-block; margin-right: 5px; }
+.page-title-action { display: inline-block; margin-left: 4px; padding: 4px 8px; border: 1px solid #2271b1; border-radius: 3px; background: #f6f7f7; color: #2271b1; font-size: 13px; text-decoration: none; vertical-align: top; }
+.wp-header-end { visibility: hidden; margin: -2px 0 0; clear: both; }
+.button-small { min-height: 26px; line-height: 2.2; padding: 0 8px; font-size: 11px; }
+.button.disabled { opacity: .5; pointer-events: none; }
+.widefat { width: 100%; border-spacing: 0; border: 1px solid #c3c4c7; background: #fff; clear: both; }
+.widefat th, .widefat td { padding: 8px 10px; text-align: left; vertical-align: top; }
+.widefat thead th { border-bottom: 1px solid #c3c4c7; font-weight: 400; }
+.striped > tbody > :nth-child(odd) { background: #f6f7f7; }
+.subsubsub { list-style: none; margin: 8px 0 0; padding: 0; float: left; color: #646970; }
+.subsubsub li { display: inline-block; margin: 0; padding: 0; }
+.subsubsub a { text-decoration: none; color: #2271b1; }
+.subsubsub a.current { font-weight: 600; color: #000; }
+.subsubsub + table { margin-top: 8px; }
+.tablenav { margin: 6px 0; height: 30px; }
+.tablenav-pages { float: right; }
+.page-numbers { display: inline-block; padding: 0 6px; text-decoration: none; }
+.page-numbers.current { font-weight: 600; }
+input[type=search], input[type=url], input[type=datetime-local] { font: inherit; padding: 2px 6px; min-height: 30px; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; }

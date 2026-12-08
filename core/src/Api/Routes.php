@@ -52,6 +52,12 @@ final class Routes
             ['/admin/tree', 'POST', CatalogApi::class, 'saveTree', $m],
             ['/admin/settings', 'GET', SettingsApi::class, 'get', $s],
             ['/admin/settings', 'POST', SettingsApi::class, 'save', $s],
+            ['/admin/crud/(?P<slug>[a-z0-9-]+)', 'GET', CrudApi::class, 'list', $m],
+            ['/admin/crud/(?P<slug>[a-z0-9-]+)/form', 'GET', CrudApi::class, 'form', $m],
+            ['/admin/crud/(?P<slug>[a-z0-9-]+)/save', 'POST', CrudApi::class, 'save', $m],
+            ['/admin/crud/(?P<slug>[a-z0-9-]+)/delete', 'POST', CrudApi::class, 'delete', $m],
+            ['/admin/crud/(?P<slug>[a-z0-9-]+)/action', 'POST', CrudApi::class, 'action', $m],
+            ['/admin/payments', 'GET', CrudApi::class, 'payments', $m],
         ];
         return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
     }

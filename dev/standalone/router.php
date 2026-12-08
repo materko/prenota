@@ -5,7 +5,8 @@
  * - Spustenie z koreňa repozitára: php -S 0.0.0.0:8090 dev/standalone/router.php (PHP 8.0+, pdo_sqlite).
  * - Databáza je v dev/_standalone/prenota.sqlite; pri prvom spustení vznikne s ukážkovými dátami.
  * - Prihlásenie nie je; každá požiadavka beží ako správca. Pracovníka vyberie parameter ?worker=ID na stránke.
- * - Stránky: / je kalendár, /catalog sú služby a kategórie, /settings sú nastavenia.
+ * - Stránky: / je kalendár, /catalog sú služby a kategórie, /settings sú nastavenia, /crud/<slug> sú zoznamy CRUD a /payments sú platby.
+ * - Štýly administrácie pluginu (rezervacie/assets/admin.css) sú na /assets/admin.css, ako ich WordPress načíta na stránkach pluginu.
  * - Predvolené nastavenia sú v dev/standalone/settings.json, uložené zmeny v dev/_standalone/settings.json. E-maily sa nezasielajú.
  */
 
@@ -49,8 +50,8 @@ require $root . '/core/src/functions.php';
 $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
 // Súbory admin-ui (JS a CSS) a základné štýly hostiteľa.
-if (str_starts_with($path, '/admin-ui/') || '/host.css' === $path) {
-    $file = '/host.css' === $path ? __DIR__ . '/host.css' : $root . $path;
+if (str_starts_with($path, '/admin-ui/') || '/host.css' === $path || '/assets/admin.css' === $path) {
+    $file = '/host.css' === $path ? __DIR__ . '/host.css' : ('/assets/admin.css' === $path ? $root . '/rezervacie/assets/admin.css' : $root . $path);
     if (!is_file($file) || str_contains($path, '..')) {
         http_response_code(404);
         return true;
@@ -182,15 +183,16 @@ if (str_starts_with($path, '/api/rzv/v1/')) {
     return true;
 }
 
-// Stránky administrácie z admin-ui: kalendár (/), služby a kategórie (/catalog) a nastavenia (/settings).
-if (!in_array($path, ['/', '/catalog', '/settings'], true)) {
+// Stránky administrácie z admin-ui: kalendár (/), služby a kategórie (/catalog), nastavenia (/settings), CRUD (/crud/<slug>) a platby (/payments).
+$crud = preg_match('#^/crud/(rzv-[a-z0-9-]+)$#', $path, $m) ? $m[1] : '';
+if ('' === $crud && !in_array($path, ['/', '/catalog', '/settings', '/payments'], true)) {
     http_response_code(404);
     return true;
 }
 setcookie('f8_worker', (string) $worker);
 $ver     = (string) max(array_map('filemtime', glob($root . '/admin-ui/*.{js,css}', GLOB_BRACE) ?: [__FILE__]));
 $catalog = '/catalog' === $path;
-$screen  = '/settings' === $path ? 'settings' : ($catalog ? 'catalog' : 'calendar');
+$screen  = '/settings' === $path ? 'settings' : ($catalog ? 'catalog' : ('' !== $crud ? 'crud' : ('/payments' === $path ? 'payments' : 'calendar')));
 $workers = $kernel->repo(Prenota\Core\Storage\Repository\Tables::class)->all('workers');
 header('Content-Type: text/html; charset=utf-8');
 ?>
@@ -201,12 +203,28 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prenota – admin-ui (dev)</title>
 <link rel="stylesheet" href="/host.css?ver=<?= $ver ?>">
+<?php if ('crud' === $screen || 'payments' === $screen) : ?>
+<link rel="stylesheet" href="/admin-ui/calendar.css?ver=<?= $ver ?>">
+<link rel="stylesheet" href="/assets/admin.css?ver=<?= $ver ?>">
+<?php else : ?>
 <link rel="stylesheet" href="/admin-ui/<?= $screen ?>.css?ver=<?= $ver ?>">
+<?php endif; ?>
 </head>
 <body>
 <p class="rzv-dev-note">Dev host without WordPress · <a href="/">Calendar</a> · <a href="/catalog">Services and categories</a> · <a href="/settings">Settings</a> ·
+  <a href="/crud/rzv-coupons">Discount codes</a> · <a href="/crud/rzv-voucher-types">Voucher offer</a> · <a href="/crud/rzv-vouchers">Sold vouchers</a> · <a href="/payments">Payments</a> ·
   <?= $worker > 0 ? 'staff member #' . $worker : 'manager' ?> · <a href="?worker=0">manager</a><?php foreach ($workers as $w) : ?> · <a href="?worker=<?= (int) $w['id'] ?>"><?= htmlspecialchars((string) $w['name']) ?></a><?php endforeach; ?></p>
-<?php if ('settings' === $screen) : ?>
+<?php if ('crud' === $screen) : ?>
+<?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'slug' => $crud, 'page' => '/crud/' . $crud]; ?>
+<div class="wrap rzv-admin" id="rzv-crud" data-slug="<?= htmlspecialchars($crud) ?>"><p>Loading…</p></div>
+<script>window.rzvCrudHost = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script src="/admin-ui/crud.js?ver=<?= $ver ?>"></script>
+<?php elseif ('payments' === $screen) : ?>
+<?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'page' => '/payments']; ?>
+<div class="wrap rzv-admin" id="rzv-payments"><h1>Payments</h1><p>Loading…</p></div>
+<script>window.rzvPaymentsHost = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script src="/admin-ui/payments.js?ver=<?= $ver ?>"></script>
+<?php elseif ('settings' === $screen) : ?>
 <?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass()]; ?>
 <div class="wrap rzv-admin" id="rzv-settings"><h1>Booking settings</h1><p>Loading…</p></div>
 <script>window.rzvSettingsHost = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>

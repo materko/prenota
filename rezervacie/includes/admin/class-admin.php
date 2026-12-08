@@ -35,14 +35,20 @@ class Admin {
 	private static array $cruds = array();
 
 	/**
-	 * Pripojí hooky administrácie (menu, assety, akcie admin-post) a inicializuje Commerce.
+	 * Slugy CRUD stránok z Admin::cruds() pred stránkami Extras a filtra (za ne idú v menu obrazovky jadra).
+	 *
+	 * @var array<int,string>
+	 */
+	private static array $own = array();
+
+	/**
+	 * Pripojí hooky administrácie (menu, assety, akcie admin-post).
 	 */
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'admin_post_rzv_status', array( self::class, 'post_status' ) );
 		add_action( 'admin_post_rzv_export', array( self::class, 'export_csv' ) );
-		Commerce::init();
 	}
 
 	/**
@@ -869,9 +875,10 @@ class Admin {
 			),
 		);
 
-		$defs += Commerce::cruds( $yes, $money );
-		$defs += Extras::cruds( $yes, $money );
-		$defs  = apply_filters( 'rezervacie_admin_cruds', $defs );
+		// Zľavové kódy a poukážky sú obrazovky jadra (Commerce::menu), filter rezervacie_admin_cruds ich neobsahuje.
+		self::$own = array_keys( $defs );
+		$defs     += Extras::cruds( $yes, $money );
+		$defs      = apply_filters( 'rezervacie_admin_cruds', $defs );
 		foreach ( $defs as $slug => $def ) {
 			self::$cruds[ $slug ] = new Crud( $def + array( 'slug' => $slug ) );
 		}
@@ -913,27 +920,33 @@ class Admin {
 		add_submenu_page( 'rzv-calendar', __( 'Bookings', 'rezervacie' ), __( 'All bookings', 'rezervacie' ), $cap, 'rzv-bookings', array( Bookings::class, 'render' ) );
 		Catalog::menu( 'top' );
 
-		$labels = array(
-			'rzv-customers'     => __( 'Customers', 'rezervacie' ),
-			'rzv-tags'          => __( 'Customer tags', 'rezervacie' ),
-			'rzv-services'      => __( 'Services – details', 'rezervacie' ),
-			'rzv-categories'    => __( 'Categories – details', 'rezervacie' ),
-			'rzv-addons'        => __( 'Add-ons', 'rezervacie' ),
-			'rzv-workers'       => __( 'Staff', 'rezervacie' ),
-			'rzv-blocked'       => __( 'Blocked times', 'rezervacie' ),
-			'rzv-resources'     => __( 'Rooms, equipment, items', 'rezervacie' ),
-			'rzv-fields'        => __( 'Form questions', 'rezervacie' ),
-			'rzv-rentals'       => __( 'Rentals', 'rezervacie' ),
-			'rzv-coupons'       => __( 'Discount codes', 'rezervacie' ),
-			'rzv-voucher-types' => __( 'Vouchers – offering', 'rezervacie' ),
-			'rzv-vouchers'      => __( 'Sold vouchers', 'rezervacie' ),
+		$labels   = array(
+			'rzv-customers'  => __( 'Customers', 'rezervacie' ),
+			'rzv-tags'       => __( 'Customer tags', 'rezervacie' ),
+			'rzv-services'   => __( 'Services – details', 'rezervacie' ),
+			'rzv-categories' => __( 'Categories – details', 'rezervacie' ),
+			'rzv-addons'     => __( 'Add-ons', 'rezervacie' ),
+			'rzv-workers'    => __( 'Staff', 'rezervacie' ),
+			'rzv-blocked'    => __( 'Blocked times', 'rezervacie' ),
+			'rzv-resources'  => __( 'Rooms, equipment, items', 'rezervacie' ),
+			'rzv-fields'     => __( 'Form questions', 'rezervacie' ),
+			'rzv-rentals'    => __( 'Rentals', 'rezervacie' ),
 		);
+		$commerce = false;
 		foreach ( self::cruds() as $slug => $crud ) {
+			// Obrazovky jadra (zľavové kódy, poukážky) ostávajú v menu na pôvodnom mieste: za stránkami Admin::cruds().
+			if ( ! $commerce && ! in_array( $slug, self::$own, true ) ) {
+				Commerce::menu();
+				$commerce = true;
+			}
 			$hook = add_submenu_page( 'rzv-calendar', $crud->d['title'], $labels[ $slug ] ?? $crud->d['title'], $crud->d['cap'], $slug, array( $crud, 'render' ) );
 			add_action( 'load-' . $hook, array( $crud, 'handle' ) );
 		}
+		if ( ! $commerce ) {
+			Commerce::menu();
+		}
 		add_submenu_page( 'rzv-calendar', __( 'Waitlist', 'rezervacie' ), __( 'Waitlist', 'rezervacie' ), $cap, 'rzv-waitlist', array( Bookings::class, 'render_waitlist' ) );
-		add_submenu_page( 'rzv-calendar', __( 'Payments', 'rezervacie' ), __( 'Payments', 'rezervacie' ), $cap, 'rzv-payments', array( Commerce::class, 'render_payments' ) );
+		Commerce::menu_payments();
 		$hook = add_submenu_page( 'rzv-calendar', __( 'Ratings', 'rezervacie' ), __( 'Ratings', 'rezervacie' ), $cap, 'rzv-ratings', array( Extras::class, 'render_ratings' ) );
 		add_action( 'load-' . $hook, array( Extras::class, 'handle_ratings' ) );
 		add_submenu_page( 'rzv-calendar', __( 'Statistics', 'rezervacie' ), __( 'Statistics', 'rezervacie' ), $cap, 'rzv-stats', array( Stats::class, 'render' ) );

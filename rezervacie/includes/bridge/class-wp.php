@@ -43,6 +43,7 @@ final class Wp {
 			$kernel->bind( \Prenota\Core\Catalog\CatalogExtras::class, new CatalogExtras() );
 			$kernel->bind( \Prenota\Core\Settings\SettingsExtras::class, new SettingsExtras() );
 			$kernel->bind( \Prenota\Core\Settings\Sanitizer::class, new Sanitizer() );
+			$kernel->bind( \Prenota\Core\Admin\Commerce\CommerceExtras::class, new CommerceExtras() );
 		}
 		return Kernel::instance();
 	}

@@ -104,7 +104,7 @@ if ($b) {
 }
 
 echo "Skripty\n";
-foreach (['assets/admin.js', 'admin-ui/catalog.js', 'admin-ui/settings.js'] as $js) {
+foreach (['assets/admin.js', 'admin-ui/catalog.js', 'admin-ui/settings.js', 'admin-ui/crud.js', 'admin-ui/payments.js'] as $js) {
     foreach (['sk_SK', 'cs_CZ'] as $l) {
         $f = REZERVACIE_DIR . 'languages/rezervacie-' . $l . '-' . md5($js) . '.json';
         $ok("preklad $js $l", is_readable($f));
