@@ -263,10 +263,14 @@ final class EngineTest extends DomainTestCase
     public function testRegistry(): void
     {
         $r = (new TestKernel())->kernel->get(Registry::class);
-        self::assertSame(['rzv-coupons', 'rzv-voucher-types', 'rzv-vouchers'], array_keys($r->all()));
+        self::assertSame([
+            'rzv-services', 'rzv-categories', 'rzv-workers', 'rzv-addons', 'rzv-resources', 'rzv-fields', 'rzv-blocked',
+            'rzv-customers', 'rzv-tags', 'rzv-coupons', 'rzv-voucher-types', 'rzv-vouchers', 'rzv-rentals',
+        ], array_keys($r->all()));
         self::assertSame('rzv-vouchers', $r->get('rzv-vouchers')->slug);
+        self::assertSame('services', $r->get('rzv-rentals')->table);
         try {
-            $r->get('rzv-services');
+            $r->get('rzv-ratings');
             self::fail('čaká sa chyba');
         } catch (DomainError $e) {
             self::assertSame(['rzv_404', 'Does not exist.', 404], [$e->errorCode(), $e->getMessage(), $e->status()]);

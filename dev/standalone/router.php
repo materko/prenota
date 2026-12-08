@@ -212,6 +212,7 @@ header('Content-Type: text/html; charset=utf-8');
 </head>
 <body>
 <p class="rzv-dev-note">Dev host without WordPress · <a href="/">Calendar</a> · <a href="/catalog">Services and categories</a> · <a href="/settings">Settings</a> ·
+  <a href="/crud/rzv-services">Services</a> · <a href="/crud/rzv-categories">Categories</a> · <a href="/crud/rzv-workers">Staff</a> · <a href="/crud/rzv-addons">Add-ons</a> · <a href="/crud/rzv-resources">Rooms and items</a> · <a href="/crud/rzv-fields">Form questions</a> · <a href="/crud/rzv-blocked">Blocked times</a> · <a href="/crud/rzv-customers">Customers</a> · <a href="/crud/rzv-tags">Customer tags</a> · <a href="/crud/rzv-rentals">Rentals</a> ·
   <a href="/crud/rzv-coupons">Discount codes</a> · <a href="/crud/rzv-voucher-types">Voucher offer</a> · <a href="/crud/rzv-vouchers">Sold vouchers</a> · <a href="/payments">Payments</a> · <a href="/stats">Statistics</a> ·
   <?= $worker > 0 ? 'staff member #' . $worker : 'manager' ?> · <a href="?worker=0">manager</a><?php foreach ($workers as $w) : ?> · <a href="?worker=<?= (int) $w['id'] ?>"><?= htmlspecialchars((string) $w['name']) ?></a><?php endforeach; ?></p>
 <?php if ('crud' === $screen) : ?>

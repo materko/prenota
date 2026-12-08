@@ -43,6 +43,11 @@ final class SqliteDialect implements Dialect
             . " + CAST(strftime('%s', " . $end . ') AS INTEGER)) / 60)';
     }
 
+    public function daysAgo(int $days): string
+    {
+        return "datetime('now', '-" . $days . " days')";
+    }
+
     public function weekday(string $expr): string
     {
         return "((CAST(strftime('%w', " . $expr . ') AS INTEGER) + 6) % 7)';

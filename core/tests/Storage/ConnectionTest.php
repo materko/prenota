@@ -110,6 +110,10 @@ final class ConnectionTest extends StorageTestCase
         self::assertSame('Ján Novák', $db->value('SELECT ' . $d->concat('?', "' '", '?'), ['Ján', 'Novák']));
         $span = ['2027-03-10 09:00:00', '2027-03-10 10:35:00'];
         self::assertSame('95', $db->value('SELECT ' . $d->minutesBetween('?', '?'), $span));
+        $ago = 'SELECT ' . $d->minutesBetween($d->daysAgo(30), $d->daysAgo(0));
+        self::assertContains($db->value($ago), ['43200', '43201']);
+        self::assertSame('1', $db->value('SELECT ? < ' . $d->daysAgo(30), ['2000-01-01 00:00:00']));
+        self::assertSame('0', $db->value('SELECT ? < ' . $d->daysAgo(30), ['2999-01-01 00:00:00']));
         // 10. 3. 2027 je streda (2), 14. 3. 2027 nedeľa (6), 8. 3. 2027 pondelok (0).
         self::assertSame('2', $db->value('SELECT ' . $d->weekday('?'), ['2027-03-10 09:00:00']));
         self::assertSame('6', $db->value('SELECT ' . $d->weekday('?'), ['2027-03-14 23:59:00']));

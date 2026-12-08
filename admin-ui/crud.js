@@ -1,12 +1,15 @@
 /*
- * - admin-ui: obrazovky CRUD administrácie (zľavové kódy, ponuka poukážok, predané poukážky) nad REST /admin/crud/{slug}.
+ * - admin-ui: obrazovky CRUD administrácie nad REST /admin/crud/{slug} (služby, pracovníci, zákazníci, poukážky a ďalšie).
  * - Hostiteľ pripraví prvok #rzv-crud (trieda wrap rzv-admin, atribút data-slug) a vo window.rzvCrudHost odovzdá api, headers alebo nonce, query, slug a page.
  * - Značky a triedy sú rovnaké ako vo vykreslení Crud::render() v PHP pred F8d.
  * - Zoznam alebo formulár a hlášky určujú parametre adresy edit, new, msg, s a paged; prechody idú cez history.pushState.
  * - Formulár sa odošle ako {id, values, stay}, pričom values majú rovnaký tvar ako pole f[...] z PHP formulára.
  * - Nezaškrtnuté zaškrtávacie pole v hodnotách chýba, ako pri odoslaní formulára HTML.
  * - HTML buniek, úvodu, hlavičky a pomocných textov je HTML pluginu; ostanú z neho len povolené značky a atribúty.
- * - Výber obrázka (.rzv-media-btn) a prepínač vlastného času (.rzv-hours-custom) obsluhuje assets/admin.js delegovaním na document.
+ * - Odkaz s onclick ostane, len ak je onclick presne return confirm('…') ako z esc_js (odpojenie od cenníka).
+ * - Zaškrtávacie polia v HTML polí (strom „čo pracovník robí“) ostanú a odošlú sa s formulárom.
+ * - Prepínač vlastného času (.rzv-hours-custom) a strom „čo pracovník robí“ (.rzv-skills) obsluhuje tento súbor.
+ * - Výber obrázka (.rzv-media-btn) obsluhuje hostiteľ; vo WordPresse assets/admin.js delegovaním na document (wp.media).
  * - Texty idú cez wp.i18n, ak ho hostiteľ načíta; inak ostanú anglické.
  */
 ( function () {
@@ -69,11 +72,12 @@
 
 	/* Povolené značky a atribúty v HTML z REST; ostatné značky sa odstránia a ich text ostane. */
 	const ALLOWED = {
-		A: [ 'href', 'target', 'class', 'title' ],
+		A: [ 'href', 'target', 'class', 'title', 'onclick' ],
 		B: [], BR: [], CODE: [], EM: [], I: [], SMALL: [], STRONG: [],
 		SPAN: [ 'class', 'style', 'title' ],
-		P: [ 'class' ], DIV: [ 'class' ], H3: [], H4: [],
-		UL: [ 'class' ], OL: [], LI: [],
+		P: [ 'class' ], DIV: [ 'class', 'data-mode' ], H3: [], H4: [],
+		UL: [ 'class' ], OL: [], LI: [ 'class' ],
+		LABEL: [], INPUT: [ 'type', 'class', 'name', 'value', 'checked' ],
 		TABLE: [ 'class', 'style' ], THEAD: [], TBODY: [], TR: [ 'class' ], TH: [ 'colspan', 'scope' ], TD: [ 'colspan', 'class' ],
 	};
 	/* Obsah týchto značiek sa zahodí celý. */
@@ -86,6 +90,8 @@
 		if ( name === 'href' ) return safeHref( v );
 		if ( name === 'style' ) return /url\s*\(|expression|javascript:|@import/i.test( v ) ? null : v;
 		if ( name === 'target' ) return /^_(blank|self|parent|top)$/.test( v ) ? v : null;
+		/* Len potvrdenie s textom z esc_js, bez ďalšieho kódu. */
+		if ( name === 'onclick' ) return /^return confirm\('(?:[^'\\]|\\.)*'\)$/.test( v ) ? v : null;
 		return v;
 	}
 	function cleanNodes( from, to ) {
@@ -94,7 +100,8 @@
 				to.appendChild( document.createTextNode( c.nodeValue ) );
 			} else if ( c.nodeType === 1 ) {
 				const tag = c.tagName.toUpperCase();
-				if ( ALLOWED[ tag ] ) {
+				/* Vstup ostane len ako zaškrtávacie pole. */
+				if ( ALLOWED[ tag ] && ! ( tag === 'INPUT' && String( c.getAttribute( 'type' ) ).toLowerCase() !== 'checkbox' ) ) {
 					const el = document.createElement( tag.toLowerCase() );
 					/* Atribúty v poradí zo zdroja, aby značky boli ako v HTML z PHP. */
 					[ ...c.attributes ].forEach( ( at ) => {
@@ -356,12 +363,17 @@
 				h( 'td', null, h( 'input', { type: 'text', name: name + '[days][' + n + '][intervals]', value: iv || '09:00-17:00', placeholder: '09:00-12:00, 13:00-17:00', class: 'regular-text' } ) )
 			);
 		} ) );
+		const table = h( 'table', { class: 'rzv-hours-table' + ( custom ? '' : ' is-disabled' ) }, tbody );
 		return h( 'div', { class: 'rzv-hours' },
 			h( 'p', null, h( 'label', null,
-				h( 'input', { type: 'checkbox', name: name + '[custom]', value: '1', class: 'rzv-hours-custom', checked: custom ? 'checked' : null } ),
+				h( 'input', {
+					type: 'checkbox', name: name + '[custom]', value: '1', class: 'rzv-hours-custom', checked: custom ? 'checked' : null,
+					/* Bez vlastného času je tabuľka sivá (ako predtým assets/admin.js). */
+					onchange: ( e ) => table.classList.toggle( 'is-disabled', ! e.target.checked ),
+				} ),
 				' ' + __( 'Custom hours (otherwise the business hours apply)', 'rezervacie' )
 			) ),
-			h( 'table', { class: 'rzv-hours-table' + ( custom ? '' : ' is-disabled' ) }, tbody ),
+			table,
 			h( 'p', { class: 'description' }, __( 'Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM.', 'rezervacie' ) )
 		);
 	}
@@ -450,6 +462,40 @@
 			h( 'p', null, navLink( pageUrl(), null, '← ' + __( 'Back to list', 'rezervacie' ) ) ),
 			form,
 		] );
+		skills( form );
+	}
+
+	/* Pracovník: čo robí (všetko / len vybrané / všetko okrem / ručne), ako predtým assets/admin.js po načítaní stránky. */
+	function skills( form ) {
+		const box = form.querySelector( '.rzv-skills' );
+		if ( ! box ) return;
+		let modeSel = null;
+		try {
+			modeSel = document.querySelector( box.getAttribute( 'data-mode' ) );
+		} catch ( e ) {
+			modeSel = null;
+		}
+		let manualRow = document.querySelector( '[name="f[services][]"]' );
+		manualRow = manualRow ? manualRow.closest( 'tr' ) : null;
+		const sync = () => {
+			const m = modeSel ? modeSel.value : 'manual';
+			const rules = m === 'allow' || m === 'deny';
+			box.closest( 'tr' ).style.display = rules ? '' : 'none';
+			if ( manualRow ) manualRow.style.display = m === 'manual' ? '' : 'none';
+			box.className = 'rzv-skills rzv-skills--' + m;
+			const legend = box.querySelector( '.rzv-skills__legend' );
+			if ( legend ) {
+				legend.textContent = m === 'allow'
+					? __( 'Check what the staff member DOES. They do not do anything else.', 'rezervacie' )
+					: __( 'Check what the staff member DOES NOT do. They do everything else – including services added later.', 'rezervacie' );
+			}
+			box.querySelectorAll( '.rzv-skills__catbox' ).forEach( ( cb ) => {
+				cb.closest( 'li' ).classList.toggle( 'is-whole', cb.checked );
+			} );
+		};
+		if ( modeSel ) modeSel.addEventListener( 'change', sync );
+		box.addEventListener( 'change', sync );
+		sync();
 	}
 
 	/* Názov f[a][b][] => cesta [ a, b, '' ]; prázdny kľúč znamená ďalšiu položku zoznamu. */

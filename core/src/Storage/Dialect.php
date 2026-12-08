@@ -43,6 +43,11 @@ interface Dialect
     public function minutesBetween(string $start, string $end): string;
 
     /**
+     * Aktuálny čas databázy mínus $days dní (MySQL NOW() - INTERVAL n DAY, SQLite v UTC).
+     */
+    public function daysAgo(int $days): string;
+
+    /**
      * Deň v týždni: 0 pondelok … 6 nedeľa (MySQL WEEKDAY).
      */
     public function weekday(string $expr): string;

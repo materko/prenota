@@ -44,6 +44,7 @@ final class Wp {
 			$kernel->bind( \Prenota\Core\Settings\SettingsExtras::class, new SettingsExtras() );
 			$kernel->bind( \Prenota\Core\Settings\Sanitizer::class, new Sanitizer() );
 			$kernel->bind( \Prenota\Core\Admin\Commerce\CommerceExtras::class, new CommerceExtras() );
+			$kernel->bind( \Prenota\Core\Admin\Records\RecordExtras::class, new RecordExtras() );
 		}
 		return Kernel::instance();
 	}

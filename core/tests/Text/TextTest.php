@@ -54,6 +54,22 @@ final class TextTest extends TestCase
         }
     }
 
+    public function testJs(): void
+    {
+        // Očakávané hodnoty sú výstup esc_js vo WordPresse (testovací web).
+        $cases = [
+            ["Unlink? It's \"ok\" & <b>x</b>", "Unlink? It\\'s &quot;ok&quot; &amp; &lt;b&gt;x&lt;/b&gt;"],
+            ["a\\b\r\nc", 'ab\\nc'],
+            ['Odpojiť od cenníka? Záznam ostane.', 'Odpojiť od cenníka? Záznam ostane.'],
+            ["&amp; &#39; &#x27; it\\'s", "&amp; \\' \\' it\\'s"],
+            ['plain', 'plain'],
+            ["\xC3\x28", ''],
+        ];
+        foreach ($cases as [$in, $out]) {
+            self::assertSame($out, Html::js($in), 'esc_js: ' . $in);
+        }
+    }
+
     public function testEmail(): void
     {
         $f = self::fixture();

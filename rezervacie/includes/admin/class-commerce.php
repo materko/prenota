@@ -1,6 +1,6 @@
 <?php
 /**
- * Administrácia: zľavové kódy, poukážky a platby (obrazovky admin-ui nad REST jadra).
+ * Administrácia: obrazovky CRUD jadra (služby, pracovníci, zákazníci, zľavové kódy, poukážky…) a platby nad REST jadra.
  *
  * @package Rezervacie
  */
@@ -13,7 +13,7 @@ use Rezervacie\Bridge\Wp;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Menu a kontajnery obrazoviek zľavových kódov, poukážok a platieb, ktoré vykreslí admin-ui nad REST jadra.
+ * Menu a kontajnery obrazoviek CRUD jadra a platieb, ktoré vykreslí admin-ui nad REST jadra.
  */
 class Commerce {
 
@@ -24,6 +24,16 @@ class Commerce {
 	 */
 	private static function labels(): array {
 		return array(
+			'rzv-customers'     => __( 'Customers', 'rezervacie' ),
+			'rzv-tags'          => __( 'Customer tags', 'rezervacie' ),
+			'rzv-services'      => __( 'Services – details', 'rezervacie' ),
+			'rzv-categories'    => __( 'Categories – details', 'rezervacie' ),
+			'rzv-addons'        => __( 'Add-ons', 'rezervacie' ),
+			'rzv-workers'       => __( 'Staff', 'rezervacie' ),
+			'rzv-blocked'       => __( 'Blocked times', 'rezervacie' ),
+			'rzv-resources'     => __( 'Rooms, equipment, items', 'rezervacie' ),
+			'rzv-fields'        => __( 'Form questions', 'rezervacie' ),
+			'rzv-rentals'       => __( 'Rentals', 'rezervacie' ),
 			'rzv-coupons'       => __( 'Discount codes', 'rezervacie' ),
 			'rzv-voucher-types' => __( 'Vouchers – offering', 'rezervacie' ),
 			'rzv-vouchers'      => __( 'Sold vouchers', 'rezervacie' ),
@@ -31,7 +41,7 @@ class Commerce {
 	}
 
 	/**
-	 * Zaregistruje podstránky obrazoviek CRUD jadra (zľavové kódy, ponuka a predané poukážky).
+	 * Zaregistruje podstránky obrazoviek CRUD jadra v poradí Admin\Crud\Registry.
 	 */
 	public static function menu(): void {
 		$labels = self::labels();

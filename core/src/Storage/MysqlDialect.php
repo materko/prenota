@@ -40,6 +40,11 @@ final class MysqlDialect implements Dialect
         return 'TIMESTAMPDIFF(MINUTE, ' . $start . ', ' . $end . ')';
     }
 
+    public function daysAgo(int $days): string
+    {
+        return '(NOW() - INTERVAL ' . $days . ' DAY)';
+    }
+
     public function weekday(string $expr): string
     {
         return 'WEEKDAY(' . $expr . ')';

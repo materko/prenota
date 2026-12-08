@@ -1,6 +1,6 @@
 <?php
 /**
- * Administrácia: prenájmy a hodnotenia.
+ * Administrácia: hodnotenia.
  *
  * @package Rezervacie
  */
@@ -8,7 +8,6 @@
 namespace Rezervacie\Admin;
 
 use Prenota\Core\Storage\Repository\RatingsAdminRepository;
-use Rezervacie\Db;
 use Rezervacie\Mailer;
 use Rezervacie\Ratings;
 use Rezervacie\Settings;
@@ -16,175 +15,9 @@ use Rezervacie\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Admin F3: prenájmy a hodnotenia.
+ * Admin F3: hodnotenia (prenájmy sú obrazovka CRUD jadra).
  */
 class Extras {
-
-	/**
-	 * Vráti zoznam záznamov tabuľky ako voľby pre select (ID => hodnota stĺpca).
-	 *
-	 * @param string $table Názov tabuľky bez prefixu.
-	 * @param string $label Stĺpec použitý ako text voľby.
-	 * @param string $where Podmienka WHERE (pevný reťazec z kódu).
-	 * @return array<int|string,mixed> Voľby zoradené podľa stĺpca vzostupne.
-	 */
-	private static function opts( string $table, string $label = 'name', string $where = '1=1' ): array {
-		$out = array();
-		foreach ( Db::all( $table, $where, $label . ' ASC' ) as $r ) {
-			$out[ $r['id'] ] = $r[ $label ];
-		}
-		return $out;
-	}
-
-	/**
-	 * Definícia CRUD obrazovky prenájmov (služby druhu rental).
-	 *
-	 * @param callable $yes   Generátor bunky áno/nie pre stĺpec.
-	 * @param callable $money Generátor bunky so sumou pre stĺpec.
-	 * @return array<string,array<string,mixed>> Definície podľa slugu stránky.
-	 */
-	public static function cruds( callable $yes, callable $money ): array {
-		return array(
-			'rzv-rentals' => array(
-				'table'       => 'services',
-				'title'       => __( 'Rentals', 'rezervacie' ),
-				'singular'    => __( 'rental', 'rezervacie' ),
-				'order'       => 'priority DESC, name ASC',
-				'search'      => array( 'name' ),
-				'where'       => "kind = 'rental'",
-				'intro'       => __( 'Rental of a room or an item without a staff member. How many rentals can run at once is set by the number of units of the item (Rooms, equipment and items). Available during the business hours.', 'rezervacie' ),
-				'columns'     => array(
-					'name'         => __( 'Name', 'rezervacie' ),
-					'duration'     => array( __( 'Duration', 'rezervacie' ), fn( $r ) => ( (int) $r['buffer_before'] ? (int) $r['buffer_before'] . ' + ' : '' ) . (int) $r['duration'] . ( (int) $r['buffer_after'] ? ' + ' . (int) $r['buffer_after'] : '' ) . ' min' ),
-					'price'        => array( __( 'Price', 'rezervacie' ), $money( 'price' ) ),
-					'items'        => array( __( 'Items', 'rezervacie' ), fn( $r ) => esc_html( implode( ', ', array_intersect_key( self::opts( 'resources' ), array_flip( Db::pivot( 'service_resource', 'service_id', (int) $r['id'], 'resource_id' ) ) ) ) ) ?: '<span style="color:#b32d2e">' . esc_html__( 'none – cannot be booked', 'rezervacie' ) . '</span>' ),
-					'auto_confirm' => array( __( 'Auto-confirm', 'rezervacie' ), $yes( 'auto_confirm' ) ),
-					'active'       => array( __( 'Active', 'rezervacie' ), $yes( 'active' ) ),
-				),
-				'fields'      => array(
-					array(
-						'key'      => 'name',
-						'label'    => __( 'Name', 'rezervacie' ),
-						'required' => true,
-					),
-					array(
-						'key'      => 'category_id',
-						'label'    => __( 'Category', 'rezervacie' ),
-						'type'     => 'select',
-						'nullable' => true,
-						'options'  => fn() => self::opts( 'categories' ),
-					),
-					array(
-						'key'   => 'description',
-						'label' => __( 'Description', 'rezervacie' ),
-						'type'  => 'textarea',
-						'rows'  => 3,
-					),
-					array(
-						'key'     => 'duration',
-						'label'   => __( 'Duration', 'rezervacie' ),
-						'type'    => 'number',
-						'default' => 60,
-						'min'     => 5,
-						'step'    => 5,
-						'suffix'  => 'min',
-					),
-					array(
-						'key'     => 'buffer_before',
-						'label'   => __( 'Setup before', 'rezervacie' ),
-						'type'    => 'number',
-						'default' => 0,
-						'min'     => 0,
-						'step'    => 5,
-						'suffix'  => 'min',
-					),
-					array(
-						'key'     => 'buffer_after',
-						'label'   => __( 'Cleanup after', 'rezervacie' ),
-						'type'    => 'number',
-						'default' => 0,
-						'min'     => 0,
-						'step'    => 5,
-						'suffix'  => 'min',
-					),
-					array(
-						'key'     => 'price',
-						'label'   => __( 'Price', 'rezervacie' ),
-						'type'    => 'money',
-						'default' => 0,
-					),
-					array(
-						'key'     => 'deposit',
-						'label'   => __( 'Deposit', 'rezervacie' ),
-						'type'    => 'money',
-						'default' => 0,
-					),
-					array(
-						'key'     => 'resources',
-						'label'   => __( 'Rental items', 'rezervacie' ),
-						'type'    => 'multi',
-						'options' => fn() => self::opts( 'resources' ),
-						'pivot'   => array( 'service_resource', 'service_id', 'resource_id' ),
-						'help'    => __( 'Required. E.g. "Lounge" with a unit count of 1 = one rental at a time.', 'rezervacie' ),
-					),
-					array(
-						'key'     => 'addons',
-						'label'   => __( 'Add-ons', 'rezervacie' ),
-						'type'    => 'multi',
-						'options' => fn() => self::opts( 'addons' ),
-						'pivot'   => array( 'service_addon', 'service_id', 'addon_id' ),
-						'help'    => __( 'Add-ons with scope "for all rentals" are offered even when not checked.', 'rezervacie' ),
-					),
-					array(
-						'key'     => 'fields',
-						'label'   => __( 'Form questions', 'rezervacie' ),
-						'type'    => 'multi',
-						'options' => fn() => self::opts( 'fields', 'label', "applies = 'selected'" ),
-						'pivot'   => array( 'service_field', 'service_id', 'field_id' ),
-						'help'    => __( 'Questions with scope "for all rentals" are always shown.', 'rezervacie' ),
-					),
-					array(
-						'key'     => 'auto_confirm',
-						'label'   => __( 'Auto-confirmation', 'rezervacie' ),
-						'type'    => 'checkbox',
-						'default' => 1,
-					),
-					array(
-						'key'   => 'color',
-						'label' => __( 'Calendar color', 'rezervacie' ),
-						'type'  => 'color',
-					),
-					array(
-						'key'     => 'priority',
-						'label'   => __( 'Priority', 'rezervacie' ),
-						'type'    => 'number',
-						'default' => 0,
-					),
-					array(
-						'key'     => 'visible',
-						'label'   => __( 'Show in the online form', 'rezervacie' ),
-						'type'    => 'checkbox',
-						'default' => 1,
-					),
-					array(
-						'key'     => 'active',
-						'label'   => __( 'Active', 'rezervacie' ),
-						'type'    => 'checkbox',
-						'default' => 1,
-					),
-				),
-				'before_save' => function ( $data, $id, $in ) {
-					if ( empty( array_filter( (array) ( $in['resources'] ?? array() ) ) ) ) {
-						return new \WP_Error( 'rzv', __( 'Select at least one rental item (add it first in Rooms, equipment and items).', 'rezervacie' ) );
-					}
-					$data['kind']     = 'rental';
-					$data['capacity'] = 1;
-					return Catalog::guard_linked( 'services', $data, (int) $id );
-				},
-				'after_save'  => fn( $id ) => Catalog::saved( 'services', (int) $id ),
-			),
-		);
-	}
 
 	/* ---------- hodnotenia ---------- */
 

@@ -108,7 +108,7 @@ final class CrudApiTest extends DomainTestCase
         $cases = [
             ['POST', '/admin/crud/rzv-coupons/save', ['id' => 0, 'values' => ['code' => '']], 'rzv_input', 400,
                 'Enter a code.'],
-            ['GET', '/admin/crud/rzv-services', [], 'rzv_404', 404, 'Does not exist.'],
+            ['GET', '/admin/crud/rzv-ratings', [], 'rzv_404', 404, 'Does not exist.'],
             ['POST', '/admin/crud/rzv-vouchers/action', ['id' => $vid, 'op' => 'nie'], 'rzv_input', 400,
                 'Invalid request.'],
             ['POST', '/admin/crud/rzv-vouchers/action', ['id' => 999, 'op' => 'send'], 'rzv_404', 404,

@@ -4,6 +4,7 @@
  * - Escapovanie textu do HTML rovnako ako esc_html a esc_attr vo WordPresse.
  * - Platné entity (&amp;, &#39;) sa druhýkrát neescapujú. Neplatné UTF-8 dá prázdny reťazec.
  * - url() čistí adresu rovnako ako esc_url. Povolené schémy: http, https, mailto, tel a relatívne adresy.
+ * - js() pripraví text do reťazca JS v úvodzovkách v atribúte HTML rovnako ako esc_js.
  */
 
 declare(strict_types=1);
@@ -29,6 +30,19 @@ final class Html
     public static function attr(string $text): string
     {
         return self::esc($text);
+    }
+
+    /**
+     * Text do reťazca JS v atribúte HTML (esc_js): entity HTML, spätné lomky pred úvodzovkami, nový riadok ako \n.
+     */
+    public static function js(string $text): string
+    {
+        if (!mb_check_encoding($text, 'UTF-8')) {
+            return '';
+        }
+        $s = htmlspecialchars($text, ENT_COMPAT, 'UTF-8', false);
+        $s = (string) preg_replace('/&#(x)?0*(?(1)27|39);?/i', "'", stripslashes($s));
+        return str_replace("\n", '\\n', addslashes(str_replace("\r", '', $s)));
     }
 
     /**
