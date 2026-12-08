@@ -65,4 +65,10 @@ final class MysqlDialect implements Dialect
         // V reťazci MySQL je '\\' jedna spätná lomka.
         return "ESCAPE '\\\\'";
     }
+
+    public function orderBy(string $order): string
+    {
+        // Triedenie určí collation tabuľky (napr. utf8mb4_unicode_ci).
+        return $order;
+    }
 }

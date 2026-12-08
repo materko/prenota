@@ -38,6 +38,24 @@ final class AdminListRepositoryTest extends StorageTestCase
     }
 
     /**
+     * Zoznam obrazovky CRUD triedi mená s diakritikou na oboch databázach rovnako (aj so stránkovaním).
+     *
+     * @dataProvider databases
+     */
+    public function testRowsSortNamesLikeMysql(string $driver): void
+    {
+        $db = $this->connect($driver);
+        $r  = new AdminListRepository($db);
+        foreach (['Žehlenie', 'Strih', 'Šampón', 'Čistenie pleti', 'chémia', 'Depilácia', 'Ceruzka'] as $n) {
+            Fixtures::insert($db, 'services', ['name' => $n]);
+        }
+        $all = array_column($r->rows('services', '1=1', [], 'priority DESC, name ASC', [], '', 10, 0), 'name');
+        self::assertSame(['Ceruzka', 'chémia', 'Čistenie pleti', 'Depilácia', 'Šampón', 'Strih', 'Žehlenie'], $all);
+        $page = array_column($r->rows('services', '1=1', [], 'priority DESC, name ASC', [], '', 3, 3), 'name');
+        self::assertSame(['Depilácia', 'Šampón', 'Strih'], $page);
+    }
+
+    /**
      * @dataProvider databases
      */
     public function testSearchAcrossColumnsWithEscape(string $driver): void

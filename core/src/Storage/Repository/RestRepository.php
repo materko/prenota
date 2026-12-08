@@ -41,7 +41,7 @@ final class RestRepository extends Repository
             . ' OR email LIKE ? ' . $esc
             . ' OR phone LIKE ? ' . $esc
             . ' OR phone LIKE ? ' . $esc
-            . ' ORDER BY last_name LIMIT 20';
+            . ' ORDER BY ' . $d->orderBy('last_name') . ' LIMIT 20';
         $like = Sql::like($query);
         return $this->db->select($sql, [$like, $like, Sql::like($phone), Sql::like($phoneAlt)]);
     }

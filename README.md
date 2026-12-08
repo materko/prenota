@@ -67,6 +67,7 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f17-cruds.php      #
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f18-lists.php      # rezervácie, čakacia listina, hodnotenia, kontrola, synchronizácia (JSON na porovnanie pred a po); f18-seed.php seed|render|unseed pre HTML
 sh dev/tests/g1-grav.sh   # plugin pre Grav v kontajneri prenota-grav (príprava: sh dev/grav/setup.sh): schéma, REST, e-maily, Scheduler, shortcode
 sh dev/tests/g2-grav-admin.sh   # administrácia v Grave (/prenota-admin): účty a oprávnenia prenota.*, REST podľa roly, token relácie, obrazovky admin-ui, preklady, rezervácia správcu a pracovníka
+sh dev/tests/g3-grav-pages.sh   # samostatné stránky v Grave (?rzv_voucher, ?rzv_rate, ?rzv_ical, /qr/{id}) s hlavičkami ako vo WordPresse a slovenské triedenie mien v SQLite
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
@@ -97,6 +98,8 @@ Databáza vznikne s ukážkovými dátami v `dev/_standalone/` (zmazaním prieč
 Administrácia v Grave: stránky `/prenota-admin` (nastavenie `admin_route`) pre účty s oprávnením `prenota.manage`, `prenota.settings` alebo `prenota.calendar` (správca Gravu má všetky).
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
+
+Balík pre Grav: `python dev/build-grav-zip.py` → `dist/prenota-grav-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-grav-zip.sh <verzia>` (dočasný kontajner z obrazu `prenota-grav`, bez siete). Inštalácia je v `EMBED.md` (Grav).
 
 ## Štruktúra
 

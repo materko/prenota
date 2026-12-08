@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T14:58:34+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:01:54+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -1639,6 +1639,10 @@ msgstr ""
 msgid "<p><strong>Loyalty program:</strong> %s</p>"
 msgstr ""
 
+#: Admin/Records/RecordExtras.php:25
+msgid "WordPress user"
+msgstr ""
+
 #: Admin/Records/StaffScreens.php:42
 msgid "staff member"
 msgstr ""
@@ -1672,10 +1676,6 @@ msgstr ""
 
 #: Admin/Records/StaffScreens.php:88
 msgid "Photo"
-msgstr ""
-
-#: Admin/Records/StaffScreens.php:93
-msgid "WordPress user"
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:98

@@ -11,8 +11,12 @@
  * - Ten riadok spúšťa bin/grav scheduler každú minútu.
  * - E-maily idú cez plugin Email (Grav).
  * - Administrácia (admin-ui) je pod nastavením admin_route (predvolene /prenota-admin) pre prihlásené účty.
+ * - Poukážka na tlač, hodnotenie a odber .ics sú na adresách ako vo WordPresse (?rzv_voucher, ?rzv_rate, ?rzv_ical).
  * - Oprávnenia prenota.manage, prenota.settings a prenota.calendar sú v permissions.yaml; Grav ich ponúkne pri účtoch.
  */
+
+// Grav načíta len tento súbor, preto tu je aj zavádzač tried pluginu a jadra.
+// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
 
 declare(strict_types=1);
 
@@ -24,6 +28,7 @@ use Grav\Framework\Acl\PermissionsReader;
 use Grav\Plugin\Prenota\AdminPage;
 use Grav\Plugin\Prenota\Form;
 use Grav\Plugin\Prenota\Layer;
+use Grav\Plugin\Prenota\Pages;
 use Grav\Plugin\Prenota\Rest;
 use RocketTheme\Toolbox\Event\Event;
 
@@ -66,7 +71,8 @@ class PrenotaPlugin extends Plugin
     }
 
     /**
-     * Požiadavka na REST API alebo administráciu dostane odpoveď hneď; inak sa pripoja shortcode, Twig a výstup.
+     * Požiadavka na REST API, administráciu alebo samostatnú stránku jadra dostane odpoveď hneď.
+     * Inak sa pripoja shortcode, Twig a výstup.
      */
     public function onPluginsInitialized(): void
     {
@@ -82,6 +88,11 @@ class PrenotaPlugin extends Plugin
         if (null !== $page) {
             $this->enable(['onShutdown' => ['onShutdown', 0]]);
             $this->grav->close(AdminPage::handle($this->grav, $page));
+        }
+        $standalone = Pages::handle($this->grav, (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'), $_GET, $_POST);
+        if (null !== $standalone) {
+            $this->enable(['onShutdown' => ['onShutdown', 0]]);
+            $this->grav->close($standalone);
         }
         $this->enable([
             'onShortcodeHandlers' => ['onShortcodeHandlers', 0],

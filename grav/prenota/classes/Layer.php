@@ -7,6 +7,7 @@
  * - Kľúč aplikácie (Secrets) vznikne pri prvom spustení v secret.key, ak ho nedá nastavenie secret.
  * - Jazyk textov: nastavenie locale, inak jazyk stránky Grav, inak predvolený jazyk Grav, inak en_US.
  * - Časové pásmo: system.timezone, inak pásmo PHP.
+ * - Mená v zoznamoch triedi SQLite podľa jazyka webu (siteLocale, Storage\Collation), ako MySQL s utf8mb4.
  * - Účty Grav dodajú jadru používateľov pre formulár pracovníka (GravRecordExtras) a návrat z Google (GravSyncExtras).
  * - token() je token relácie pre prihlásený účet (administrácia a formulár), sessionId() ID relácie Grav.
  */
@@ -85,7 +86,7 @@ final class Layer
                 new GravUrls($grav, self::baseUrl($grav, $opts), self::restPrefix($grav)),
                 self::$actors,
                 new GravCache($grav),
-                PdoConnection::sqlite($dir . '/prenota.sqlite'),
+                PdoConnection::sqlite($dir . '/prenota.sqlite', 'rzv_', self::siteLocale($grav)),
                 new FileLock($dir),
                 new TranslatedFormatter($clock, $t),
                 $opts,

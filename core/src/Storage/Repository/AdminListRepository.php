@@ -32,7 +32,8 @@ final class AdminListRepository extends Repository
         int $offset
     ): array {
         [$sqlWhere, $allParams] = $this->withSearch($where, $params, $searchCols, $search);
-        $sql = 'SELECT * FROM ' . $this->t($table) . " WHERE $sqlWhere ORDER BY $order LIMIT ? OFFSET ?";
+        $sql = 'SELECT * FROM ' . $this->t($table) . " WHERE $sqlWhere ORDER BY "
+            . $this->dialect()->orderBy($order) . ' LIMIT ? OFFSET ?';
         return $this->db->select($sql, array_merge($allParams, [$limit, $offset]));
     }
 

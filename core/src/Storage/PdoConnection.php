@@ -4,6 +4,7 @@
  * - Databáza cez PDO pre SQLite (Grav, app, testy) a MySQL (app, testy).
  * - Hodnoty v riadkoch sú reťazce alebo null, rovnako ako vo WordPresse.
  * - Predpona tabuliek je celá, napr. „rzv_“ alebo „wp_rzv_“.
+ * - Spojenie SQLite dostane triedenie PRENOTA (Collation) pre radenie mien podľa jazyka.
  */
 
 declare(strict_types=1);
@@ -17,26 +18,32 @@ final class PdoConnection implements Connection
     private Dialect $dialect;
     private int $depth = 0;
 
-    public function __construct(private \PDO $pdo, private string $prefix = 'rzv_')
+    /**
+     * @param string $locale Jazyk triedenia textu v SQLite (Collation), napr. sk_SK; prázdny = všeobecné pravidlá.
+     */
+    public function __construct(private \PDO $pdo, private string $prefix = 'rzv_', string $locale = '')
     {
         $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
         $pdo->setAttribute(\PDO::ATTR_STRINGIFY_FETCHES, true);
         $sqlite        = 'sqlite' === $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
         $this->dialect = $sqlite ? new SqliteDialect() : new MysqlDialect();
+        if ($sqlite) {
+            (new Collation($locale))->register($pdo);
+        }
     }
 
     /**
-     * SQLite v súbore alebo v pamäti (':memory:').
+     * SQLite v súbore alebo v pamäti (':memory:') s triedením textu podľa jazyka $locale.
      */
-    public static function sqlite(string $path, string $prefix = 'rzv_'): self
+    public static function sqlite(string $path, string $prefix = 'rzv_', string $locale = ''): self
     {
         $pdo = new \PDO('sqlite:' . $path);
         $pdo->exec('PRAGMA busy_timeout = 10000');
         if (':memory:' !== $path) {
             $pdo->exec('PRAGMA journal_mode = WAL');
         }
-        return new self($pdo, $prefix);
+        return new self($pdo, $prefix, $locale);
     }
 
     /**

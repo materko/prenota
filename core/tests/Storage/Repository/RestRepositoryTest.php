@@ -65,6 +65,11 @@ final class RestRepositoryTest extends StorageTestCase
             'phone'      => '0911222222',
         ]);
 
+        Fixtures::insert($db, 'customers', ['first_name' => 'Jana', 'last_name' => 'Čierna', 'email' => 'c@x.test']);
+        Fixtures::insert($db, 'customers', ['first_name' => 'Jana', 'last_name' => 'Babková', 'email' => 'b@x.test']);
+        $jany = $r->searchCustomers('Jana', 'ziadnyfon', 'ziadnyfon');
+        self::assertSame(['Babková', 'Čierna', 'Nova'], array_column($jany, 'last_name'), 'Č pri C na oboch DB');
+
         $byName = $r->searchCustomers('Jana Nova', 'ziadnyfon', 'ziadnyfon');
         self::assertSame('jana@example.test', $byName[0]['email'] ?? null);
 

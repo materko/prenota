@@ -3,6 +3,7 @@
 /**
  * - SQL pre SQLite 3.
  * - Časy sú text „Y-m-d H:i:s“, preto funkcie času používajú strftime.
+ * - orderBy() pripíše triedenie PRENOTA (Collation) k stĺpcom mien, ako keby triedila MySQL s utf8mb4.
  */
 
 declare(strict_types=1);
@@ -11,6 +12,11 @@ namespace Prenota\Core\Storage;
 
 final class SqliteDialect implements Dialect
 {
+    /**
+     * Stĺpce s textom pre ľudí, ktoré radenie triedi podľa jazyka.
+     */
+    private const TEXT_COLUMNS = ['name', 'first_name', 'last_name', 'label', 'title'];
+
     public function name(): string
     {
         return 'sqlite';
@@ -66,5 +72,21 @@ final class SqliteDialect implements Dialect
     public function likeEscape(): string
     {
         return "ESCAPE '\\'";
+    }
+
+    public function orderBy(string $order): string
+    {
+        $terms = [];
+        foreach (explode(',', $order) as $term) {
+            $term = trim($term);
+            if (
+                preg_match('/^((?:\w+\.)?(\w+))(\s+(?:ASC|DESC))?$/i', $term, $m)
+                && in_array(strtolower($m[2]), self::TEXT_COLUMNS, true)
+            ) {
+                $term = $m[1] . ' COLLATE ' . Collation::NAME . ($m[3] ?? '');
+            }
+            $terms[] = $term;
+        }
+        return implode(', ', $terms);
     }
 }

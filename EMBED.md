@@ -49,13 +49,36 @@
 
 | Platforma | Postup |
 |---|---|
-| Grav | plugin `grav/prenota` (od F9a) potrebuje pluginy `shortcode-core` a `email`. Do `user/plugins/prenota` ho s jadrom, formulárom a prekladmi zatiaľ skopíruje `dev/grav/sync.sh` (zip príde v F9c). Režim `local` má rezervácie priamo v Grave (SQLite v `user/data/prenota/`). Režim `remote` s adresou webu v nastavení `site` vloží formulár z WordPressu spôsobom A alebo B. Na stránke napíš `[prenota]`, `[prenota service=3]`, `[prenota mode=vouchers]`, `[prenota site="https://VAS-WEB"]` alebo `[prenota frame=true]` (len remote). Pripomienky potrebujú v systémovom crone `bin/grav scheduler` každú minútu (riadok vypíše `bin/grav scheduler -i`). Starý plugin `integrations/grav/prenota` (len vloženie) nový plugin nahrádza. |
+| Grav | plugin Prenota pre Grav, pozri kapitolu „Grav“ nižšie |
 | Statický web (HTML) | vlož kód zo spôsobu A na miesto formulára |
 | WordPress bez pluginu Prenota | blok „Vlastné HTML“ a kód zo spôsobu A |
 | Webnode | blok „HTML kód“ a kód zo spôsobu A (vlastný kód vyžaduje platený balík) |
 | Wix | „Pridať → Vložiť kód → Vložiť web“ a adresa `https://VAS-WEB/?prenota_frame=1`, výška 900 px (spôsob B) |
 | Google Sites | „Vložiť → Podľa adresy URL“ a adresa zo spôsobu B |
 | Iná stavebnica | ak dovolí HTML so skriptom, spôsob A; inak spôsob B |
+
+## Grav
+
+- Plugin Prenota pre Grav má dva režimy. Režim `local` má rezervácie priamo v Grave, s databázou SQLite v `user/data/prenota/`.
+- Režim `remote` vloží formulár z WordPressu s pluginom (spôsob A alebo B). Adresu WordPressu zadaj v nastavení `site`.
+- Plugin potrebuje Grav 1.7 alebo novší a pluginy `shortcode-core`, `email` a `login`. PHP potrebuje `pdo_sqlite`, intl je voliteľný.
+
+| Krok | Postup |
+|---|---|
+| 1. Inštalácia | rozbaľ `prenota-grav-<verzia>.zip` do `user/plugins/`, vznikne `user/plugins/prenota`. |
+| 2. Pluginy | nainštaluj a zapni `shortcode-core`, `email` a `login`, ak ich Grav ešte nemá. |
+| 3. E-mail | nastav plugin Email (odosielateľ `from`, SMTP alebo sendmail). Bez neho e-maily rezervácií neodídu. |
+| 4. Nastavenia | v nastaveniach pluginu Prenota (`user/config/plugins/prenota.yaml`) zadaj režim, stránku rezervácie (`booking_route`), jazyk (`locale`, napr. `sk_SK`) a adresu webu pre e-maily z plánovača (`base_url`). |
+| 5. Stránka | na stránku z `booking_route` napíš `[prenota]`. Ďalšie tvary: `[prenota service=3]`, `[prenota mode=vouchers]`, `[prenota site="https://VAS-WEB"]` alebo `[prenota frame=true]` (len remote). |
+| 6. Plánovač | pridaj do systémového cronu `bin/grav scheduler` každú minútu. Presný riadok vypíše `bin/grav scheduler -i`. Bez neho neodídu pripomienky a nezosynchronizujú sa kalendáre. |
+| 7. Administrácia | otvor `/prenota-admin` (nastavenie `admin_route`) ako prihlásený účet. Neprihlásený návštevník ide na `/login`. |
+| 8. Účty | správca Gravu má všetky práva. Ďalším účtom daj oprávnenie `prenota.manage` (správa), `prenota.settings` (nastavenia) alebo `prenota.calendar` (pracovník). |
+
+- Prvá požiadavka založí databázu, nastavenia a kľúč `user/data/prenota/secret.key`. Priečinok `user/data/` nesmie byť verejný. Konfigurácia Gravu pre Apache a nginx ho blokuje.
+- Pri aktualizácii nahraď priečinok `user/plugins/prenota`. Údaje v `user/data/prenota/` ostanú a schému aktualizuje plugin sám.
+- REST je pod `/api/rzv/v1` (nastavenie `rest_prefix`). Odkazy v e-mailoch vedú na stránku rezervácie, poukážku `/?rzv_voucher=…`, hodnotenie `/?rzv_rate=…` a QR platbu `/api/rzv/v1/qr/…`.
+- Odber rezervácií `.ics` je na adrese `/?rzv_ical=…`. Adresu ukáže stránka Synchronizácia kalendárov.
+- Starý plugin `integrations/grav/prenota` (len vloženie) nový plugin nahrádza.
 
 ## Technické poznámky
 

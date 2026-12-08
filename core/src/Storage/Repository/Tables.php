@@ -33,7 +33,8 @@ final class Tables extends Repository
         string $order = 'priority DESC, id ASC',
         array $params = []
     ): array {
-        return $this->db->select('SELECT * FROM ' . $this->t($table) . " WHERE $where ORDER BY $order", $params);
+        return $this->db->select('SELECT * FROM ' . $this->t($table) . " WHERE $where ORDER BY "
+            . $this->dialect()->orderBy($order), $params);
     }
 
     /**

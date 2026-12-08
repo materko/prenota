@@ -90,7 +90,7 @@ final class StaffScreens
                 ],
                 [
                     'key'      => 'user_id',
-                    'label'    => __('WordPress user', 'rezervacie'),
+                    'label'    => $this->k->get(RecordExtras::class)->userLabel(),
                     'type'     => 'select',
                     'nullable' => true,
                     'options'  => fn (): array => $this->k->get(RecordExtras::class)->users(),

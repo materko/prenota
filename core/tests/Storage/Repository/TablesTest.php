@@ -32,6 +32,30 @@ final class TablesTest extends StorageTestCase
     }
 
     /**
+     * Mená s diakritikou: SQLite (triedenie PRENOTA) dá rovnaké poradie ako MySQL s utf8mb4_unicode_ci.
+     *
+     * @dataProvider databases
+     */
+    public function testAllSortsNamesLikeMysql(string $driver): void
+    {
+        $db = $this->connect($driver);
+        $r  = new Tables($db);
+        foreach (['Žofia', 'zuzana', 'Šimon', 'Sára', 'Chlapec', 'Čaba', 'Caba', 'Cyril', 'Ábel', 'adam'] as $n) {
+            $db->insert('tags', ['name' => $n, 'priority' => 0]);
+        }
+        $db->insert('tags', ['name' => 'Ďalší', 'priority' => 3]);
+        self::assertSame(
+            ['Ďalší', 'Ábel', 'adam', 'Čaba', 'Caba', 'Chlapec', 'Cyril', 'Sára', 'Šimon', 'Žofia', 'zuzana'],
+            array_column($r->all('tags', '1=1', 'priority DESC, name ASC, id ASC'), 'name'),
+            'Č = C a Ž = Z ako v utf8mb4_unicode_ci, zhoda rozhodne podľa id'
+        );
+        self::assertSame(
+            ['zuzana', 'Žofia', 'Šimon', 'Sára', 'Ďalší', 'Cyril', 'Chlapec', 'Čaba', 'Caba', 'adam', 'Ábel'],
+            array_column($r->all('tags', '1=1', 'name DESC, id ASC'), 'name')
+        );
+    }
+
+    /**
      * @dataProvider databases
      */
     public function testPivot(string $driver): void

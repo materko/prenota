@@ -62,14 +62,21 @@ final class StaffScreensTest extends DomainTestCase
         );
         self::assertSame([], ($s->fields[5]['options'])());
         self::assertSame([$s2 => 'Farba', $s1 => 'Strih'], ($s->fields[8]['options'])());
+        self::assertSame('WordPress user', $s->fields[5]['label'], 'predvolený popis poľa je text WordPressu');
         $t->kernel->bind(RecordExtras::class, new class extends RecordExtras {
             public function users(): array
             {
                 return [7 => 'Jana (jana)'];
             }
+
+            public function userLabel(): string
+            {
+                return 'Account';
+            }
         });
         $users = $t->kernel->get(StaffScreens::class)->workers()->fields[5]['options'];
         self::assertSame([7 => 'Jana (jana)'], $users());
+        self::assertSame('Account', $t->kernel->get(StaffScreens::class)->workers()->fields[5]['label']);
         $form = $t->kernel->get(Engine::class)->form($s, $w1);
         self::assertStringStartsWith('<div class="rzv-skills" data-mode="#rzv-f-skill_mode">', $form['html']['rules']);
 

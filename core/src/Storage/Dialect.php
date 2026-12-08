@@ -66,4 +66,9 @@ interface Dialect
      * Dodatok k LIKE pre hodnotu zo Sql::like() (spätná lomka ako únikový znak).
      */
     public function likeEscape(): string;
+
+    /**
+     * Radenie ORDER BY (bez slov ORDER BY) s triedením textu podľa jazyka; MySQL ho vráti bez zmeny.
+     */
+    public function orderBy(string $order): string;
 }
