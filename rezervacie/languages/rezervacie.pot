@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T20:05:36+00:00\n"
+"POT-Creation-Date: 2026-12-08T21:21:59+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -79,6 +79,7 @@ msgstr ""
 #: Admin/Records/StaffScreens.php:62
 #: Admin/Records/StaffScreens.php:153
 #: Domain/Vouchers.php:53
+#: UsersPage.php:203
 #: includes/admin/class-catalog.php:441
 #: admin-ui/catalog.js:478
 msgid "Active"
@@ -186,6 +187,10 @@ msgstr ""
 #: Admin/Records/StaffScreens.php:46
 #: Admin/Sync/SyncPage.php:174
 #: Admin/Sync/SyncPage.php:235
+#: PlatformPages.php:142
+#: PlatformPages.php:165
+#: UsersPage.php:222
+#: UsersPage.php:229
 #: includes/admin/class-catalog.php:426
 #: admin-ui/catalog.js:478
 #: admin-ui/settings.js:142
@@ -351,6 +356,9 @@ msgstr ""
 #: Admin/Lists/RatingsPage.php:104
 #: Admin/Lists/WaitlistPage.php:84
 #: Page/Widget.php:276
+#: PlatformPages.php:143
+#: PlatformPages.php:167
+#: UsersPage.php:223
 #: admin-ui/calendar.js:229
 #: admin-ui/payments.js:191
 msgid "Status"
@@ -708,6 +716,7 @@ msgstr ""
 #: Admin/Records/StaffScreens.php:41
 #: Admin/Stats/StatsPage.php:318
 #: Page/AdminShell.php:142
+#: UsersPage.php:223
 #: includes/admin/class-commerce.php:32
 msgid "Staff"
 msgstr ""
@@ -833,6 +842,13 @@ msgstr ""
 #: Page/LoginPage.php:47
 #: Page/LoginPage.php:67
 #: Page/Widget.php:182
+#: PlatformPages.php:104
+#: PlatformPages.php:142
+#: PlatformPages.php:166
+#: SignupPages.php:279
+#: SignupPages.php:319
+#: UsersPage.php:221
+#: UsersPage.php:227
 #: admin-ui/calendar.js:121
 msgid "Email"
 msgstr ""
@@ -851,6 +867,8 @@ msgstr ""
 #: Admin/Lists/BookingsExport.php:72
 #: Admin/Lists/BookingsExport.php:114
 #: Admin/Lists/BookingsPage.php:120
+#: PlatformPages.php:146
+#: PlatformPages.php:172
 #: admin-ui/payments.js:191
 msgid "Created"
 msgstr ""
@@ -971,6 +989,7 @@ msgid "To"
 msgstr ""
 
 #: Admin/Lists/BookingsPage.php:104
+#: PlatformPages.php:132
 msgid "All statuses"
 msgstr ""
 
@@ -988,6 +1007,7 @@ msgid "Name, email, phone"
 msgstr ""
 
 #: Admin/Lists/BookingsPage.php:108
+#: PlatformPages.php:139
 msgid "Filter"
 msgstr ""
 
@@ -2198,11 +2218,14 @@ msgid "Address of the calendar, the account, or just the server – calendars ar
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:274
+#: AppExtras.php:30
 msgid "User"
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:282
 #: Page/LoginPage.php:48
+#: PlatformPages.php:105
+#: SignupPages.php:320
 msgid "Password"
 msgstr ""
 
@@ -2395,12 +2418,15 @@ msgid "Voucher: -%s"
 msgstr ""
 
 #: Api/Throttle.php:64
+#: PlatformPages.php:87
+#: SignupPages.php:338
 msgid "Too many attempts. Please try again later."
 msgstr ""
 
 #. translators: %d: minimal number of characters
-#: Auth/Accounts.php:246
+#: Auth/Accounts.php:301
 #: Page/LoginPage.php:167
+#: SignupPages.php:100
 #, php-format
 msgid "The password must have at least %d characters."
 msgstr ""
@@ -2983,6 +3009,8 @@ msgid "Enter your first and last name."
 msgstr ""
 
 #: Domain/Customers.php:55
+#: SignupPages.php:95
+#: UsersPage.php:107
 msgid "Enter a valid email address."
 msgstr ""
 
@@ -3153,6 +3181,7 @@ msgstr ""
 #: Domain/Vouchers.php:381
 #: Page/RatingPage.php:94
 #: Page/RatingPage.php:177
+#: I18n.php:74
 msgctxt "date format"
 msgid "n/j/Y"
 msgstr ""
@@ -3171,6 +3200,8 @@ msgstr ""
 
 #: Domain/Mailer.php:237
 #: Page/VoucherPage.php:151
+#: PublicPage.php:53
+#: PublicPage.php:66
 #: includes/class-install.php:125
 msgid "Booking"
 msgstr ""
@@ -3558,6 +3589,7 @@ msgstr ""
 
 #: Page/AdminShell.php:161
 #: Page/AdminShell.php:162
+#: AdminPages.php:128
 #: includes/admin/class-calendars.php:60
 msgid "You do not have permission."
 msgstr ""
@@ -3622,6 +3654,9 @@ msgstr ""
 #: Page/LoginPage.php:49
 #: Page/LoginPage.php:52
 #: Page/LoginPage.php:214
+#: AuthPages.php:68
+#: PlatformPages.php:106
+#: SignupPages.php:167
 msgid "Log in"
 msgstr ""
 
@@ -3663,14 +3698,19 @@ msgid "If you did not ask for it, ignore this email."
 msgstr ""
 
 #: Page/LoginPage.php:133
+#: PlatformPages.php:255
 msgid "Log out"
 msgstr ""
 
 #: Page/LoginPage.php:138
+#: PlatformPages.php:92
 msgid "Invalid email or password."
 msgstr ""
 
 #: Page/LoginPage.php:143
+#: PlatformPages.php:84
+#: PlatformPages.php:215
+#: SignupPages.php:333
 msgid "The form expired. Please try again."
 msgstr ""
 
@@ -3679,6 +3719,7 @@ msgid "If an account with this email exists, we sent it a link to set a new pass
 msgstr ""
 
 #: Page/LoginPage.php:153
+#: SignupPages.php:178
 msgid "The link is invalid or has expired."
 msgstr ""
 
@@ -4102,6 +4143,8 @@ msgid "Redirecting to the payment gateway…"
 msgstr ""
 
 #: Page/Widget.php:259
+#: PublicPage.php:53
+#: PublicPage.php:67
 #: includes/class-install.php:102
 msgid "Gift vouchers"
 msgstr ""
@@ -4367,6 +4410,7 @@ msgid "Business"
 msgstr ""
 
 #: Settings/Tabs.php:111
+#: SignupPages.php:315
 msgid "Business name"
 msgstr ""
 
@@ -5008,6 +5052,393 @@ msgstr ""
 msgid "Watch for allergies / contraindications - see note."
 msgstr ""
 
+#: AdminPages.php:120
+msgid "Pay now"
+msgstr ""
+
+#. translators: %s: business name
+#: PlatformMailer.php:37
+#, php-format
+msgid "Confirm the registration of %s"
+msgstr ""
+
+#. translators: 1: business name, 2: number of hours, 3: confirmation link
+#: PlatformMailer.php:40
+#, php-format
+msgid ""
+"Confirm the registration of %1$s with this link (valid for %2$d hours):\n"
+"%3$s"
+msgstr ""
+
+#: PlatformMailer.php:44
+msgid "If you did not register, ignore this email."
+msgstr ""
+
+#: PlatformMailer.php:57
+#, php-format
+msgid "The trial of %s ends today"
+msgstr ""
+
+#: PlatformMailer.php:59
+#, php-format
+msgid "The trial of %s ends soon"
+msgstr ""
+
+#. translators: 1: business name, 2: date
+#: PlatformMailer.php:62
+#, php-format
+msgid "The trial of %1$s ends on %2$s."
+msgstr ""
+
+#. translators: %s: business name
+#: PlatformMailer.php:77
+#, php-format
+msgid "%s: the account is read-only"
+msgstr ""
+
+#: PlatformMailer.php:78
+#: TenantPolicy.php:163
+msgid "The account is read-only because the trial or subscription has ended."
+msgstr ""
+
+#: PlatformMailer.php:79
+#: TenantPolicy.php:176
+msgid "Online booking is temporarily unavailable."
+msgstr ""
+
+#. translators: %s: date of data deletion
+#: PlatformMailer.php:81
+#: PlatformMailer.php:96
+#: TenantPolicy.php:152
+#, php-format
+msgid "Without payment, the data will be deleted on %s."
+msgstr ""
+
+#. translators: %s: business name
+#: PlatformMailer.php:94
+#, php-format
+msgid "%s: the data will be deleted soon"
+msgstr ""
+
+#: PlatformMailer.php:119
+#: TenantPolicy.php:147
+msgid "Pay to continue using it."
+msgstr ""
+
+#: PlatformPages.php:107
+msgid "Platform administration"
+msgstr ""
+
+#: PlatformPages.php:138
+#: includes/admin/class-crud.php:223
+#: admin-ui/crud.js:284
+msgid "Search"
+msgstr ""
+
+#: PlatformPages.php:141
+#, php-format
+msgid "Businesses: %d"
+msgstr ""
+
+#: PlatformPages.php:143
+#: PlatformPages.php:168
+#: PlatformPages.php:187
+msgid "Plan"
+msgstr ""
+
+#: PlatformPages.php:144
+#: PlatformPages.php:169
+msgid "Trial ends"
+msgstr ""
+
+#: PlatformPages.php:145
+#: PlatformPages.php:170
+msgid "Paid until"
+msgstr ""
+
+#: PlatformPages.php:145
+#: PlatformPages.php:171
+msgid "Deletion"
+msgstr ""
+
+#: PlatformPages.php:147
+msgid "Dates are in UTC."
+msgstr ""
+
+#: PlatformPages.php:148
+#: PlatformPages.php:158
+#: PlatformPages.php:253
+msgid "Businesses"
+msgstr ""
+
+#: PlatformPages.php:159
+msgid "Unknown business."
+msgstr ""
+
+#: PlatformPages.php:184
+msgid "Actions"
+msgstr ""
+
+#: PlatformPages.php:187
+#: UsersPage.php:197
+msgid "Activate"
+msgstr ""
+
+#: PlatformPages.php:188
+msgid "Extend the trial (days)"
+msgstr ""
+
+#: PlatformPages.php:193
+msgid "Resume"
+msgstr ""
+
+#: PlatformPages.php:195
+msgid "Suspend"
+msgstr ""
+
+#: PlatformPages.php:197
+msgid "Delete the data"
+msgstr ""
+
+#. translators: %d: number of hours
+#: PlatformPages.php:200
+#, php-format
+msgid "The data will be deleted by cron after %d hours. Resume cancels the deletion."
+msgstr ""
+
+#: PlatformPages.php:203
+msgid "Type the slug to confirm"
+msgstr ""
+
+#: PlatformPages.php:203
+msgid "Schedule deletion"
+msgstr ""
+
+#: PlatformPages.php:218
+#: UsersPage.php:97
+msgid "Unknown action."
+msgstr ""
+
+#: PlatformPages.php:248
+#: UsersPage.php:92
+msgid "The change was saved."
+msgstr ""
+
+#: SignupPages.php:79
+msgid "Enter the business name."
+msgstr ""
+
+#: SignupPages.php:82
+msgid "The address may have 2 to 31 characters a-z, 0-9 and a hyphen and must start with a letter or digit."
+msgstr ""
+
+#: SignupPages.php:87
+msgid "This address is reserved. Choose another one."
+msgstr ""
+
+#: SignupPages.php:89
+#: SignupPages.php:217
+msgid "This address is already taken. Choose another one."
+msgstr ""
+
+#: SignupPages.php:92
+msgid "Enter your name."
+msgstr ""
+
+#: SignupPages.php:105
+msgid "Agree to the terms of service to continue."
+msgstr ""
+
+#: SignupPages.php:153
+msgid "If a registration with this email waits for confirmation, we sent a new link."
+msgstr ""
+
+#: SignupPages.php:163
+#: SignupPages.php:197
+#: SignupPages.php:245
+msgid "Confirm the registration"
+msgstr ""
+
+#: SignupPages.php:168
+#: SignupPages.php:200
+msgid "This link was already used. The booking page is ready; log in."
+msgstr ""
+
+#: SignupPages.php:173
+msgid "The link has expired. Request a new link or register again."
+msgstr ""
+
+#: SignupPages.php:177
+#: SignupPages.php:216
+msgid "Register"
+msgstr ""
+
+#. translators: 1: business name, 2: address of the booking page
+#: SignupPages.php:238
+#, php-format
+msgid "Create the booking page of %1$s at %2$s."
+msgstr ""
+
+#: SignupPages.php:243
+msgid "Create the booking page"
+msgstr ""
+
+#. translators: 1: email address, 2: number of hours
+#: SignupPages.php:265
+#, php-format
+msgid "We sent a confirmation link to %1$s. Open it within %2$d hours to create your booking page."
+msgstr ""
+
+#: SignupPages.php:272
+msgid "Check your email"
+msgstr ""
+
+#: SignupPages.php:280
+msgid "Send a new link"
+msgstr ""
+
+#: SignupPages.php:296
+msgid "I agree to the terms of service."
+msgstr ""
+
+#. translators: %d: number of days
+#: SignupPages.php:311
+#, php-format
+msgid "Online booking for your business. Try all features free for %d days."
+msgstr ""
+
+#: SignupPages.php:316
+msgid "Address of your booking page"
+msgstr ""
+
+#: SignupPages.php:317
+msgid "address"
+msgstr ""
+
+#: SignupPages.php:318
+msgid "Your name"
+msgstr ""
+
+#: SignupPages.php:322
+msgid "Leave this field empty"
+msgstr ""
+
+#: SignupPages.php:326
+msgid "Start the free trial"
+msgstr ""
+
+#: SignupPages.php:328
+msgid "Register your business"
+msgstr ""
+
+#: TenantPolicy.php:135
+#, php-format
+msgid "Trial until %s"
+msgstr ""
+
+#: TenantPolicy.php:135
+msgid "Trial"
+msgstr ""
+
+#. translators: %s: date when the account becomes read-only
+#: TenantPolicy.php:142
+#, php-format
+msgid "The payment is overdue. Without payment, the account becomes read-only on %s."
+msgstr ""
+
+#: TenantPolicy.php:168
+msgid "This account is suspended."
+msgstr ""
+
+#: UsersPage.php:37
+#: UsersPage.php:53
+#: UsersPage.php:214
+msgid "Users"
+msgstr ""
+
+#: UsersPage.php:82
+msgid "Unknown user."
+msgstr ""
+
+#: UsersPage.php:85
+msgid "The link to set a new password was sent."
+msgstr ""
+
+#: UsersPage.php:89
+msgid "You cannot deactivate your own account."
+msgstr ""
+
+#: UsersPage.php:104
+msgid "Choose a role."
+msgstr ""
+
+#: UsersPage.php:110
+msgid "An account with this email already exists."
+msgstr ""
+
+#: UsersPage.php:119
+msgid "Unknown staff member."
+msgstr ""
+
+#: UsersPage.php:127
+msgid "The user was created and got an email with a link to set the password."
+msgstr ""
+
+#. translators: %s: business name
+#: UsersPage.php:145
+#, php-format
+msgid "Your account at %s"
+msgstr ""
+
+#. translators: 1: business name, 2: link to set the password
+#: UsersPage.php:148
+#, php-format
+msgid ""
+"You have a new account at %1$s. Set your password with this link (valid for 3 days):\n"
+"%2$s"
+msgstr ""
+
+#: UsersPage.php:181
+msgid "Administrator with settings"
+msgstr ""
+
+#: UsersPage.php:182
+msgid "Administrator"
+msgstr ""
+
+#: UsersPage.php:183
+msgid "Staff member (own calendar)"
+msgstr ""
+
+#: UsersPage.php:194
+msgid "Send a password link"
+msgstr ""
+
+#: UsersPage.php:196
+msgid "Deactivate"
+msgstr ""
+
+#: UsersPage.php:203
+msgid "Inactive"
+msgstr ""
+
+#: UsersPage.php:222
+#: UsersPage.php:230
+msgid "Role"
+msgstr ""
+
+#: UsersPage.php:225
+msgid "New user"
+msgstr ""
+
+#: UsersPage.php:231
+msgid "Staff member for the role Staff member"
+msgstr ""
+
+#: UsersPage.php:233
+msgid "Create and send an invitation"
+msgstr ""
+
 #. Plugin Name of the plugin
 #: rezervacie.php:3
 msgid "Prenota"
@@ -5288,11 +5719,6 @@ msgstr ""
 #: includes/admin/class-crud.php:223
 #: admin-ui/crud.js:279
 msgid "Search…"
-msgstr ""
-
-#: includes/admin/class-crud.php:223
-#: admin-ui/crud.js:284
-msgid "Search"
 msgstr ""
 
 #: includes/admin/class-crud.php:231

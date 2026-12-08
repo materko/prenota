@@ -8,6 +8,8 @@
  * - Odhlásenie potrebuje token relácie prihláseného účtu (odkaz v menu administrácie).
  * - Žiadosť o obnovu hesla odpovie vždy rovnako, aby neprezradila, či účet existuje (najviac 5 za hodinu).
  * - Odkaz na obnovu platí hodinu a jeden raz (Auth\Accounts); e-mail ide cez Domain\Mailer firmy.
+ * - /welcome prihlási vlastníka po overení registrácie jednorazovým tokenom (Signups::takeLogin).
+ * - Pozastavená firma (TenantPolicy::loginAllowed) nemá prihlásenie, obnovu hesla ani /welcome (403).
  */
 
 declare(strict_types=1);
@@ -22,11 +24,18 @@ use Prenota\Core\Domain\Mailer;
 use Prenota\Core\Page\LoginPage;
 use Prenota\Core\Security\SessionToken;
 
+use function Prenota\Core\__;
+
 final class AuthPages
 {
     public const LOGIN  = '/login';
     public const LOGOUT = '/logout';
     public const RESET  = '/password-reset';
+
+    /**
+     * Prvé prihlásenie vlastníka po registrácii (jednorazový token z SignupPages).
+     */
+    public const WELCOME = '/welcome';
 
     /**
      * Neúspešné prihlásenia z jednej adresy za hodinu.
@@ -53,6 +62,17 @@ final class AuthPages
             return $this->logout($r);
         }
         Session::start($this->app->config(), $this->app->storage()->dir('sessions'), $r->cookies, true);
+        if (!$this->app->policy()->loginAllowed($this->tk->tenant)) {
+            $page = $this->tk->kernel->get(LoginPage::class);
+            return self::html(403, $page->message(
+                __('Log in', 'rezervacie'),
+                $this->tk->kernel->urls()->home(self::LOGIN),
+                $this->app->policy()->suspendedText()
+            ));
+        }
+        if (self::WELCOME === $r->path) {
+            return $this->welcome($r);
+        }
         if (self::RESET === $r->path) {
             return $this->reset($r);
         }
@@ -98,6 +118,25 @@ final class AuthPages
         $throttle->clear($req, 'login');
         Session::login($this->tk->tenant->slug, (int) $user['id'], time());
         return Front::redirect($k->urls()->home($back), 303);
+    }
+
+    /**
+     * Prihlásenie vlastníka tokenom z overenia registrácie (raz a do Signups::LOGIN_TTL), potom /admin.
+     */
+    private function welcome(HttpRequest $r): Reply
+    {
+        $k     = $this->tk->kernel;
+        $email = $this->app->signups()->takeLogin($this->tk->tenant->slug, $r->param('token'));
+        $user  = null !== $email ? $k->get(Accounts::class)->findByEmail($email) : null;
+        if (null === $user || !(int) $user['active']) {
+            return Front::redirect($k->urls()->home(self::LOGIN), 303);
+        }
+        Session::login($this->tk->tenant->slug, (int) $user['id'], time());
+        return new Reply(303, [
+            'Location'        => $k->urls()->home(TenantUrls::ADMIN),
+            'Cache-Control'   => 'no-store, private',
+            'Referrer-Policy' => 'no-referrer',
+        ], '');
     }
 
     private function logout(HttpRequest $r): Reply
@@ -171,7 +210,11 @@ final class AuthPages
             $user = $acc->find($start[0]);
             $url  = $k->urls()->home(self::RESET) . '?' . http_build_query(['u' => $start[0], 'token' => $start[1]]);
             $mail = $page->resetMail($url, (string) $k->config()->get('business_name'));
-            $k->get(Mailer::class)->send((string) ($user['email'] ?? ''), $mail['subject'], $mail['body']);
+            $to = (string) ($user['email'] ?? '');
+            // E-mail účtu ide aj firme bez práva zápisu (vlastník sa prihlási a zaplatí).
+            $this->tk->mail->system(
+                static fn (): bool => $k->get(Mailer::class)->send($to, $mail['subject'], $mail['body'])
+            );
         }
         return $form(200, '', $page->sent());
     }

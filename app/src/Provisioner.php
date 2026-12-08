@@ -7,6 +7,7 @@
  * - Záznam v registri vznikne pred databázou (kľúč slug rezervuje skratku pri súbežnom zakladaní).
  * - Pri chybe sa záznam z registra odstráni a výnimka ide ďalej; údaje firmy ostanú na kontrolu.
  * - Stav (trial alebo active) určuje len záznam v registri; miesto údajov je pre oba stavy rovnaké.
+ * - createFromSignup() založí firmu z overenej registrácie so stavom trial a s hashom hesla z registrácie.
  */
 
 declare(strict_types=1);
@@ -39,11 +40,72 @@ final class Provisioner
         string $locale = '',
         string $timezone = ''
     ): Tenant {
+        Accounts::checkPassword($password);
+        return $this->provision(
+            $slug,
+            $name,
+            $ownerEmail,
+            $password,
+            '',
+            $name,
+            $status,
+            $trialDays,
+            $plan,
+            $locale,
+            $timezone
+        );
+    }
+
+    /**
+     * Založí firmu z overenej registrácie: stav trial, heslo vlastníka len ako hash.
+     *
+     * @param string $passwordHash Výsledok password_hash() z registrácie.
+     * @throws \InvalidArgumentException Pri zlých údajoch alebo existujúcej firme.
+     */
+    public function createFromSignup(
+        string $slug,
+        string $name,
+        string $ownerEmail,
+        string $passwordHash,
+        string $ownerName,
+        int $trialDays,
+        string $locale = ''
+    ): Tenant {
+        if (null === password_get_info($passwordHash)['algo']) {
+            throw new \InvalidArgumentException('Invalid password hash.');
+        }
+        return $this->provision(
+            $slug,
+            $name,
+            $ownerEmail,
+            '',
+            $passwordHash,
+            $ownerName,
+            Tenant::TRIAL,
+            $trialDays,
+            '',
+            $locale,
+            ''
+        );
+    }
+
+    private function provision(
+        string $slug,
+        string $name,
+        string $ownerEmail,
+        string $password,
+        string $hash,
+        string $ownerName,
+        string $status,
+        int $trialDays,
+        string $plan,
+        string $locale,
+        string $timezone
+    ): Tenant {
         Slug::check($slug);
         if ('' === Accounts::normalize($ownerEmail)) {
             throw new \InvalidArgumentException('Invalid owner e-mail address.');
         }
-        Accounts::checkPassword($password);
         if ('' !== $timezone && !in_array($timezone, \DateTimeZone::listIdentifiers(), true)) {
             throw new \InvalidArgumentException('Unknown time zone.');
         }
@@ -57,7 +119,17 @@ final class Provisioner
         $tenant = $registry->create($slug, $name, $ownerEmail, $status, $trialDays, $plan, $locale, $timezone);
         try {
             $tk = TenantKernel::open($this->app, $tenant);
-            $tk->kernel->get(Accounts::class)->create($tenant->ownerEmail, $password, Accounts::SETTINGS, $name);
+            $acc = $tk->kernel->get(Accounts::class);
+            // Pri registrácii vznikne účet s náhodným heslom, ktoré hneď nahradí hash z registrácie.
+            $id = $acc->create(
+                $tenant->ownerEmail,
+                '' !== $hash ? bin2hex(random_bytes(24)) : $password,
+                Accounts::SETTINGS,
+                $ownerName
+            );
+            if ('' !== $hash) {
+                $acc->setPasswordHash($id, $hash);
+            }
         } catch (\Throwable $e) {
             $registry->remove($slug);
             throw $e;

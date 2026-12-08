@@ -6,6 +6,8 @@
  * - Cestu k súboru môže zmeniť premenná prostredia PRENOTA_APP_CONFIG.
  * - Režim úložiska platí pre celú inštaláciu: sqlite (súbor pre každú firmu) alebo mysql (predpona pre každú firmu).
  * - Adresa firmy je <scheme>://<slug>.<base_domain>[:<port>].
+ * - Registrácia je na samotnej základnej doméne, správa platformy na admin.<base_domain>.
+ * - Sekcie lifecycle, signup a platform menia lehoty a limity bez zmeny kódu; chýbajúca hodnota je predvolená.
  */
 
 declare(strict_types=1);
@@ -20,6 +22,47 @@ final class Config
      * Tvar základnej domény, napr. prenota.sk alebo prenota.localhost.
      */
     public const DOMAIN = '/^(?=.{3,190}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$/D';
+
+    /**
+     * Subdoména správy platformy (rezervované meno v Slug::RESERVED).
+     */
+    public const PLATFORM_SUB = 'admin';
+
+    /**
+     * Predvolené lehoty v dňoch (sekcia lifecycle v konfigurácii).
+     */
+    public const LIFECYCLE = [
+        'trial_days'          => 30,
+        'trial_mail_limit'    => 50,
+        'past_due_grace_days' => 14,
+        'retention_days'      => 60,
+        'delete_warn_days'    => 7,
+        'delete_delay_hours'  => 24,
+    ];
+
+    /**
+     * Predvolené dni upozornení pred koncom skúšobnej doby (0 = v deň konca).
+     */
+    public const TRIAL_WARN_DAYS = [7, 1, 0];
+
+    /**
+     * Predvolené hodnoty registrácie (sekcia signup v konfigurácii).
+     */
+    public const SIGNUP = [
+        'enabled'            => true,
+        'terms_url'          => '',
+        'per_ip_hour'        => 5,
+        'resend_per_ip_hour' => 3,
+        'token_hours'        => 24,
+    ];
+
+    /**
+     * Predvolené hodnoty správy platformy (sekcia platform v konfigurácii).
+     */
+    public const PLATFORM = [
+        'pay_url'           => '',
+        'login_per_ip_hour' => 10,
+    ];
 
     /**
      * @param array<string,mixed> $values
@@ -204,9 +247,7 @@ final class Config
      */
     public function tenantUrl(string $slug): string
     {
-        $port = $this->port();
-        $std  = ('https' === $this->scheme() && 443 === $port) || ('http' === $this->scheme() && 80 === $port);
-        return $this->scheme() . '://' . $slug . '.' . $this->baseDomain() . ($port > 0 && !$std ? ':' . $port : '');
+        return $this->baseUrl($slug);
     }
 
     /**
@@ -215,5 +256,102 @@ final class Config
     public function secureCookies(): bool
     {
         return 'https' === $this->scheme();
+    }
+
+    /**
+     * Adresa platformy bez lomky na konci: '' = základná doména (registrácia), 'admin' = správa platformy.
+     */
+    public function baseUrl(string $sub = ''): string
+    {
+        $port = $this->port();
+        $std  = ('https' === $this->scheme() && 443 === $port) || ('http' === $this->scheme() && 80 === $port);
+        return $this->scheme() . '://' . ('' !== $sub ? $sub . '.' : '') . $this->baseDomain()
+            . ($port > 0 && !$std ? ':' . $port : '');
+    }
+
+    /**
+     * Hostiteľ správy platformy (admin.<base_domain>); admin je rezervované meno, nie firma.
+     */
+    public function platformHost(): string
+    {
+        return self::PLATFORM_SUB . '.' . $this->baseDomain();
+    }
+
+    /**
+     * Celé číslo zo sekcie lifecycle (skúšobná doba, upozornenia, lehoty), alebo predvolená hodnota.
+     */
+    public function lifecycle(string $key): int
+    {
+        $section = $this->values['lifecycle'] ?? [];
+        $value   = is_array($section) && isset($section[$key]) && is_numeric($section[$key])
+            ? (int) $section[$key] : (int) (self::LIFECYCLE[$key] ?? 0);
+        return max(0, $value);
+    }
+
+    /**
+     * Dni pred koncom skúšobnej doby s upozornením vlastníkovi, zostupne (0 = v deň konca).
+     *
+     * @return list<int>
+     */
+    public function trialWarnDays(): array
+    {
+        $section = $this->values['lifecycle'] ?? [];
+        $days    = is_array($section) && isset($section['trial_warn_days']) && is_array($section['trial_warn_days'])
+            ? $section['trial_warn_days'] : self::TRIAL_WARN_DAYS;
+        $out = [];
+        foreach ($days as $d) {
+            if (is_numeric($d) && (int) $d >= 0 && (int) $d <= 365) {
+                $out[(int) $d] = (int) $d;
+            }
+        }
+        rsort($out);
+        return $out;
+    }
+
+    /**
+     * Hodnota zo sekcie signup (registrácia) alebo predvolená hodnota.
+     */
+    public function signup(string $key): int|string|bool
+    {
+        $section = $this->values['signup'] ?? [];
+        $value   = is_array($section) && array_key_exists($key, $section) ? $section[$key] : (self::SIGNUP[$key] ?? '');
+        return is_int($value) || is_bool($value) ? $value : (is_numeric($value) ? (int) $value : (string) $value);
+    }
+
+    /**
+     * Celé číslo zo sekcie signup (limity, platnosť odkazu).
+     */
+    public function signupInt(string $key): int
+    {
+        return max(0, (int) $this->signup($key));
+    }
+
+    /**
+     * Odkaz na obchodné podmienky platformy (súhlas pri registrácii), alebo prázdny reťazec.
+     */
+    public function termsUrl(): string
+    {
+        $url = (string) $this->signup('terms_url');
+        return 1 === preg_match('#^https?://[^\s"<>]+$#D', $url) ? $url : '';
+    }
+
+    /**
+     * Hodnota zo sekcie platform (odkaz na platbu, limit prihlásení správcu platformy).
+     */
+    public function platform(string $key): string
+    {
+        $section = $this->values['platform'] ?? [];
+        $value   = is_array($section) && array_key_exists($key, $section)
+            ? $section[$key] : (self::PLATFORM[$key] ?? '');
+        return is_scalar($value) ? (string) $value : '';
+    }
+
+    /**
+     * Odkaz na zaplatenie predplatného v administrácii firmy, alebo prázdny reťazec.
+     */
+    public function payUrl(): string
+    {
+        $url = $this->platform('pay_url');
+        return 1 === preg_match('#^(https?://|mailto:)[^\s"<>]+$#D', $url) ? $url : '';
     }
 }

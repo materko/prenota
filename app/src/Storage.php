@@ -7,6 +7,7 @@
  * - Priečinok data/tenants/<slug>/ má firma v oboch režimoch (krátkodobá pamäť, zámky SQLite).
  * - Zámok: FileLock pre SQLite, GET_LOCK s predponou firmy pre MySQL.
  * - Spojenie MySQL je jedno na proces a zdieľajú ho všetky firmy (cron prejde firmy jedným spojením).
+ * - Zmazanie údajov firmy zmaže len tabuľky s presným menom predpona firmy + tabuľka schémy a priečinok firmy.
  */
 
 declare(strict_types=1);
@@ -18,6 +19,7 @@ use Prenota\Core\Port\Lock;
 use Prenota\Core\Storage\FileLock;
 use Prenota\Core\Storage\MysqlLock;
 use Prenota\Core\Storage\PdoConnection;
+use Prenota\Core\Storage\Schema;
 
 final class Storage
 {
@@ -63,15 +65,102 @@ final class Storage
     }
 
     /**
-     * Či už existujú údaje firmy (súbor SQLite alebo tabuľky MySQL s predponou firmy).
+     * Či už existujú údaje firmy (súbor SQLite alebo tabuľky MySQL firmy).
      */
     public function hasData(string $slug): bool
     {
         if ('mysql' === $this->cfg->mode()) {
-            $like = addcslashes(Slug::mysqlPrefix($slug), '_%\\') . '%';
-            return [] !== (new PdoConnection($this->pdo(), ''))->column('SHOW TABLES LIKE ?', [$like]);
+            return [] !== $this->tenantTables($slug);
         }
         return is_file($this->path('tenants/' . Slug::check($slug) . '/prenota.sqlite'));
+    }
+
+    /**
+     * Existujúce tabuľky MySQL firmy: len presné mená predpona firmy + tabuľka schémy jadra alebo app.
+     *
+     * Tabuľky inej firmy sa nikdy nevrátia, aj keď ich meno začína predponou tejto firmy (napr. acme a acme-rzv).
+     *
+     * @return list<string>
+     */
+    public function tenantTables(string $slug): array
+    {
+        if ('mysql' !== $this->cfg->mode()) {
+            return [];
+        }
+        $prefix = Slug::mysqlPrefix($slug);
+        $like   = addcslashes($prefix, '_%\\') . '%';
+        $exist  = (new PdoConnection($this->pdo(), ''))->column('SHOW TABLES LIKE ?', [$like]);
+        $own    = array_map(static fn (string $t): string => $prefix . $t, self::schemaTables());
+        return array_values(array_intersect($own, $exist));
+    }
+
+    /**
+     * Mená tabuliek firmy bez predpony (schéma jadra a tabuľky app).
+     *
+     * @return list<string>
+     */
+    public static function schemaTables(): array
+    {
+        $names = Schema::tables();
+        foreach (Schema::app('') as $ddl) {
+            if (1 === preg_match('/CREATE TABLE (\w+)/', $ddl, $m)) {
+                $names[] = $m[1];
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * Zmaže údaje firmy: tabuľky MySQL firmy (tenantTables) a priečinok data/tenants/<slug>.
+     *
+     * @param bool $dryRun Len vráti, čo by sa zmazalo.
+     * @return array{tables:list<string>,dir:string} Zmazané (alebo pri $dryRun plánované) tabuľky a priečinok.
+     */
+    public function deleteData(string $slug, bool $dryRun): array
+    {
+        Slug::check($slug);
+        $tables = $this->tenantTables($slug);
+        $dir    = $this->path('tenants/' . $slug);
+        $base   = realpath($this->path('tenants'));
+        $real   = is_dir($dir) ? realpath($dir) : false;
+        // Priečinok musí byť priamo v data/tenants (žiadna cesta mimo, žiadny odkaz inam).
+        $inside = false !== $real && false !== $base && dirname($real) === $base && basename($real) === $slug
+            && !is_link($dir);
+        $out = ['tables' => $tables, 'dir' => $inside ? $dir : ''];
+        if ($dryRun) {
+            return $out;
+        }
+        foreach ($tables as $t) {
+            if (1 !== preg_match('/^[a-z0-9_]{1,64}$/D', $t)) {
+                throw new \RuntimeException('Unexpected table name.');
+            }
+            $this->pdo()->exec('DROP TABLE IF EXISTS `' . $t . '`');
+        }
+        if ($inside) {
+            self::removeDir($dir);
+        }
+        return $out;
+    }
+
+    private static function removeDir(string $dir): void
+    {
+        $items = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($items as $item) {
+            /** @var \SplFileInfo $item */
+            $path = $item->getPathname();
+            if ($item->isDir() && !$item->isLink()) {
+                @rmdir($path);
+            } else {
+                @unlink($path);
+            }
+        }
+        @rmdir($dir);
+        if (is_dir($dir)) {
+            throw new \RuntimeException('Cannot remove the tenant data directory.');
+        }
     }
 
     /**

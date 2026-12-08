@@ -17,9 +17,11 @@ wp() { MSYS_NO_PATHCONV=1 "$CLI" run --rm -v "$REPO_MOUNT:/repo" -v "$REPO_MOUNT
 
 # Texty jadra (core/src, funkcie Prenota\Core\__ a ďalšie) sa zlúčia do jedného POT.
 wp i18n make-pot ../core/src languages/_core.pot --domain=rezervacie --package-name=Prenota --skip-js --skip-audit
+# Texty samostatnej app (app/src, funkcie Prenota\App\__ a _x) sa zlúčia tiež.
+wp i18n make-pot ../app/src languages/_app.pot --domain=rezervacie --package-name=Prenota --skip-js --skip-audit
 wp i18n make-pot . languages/rezervacie.pot --domain=rezervacie --exclude=assets/vendor,core --package-name=Prenota \
-  --merge=languages/_core.pot
-rm -f rezervacie/languages/_core.pot
+  --merge=languages/_core.pot,languages/_app.pot
+rm -f rezervacie/languages/_core.pot rezervacie/languages/_app.pot
 python -X utf8 dev/i18n/build_po.py $LOCALES
 for l in $LOCALES; do
   wp i18n make-mo "languages/rezervacie-$l.po" languages

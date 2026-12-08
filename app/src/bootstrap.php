@@ -3,7 +3,7 @@
 /**
  * - Zavádzač samostatnej app: triedy Prenota\App z app/src a jadro Prenota\Core z core/src bez Composera.
  * - Priečinok jadra môže zmeniť premenná prostredia PRENOTA_CORE_DIR (balík app s kópiou jadra).
- * - Načíta funkcie prekladu jadra (functions.php).
+ * - Načíta funkcie prekladu jadra (core/src/functions.php) a app (app/src/functions.php).
  */
 
 declare(strict_types=1);
@@ -25,3 +25,4 @@ spl_autoload_register(
     }
 );
 require_once (string) (getenv('PRENOTA_CORE_DIR') ?: dirname(__DIR__, 2) . '/core/src') . '/functions.php';
+require_once __DIR__ . '/functions.php';

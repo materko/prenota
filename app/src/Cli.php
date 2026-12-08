@@ -7,6 +7,9 @@
  * - cron spustí údržbu a jednorazové udalosti všetkých firiem; systémový cron ho volá každú minútu.
  * - Heslá sa nečítajú z príkazového riadka: premenná prostredia alebo otázka bez zobrazenia vstupu.
  * - Výpis nikdy neobsahuje heslá ani kľúč inštalácie.
+ * - tenant:activate, tenant:extend-trial, tenant:suspend, tenant:resume a tenant:delete menia stav firmy (TenantAdmin).
+ * - platform:user-create a platform:user-list spravujú účty správy platformy (admin.<base_domain>).
+ * - cron najprv spustí Lifecycle (stavy, upozornenia, zmazanie, čistenie registrácií); --dry-run nič nezmení.
  */
 
 declare(strict_types=1);
@@ -81,6 +84,16 @@ final class Cli
                     return $this->tenantList();
                 case 'tenant:migrate':
                     return $this->tenantMigrate();
+                case 'tenant:activate':
+                case 'tenant:extend-trial':
+                case 'tenant:suspend':
+                case 'tenant:resume':
+                case 'tenant:delete':
+                    return $this->tenantStatus(substr($command, 7));
+                case 'platform:user-create':
+                    return $this->platformUserCreate();
+                case 'platform:user-list':
+                    return $this->platformUserList();
                 case 'user:create':
                     return $this->userCreate();
                 case 'user:list':
@@ -117,10 +130,18 @@ Prenota app – commands (php app/bin/prenota <command>):
         Owner password: PRENOTA_OWNER_PASSWORD or a hidden prompt.
   tenant:list [--status=..]
   tenant:migrate
+  tenant:activate <slug> --until=YYYY-MM-DD [--plan=..]   (paying tenant, e.g. expired -> active)
+  tenant:extend-trial <slug> --days=N
+  tenant:suspend <slug> | tenant:resume <slug>
+  tenant:delete <slug> --confirm=<slug>   (schedules the deletion; cron deletes after lifecycle.delete_delay_hours)
+  platform:user-create --email=..   (platform administration at admin.<base domain>)
+        Password: PRENOTA_PLATFORM_PASSWORD or a hidden prompt.
+  platform:user-list
   user:create <slug> --email=.. --role=manager|settings|worker [--name=..] [--worker=<worker id>]
         Password: PRENOTA_USER_PASSWORD or a hidden prompt.
   user:list <slug>
-  cron [--force] [--tenant=<slug>]   (system cron: * * * * * php /path/app/bin/prenota cron)
+  cron [--force] [--tenant=<slug>] [--dry-run]   (system cron: * * * * * php /path/app/bin/prenota cron)
+        Lifecycle first (status changes, owner warnings, data deletion, pending signups); --dry-run changes nothing.
 TXT;
     }
 
@@ -178,6 +199,9 @@ TXT;
             'locale'      => $this->ask('locale', 'Default language (en_US, sk_SK, cs_CZ)', 'sk_SK'),
             'timezone'    => $timezone,
             'smtp'        => $smtp,
+            'lifecycle'   => Config::LIFECYCLE + ['trial_warn_days' => Config::TRIAL_WARN_DAYS],
+            'signup'      => Config::SIGNUP,
+            'platform'    => Config::PLATFORM,
         ];
         (new Config($values))->validate();
         if (!is_dir($values['data_dir']) && !@mkdir($values['data_dir'], 0700, true)) {
@@ -186,7 +210,7 @@ TXT;
         @chmod($values['data_dir'], 0700);
         $cfg = new Config($values, $file);
         $app = App::create($cfg);
-        $app->registry()->install($cfg->charset());
+        $app->install();
         Config::write($file, $values);
         $this->line('Configuration written: ' . $file . ' (mode 600, contains the generated secret key).');
         $this->line('Storage: ' . $mode . ', data: ' . $values['data_dir'] . ', tenants: '
@@ -220,10 +244,12 @@ TXT;
     private function tenantList(): int
     {
         $app  = $this->app();
-        $rows = [['SLUG', 'STATUS', 'PLAN', 'TRIAL_ENDS_AT', 'PAID_UNTIL', 'CREATED_AT', 'NAME', 'URL']];
+        $rows = [['SLUG', 'STATUS', 'PLAN', 'TRIAL_ENDS_AT', 'PAID_UNTIL', 'DELETE_AT', 'CREATED_AT', 'NAME', 'URL']];
         foreach ($app->registry()->all($this->opt('status')) as $t) {
-            $rows[] = [$t->slug, $t->status, $t->plan, $t->trialEndsAt ?? '-', $t->paidUntil ?? '-', $t->createdAt,
-                $t->name, $app->config()->tenantUrl($t->slug)];
+            $eff    = $app->policy()->status($t);
+            $rows[] = [$t->slug, $t->status . ($eff !== $t->status ? '->' . $eff : ''), $t->plan,
+                $t->trialEndsAt ?? '-', $t->paidUntil ?? '-', $t->deleteAt ?? '-', $t->createdAt, $t->name,
+                $app->config()->tenantUrl($t->slug)];
         }
         $width = [];
         foreach ($rows as $row) {
@@ -245,11 +271,65 @@ TXT;
     private function tenantMigrate(): int
     {
         $app = $this->app();
+        $app->install();
         foreach ($app->registry()->all() as $t) {
             $tk = TenantKernel::open($app, $t);
             $tk->migrate(true);
             $this->line($t->slug . ': migrated');
             Kernel::reset();
+        }
+        return 0;
+    }
+
+    /**
+     * tenant:activate, tenant:extend-trial, tenant:suspend, tenant:resume a tenant:delete (TenantAdmin).
+     */
+    private function tenantStatus(string $action): int
+    {
+        $slug  = (string) ($this->args[0] ?? '');
+        $admin = new TenantAdmin($this->app(), 'cli');
+        switch ($action) {
+            case 'activate':
+                $plan = $this->opt('plan');
+                $t    = $admin->activate($slug, $this->opt('until'), '' !== $plan ? $plan : null);
+                break;
+            case 'extend-trial':
+                $t = $admin->extendTrial($slug, (int) $this->opt('days'));
+                break;
+            case 'suspend':
+                $t = $admin->suspend($slug);
+                break;
+            case 'resume':
+                $t = $admin->resume($slug);
+                break;
+            default:
+                $t = $admin->scheduleDelete($slug, $this->opt('confirm'));
+        }
+        $this->line($t->slug . ': ' . $t->status
+            . (null !== $t->trialEndsAt && Tenant::TRIAL === $t->status ? ', trial until ' . $t->trialEndsAt : '')
+            . (null !== $t->paidUntil ? ', paid until ' . $t->paidUntil : '')
+            . (null !== $t->deleteAt ? ', data deletion at ' . $t->deleteAt : '') . ' (UTC)');
+        return 0;
+    }
+
+    private function platformUserCreate(): int
+    {
+        $app = $this->app();
+        $app->install();
+        $id = $app->platformUsers()->create(
+            $this->opt('email'),
+            $this->secret('PRENOTA_PLATFORM_PASSWORD', 'Password')
+        );
+        $app->audit()->log('cli', 'platform-user-create', '', ['id' => $id]);
+        $this->line('Platform user ' . $id . ' created. Log in at ' . $app->config()->baseUrl(Config::PLATFORM_SUB)
+            . PlatformPages::LOGIN);
+        return 0;
+    }
+
+    private function platformUserList(): int
+    {
+        foreach ($this->app()->platformUsers()->all() as $u) {
+            $this->line($u['id'] . '  ' . $u['email'] . ((int) $u['active'] ? '' : '  (inactive)'));
         }
         return 0;
     }
@@ -288,9 +368,24 @@ TXT;
         $app     = $this->app();
         $only    = $this->opt('tenant');
         $failed  = 0;
+        $dry     = $this->flag('dry-run');
+        if ('' === $only) {
+            $app->install();
+            foreach ((new Lifecycle($app, new PlatformMailer($app->config())))->run($dry) as $line) {
+                $this->line($line);
+            }
+        }
+        if ($dry) {
+            return 0;
+        }
         $tenants = '' !== $only ? [$this->tenant($only)] : $app->registry()->all();
         foreach ($tenants as $t) {
             $start = microtime(true);
+            if (!$app->policy()->writable($t)) {
+                // Firma bez práva zápisu: bez pripomienok, synchronizácie a ďalšej údržby.
+                $this->line($t->slug . ': skipped (' . $app->policy()->status($t) . ')');
+                continue;
+            }
             try {
                 $res = TenantKernel::open($app, $t)->cron($this->flag('force'));
                 $this->line(sprintf(

@@ -7,6 +7,8 @@
  * - Po prihlásení dostane relácia nové ID (session_regenerate_id), staré ID prestane platiť.
  * - Relácia patrí jednej firme; relácia inej firmy alebo po 12 hodinách nečinnosti je neprihlásená.
  * - Bez cookie sa relácia nezačne, kým ju stránka nepotrebuje (prihlásenie, token formulára).
+ * - Stránky platformy (registrácia, správa platformy) majú náhodný token formulárov v relácii (csrf).
+ * - Relácia správcu platformy má kľúč platform a nikdy nie je reláciou firmy.
  */
 
 declare(strict_types=1);
@@ -91,6 +93,61 @@ final class Session
     {
         session_regenerate_id(true);
         $_SESSION = ['tenant' => $tenant, 'uid' => $userId, 'last' => $now];
+    }
+
+    /**
+     * Prihlási správcu platformy (relácia hostiteľa admin.<base_domain>, bez väzby na firmu).
+     */
+    public static function loginPlatform(int $userId, int $now): void
+    {
+        session_regenerate_id(true);
+        $_SESSION = ['platform' => $userId, 'last' => $now, 'csrf' => bin2hex(random_bytes(32))];
+    }
+
+    /**
+     * ID prihláseného správcu platformy, alebo 0 (aj po 12 hodinách nečinnosti).
+     */
+    public static function platformUserId(int $now): int
+    {
+        if (PHP_SESSION_ACTIVE !== session_status()) {
+            return 0;
+        }
+        $uid  = (int) ($_SESSION['platform'] ?? 0);
+        $last = (int) ($_SESSION['last'] ?? 0);
+        if ($uid <= 0 || isset($_SESSION['tenant'])) {
+            return 0;
+        }
+        if ($now - $last > self::IDLE) {
+            self::logout();
+            return 0;
+        }
+        $_SESSION['last'] = $now;
+        return $uid;
+    }
+
+    /**
+     * Token formulárov stránok platformy (náhodný, uložený v relácii); bez relácie prázdny reťazec.
+     */
+    public static function csrf(): string
+    {
+        if (PHP_SESSION_ACTIVE !== session_status()) {
+            return '';
+        }
+        $token = $_SESSION['csrf'] ?? '';
+        if (!is_string($token) || 64 !== strlen($token)) {
+            $token            = bin2hex(random_bytes(32));
+            $_SESSION['csrf'] = $token;
+        }
+        return $token;
+    }
+
+    /**
+     * Či poslaný token formulára platformy patrí relácii (porovnanie v konštantnom čase).
+     */
+    public static function checkCsrf(string $sent): bool
+    {
+        $token = PHP_SESSION_ACTIVE === session_status() ? ($_SESSION['csrf'] ?? '') : '';
+        return is_string($token) && 64 === strlen($token) && '' !== $sent && hash_equals($token, $sent);
     }
 
     /**

@@ -7,6 +7,8 @@
  * - Pracovník bez prepojenia a vypnutý účet sú pre jadro hosť.
  * - Heslá sú len ako password_hash; overenie neznámeho e-mailu trvá rovnako dlho ako známeho.
  * - Obnova hesla: náhodný token platí hodinu a jeden raz; v databáze je len jeho SHA-256.
+ * - Pozvánka nového účtu je odkaz na nastavenie hesla s dlhšou platnosťou (INVITE_TTL).
+ * - Vypnutý účet sa neprihlási a jeho token obnovy prestane platiť.
  */
 
 declare(strict_types=1);
@@ -35,6 +37,11 @@ final class Accounts
      * Platnosť odkazu na obnovu hesla v sekundách.
      */
     public const RESET_TTL = 3600;
+
+    /**
+     * Platnosť odkazu pozvánky (nastavenie hesla nového účtu) v sekundách.
+     */
+    public const INVITE_TTL = 259200;
 
     public function __construct(private Kernel $k)
     {
@@ -92,6 +99,35 @@ final class Accounts
     }
 
     /**
+     * Účet podľa e-mailu (bez ohľadu na veľkosť písmen), alebo null.
+     *
+     * @return array<string,mixed>|null
+     */
+    public function findByEmail(string $email): ?array
+    {
+        $email = self::normalize($email);
+        return '' !== $email ? $this->repo()->byEmail($email) : null;
+    }
+
+    /**
+     * Nastaví hotový hash hesla (registrácia firmy uloží len hash, nie heslo).
+     *
+     * @throws \InvalidArgumentException Ak reťazec nie je hash z password_hash().
+     */
+    public function setPasswordHash(int $id, string $hash): void
+    {
+        if (null === password_get_info($hash)['algo'] || null === $this->find($id)) {
+            throw new \InvalidArgumentException('Invalid password hash or account.');
+        }
+        $this->repo()->update($id, [
+            'password_hash' => $hash,
+            'reset_hash'    => null,
+            'reset_expires' => null,
+            'updated_at'    => $this->k->localNow(),
+        ]);
+    }
+
+    /**
      * Všetky účty bez hesiel.
      *
      * @return list<array<string,mixed>>
@@ -140,11 +176,30 @@ final class Accounts
     }
 
     /**
+     * Zapne alebo vypne účet; vypnutie zruší aj odkaz na obnovu hesla.
+     *
+     * @throws \InvalidArgumentException Pri neznámom účte.
+     */
+    public function setActive(int $id, bool $active): void
+    {
+        if (null === $this->find($id)) {
+            throw new \InvalidArgumentException('Unknown account.');
+        }
+        $row = ['active' => $active ? 1 : 0, 'updated_at' => $this->k->localNow()];
+        if (!$active) {
+            $row['reset_hash']    = null;
+            $row['reset_expires'] = null;
+        }
+        $this->repo()->update($id, $row);
+    }
+
+    /**
      * Začne obnovu hesla: vráti [ID účtu, token] pre aktívny účet, inak null.
      *
+     * @param int $ttl Platnosť odkazu v sekundách (RESET_TTL, pri pozvánke INVITE_TTL).
      * @return array{0:int,1:string}|null
      */
-    public function startReset(string $email): ?array
+    public function startReset(string $email, int $ttl = self::RESET_TTL): ?array
     {
         $user = $this->repo()->byEmail(self::normalize($email));
         if (null === $user || !(int) $user['active']) {
@@ -153,7 +208,7 @@ final class Accounts
         $token = bin2hex(random_bytes(32));
         $this->repo()->update((int) $user['id'], [
             'reset_hash'    => hash('sha256', $token),
-            'reset_expires' => $this->k->localTime($this->k->clock()->now() + self::RESET_TTL),
+            'reset_expires' => $this->k->localTime($this->k->clock()->now() + max(60, $ttl)),
         ]);
         return [(int) $user['id'], $token];
     }

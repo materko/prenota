@@ -18,7 +18,11 @@ final class Slug
     /**
      * Slová, ktoré nie sú skratkou firmy (subdomény platformy).
      */
-    public const RESERVED = ['www', 'api', 'admin', 'app', 'mail', 'smtp', 'static', 'assets', 'cdn', 'status'];
+    public const RESERVED = [
+        'www', 'api', 'admin', 'app', 'mail', 'smtp', 'static', 'assets', 'cdn', 'status',
+        'signup', 'login', 'billing', 'help', 'support', 'docs', 'blog', 'prenota', 'platform', 'root',
+        'webmail', 'imap', 'pop', 'pop3', 'ns1', 'ns2', 'mx', 'autodiscover', 'autoconfig', 'dev', 'staging',
+    ];
 
     /**
      * Či je reťazec platný slug.

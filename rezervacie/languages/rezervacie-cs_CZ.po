@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T20:05:36+00:00\n"
+"POT-Creation-Date: 2026-12-08T21:21:59+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -80,6 +80,7 @@ msgstr "Omezení"
 #: Admin/Records/StaffScreens.php:62
 #: Admin/Records/StaffScreens.php:153
 #: Domain/Vouchers.php:53
+#: UsersPage.php:203
 #: includes/admin/class-catalog.php:441
 #: admin-ui/catalog.js:478
 msgid "Active"
@@ -187,6 +188,10 @@ msgstr "Prodejní stránka"
 #: Admin/Records/StaffScreens.php:46
 #: Admin/Sync/SyncPage.php:174
 #: Admin/Sync/SyncPage.php:235
+#: PlatformPages.php:142
+#: PlatformPages.php:165
+#: UsersPage.php:222
+#: UsersPage.php:229
 #: includes/admin/class-catalog.php:426
 #: admin-ui/catalog.js:478
 #: admin-ui/settings.js:142
@@ -354,6 +359,9 @@ msgstr "pro: %s"
 #: Admin/Lists/RatingsPage.php:104
 #: Admin/Lists/WaitlistPage.php:84
 #: Page/Widget.php:276
+#: PlatformPages.php:143
+#: PlatformPages.php:167
+#: UsersPage.php:223
 #: admin-ui/calendar.js:229
 #: admin-ui/payments.js:191
 msgid "Status"
@@ -712,6 +720,7 @@ msgstr "Není zadán žádný aktivní pracovník."
 #: Admin/Records/StaffScreens.php:41
 #: Admin/Stats/StatsPage.php:318
 #: Page/AdminShell.php:142
+#: UsersPage.php:223
 #: includes/admin/class-commerce.php:32
 msgid "Staff"
 msgstr "Pracovníci"
@@ -837,6 +846,13 @@ msgstr "Příjmení"
 #: Page/LoginPage.php:47
 #: Page/LoginPage.php:67
 #: Page/Widget.php:182
+#: PlatformPages.php:104
+#: PlatformPages.php:142
+#: PlatformPages.php:166
+#: SignupPages.php:279
+#: SignupPages.php:319
+#: UsersPage.php:221
+#: UsersPage.php:227
 #: admin-ui/calendar.js:121
 msgid "Email"
 msgstr "E-mail"
@@ -855,6 +871,8 @@ msgstr "Marketing"
 #: Admin/Lists/BookingsExport.php:72
 #: Admin/Lists/BookingsExport.php:114
 #: Admin/Lists/BookingsPage.php:120
+#: PlatformPages.php:146
+#: PlatformPages.php:172
 #: admin-ui/payments.js:191
 msgid "Created"
 msgstr "Vytvořeno"
@@ -975,6 +993,7 @@ msgid "To"
 msgstr "Do"
 
 #: Admin/Lists/BookingsPage.php:104
+#: PlatformPages.php:132
 msgid "All statuses"
 msgstr "Všechny stavy"
 
@@ -992,6 +1011,7 @@ msgid "Name, email, phone"
 msgstr "Jméno, e-mail, telefon"
 
 #: Admin/Lists/BookingsPage.php:108
+#: PlatformPages.php:139
 msgid "Filter"
 msgstr "Filtrovat"
 
@@ -2206,11 +2226,14 @@ msgid "Address of the calendar, the account, or just the server – calendars ar
 msgstr "Adresa kalendáře, účtu nebo jen serveru – kalendáře se vyhledají automaticky. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
 
 #: Admin/Sync/SyncPage.php:274
+#: AppExtras.php:30
 msgid "User"
 msgstr "Uživatel"
 
 #: Admin/Sync/SyncPage.php:282
 #: Page/LoginPage.php:48
+#: PlatformPages.php:105
+#: SignupPages.php:320
 msgid "Password"
 msgstr "Heslo"
 
@@ -2403,12 +2426,15 @@ msgid "Voucher: -%s"
 msgstr "Poukaz: −%s"
 
 #: Api/Throttle.php:64
+#: PlatformPages.php:87
+#: SignupPages.php:338
 msgid "Too many attempts. Please try again later."
 msgstr "Příliš mnoho pokusů. Zkuste to prosím později."
 
 #. translators: %d: minimal number of characters
-#: Auth/Accounts.php:246
+#: Auth/Accounts.php:301
 #: Page/LoginPage.php:167
+#: SignupPages.php:100
 #, php-format
 msgid "The password must have at least %d characters."
 msgstr "Heslo musí mít alespoň %d znaků."
@@ -2991,6 +3017,8 @@ msgid "Enter your first and last name."
 msgstr "Zadejte jméno a příjmení."
 
 #: Domain/Customers.php:55
+#: SignupPages.php:95
+#: UsersPage.php:107
 msgid "Enter a valid email address."
 msgstr "Zadejte platný e-mail."
 
@@ -3162,6 +3190,7 @@ msgstr "Zákazník: %1$s %2$s"
 #: Domain/Vouchers.php:381
 #: Page/RatingPage.php:94
 #: Page/RatingPage.php:177
+#: I18n.php:74
 msgctxt "date format"
 msgid "n/j/Y"
 msgstr "j. n. Y"
@@ -3180,6 +3209,8 @@ msgstr "Zrušená rezervace"
 
 #: Domain/Mailer.php:237
 #: Page/VoucherPage.php:151
+#: PublicPage.php:53
+#: PublicPage.php:66
 #: includes/class-install.php:125
 msgid "Booking"
 msgstr "Rezervace"
@@ -3567,6 +3598,7 @@ msgstr "Poukazy – nabídka"
 
 #: Page/AdminShell.php:161
 #: Page/AdminShell.php:162
+#: AdminPages.php:128
 #: includes/admin/class-calendars.php:60
 msgid "You do not have permission."
 msgstr "Nemáte oprávnění."
@@ -3631,6 +3663,9 @@ msgstr "Účet Google je připojený. Vyberte kalendář, nastavte směr synchro
 #: Page/LoginPage.php:49
 #: Page/LoginPage.php:52
 #: Page/LoginPage.php:214
+#: AuthPages.php:68
+#: PlatformPages.php:106
+#: SignupPages.php:167
 msgid "Log in"
 msgstr "Přihlásit se"
 
@@ -3674,14 +3709,19 @@ msgid "If you did not ask for it, ignore this email."
 msgstr "Pokud jste o to nežádali, tento e-mail ignorujte."
 
 #: Page/LoginPage.php:133
+#: PlatformPages.php:255
 msgid "Log out"
 msgstr "Odhlásit se"
 
 #: Page/LoginPage.php:138
+#: PlatformPages.php:92
 msgid "Invalid email or password."
 msgstr "Nesprávný e-mail nebo heslo."
 
 #: Page/LoginPage.php:143
+#: PlatformPages.php:84
+#: PlatformPages.php:215
+#: SignupPages.php:333
 msgid "The form expired. Please try again."
 msgstr "Platnost formuláře vypršela. Zkuste to znovu."
 
@@ -3690,6 +3730,7 @@ msgid "If an account with this email exists, we sent it a link to set a new pass
 msgstr "Pokud účet s tímto e-mailem existuje, poslali jsme na něj odkaz pro nastavení nového hesla."
 
 #: Page/LoginPage.php:153
+#: SignupPages.php:178
 msgid "The link is invalid or has expired."
 msgstr "Odkaz je neplatný nebo jeho platnost vypršela."
 
@@ -4114,6 +4155,8 @@ msgid "Redirecting to the payment gateway…"
 msgstr "Přesměrovávám na platební bránu…"
 
 #: Page/Widget.php:259
+#: PublicPage.php:53
+#: PublicPage.php:67
 #: includes/class-install.php:102
 msgid "Gift vouchers"
 msgstr "Dárkové poukazy"
@@ -4456,6 +4499,7 @@ msgid "Business"
 msgstr "Provozovna"
 
 #: Settings/Tabs.php:111
+#: SignupPages.php:315
 msgid "Business name"
 msgstr "Název provozovny"
 
@@ -5097,6 +5141,397 @@ msgstr "Alergie"
 msgid "Watch for allergies / contraindications - see note."
 msgstr "Pozor na alergie / kontraindikace – viz poznámka."
 
+#: AdminPages.php:120
+msgid "Pay now"
+msgstr "Zaplatit"
+
+#. translators: %s: business name
+#: PlatformMailer.php:37
+#, php-format
+msgid "Confirm the registration of %s"
+msgstr "Potvrďte registraci firmy %s"
+
+#. translators: 1: business name, 2: number of hours, 3: confirmation link
+#: PlatformMailer.php:40
+#, php-format
+msgid ""
+"Confirm the registration of %1$s with this link (valid for %2$d hours):\n"
+"%3$s"
+msgstr ""
+"Registraci firmy %1$s potvrďte tímto odkazem (platí %2$d hodin):\n"
+"%3$s"
+
+#: PlatformMailer.php:44
+msgid "If you did not register, ignore this email."
+msgstr "Pokud jste se neregistrovali, tento e-mail ignorujte."
+
+#: PlatformMailer.php:57
+#, php-format
+msgid "The trial of %s ends today"
+msgstr "Zkouška firmy %s dnes skončí"
+
+#: PlatformMailer.php:59
+#, php-format
+msgid "The trial of %s ends soon"
+msgstr "Zkouška firmy %s brzy skončí"
+
+#. translators: 1: business name, 2: date
+#: PlatformMailer.php:62
+#, php-format
+msgid "The trial of %1$s ends on %2$s."
+msgstr "Zkouška firmy %1$s skončí %2$s."
+
+#. translators: %s: business name
+#: PlatformMailer.php:77
+#, php-format
+msgid "%s: the account is read-only"
+msgstr "%s: účet je jen pro čtení"
+
+#: PlatformMailer.php:78
+#: TenantPolicy.php:163
+msgid "The account is read-only because the trial or subscription has ended."
+msgstr "Účet je jen pro čtení, protože zkouška nebo předplatné skončily."
+
+#: PlatformMailer.php:79
+#: TenantPolicy.php:176
+msgid "Online booking is temporarily unavailable."
+msgstr "Online rezervace jsou dočasně nedostupné."
+
+#. translators: %s: date of data deletion
+#: PlatformMailer.php:81
+#: PlatformMailer.php:96
+#: TenantPolicy.php:152
+#, php-format
+msgid "Without payment, the data will be deleted on %s."
+msgstr "Bez platby budou data smazána %s."
+
+#. translators: %s: business name
+#: PlatformMailer.php:94
+#, php-format
+msgid "%s: the data will be deleted soon"
+msgstr "%s: data budou brzy smazána"
+
+#: PlatformMailer.php:119
+#: TenantPolicy.php:147
+msgid "Pay to continue using it."
+msgstr "Chcete-li ho dále používat, zaplaťte."
+
+#: PlatformPages.php:107
+msgid "Platform administration"
+msgstr "Správa platformy"
+
+#: PlatformPages.php:138
+#: includes/admin/class-crud.php:223
+#: admin-ui/crud.js:284
+msgid "Search"
+msgstr "Hledat"
+
+#: PlatformPages.php:141
+#, php-format
+msgid "Businesses: %d"
+msgstr "Firmy: %d"
+
+#: PlatformPages.php:143
+#: PlatformPages.php:168
+#: PlatformPages.php:187
+msgid "Plan"
+msgstr "Plán"
+
+#: PlatformPages.php:144
+#: PlatformPages.php:169
+msgid "Trial ends"
+msgstr "Konec zkoušky"
+
+#: PlatformPages.php:145
+#: PlatformPages.php:170
+msgid "Paid until"
+msgstr "Zaplaceno do"
+
+#: PlatformPages.php:145
+#: PlatformPages.php:171
+msgid "Deletion"
+msgstr "Smazání"
+
+#: PlatformPages.php:147
+msgid "Dates are in UTC."
+msgstr "Data jsou v čase UTC."
+
+#: PlatformPages.php:148
+#: PlatformPages.php:158
+#: PlatformPages.php:253
+msgid "Businesses"
+msgstr "Firmy"
+
+#: PlatformPages.php:159
+msgid "Unknown business."
+msgstr "Neznámá firma."
+
+#: PlatformPages.php:184
+msgid "Actions"
+msgstr "Akce"
+
+#: PlatformPages.php:187
+#: UsersPage.php:197
+msgid "Activate"
+msgstr "Aktivovat"
+
+#: PlatformPages.php:188
+msgid "Extend the trial (days)"
+msgstr "Prodloužit zkoušku (dny)"
+
+#: PlatformPages.php:193
+msgid "Resume"
+msgstr "Obnovit"
+
+#: PlatformPages.php:195
+msgid "Suspend"
+msgstr "Pozastavit"
+
+#: PlatformPages.php:197
+msgid "Delete the data"
+msgstr "Smazat data"
+
+#. translators: %d: number of hours
+#: PlatformPages.php:200
+#, php-format
+msgid "The data will be deleted by cron after %d hours. Resume cancels the deletion."
+msgstr "Cron smaže data po %d hodinách. Obnovení smazání zruší."
+
+#: PlatformPages.php:203
+msgid "Type the slug to confirm"
+msgstr "Pro potvrzení napište adresu (slug)"
+
+#: PlatformPages.php:203
+msgid "Schedule deletion"
+msgstr "Naplánovat smazání"
+
+#: PlatformPages.php:218
+#: UsersPage.php:97
+msgid "Unknown action."
+msgstr "Neznámá akce."
+
+#: PlatformPages.php:248
+#: UsersPage.php:92
+msgid "The change was saved."
+msgstr "Změna je uložena."
+
+#: SignupPages.php:79
+msgid "Enter the business name."
+msgstr "Zadejte název firmy."
+
+#: SignupPages.php:82
+msgid "The address may have 2 to 31 characters a-z, 0-9 and a hyphen and must start with a letter or digit."
+msgstr "Adresa může mít 2 až 31 znaků a-z, 0-9 a pomlčku a musí začínat písmenem nebo číslicí."
+
+#: SignupPages.php:87
+msgid "This address is reserved. Choose another one."
+msgstr "Tato adresa je rezervovaná. Vyberte jinou."
+
+#: SignupPages.php:89
+#: SignupPages.php:217
+msgid "This address is already taken. Choose another one."
+msgstr "Tato adresa je už obsazená. Vyberte jinou."
+
+#: SignupPages.php:92
+msgid "Enter your name."
+msgstr "Zadejte své jméno."
+
+#: SignupPages.php:105
+msgid "Agree to the terms of service to continue."
+msgstr "Chcete-li pokračovat, souhlaste s podmínkami používání."
+
+#: SignupPages.php:153
+msgid "If a registration with this email waits for confirmation, we sent a new link."
+msgstr "Pokud registrace s tímto e-mailem čeká na potvrzení, poslali jsme nový odkaz."
+
+#: SignupPages.php:163
+#: SignupPages.php:197
+#: SignupPages.php:245
+msgid "Confirm the registration"
+msgstr "Potvrďte registraci"
+
+#: SignupPages.php:168
+#: SignupPages.php:200
+msgid "This link was already used. The booking page is ready; log in."
+msgstr "Tento odkaz je už použitý. Rezervační stránka je připravena, přihlaste se."
+
+#: SignupPages.php:173
+msgid "The link has expired. Request a new link or register again."
+msgstr "Platnost odkazu skončila. Požádejte o nový odkaz nebo se zaregistrujte znovu."
+
+#: SignupPages.php:177
+#: SignupPages.php:216
+msgid "Register"
+msgstr "Registrovat"
+
+#. translators: 1: business name, 2: address of the booking page
+#: SignupPages.php:238
+#, php-format
+msgid "Create the booking page of %1$s at %2$s."
+msgstr "Vytvořte rezervační stránku firmy %1$s na adrese %2$s."
+
+#: SignupPages.php:243
+msgid "Create the booking page"
+msgstr "Vytvořit rezervační stránku"
+
+#. translators: 1: email address, 2: number of hours
+#: SignupPages.php:265
+#, php-format
+msgid "We sent a confirmation link to %1$s. Open it within %2$d hours to create your booking page."
+msgstr "Na adresu %1$s jsme poslali odkaz pro potvrzení. Otevřete ho do %2$d hodin a vytvořte si rezervační stránku."
+
+#: SignupPages.php:272
+msgid "Check your email"
+msgstr "Zkontrolujte e-mail"
+
+#: SignupPages.php:280
+msgid "Send a new link"
+msgstr "Poslat nový odkaz"
+
+#: SignupPages.php:296
+msgid "I agree to the terms of service."
+msgstr "Souhlasím s podmínkami používání."
+
+#. translators: %d: number of days
+#: SignupPages.php:311
+#, php-format
+msgid "Online booking for your business. Try all features free for %d days."
+msgstr "Online rezervace pro vaši firmu. Všechny funkce vyzkoušejte %d dní zdarma."
+
+#: SignupPages.php:316
+msgid "Address of your booking page"
+msgstr "Adresa vaší rezervační stránky"
+
+#: SignupPages.php:317
+msgid "address"
+msgstr "adresa"
+
+#: SignupPages.php:318
+msgid "Your name"
+msgstr "Vaše jméno"
+
+#: SignupPages.php:322
+msgid "Leave this field empty"
+msgstr "Toto pole nechte prázdné"
+
+#: SignupPages.php:326
+msgid "Start the free trial"
+msgstr "Začít zkoušku zdarma"
+
+#: SignupPages.php:328
+msgid "Register your business"
+msgstr "Zaregistrujte svou firmu"
+
+#: TenantPolicy.php:135
+#, php-format
+msgid "Trial until %s"
+msgstr "Zkouška do %s"
+
+#: TenantPolicy.php:135
+msgid "Trial"
+msgstr "Zkouška"
+
+#. translators: %s: date when the account becomes read-only
+#: TenantPolicy.php:142
+#, php-format
+msgid "The payment is overdue. Without payment, the account becomes read-only on %s."
+msgstr "Platba je po splatnosti. Bez platby bude účet od %s jen pro čtení."
+
+#: TenantPolicy.php:168
+msgid "This account is suspended."
+msgstr "Tento účet je pozastaven."
+
+#: UsersPage.php:37
+#: UsersPage.php:53
+#: UsersPage.php:214
+msgid "Users"
+msgstr "Uživatelé"
+
+#: UsersPage.php:82
+msgid "Unknown user."
+msgstr "Neznámý uživatel."
+
+#: UsersPage.php:85
+msgid "The link to set a new password was sent."
+msgstr "Odkaz na nastavení nového hesla je odeslán."
+
+#: UsersPage.php:89
+msgid "You cannot deactivate your own account."
+msgstr "Vlastní účet nemůžete deaktivovat."
+
+#: UsersPage.php:104
+msgid "Choose a role."
+msgstr "Vyberte roli."
+
+#: UsersPage.php:110
+msgid "An account with this email already exists."
+msgstr "Účet s tímto e-mailem už existuje."
+
+#: UsersPage.php:119
+msgid "Unknown staff member."
+msgstr "Neznámý pracovník."
+
+#: UsersPage.php:127
+msgid "The user was created and got an email with a link to set the password."
+msgstr "Uživatel je vytvořen a dostal e-mail s odkazem na nastavení hesla."
+
+#. translators: %s: business name
+#: UsersPage.php:145
+#, php-format
+msgid "Your account at %s"
+msgstr "Váš účet v %s"
+
+#. translators: 1: business name, 2: link to set the password
+#: UsersPage.php:148
+#, php-format
+msgid ""
+"You have a new account at %1$s. Set your password with this link (valid for 3 days):\n"
+"%2$s"
+msgstr ""
+"Máte nový účet v %1$s. Heslo si nastavte tímto odkazem (platí 3 dny):\n"
+"%2$s"
+
+#: UsersPage.php:181
+msgid "Administrator with settings"
+msgstr "Správce s nastavením"
+
+#: UsersPage.php:182
+msgid "Administrator"
+msgstr "Správce"
+
+#: UsersPage.php:183
+msgid "Staff member (own calendar)"
+msgstr "Pracovník (vlastní kalendář)"
+
+#: UsersPage.php:194
+msgid "Send a password link"
+msgstr "Poslat odkaz na heslo"
+
+#: UsersPage.php:196
+msgid "Deactivate"
+msgstr "Deaktivovat"
+
+#: UsersPage.php:203
+msgid "Inactive"
+msgstr "Neaktivní"
+
+#: UsersPage.php:222
+#: UsersPage.php:230
+msgid "Role"
+msgstr "Role"
+
+#: UsersPage.php:225
+msgid "New user"
+msgstr "Nový uživatel"
+
+#: UsersPage.php:231
+msgid "Staff member for the role Staff member"
+msgstr "Pracovník pro roli Pracovník"
+
+#: UsersPage.php:233
+msgid "Create and send an invitation"
+msgstr "Vytvořit a poslat pozvánku"
+
 #. Plugin Name of the plugin
 #: rezervacie.php:3
 msgid "Prenota"
@@ -5378,11 +5813,6 @@ msgstr "Přidat"
 #: admin-ui/crud.js:279
 msgid "Search…"
 msgstr "Hledat…"
-
-#: includes/admin/class-crud.php:223
-#: admin-ui/crud.js:284
-msgid "Search"
-msgstr "Hledat"
 
 #: includes/admin/class-crud.php:231
 #: admin-ui/crud.js:289

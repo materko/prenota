@@ -515,8 +515,10 @@ a1_check('user.reject_duplicate', 0 !== $rc, $out);
 a1_check('user.list', 0 === $rc && 3 === preg_match_all('/^\d+\s+(settings|manager|worker)\s+\S+@acme\.test$/m', $out)
     && !str_contains($out, '$2y$') && !str_contains($out, '$argon'), $out);
 
-// 4. Hostitelia a súbory: neznáma firma, cudzia doména a nebezpečné mená dajú 404.
-foreach (['nope.' . A1_DOMAIN, A1_DOMAIN, 'evil.test', 'acme.evil.test', 'www.' . A1_DOMAIN, '..%2fetc.' . A1_DOMAIN,
+// 4. Hostitelia a súbory: neznáma firma, cudzia doména a nebezpečné mená dajú 404; základná doména má registráciu (F10b).
+[$st, $page] = a1_http('GET', A1_DOMAIN, '/');
+a1_check('host.base_signup', 200 === $st && str_contains($page, 'name="slug"'), "status $st");
+foreach (['nope.' . A1_DOMAIN, 'evil.test', 'acme.evil.test', 'www.' . A1_DOMAIN, '..%2fetc.' . A1_DOMAIN,
     '../etc.' . A1_DOMAIN, 'a.acme.' . A1_DOMAIN, 'acme.' . A1_DOMAIN . '.evil.test'] as $host) {
     [$st] = a1_http('GET', $host, '/');
     a1_check("host.404 $host", 404 === $st, "status $st");
@@ -683,7 +685,7 @@ $expected = ['rzv-calendar', 'rzv-bookings', 'rzv-catalog', 'rzv-services', 'rzv
     'rzv-resources', 'rzv-fields', 'rzv-blocked', 'rzv-customers', 'rzv-tags', 'rzv-coupons', 'rzv-voucher-types',
     'rzv-vouchers', 'rzv-rentals', 'rzv-waitlist', 'rzv-payments', 'rzv-ratings', 'rzv-stats', 'rzv-health'];
 $menu = a1_menu($html);
-a1_check('admin.owner_menu', array_merge($expected, ['rzv-sync', 'rzv-settings']) === $menu, implode(',', $menu));
+a1_check('admin.owner_menu', array_merge($expected, ['rzv-sync', 'rzv-settings', 'rzv-users']) === $menu, implode(',', $menu));
 a1_check('admin.sk_labels', str_contains($html, '>Zoznam rezervácií</a>') && str_contains($html, '>Nastavenia</a>'));
 a1_check('admin.logout_link', str_contains($html, a1_base(A1_ACME) . '/logout?_wpnonce=' . $tok));
 a1_check('admin.calendar_script', str_contains($html, '/admin-ui/calendar.js'));

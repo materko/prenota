@@ -7,6 +7,7 @@
  * - Firma v stave trial dostane trial_ends_at = vytvorenie + počet dní skúšobnej doby (predvolene 30).
  * - Zmena stavu (napr. trial → active) mení len riadok registra; údaje firmy ostávajú na mieste.
  * - Dátumy sú v UTC; hodiny dodá volajúci (testy s pevným časom).
+ * - Stĺpce status_since, delete_at a notices (F10b) doplní install() aj do staršej tabuľky.
  */
 
 declare(strict_types=1);
@@ -19,6 +20,20 @@ use Prenota\Core\Port\Connection;
 final class Registry
 {
     public const TABLE = 'tenants';
+
+    /**
+     * Stĺpce pridané v F10b (doplnia sa do tabuľky z F10a).
+     */
+    private const ADDED = [
+        'status_since' => 'DATETIME NULL',
+        'delete_at'    => 'DATETIME NULL',
+        'notices'      => "VARCHAR(190) NOT NULL DEFAULT ''",
+    ];
+
+    /**
+     * Stĺpce, ktoré smie zmeniť update().
+     */
+    private const FIELDS = ['status', 'plan', 'trial_ends_at', 'paid_until', 'status_since', 'delete_at', 'notices'];
 
     public function __construct(private Connection $db, private Clock $clock)
     {
@@ -45,11 +60,22 @@ final class Registry
             trial_ends_at DATETIME NULL,
             paid_until DATETIME NULL,
             created_at DATETIME NOT NULL,
-            updated_at DATETIME NOT NULL'
+            updated_at DATETIME NOT NULL,
+            status_since DATETIME NULL,
+            delete_at DATETIME NULL,
+            notices VARCHAR(190) NOT NULL DEFAULT \'\''
             . ($sqlite ? '' : ', KEY status (status)') . ')' . ($sqlite ? '' : ' ' . $charset)
         );
         if ($sqlite) {
             $this->db->execute('CREATE INDEX IF NOT EXISTS ' . $t . '_status ON ' . $t . ' (status)');
+        }
+        $have = $sqlite
+            ? array_map(static fn (array $c): string => (string) $c['name'], $this->db->select("PRAGMA table_info($t)"))
+            : $this->db->column('SHOW COLUMNS FROM ' . $t);
+        foreach (self::ADDED as $column => $ddl) {
+            if (!in_array($column, $have, true)) {
+                $this->db->execute('ALTER TABLE ' . $t . ' ADD COLUMN ' . $column . ' ' . $ddl);
+            }
         }
     }
 
@@ -97,6 +123,9 @@ final class Registry
             'paid_until'    => null,
             'created_at'    => self::utc($now),
             'updated_at'    => self::utc($now),
+            'status_since'  => self::utc($now),
+            'delete_at'     => null,
+            'notices'       => '',
         ];
         try {
             $this->db->insert(self::TABLE, $row);
@@ -138,22 +167,58 @@ final class Registry
     }
 
     /**
-     * Zmení stav firmy a voliteľne dátum zaplatenia (F10b: koniec skúšobnej doby, platby).
+     * Zmení stav firmy a voliteľne dátum zaplatenia a plán; pri zmene stavu zapíše status_since.
      *
      * @throws \InvalidArgumentException Pri neznámom stave alebo firme.
      */
     public function setStatus(string $slug, string $status, ?string $paidUntil = null, ?string $plan = null): Tenant
     {
-        $this->checkStatus($status);
-        if (null === $this->get($slug)) {
-            throw new \InvalidArgumentException('Unknown tenant "' . $slug . '".');
-        }
-        $row = ['status' => $status, 'updated_at' => self::utc($this->clock->now())];
+        $row = ['status' => $status];
         if (null !== $paidUntil) {
             $row['paid_until'] = $paidUntil;
         }
         if (null !== $plan) {
-            $row['plan'] = substr(trim($plan), 0, 40);
+            $row['plan'] = $plan;
+        }
+        return $this->update($slug, $row);
+    }
+
+    /**
+     * Zmení stĺpce firmy (stav, plán, dátumy, upozornenia); pri zmene stavu zapíše status_since.
+     *
+     * @param array<string,string|list<string>|null> $changes Stĺpec => hodnota; notices ako zoznam kľúčov.
+     * @throws \InvalidArgumentException Pri neznámom stĺpci, stave, dátume alebo firme.
+     */
+    public function update(string $slug, array $changes): Tenant
+    {
+        $old = $this->get($slug);
+        if (null === $old) {
+            throw new \InvalidArgumentException('Unknown tenant "' . $slug . '".');
+        }
+        $row = [];
+        foreach ($changes as $col => $value) {
+            if (!in_array($col, self::FIELDS, true)) {
+                throw new \InvalidArgumentException('Unknown registry column ' . $col . '.');
+            }
+            if ('notices' === $col) {
+                $keys  = is_array($value) ? $value : [];
+                $value = substr(implode(',', array_values(array_unique(array_filter($keys)))), 0, 190);
+            } elseif (is_array($value)) {
+                throw new \InvalidArgumentException('Invalid value for ' . $col . '.');
+            }
+            if ('status' === $col) {
+                $this->checkStatus((string) $value);
+            } elseif ('plan' === $col) {
+                $value = substr(trim((string) $value), 0, 40);
+            } elseif ('notices' !== $col && null !== $value && null === Tenant::ts($value)) {
+                throw new \InvalidArgumentException('Invalid date for ' . $col . ' (Y-m-d H:i:s UTC).');
+            }
+            $row[$col] = $value;
+        }
+        $now               = self::utc($this->clock->now());
+        $row['updated_at'] = $now;
+        if (isset($row['status']) && $row['status'] !== $old->status && !array_key_exists('status_since', $row)) {
+            $row['status_since'] = $now;
         }
         $this->db->update(self::TABLE, $row, ['slug' => $slug]);
         $tenant = $this->get($slug);
@@ -180,6 +245,6 @@ final class Registry
 
     private static function utc(int $ts): string
     {
-        return gmdate('Y-m-d H:i:s', $ts);
+        return Tenant::utc($ts);
     }
 }

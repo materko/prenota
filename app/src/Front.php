@@ -8,6 +8,8 @@
  * - Samostatné stránky jadra (?rzv_voucher, ?rzv_rate, ?rzv_ical) fungujú na každej ceste mimo REST a administrácie.
  * - Súbory /admin-ui/… a /assets/… z repozitára (Assets), len zo zoznamu povolených mien.
  * - Neočakávaná chyba dá 500 a zápis do logu PHP bez údajov požiadavky.
+ * - Samotná základná doména je registrácia (SignupPages), admin.<base_domain> správa platformy (PlatformPages).
+ * - Stav firmy (TenantPolicy) uplatní pri REST (zápis 402 alebo 403), stránkach jadra a prihlásení z relácie.
  */
 
 declare(strict_types=1);
@@ -36,6 +38,9 @@ final class Front
      */
     public function handle(HttpRequest $r): Reply
     {
+        if ($this->app->isBaseHost($r->host) || $this->app->isPlatformHost($r->host)) {
+            return $this->platform($r);
+        }
         $tenant = $this->app->tenantFromHost($r->host);
         if (null === $tenant) {
             return self::text(404, 'Not Found');
@@ -48,7 +53,8 @@ final class Front
             $tk = TenantKernel::open($this->app, $tenant);
             Session::start($this->app->config(), $this->app->storage()->dir('sessions'), $r->cookies, false);
             $uid = Session::userId($tenant->slug, time());
-            if ($uid > 0) {
+            // Pozastavená firma: účty firmy nie sú prihlásené ani s platnou reláciou.
+            if ($uid > 0 && $this->app->policy()->loginAllowed($tenant)) {
                 $tk->actors->signIn($tk->kernel->get(Accounts::class)->find($uid));
             }
             return $this->route($tk, $r);
@@ -59,6 +65,23 @@ final class Front
                 $msg = 'There has been a critical error on this website.';
                 return Dispatcher::error('internal_server_error', $msg, 500);
             }
+            return self::text(500, 'There has been a critical error.');
+        }
+    }
+
+    /**
+     * Registrácia (základná doména) a správa platformy (admin.<base_domain>).
+     */
+    private function platform(HttpRequest $r): Reply
+    {
+        try {
+            if ($this->app->isPlatformHost($r->host)) {
+                return (new PlatformPages($this->app))->handle($r);
+            }
+            return (new SignupPages($this->app))->handle($r);
+        } catch (\Throwable $e) {
+            error_log('[platform] Prenota ' . $r->method . ' ' . $r->path . ': ' . $e->getMessage()
+                . ' in ' . $e->getFile() . ':' . $e->getLine());
             return self::text(500, 'There has been a critical error.');
         }
     }
@@ -83,13 +106,17 @@ final class Front
             return $this->rest($tk, $r, substr($path, strlen(TenantUrls::REST)) ?: '/');
         }
         if (TenantUrls::ADMIN === $path || str_starts_with($path, TenantUrls::ADMIN . '/')) {
-            return (new AdminPages($tk))->handle($r, substr($path, strlen(TenantUrls::ADMIN)));
+            return (new AdminPages($tk, $this->app->policy()))->handle($r, substr($path, strlen(TenantUrls::ADMIN)));
         }
-        if (in_array($path, [AuthPages::LOGIN, AuthPages::LOGOUT, AuthPages::RESET], true)) {
+        if (in_array($path, [AuthPages::LOGIN, AuthPages::LOGOUT, AuthPages::RESET, AuthPages::WELCOME], true)) {
             return (new AuthPages($this->app, $tk))->handle($r);
         }
         foreach (['rzv_ical', 'rzv_voucher', 'rzv_rate'] as $param) {
             if (array_key_exists($param, $r->query)) {
+                $read = in_array($r->method, TenantPolicy::READ_METHODS, true);
+                if (!$read && !$this->app->policy()->writable($tk->tenant)) {
+                    return self::text(402, $this->app->policy()->readOnlyText());
+                }
                 $res = $tk->kernel->get(StandalonePages::class)->handle($r->method, $r->query, $r->post);
                 if (null !== $res) {
                     return new Reply($res->status(), StandalonePages::headers($res), $res->body());
@@ -98,7 +125,7 @@ final class Front
             }
         }
         if ('/' === $path || PublicPage::VOUCHERS === $path) {
-            return (new PublicPage($tk))->render($path, $r->query);
+            return (new PublicPage($tk, $this->app->policy()))->render($path, $r->query);
         }
         return self::text(404, 'Not Found');
     }
@@ -108,6 +135,11 @@ final class Front
      */
     private function rest(TenantKernel $tk, HttpRequest $r, string $route): Reply
     {
+        $denied = $this->app->policy()->restError($tk->tenant, $r->method);
+        if (null !== $denied) {
+            $reply = Dispatcher::error($denied['code'], $denied['message'], $denied['status']);
+            return new Reply($reply->status(), $reply->headers() + ['X-Robots-Tag' => 'noindex'], $reply->body());
+        }
         $actors = $tk->actors;
         $token  = Dispatcher::TOKEN_NONE;
         if ($actors->loggedIn()) {

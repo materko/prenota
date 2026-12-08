@@ -7,6 +7,7 @@
  * - Predvolené meno a e-mail firmy sú z registra; odosielateľ e-mailov je adresa SMTP inštalácie.
  * - Kľúč firmy (Secrets) je HMAC kľúča inštalácie a skratky firmy, preto sa kľúče firiem líšia.
  * - Krátkodobá pamäť je v data/tenants/<slug>/cache (FileCache), e-maily idú cez SMTP (SmtpTransport).
+ * - E-maily firmy prechádzajú cez MailGuard (limit skúšobnej doby, žiadne e-maily firmy bez práva zápisu).
  * - Pri prvom použití a po zmene verzie schémy zavolá Migrator::app() a Migrator::run() pod zámkom.
  * - Údržba (Cron::tick) beží najviac raz za 15 minút; jednorazové udalosti pri každom behu cron.
  */
@@ -47,6 +48,7 @@ final class TenantKernel
         public AppActors $actors,
         public DbOptions $options,
         public OptionsScheduler $queue,
+        public MailGuard $mail,
         private App $app
     ) {
     }
@@ -82,19 +84,23 @@ final class TenantKernel
             $tenant->name,
             $tenant->ownerEmail
         );
+        $log  = static function (string $message) use ($tenant): void {
+            error_log('[' . $tenant->slug . '] ' . $message);
+        };
+        $mail = new MailGuard(
+            new SmtpTransport(array_replace($smtp, ['from_name' => $tenant->name]), null, $log),
+            $tenant,
+            $app->policy(),
+            $opts,
+            \Closure::fromCallable($log)
+        );
         // E-maily idú z adresy platformy (SPF, DKIM); odpovede na e-mail vlastníka (Reply-To z business_email).
         $withFrom = static fn (): array => array_replace($defaults(), '' !== $from ? ['email_from' => $from] : []);
         $kernel   = new Kernel(
             $clock,
             new OptionsConfig($opts, $withFrom, $strip, [$t, 'locale']),
             $t,
-            new SmtpTransport(
-                array_replace($smtp, ['from_name' => $tenant->name]),
-                null,
-                static function (string $message) use ($tenant): void {
-                    error_log('[' . $tenant->slug . '] ' . $message);
-                }
-            ),
+            $mail,
             new CurlHttpClient('Prenota-App'),
             new ListenerEvents(),
             new TenantUrls($cfg->tenantUrl($tenant->slug)),
@@ -109,7 +115,7 @@ final class TenantKernel
         );
         $holder['kernel'] = $kernel;
         $actors->attach($kernel);
-        $self = new self($tenant, $kernel, $actors, $opts, $queue, $app);
+        $self = new self($tenant, $kernel, $actors, $opts, $queue, $mail, $app);
         $kernel->bind(RecordExtras::class, new AppExtras(
             $kernel->get(Accounts::class),
             static fn (): string => $kernel->urls()->admin(

@@ -118,6 +118,25 @@ final class CollationTest extends StorageTestCase
         );
     }
 
+    public function testSqliteConnectionWithoutDeprecation(): void
+    {
+        $notices = [];
+        set_error_handler(static function (int $no, string $msg) use (&$notices): bool {
+            $notices[] = $msg;
+            return true;
+        }, E_DEPRECATED | E_USER_DEPRECATED);
+        try {
+            $db = PdoConnection::sqlite(':memory:', 'rzv_', 'sk_SK');
+        } finally {
+            restore_error_handler();
+        }
+        self::assertSame([], $notices, 'PHP 8.5: bez upozornenia o sqliteCreateCollation');
+        if (PHP_VERSION_ID >= 80400) {
+            self::assertSame('Pdo\\Sqlite', get_class($db->pdo()));
+        }
+        self::assertSame(self::SLOVAK, self::fromSql($db, 'name COLLATE ' . Collation::NAME . ', id'));
+    }
+
     public function testSqliteNumbersAndNullsKeepTheirOrder(): void
     {
         $db = PdoConnection::sqlite(':memory:', 'rzv_', 'sk_SK');

@@ -9,6 +9,7 @@ Thumbs.db
 /core/vendor/
 /core/composer.lock
 /core/.phpunit.result.cache
+/app/.phpunit.result.cache
 /rezervacie/core/
 /rezervacie/admin-ui/
 
@@ -18,3 +19,12 @@ dev/_rest-snapshot.json
 # Snímok výstupu samostatných stránok z dev/tests/f11-pages.php (porovnanie pred a po zmene).
 dev/_pages/
 /dev/_standalone/
+
+# Samostatná app: konfigurácia s heslami a kľúčom, údaje firiem, relácie a záznam akcií sa nikdy necommitnú.
+/app/config/
+/app/data/
+/app/sessions/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+audit.log

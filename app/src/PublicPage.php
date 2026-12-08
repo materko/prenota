@@ -6,6 +6,8 @@
  * - Parametre rzv_manage, rzv_paid a rzv_pay z adresy idú do formulára (správa rezervácie, návrat z platby).
  * - Vlastné CSS z nastavení (look_css) sa pridá za widget.css.
  * - Prihlásený účet dostane v data-config token relácie (nonce), ako formulár vo WordPresse.
+ * - Firma v skúšobnej dobe a firma bez prevádzky majú noindex (TenantPolicy::noindex).
+ * - Firma bez práva zápisu ukáže namiesto formulára text o nedostupnej rezervácii; správa rezervácie funguje.
  */
 
 declare(strict_types=1);
@@ -23,7 +25,7 @@ final class PublicPage
 {
     public const VOUCHERS = '/vouchers';
 
-    public function __construct(private TenantKernel $tk)
+    public function __construct(private TenantKernel $tk, private TenantPolicy $policy)
     {
     }
 
@@ -41,6 +43,12 @@ final class PublicPage
         $params = array_intersect_key($query, array_flip(['rzv_manage', 'rzv_paid', 'rzv_pay']));
         $cfg    = $widget->config([], $mode, $params, $urls->rest(), $this->tk->token());
         $form   = $widget->markup($cfg, $widget->look([]), 'vouchers' === $mode ? '' : 'rzv-booking');
+        // Firma bez práva zápisu: bez nových rezervácií a poukážok, odkaz na správu rezervácie ostáva.
+        $open = $this->policy->writable($this->tk->tenant) || ('booking' === $mode && isset($params['rzv_manage']));
+        if (!$open) {
+            $form = '<p class="rzv-unavailable" role="status">' . Html::esc($this->policy->unavailableText()) . '</p>';
+        }
+        $noindex = $this->policy->noindex($this->tk->tenant);
         $site   = (string) $k->config()->get('business_name');
         $title  = 'vouchers' === $mode ? __('Gift vouchers', 'rezervacie') : __('Booking', 'rezervacie');
         $ver    = static fn (string $rel): string => $urls->asset($rel) . '?ver='
@@ -48,6 +56,7 @@ final class PublicPage
         $css    = Sanitize::stripTags((string) $k->config()->get('look_css'));
         $html   = '<!doctype html><html lang="' . Html::attr(str_replace('_', '-', $k->translator()->locale()))
             . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            . ($noindex ? '<meta name="robots" content="noindex">' : '')
             . '<title>' . Html::esc($title . ' – ' . $site) . '</title>'
             . '<link rel="stylesheet" id="rzv-widget-css" href="' . Html::attr($ver('assets/widget.css')) . '">'
             . ('' !== $css ? '<style id="rzv-widget-inline-css">' . $css . '</style>' : '')
@@ -62,6 +71,6 @@ final class PublicPage
         return new Reply(200, [
             'Content-Type'  => 'text/html; charset=utf-8',
             'Cache-Control' => 'no-cache, must-revalidate, max-age=0, no-store, private',
-        ], $html);
+        ] + ($noindex ? ['X-Robots-Tag' => 'noindex'] : []), $html);
     }
 }

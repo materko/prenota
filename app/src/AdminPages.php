@@ -8,6 +8,8 @@
  * - Stránka mimo menu roly dá 403; neplatný slug dá 404.
  * - /admin/rzv-google-oauth je návrat z prihlásenia Google, /admin/rzv-export export CSV s tokenom relácie.
  * - Menu má účet a odkaz na odhlásenie s tokenom relácie.
+ * - Rola settings má navyše obrazovku Používatelia (/admin/rzv-users, UsersPage).
+ * - Každá obrazovka má hore pruh so stavom firmy (TenantPolicy::banner), napr. „Skúška do <dátum>“.
  */
 
 declare(strict_types=1);
@@ -24,7 +26,7 @@ use function Prenota\Core\__;
 
 final class AdminPages
 {
-    public function __construct(private TenantKernel $tk)
+    public function __construct(private TenantKernel $tk, private TenantPolicy $policy)
     {
     }
 
@@ -65,8 +67,15 @@ final class AdminPages
             ], $file['csv']);
         }
         $menu = $shell->menu($actor);
+        if ($actor->settings()) {
+            $menu[UsersPage::SLUG] = UsersPage::menuItem();
+        }
         if (!isset($menu[$page])) {
             return new Reply(403, AdminShell::HEADERS, $this->document($menu, '', $shell->forbidden()));
+        }
+        if (UsersPage::SLUG === $page) {
+            [$status, $screen] = (new UsersPage($this->tk, $this->policy))->handle($r);
+            return new Reply($status, AdminShell::HEADERS, $this->document($menu, $page, $screen));
         }
         $screen = $shell->screen($page, $this->tk->token());
         return new Reply(200, AdminShell::HEADERS, $this->document($menu, $page, $screen));
@@ -79,6 +88,7 @@ final class AdminPages
     private function document(array $menu, string $page, array $screen): string
     {
         $k     = $this->tk->kernel;
+        $screen['body'] = $this->banner() . $screen['body'];
         $shell = [
             'site'       => (string) $k->config()->get('business_name'),
             'account'    => $this->tk->actors->username(),
@@ -93,6 +103,24 @@ final class AdminPages
             $shell,
             static fn (string $rel): string => App::file($rel)
         );
+    }
+
+    /**
+     * Pruh so stavom firmy (skúšobná doba, platba po splatnosti, len na čítanie), alebo prázdny reťazec.
+     */
+    private function banner(): string
+    {
+        $b = $this->policy->banner($this->tk->tenant);
+        if (null === $b) {
+            return '';
+        }
+        $class = ['error' => 'notice-error', 'warning' => 'notice-warning'][$b['level']] ?? 'notice-info';
+        $pay   = '' !== $b['pay'] && 'info' !== $b['level'] ? ' <a class="button button-primary" href="'
+            . Html::attr($b['pay']) . '" target="_blank" rel="noopener noreferrer">'
+            . Html::esc(__('Pay now', 'rezervacie')) . '</a>' : '';
+        return '<div class="notice ' . $class . ' rzv-tenant-banner" role="status" data-status="'
+            . Html::attr($this->policy->status($this->tk->tenant)) . '"><p>' . Html::esc($b['text']) . $pay
+            . '</p></div>';
     }
 
     private function forbidden(): Reply

@@ -218,5 +218,54 @@ final class AccountsTest extends DomainTestCase
         [, $late] = $acc->startReset('owner@example.test') ?? [0, ''];
         $t->clock->advance(Accounts::RESET_TTL + 1);
         self::assertFalse($acc->checkReset($id, $late), 'odkaz po hodine neplatí');
+
+        [, $invite] = $acc->startReset('owner@example.test', Accounts::INVITE_TTL) ?? [0, ''];
+        $t->clock->advance(Accounts::RESET_TTL + 1);
+        self::assertTrue($acc->checkReset($id, $invite), 'pozvánka platí dlhšie ako hodinu');
+        $t->clock->advance(Accounts::INVITE_TTL);
+        self::assertFalse($acc->checkReset($id, $invite), 'pozvánka po INVITE_TTL neplatí');
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testSetActive(string $driver): void
+    {
+        $acc = $this->app($driver)->kernel->get(Accounts::class);
+        $id  = $acc->create('w@example.test', 'worker pass 12', Accounts::WORKER);
+        [, $token] = $acc->startReset('w@example.test') ?? [0, ''];
+        $acc->setActive($id, false);
+        self::assertSame(0, (int) ($acc->find($id)['active'] ?? 1));
+        self::assertNull($acc->verify('w@example.test', 'worker pass 12'), 'vypnutý účet sa neprihlási');
+        self::assertFalse($acc->checkReset($id, $token), 'vypnutie zruší odkaz na obnovu');
+        self::assertNull($acc->startReset('w@example.test'));
+        $acc->setActive($id, true);
+        self::assertNotNull($acc->verify('w@example.test', 'worker pass 12'));
+        $this->expectException(\InvalidArgumentException::class);
+        $acc->setActive($id + 100, false);
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testFindByEmailAndPasswordHash(string $driver): void
+    {
+        $acc = $this->app($driver)->kernel->get(Accounts::class);
+        $id  = $acc->create('owner@example.test', 'random pass 123', Accounts::SETTINGS);
+        self::assertSame($id, (int) ($acc->findByEmail(' OWNER@example.test ')['id'] ?? 0));
+        self::assertNull($acc->findByEmail('nobody@example.test'));
+        self::assertNull($acc->findByEmail('not-an-email'));
+        $acc->setPasswordHash($id, password_hash('signup pass 123', PASSWORD_DEFAULT));
+        self::assertNull($acc->verify('owner@example.test', 'random pass 123'));
+        self::assertNotNull($acc->verify('owner@example.test', 'signup pass 123'));
+        foreach (['plain text', ''] as $bad) {
+            try {
+                $acc->setPasswordHash($id, $bad);
+                self::fail('chyba pre ' . $bad);
+            } catch (\InvalidArgumentException $e) {
+                self::assertNotSame('', $e->getMessage());
+            }
+        }
+        self::assertNotNull($acc->verify('owner@example.test', 'signup pass 123'), 'zlý hash heslo nezmení');
     }
 }

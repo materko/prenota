@@ -5,6 +5,7 @@
  * - Hodnoty v riadkoch sú reťazce alebo null, rovnako ako vo WordPresse.
  * - Predpona tabuliek je celá, napr. „rzv_“ alebo „wp_rzv_“.
  * - Spojenie SQLite dostane triedenie PRENOTA (Collation) pre radenie mien podľa jazyka.
+ * - sqlite() v PHP 8.4+ otvorí súbor triedou Pdo\Sqlite, v starších verziách triedou PDO.
  */
 
 declare(strict_types=1);
@@ -38,7 +39,10 @@ final class PdoConnection implements Connection
      */
     public static function sqlite(string $path, string $prefix = 'rzv_', string $locale = ''): self
     {
-        $pdo = new \PDO('sqlite:' . $path);
+        // PHP 8.4+: trieda Pdo\Sqlite má createCollation() (sqliteCreateCollation() je v PHP 8.5 zastarané).
+        /** @var class-string<\PDO> $class */
+        $class = PHP_VERSION_ID >= 80400 && class_exists('Pdo\\Sqlite') ? 'Pdo\\Sqlite' : \PDO::class;
+        $pdo   = new $class('sqlite:' . $path);
         $pdo->exec('PRAGMA busy_timeout = 10000');
         if (':memory:' !== $path) {
             $pdo->exec('PRAGMA journal_mode = WAL');
