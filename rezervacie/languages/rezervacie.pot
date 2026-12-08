@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T19:01:54+00:00\n"
+"POT-Creation-Date: 2026-12-08T20:05:36+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:61
 #: Admin/Stats/StatsPage.php:238
+#: Page/AdminShell.php:147
 #: includes/admin/class-commerce.php:37
 msgid "Discount codes"
 msgstr ""
@@ -313,6 +314,7 @@ msgid "Sell online"
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:324
+#: Page/AdminShell.php:149
 #: includes/admin/class-commerce.php:39
 msgid "Sold vouchers"
 msgstr ""
@@ -488,6 +490,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: Admin/Commerce/CommerceScreens.php:728
+#: Page/AdminShell.php:110
 #: Settings/Tabs.php:410
 #: includes/admin/class-commerce.php:72
 #: admin-ui/calendar.js:228
@@ -704,6 +707,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:179
 #: Admin/Records/StaffScreens.php:41
 #: Admin/Stats/StatsPage.php:318
+#: Page/AdminShell.php:142
 #: includes/admin/class-commerce.php:32
 msgid "Staff"
 msgstr ""
@@ -776,6 +780,7 @@ msgid "Open"
 msgstr ""
 
 #: Admin/Health/HealthPage.php:80
+#: Page/AdminShell.php:115
 #: includes/admin/class-catalog.php:54
 #: includes/admin/class-catalog.php:204
 msgid "Check – what is missing"
@@ -825,6 +830,8 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:105
 #: Admin/Records/StaffScreens.php:47
 #: Admin/Records/StaffScreens.php:72
+#: Page/LoginPage.php:47
+#: Page/LoginPage.php:67
 #: Page/Widget.php:182
 #: admin-ui/calendar.js:121
 msgid "Email"
@@ -876,6 +883,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:188
 #: Admin/Records/CatalogScreens.php:357
 #: Admin/Records/CatalogScreens.php:524
+#: Page/AdminShell.php:141
 #: Page/Widget.php:174
 #: includes/admin/class-catalog.php:436
 #: includes/admin/class-commerce.php:31
@@ -923,6 +931,8 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:72
 #: Admin/Stats/StatsPage.php:192
 #: Admin/Stats/StatsPage.php:321
+#: Page/AdminShell.php:98
+#: Page/AdminShell.php:317
 #: Settings/Tabs.php:144
 #: includes/admin/class-admin.php:77
 #: includes/admin/class-admin.php:79
@@ -932,6 +942,7 @@ msgstr ""
 #: Admin/Lists/BookingsPage.php:93
 #: Domain/Mailer.php:116
 #: Domain/Mailer.php:225
+#: Page/AdminShell.php:187
 #: Page/RatingPage.php:118
 #: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
@@ -1291,6 +1302,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:205
 #: Admin/Records/CatalogScreens.php:366
 #: Admin/Records/CatalogScreens.php:697
+#: Page/AdminShell.php:145
 #: includes/admin/class-commerce.php:35
 msgid "Form questions"
 msgstr ""
@@ -1328,6 +1340,7 @@ msgid "Show in online form"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:260
+#: Page/AdminShell.php:146
 #: includes/admin/class-commerce.php:36
 #: includes/class-cennik.php:34
 #: admin-ui/calendar.js:357
@@ -1556,6 +1569,7 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:45
 #: Admin/Records/CustomerScreens.php:192
 #: Admin/Stats/StatsPage.php:209
+#: Page/AdminShell.php:137
 #: includes/admin/class-commerce.php:27
 msgid "Customers"
 msgstr ""
@@ -1598,6 +1612,7 @@ msgid "Block online bookings"
 msgstr ""
 
 #: Admin/Records/CustomerScreens.php:166
+#: Page/AdminShell.php:138
 #: includes/admin/class-commerce.php:28
 msgid "Customer tags"
 msgstr ""
@@ -1699,6 +1714,7 @@ msgid "When \"anyone\" is selected, the booking goes to the staff member with hi
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:178
+#: Page/AdminShell.php:143
 #: includes/admin/class-commerce.php:33
 msgid "Blocked times"
 msgstr ""
@@ -1836,6 +1852,7 @@ msgid "This year"
 msgstr ""
 
 #: Admin/Stats/StatsPage.php:120
+#: Page/AdminShell.php:112
 #: includes/admin/class-admin.php:94
 #: admin-ui/stats.js:91
 msgid "Statistics"
@@ -2065,6 +2082,7 @@ msgid "No calendar was found on the account."
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:49
+#: Page/AdminShell.php:119
 #: includes/admin/class-calendars.php:40
 msgid "Calendar sync"
 msgstr ""
@@ -2100,6 +2118,7 @@ msgid "Delete this connection?"
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:125
+#: Page/AdminShell.php:98
 #: includes/admin/class-admin.php:79
 msgid "All bookings"
 msgstr ""
@@ -2183,6 +2202,7 @@ msgid "User"
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:282
+#: Page/LoginPage.php:48
 msgid "Password"
 msgstr ""
 
@@ -2245,6 +2265,9 @@ msgstr ""
 
 #: Admin/Sync/SyncPage.php:380
 #: Admin/Sync/SyncPage.php:386
+#: Page/AdminShell.php:90
+#: Page/AdminShell.php:97
+#: Page/AdminShell.php:185
 #: includes/admin/class-admin.php:78
 #: includes/admin/class-calendar.php:22
 msgid "Calendar"
@@ -2371,8 +2394,15 @@ msgstr ""
 msgid "Voucher: -%s"
 msgstr ""
 
-#: Api/Throttle.php:37
+#: Api/Throttle.php:64
 msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#. translators: %d: minimal number of characters
+#: Auth/Accounts.php:246
+#: Page/LoginPage.php:167
+#, php-format
+msgid "The password must have at least %d characters."
 msgstr ""
 
 #: Calendar/Sync/Caldav.php:38
@@ -3471,6 +3501,191 @@ msgstr ""
 msgid "New waitlist entry - %1$s %2$s"
 msgstr ""
 
+#: Page/AdminShell.php:90
+#: Page/AdminShell.php:317
+#: includes/admin/class-admin.php:72
+msgid "My calendar"
+msgstr ""
+
+#: Page/AdminShell.php:99
+#: includes/admin/class-catalog.php:48
+#: includes/admin/class-catalog.php:121
+#: admin-ui/catalog.js:451
+msgid "Services and categories"
+msgstr ""
+
+#: Page/AdminShell.php:109
+#: includes/admin/class-admin.php:89
+msgid "Waitlist"
+msgstr ""
+
+#: Page/AdminShell.php:111
+#: Settings/Tabs.php:569
+#: includes/admin/class-admin.php:92
+msgid "Ratings"
+msgstr ""
+
+#: Page/AdminShell.php:114
+#: includes/admin/class-catalog.php:54
+#: includes/admin/class-catalog.php:131
+msgid "Check"
+msgstr ""
+
+#: Page/AdminShell.php:120
+#: includes/admin/class-admin.php:98
+msgid "Settings"
+msgstr ""
+
+#: Page/AdminShell.php:139
+#: includes/admin/class-commerce.php:29
+msgid "Services – details"
+msgstr ""
+
+#: Page/AdminShell.php:140
+#: includes/admin/class-commerce.php:30
+msgid "Categories – details"
+msgstr ""
+
+#: Page/AdminShell.php:144
+#: includes/admin/class-commerce.php:34
+msgid "Rooms, equipment, items"
+msgstr ""
+
+#: Page/AdminShell.php:148
+#: includes/admin/class-commerce.php:38
+msgid "Vouchers – offering"
+msgstr ""
+
+#: Page/AdminShell.php:161
+#: Page/AdminShell.php:162
+#: includes/admin/class-calendars.php:60
+msgid "You do not have permission."
+msgstr ""
+
+#: Page/AdminShell.php:189
+#: includes/admin/class-calendar.php:25
+msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
+msgstr ""
+
+#: Page/AdminShell.php:216
+#: includes/admin/class-catalog.php:94
+msgid "Loading services…"
+msgstr ""
+
+#: Page/AdminShell.php:217
+#: includes/admin/class-catalog.php:94
+msgid "Editing services needs JavaScript."
+msgstr ""
+
+#: Page/AdminShell.php:228
+#: includes/admin/class-settingspage.php:41
+#: admin-ui/settings.js:206
+msgid "Booking settings"
+msgstr ""
+
+#: Page/AdminShell.php:229
+#: Page/Widget.php:135
+#: Page/Widget.php:146
+#: includes/admin/class-settingspage.php:41
+#: includes/class-embed.php:151
+#: includes/class-frontend.php:106
+#: includes/class-frontend.php:138
+msgid "Loading…"
+msgstr ""
+
+#: Page/AdminShell.php:369
+#: includes/admin/class-calendars.php:71
+msgid "The Google sign-in expired or is invalid – try again."
+msgstr ""
+
+#: Page/AdminShell.php:374
+#: includes/admin/class-calendars.php:78
+#, php-format
+msgid "Google did not grant access (%s)."
+msgstr ""
+
+#: Page/AdminShell.php:375
+#: includes/admin/class-calendars.php:79
+msgid "Google did not grant access."
+msgstr ""
+
+#: Page/AdminShell.php:383
+#: includes/admin/class-calendars.php:90
+msgid "Google Calendar"
+msgstr ""
+
+#: Page/AdminShell.php:393
+#: includes/admin/class-calendars.php:101
+msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
+msgstr ""
+
+#: Page/LoginPage.php:49
+#: Page/LoginPage.php:52
+#: Page/LoginPage.php:214
+msgid "Log in"
+msgstr ""
+
+#: Page/LoginPage.php:51
+msgid "Forgot your password?"
+msgstr ""
+
+#: Page/LoginPage.php:69
+#: Page/LoginPage.php:71
+#: Page/LoginPage.php:107
+msgid "Reset password"
+msgstr ""
+
+#: Page/LoginPage.php:87
+#: Page/LoginPage.php:91
+msgid "New password"
+msgstr ""
+
+#: Page/LoginPage.php:89
+msgid "Set password"
+msgstr ""
+
+#. translators: %s: business name
+#: Page/LoginPage.php:119
+#, php-format
+msgid "Set a new password – %s"
+msgstr ""
+
+#. translators: %s: link to set a new password
+#: Page/LoginPage.php:122
+#, php-format
+msgid ""
+"Open this link to set a new password (valid for 1 hour):\n"
+"%s"
+msgstr ""
+
+#: Page/LoginPage.php:124
+msgid "If you did not ask for it, ignore this email."
+msgstr ""
+
+#: Page/LoginPage.php:133
+msgid "Log out"
+msgstr ""
+
+#: Page/LoginPage.php:138
+msgid "Invalid email or password."
+msgstr ""
+
+#: Page/LoginPage.php:143
+msgid "The form expired. Please try again."
+msgstr ""
+
+#: Page/LoginPage.php:148
+msgid "If an account with this email exists, we sent it a link to set a new password."
+msgstr ""
+
+#: Page/LoginPage.php:153
+msgid "The link is invalid or has expired."
+msgstr ""
+
+#: Page/LoginPage.php:158
+msgid "The password was changed. You can log in now."
+msgstr ""
+
 #: Page/RatingPage.php:55
 msgid "Thank you for your rating!"
 msgstr ""
@@ -3557,15 +3772,6 @@ msgstr ""
 
 #: Page/VoucherPage.php:194
 msgid "Print / save as PDF"
-msgstr ""
-
-#: Page/Widget.php:135
-#: Page/Widget.php:146
-#: includes/admin/class-settingspage.php:41
-#: includes/class-embed.php:151
-#: includes/class-frontend.php:106
-#: includes/class-frontend.php:138
-msgid "Loading…"
 msgstr ""
 
 #: Page/Widget.php:145
@@ -3957,12 +4163,12 @@ msgid "Recipient"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:95
+#: Settings/Defaults.php:117
 msgid "Booking received – awaiting confirmation"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:97
+#: Settings/Defaults.php:119
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -3976,12 +4182,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:104
+#: Settings/Defaults.php:126
 msgid "Booking confirmed – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:106
+#: Settings/Defaults.php:128
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -3995,12 +4201,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:112
+#: Settings/Defaults.php:134
 msgid "Booking cancelled – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:114
+#: Settings/Defaults.php:136
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4012,12 +4218,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:119
+#: Settings/Defaults.php:141
 msgid "Booking changed – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:121
+#: Settings/Defaults.php:143
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4031,12 +4237,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:127
+#: Settings/Defaults.php:149
 msgid "Reminder: {sluzba} {datum} at {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:129
+#: Settings/Defaults.php:151
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4050,12 +4256,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:135
+#: Settings/Defaults.php:157
 msgid "A time slot opened up – {sluzba} {datum}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:137
+#: Settings/Defaults.php:159
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4066,7 +4272,7 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:156
+#: Settings/Defaults.php:178
 msgid ""
 "Payment by bank transfer:\n"
 "IBAN: {iban}\n"
@@ -4075,21 +4281,21 @@ msgid ""
 "QR payment: {qr_odkaz}"
 msgstr ""
 
-#: Settings/Defaults.php:164
+#: Settings/Defaults.php:186
 msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
 msgstr ""
 
-#: Settings/Defaults.php:169
+#: Settings/Defaults.php:191
 msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:176
+#: Settings/Defaults.php:198
 msgid "Voucher order {kod}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:178
+#: Settings/Defaults.php:200
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4102,12 +4308,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:185
+#: Settings/Defaults.php:207
 msgid "Your gift voucher {kod}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:187
+#: Settings/Defaults.php:209
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4121,12 +4327,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:204
+#: Settings/Defaults.php:226
 msgid "How satisfied were you? – {sluzba}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:206
+#: Settings/Defaults.php:228
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4553,11 +4759,6 @@ msgstr ""
 msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
 msgstr ""
 
-#: Settings/Tabs.php:569
-#: includes/admin/class-admin.php:92
-msgid "Ratings"
-msgstr ""
-
 #: Settings/Tabs.php:573
 msgid "Collect ratings"
 msgstr ""
@@ -4783,27 +4984,27 @@ msgstr ""
 msgid "Show duration"
 msgstr ""
 
-#: Storage/Migrator.php:110
+#: Storage/Migrator.php:147
 msgid "VIP"
 msgstr ""
 
-#: Storage/Migrator.php:110
+#: Storage/Migrator.php:147
 msgid "Regular or important customer."
 msgstr ""
 
-#: Storage/Migrator.php:112
+#: Storage/Migrator.php:149
 msgid "Forgetful"
 msgstr ""
 
-#: Storage/Migrator.php:115
+#: Storage/Migrator.php:152
 msgid "Forgets appointments - worth a reminder call."
 msgstr ""
 
-#: Storage/Migrator.php:118
+#: Storage/Migrator.php:155
 msgid "Allergy"
 msgstr ""
 
-#: Storage/Migrator.php:121
+#: Storage/Migrator.php:158
 msgid "Watch for allergies / contraindications - see note."
 msgstr ""
 
@@ -4822,18 +5023,6 @@ msgstr ""
 msgid "Parmigiana"
 msgstr ""
 
-#: includes/admin/class-admin.php:72
-msgid "My calendar"
-msgstr ""
-
-#: includes/admin/class-admin.php:89
-msgid "Waitlist"
-msgstr ""
-
-#: includes/admin/class-admin.php:98
-msgid "Settings"
-msgstr ""
-
 #: includes/admin/class-admin.php:142
 #: includes/admin/class-catalog.php:254
 #: includes/admin/class-catalog.php:288
@@ -4845,46 +5034,6 @@ msgstr ""
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/admin/class-calendar.php:25
-msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
-msgstr ""
-
-#: includes/admin/class-calendars.php:60
-msgid "You do not have permission."
-msgstr ""
-
-#: includes/admin/class-calendars.php:71
-msgid "The Google sign-in expired or is invalid – try again."
-msgstr ""
-
-#: includes/admin/class-calendars.php:78
-#, php-format
-msgid "Google did not grant access (%s)."
-msgstr ""
-
-#: includes/admin/class-calendars.php:79
-msgid "Google did not grant access."
-msgstr ""
-
-#: includes/admin/class-calendars.php:90
-msgid "Google Calendar"
-msgstr ""
-
-#: includes/admin/class-calendars.php:101
-msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
-msgstr ""
-
-#: includes/admin/class-catalog.php:48
-#: includes/admin/class-catalog.php:121
-#: admin-ui/catalog.js:451
-msgid "Services and categories"
-msgstr ""
-
-#: includes/admin/class-catalog.php:54
-#: includes/admin/class-catalog.php:131
-msgid "Check"
-msgstr ""
-
 #: includes/admin/class-catalog.php:56
 #: includes/admin/class-catalog.php:112
 msgid "Price list connection"
@@ -4893,14 +5042,6 @@ msgstr ""
 #: includes/admin/class-catalog.php:58
 #: includes/admin/class-catalog.php:342
 msgid "Import and export"
-msgstr ""
-
-#: includes/admin/class-catalog.php:94
-msgid "Loading services…"
-msgstr ""
-
-#: includes/admin/class-catalog.php:94
-msgid "Editing services needs JavaScript."
 msgstr ""
 
 #. translators: %s: link to the Services and categories page
@@ -5128,22 +5269,6 @@ msgstr ""
 msgid "Price list row"
 msgstr ""
 
-#: includes/admin/class-commerce.php:29
-msgid "Services – details"
-msgstr ""
-
-#: includes/admin/class-commerce.php:30
-msgid "Categories – details"
-msgstr ""
-
-#: includes/admin/class-commerce.php:34
-msgid "Rooms, equipment, items"
-msgstr ""
-
-#: includes/admin/class-commerce.php:38
-msgid "Vouchers – offering"
-msgstr ""
-
 #: includes/admin/class-crud.php:185
 #: admin-ui/catalog.js:424
 #: admin-ui/crud.js:211
@@ -5267,11 +5392,6 @@ msgstr ""
 #: admin-ui/crud.js:377
 #: admin-ui/settings.js:125
 msgid "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM."
-msgstr ""
-
-#: includes/admin/class-settingspage.php:41
-#: admin-ui/settings.js:206
-msgid "Booking settings"
 msgstr ""
 
 #: includes/bridge/class-settingsextras.php:23

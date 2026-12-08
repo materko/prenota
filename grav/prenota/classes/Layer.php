@@ -64,14 +64,7 @@ final class Layer
             (string) ($cfg->get('site.title') ?: 'Prenota'),
             (string) ($cfg->get('plugins.email.from') ?: $cfg->get('site.author.email') ?: ''),
         ];
-        $defaults = static fn (): array => Kernel::instance()->get(Defaults::class)->all($site[0], $site[1], '');
-        $strip    = static function (array $all) use ($t, $defaults): array {
-            $known = [];
-            foreach ($t->locales() as $locale) {
-                $known[] = $t->withLocale($locale, $defaults);
-            }
-            return Kernel::instance()->get(Defaults::class)->strip($all, $known);
-        };
+        [$defaults, $strip] = Defaults::callbacks(static fn (): Kernel => Kernel::instance(), $t, $site[0], $site[1]);
         $accounts     = new GravAccounts($grav, $opts);
         self::$actors = new GravActors($grav, $accounts);
         self::$queue  = new OptionsScheduler($opts, $clock);

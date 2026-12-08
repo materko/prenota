@@ -68,6 +68,7 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f18-lists.php      #
 sh dev/tests/g1-grav.sh   # plugin pre Grav v kontajneri prenota-grav (príprava: sh dev/grav/setup.sh): schéma, REST, e-maily, Scheduler, shortcode
 sh dev/tests/g2-grav-admin.sh   # administrácia v Grave (/prenota-admin): účty a oprávnenia prenota.*, REST podľa roly, token relácie, obrazovky admin-ui, preklady, rezervácia správcu a pracovníka
 sh dev/tests/g3-grav-pages.sh   # samostatné stránky v Grave (?rzv_voucher, ?rzv_rate, ?rzv_ical, /qr/{id}) s hlavičkami ako vo WordPresse a slovenské triedenie mien v SQLite
+sh dev/tests/a1-app.sh   # samostatná app v režimoch sqlite a mysql (príprava: sh dev/app/setup.sh): setup, dve firmy, rezervácia s e-mailom, prihlásenie, roly, stránky jadra, cron
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
@@ -96,6 +97,13 @@ Spustenie: `podman run --rm -p 127.0.0.1:8090:8090 -v <repozitár>:/app -w /app 
 Databáza vznikne s ukážkovými dátami v `dev/_standalone/` (zmazaním priečinka sa obnoví). `?worker=ID` ukáže pohľad pracovníka, `?locale=sk_SK` alebo `cs_CZ` jazyk.
 
 Administrácia v Grave: stránky `/prenota-admin` (nastavenie `admin_route`) pre účty s oprávnením `prenota.manage`, `prenota.settings` alebo `prenota.calendar` (správca Gravu má všetky).
+
+Samostatná app bez WordPressu (`app/`, F10): jedna inštalácia pre viac firiem na adresách `<slug>.<základná doména>`.
+Kontrola kódu: `sh dev/app/check.sh` (php -l pod PHP 8.0, PSR-12, PHPStan úroveň 8, PHPUnit).
+Lokálne prostredie: `sh dev/app/setup.sh` vytvorí pod `prenota-app` (web na `127.0.0.1:8095`, MariaDB na jedno použitie, zachytávač SMTP).
+Test `sh dev/tests/a1-app.sh` založí firmy `acme` a `beta-studio` a nechá bežať server; administrácia je na `http://acme.prenota.localhost:8095/admin`.
+Ručná inštalácia: `php app/bin/prenota setup`, potom `php app/bin/prenota tenant:create <slug> --name=.. --email=..` a cron `* * * * * php app/bin/prenota cron`.
+Webový koreň je `app/public`; konfigurácia (práva 600) a priečinok údajov sú mimo neho. Prehľad príkazov: `php app/bin/prenota help`.
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
 

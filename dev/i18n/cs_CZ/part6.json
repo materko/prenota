@@ -1,0 +1,62 @@
+[
+ {
+  "msgid": "Log in",
+  "t": "Přihlásit se"
+ },
+ {
+  "msgid": "Log out",
+  "t": "Odhlásit se"
+ },
+ {
+  "msgid": "Forgot your password?",
+  "t": "Zapomněli jste heslo?"
+ },
+ {
+  "msgid": "Reset password",
+  "t": "Obnovit heslo"
+ },
+ {
+  "msgid": "New password",
+  "t": "Nové heslo"
+ },
+ {
+  "msgid": "Set password",
+  "t": "Nastavit heslo"
+ },
+ {
+  "msgid": "Set a new password – %s",
+  "t": "Nastavení nového hesla – %s"
+ },
+ {
+  "msgid": "Open this link to set a new password (valid for 1 hour):\n%s",
+  "t": "Nové heslo nastavíte na této adrese (platí 1 hodinu):\n%s"
+ },
+ {
+  "msgid": "If you did not ask for it, ignore this email.",
+  "t": "Pokud jste o to nežádali, tento e-mail ignorujte."
+ },
+ {
+  "msgid": "Invalid email or password.",
+  "t": "Nesprávný e-mail nebo heslo."
+ },
+ {
+  "msgid": "The form expired. Please try again.",
+  "t": "Platnost formuláře vypršela. Zkuste to znovu."
+ },
+ {
+  "msgid": "If an account with this email exists, we sent it a link to set a new password.",
+  "t": "Pokud účet s tímto e-mailem existuje, poslali jsme na něj odkaz pro nastavení nového hesla."
+ },
+ {
+  "msgid": "The link is invalid or has expired.",
+  "t": "Odkaz je neplatný nebo jeho platnost vypršela."
+ },
+ {
+  "msgid": "The password was changed. You can log in now.",
+  "t": "Heslo bylo změněno. Nyní se můžete přihlásit."
+ },
+ {
+  "msgid": "The password must have at least %d characters.",
+  "t": "Heslo musí mít alespoň %d znaků."
+ }
+]

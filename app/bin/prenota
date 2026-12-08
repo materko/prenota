@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * - Príkazový riadok samostatnej app: php app/bin/prenota help vypíše príkazy (setup, tenant:*, user:*, cron).
+ * - Systémový cron volá php app/bin/prenota cron každú minútu (údržba firmy najviac raz za 15 minút).
+ */
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+require dirname(__DIR__) . '/src/bootstrap.php';
+
+$argv = $_SERVER['argv'] ?? [];
+$args = array_values(array_map('strval', array_slice(is_array($argv) ? $argv : [], 1)));
+exit((new Prenota\App\Cli())->run($args));

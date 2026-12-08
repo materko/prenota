@@ -3,6 +3,7 @@
 /**
  * - Tabuľky Prenota v jazyku MySQL sú zdroj pre Migrator (WordPress, Grav aj app).
  * - sqlite() prevedie rovnaké tabuľky pre SQLite (Grav, app, testy jadra).
+ * - app() sú tabuľky len pre samostatnú app (účty, voľby); mysql() a tables() ich neobsahujú.
  * - Migrator porovná existujúce tabuľky s týmito príkazmi a doplní rozdiely.
  * - Formát riadkov ostáva podľa dbDelta: jeden stĺpec alebo index na riadok, dve medzery za PRIMARY KEY.
  */
@@ -409,6 +410,39 @@ final class Schema
         ) $c;";
 
         return $sql;
+    }
+
+    /**
+     * Tabuľky len pre samostatnú app (účty a voľby firmy). WordPress ani Grav ich nevytvoria.
+     *
+     * @param string $p Predpona tabuliek firmy, napr. rzv_ alebo t_salon_rzv_.
+     * @param string $c Znaková sada a triedenie MySQL.
+     * @return list<string>
+     */
+    public static function app(string $p, string $c = ''): array
+    {
+        return [
+            "CREATE TABLE {$p}app_users (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            email VARCHAR(190) NOT NULL,
+            name VARCHAR(190) NOT NULL DEFAULT '',
+            role VARCHAR(20) NOT NULL DEFAULT 'manager',
+            password_hash VARCHAR(255) NOT NULL DEFAULT '',
+            active TINYINT(1) NOT NULL DEFAULT 1,
+            reset_hash VARCHAR(64) NULL,
+            reset_expires DATETIME NULL,
+            last_login_at DATETIME NULL,
+            created_at DATETIME NOT NULL,
+            updated_at DATETIME NOT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY email (email)
+        ) $c;",
+            "CREATE TABLE {$p}app_options (
+            name VARCHAR(191) NOT NULL,
+            value LONGTEXT NULL,
+            PRIMARY KEY  (name)
+        ) $c;",
+        ];
     }
 
     /**

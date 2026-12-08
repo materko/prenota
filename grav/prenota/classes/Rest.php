@@ -92,18 +92,7 @@ final class Rest
      */
     public static function headers(array $server): array
     {
-        $out = [];
-        foreach ($server as $key => $value) {
-            if (!is_string($value)) {
-                continue;
-            }
-            if (str_starts_with((string) $key, 'HTTP_')) {
-                $out[strtolower(str_replace('_', '-', substr((string) $key, 5)))] = $value;
-            } elseif (in_array($key, ['CONTENT_TYPE', 'CONTENT_LENGTH'], true)) {
-                $out[strtolower(str_replace('_', '-', (string) $key))] = $value;
-            }
-        }
-        return $out;
+        return Dispatcher::headers($server);
     }
 
     /**

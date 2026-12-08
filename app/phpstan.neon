@@ -1,0 +1,14 @@
+# Kontrola samostatnej app (app/) s jadrom z core/src, bez stubov WordPressu.
+# Spustenie: sh dev/app/check.sh (alebo sh dev/core.sh vendor/bin/phpstan analyse -c ../app/phpstan.neon).
+parameters:
+    level: 8
+    paths:
+        - src
+        - public
+        - bin/prenota
+        - tests
+    bootstrapFiles:
+        - src/bootstrap.php
+    phpVersion: 80000
+    # Register a databáza: rovnaké volanie môže vrátiť inú hodnotu (ako v jadre).
+    rememberPossiblyImpureFunctionValues: false

@@ -4,6 +4,7 @@
  * - Predvolené nastavenia firmy (vo WordPresse Settings::defaults pluginu).
  * - Meno, e-mail a adresu zásad ochrany súkromia dodá vrstva (WordPress z webu, Grav z konfigurácie).
  * - Texty pre zákazníka (textKeys) sú v jazyku textov jadra; nezmenený text sa neukladá (strip).
+ * - callbacks() dá funkcie predvolených hodnôt a vynechania textov pre FileConfig (Grav) a OptionsConfig (app).
  */
 
 declare(strict_types=1);
@@ -12,6 +13,7 @@ namespace Prenota\Core\Settings;
 
 use Prenota\Core\Domain\Consents;
 use Prenota\Core\Kernel;
+use Prenota\Core\Support\L10nTranslator;
 
 use function Prenota\Core\__;
 
@@ -26,6 +28,26 @@ final class Defaults
 
     public function __construct(private Kernel $k)
     {
+    }
+
+    /**
+     * Funkcie pre nastavenia vrstvy: predvolené hodnoty v aktuálnom jazyku a vynechanie predvolených textov
+     * vo všetkých jazykoch pred uložením.
+     *
+     * @param \Closure():Kernel $kernel Jadro (zostaví sa až po nastaveniach).
+     * @return array{0:\Closure():array<string,mixed>,1:\Closure(array<string,mixed>):array<string,mixed>}
+     */
+    public static function callbacks(\Closure $kernel, L10nTranslator $t, string $name, string $email): array
+    {
+        $defaults = static fn (): array => $kernel()->get(self::class)->all($name, $email, '');
+        $strip    = static function (array $all) use ($kernel, $t, $defaults): array {
+            $known = [];
+            foreach ($t->locales() as $locale) {
+                $known[] = $t->withLocale($locale, $defaults);
+            }
+            return $kernel()->get(self::class)->strip($all, $known);
+        };
+        return [$defaults, $strip];
     }
 
     /**

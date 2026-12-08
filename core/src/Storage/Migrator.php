@@ -7,6 +7,7 @@
  * - Pre SQLite pridá chýbajúcu tabuľku, stĺpec a index; typ stĺpca SQLite nemení.
  * - Stĺpec ani index nikdy nezmaže.
  * - Chyba jedného príkazu nezastaví ostatné; zoznam chýb vráti errors().
+ * - Tabuľky samostatnej app (Schema::app) založí len app(); schema() a run() ich nepoznajú.
  */
 
 declare(strict_types=1);
@@ -26,6 +27,12 @@ final class Migrator
 
     /** Meno nastavenia s uloženou verziou databázy. */
     public const OPTION = 'rzv_db_version';
+
+    /** Verzia tabuliek samostatnej app (Schema::app). */
+    public const APP_VERSION = 1;
+
+    /** Meno voľby s verziou tabuliek app. */
+    public const APP_OPTION = 'prenota_app_db_version';
 
     private const TEXT = ['tinytext', 'text', 'mediumtext', 'longtext'];
     private const BLOB = ['tinyblob', 'blob', 'mediumblob', 'longblob'];
@@ -66,11 +73,41 @@ final class Migrator
      */
     public function schema(string $charset = ''): array
     {
+        return $this->apply(Schema::mysql($this->k->db()->table(''), $charset));
+    }
+
+    /**
+     * Tabuľky samostatnej app (Schema::app) a uloženie ich verzie vo voľbe APP_OPTION.
+     * WordPress a Grav túto metódu nevolajú, preto tabuľky app u nich nevzniknú.
+     *
+     * @param string $charset Znaková sada a triedenie MySQL.
+     * @return bool true, ak migrácia bežala.
+     */
+    public function app(string $charset = ''): bool
+    {
+        $this->apply(Schema::app($this->k->db()->table(''), $charset));
+        if ($this->errors) {
+            return false;
+        }
+        if ((int) $this->k->options()->get(self::APP_OPTION, 0) < self::APP_VERSION) {
+            $this->k->options()->set(self::APP_OPTION, self::APP_VERSION);
+        }
+        return true;
+    }
+
+    /**
+     * Zosúladí tabuľky z príkazov CREATE TABLE pre MySQL (Schema::mysql alebo Schema::app).
+     *
+     * @param list<string> $tables Príkazy CREATE TABLE.
+     * @return list<string> Vykonané príkazy.
+     */
+    public function apply(array $tables): array
+    {
         $this->errors = [];
         $db           = $this->k->db();
         $sqlite       = 'sqlite' === $db->dialect()->name();
         $done         = [];
-        foreach (Schema::mysql($db->table(''), $charset) as $ddl) {
+        foreach ($tables as $ddl) {
             $plan = $sqlite ? $this->planSqlite($db, $ddl) : $this->planMysql($db, $ddl);
             foreach ($plan as $sql) {
                 try {

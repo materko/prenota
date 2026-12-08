@@ -205,6 +205,38 @@ materko/prenota
 - F9c: úvod obrazoviek CRUD má ďalej relatívne odkazy `admin.php?page=`. `urls()->admin` dá vo WordPresse úplnú adresu a HTML by sa zmenilo.
 - F9c: skript stránky v Grave tieto odkazy prepíše ďalej, lebo rovnaké odkazy má aj `admin-ui/calendar.js`.
 - F9c: overenie: g3-grav-pages (stránky, hlavičky, neznáme tokeny, slovenské triedenie zákazníkov a služieb), testy jadra pre triedenie nad SQLite a porovnanie s MySQL, čistá inštalácia zipu.
+- F10a: samostatná app je v `app/` (menný priestor `Prenota\App`, PHP 8.0, bez Composera pri behu). Vstup je `app/public/index.php`, príkazy sú v `app/bin/prenota`.
+- F10a: jedna inštalácia obsluhuje viac firiem. Firmu určí hlavička Host `<slug>.<base_domain>`; port sa ignoruje.
+- F10a: iná doména, samotná základná doména, neplatný slug a neznáma firma dajú 404 bez prístupu k údajom firmy.
+- F10a: slug má tvar `^[a-z0-9][a-z0-9-]{1,30}$` (s `D`, bez znaku nového riadku na konci). Rezervované mená (`www`, `api`, `admin` a ďalšie) nie sú slug.
+- F10a: konfigurácia je súbor PHP mimo webového koreňa (predvolene `app/config/app.php`, premenná `PRENOTA_APP_CONFIG`). Príkaz setup ho zapíše s právami 600.
+- F10a: kľúč inštalácie (64 znakov hex) vznikne v setup a nikde sa nevypíše. Kľúč firmy (port Secrets) je HMAC kľúča inštalácie a slugu.
+- F10a: režim úložiska platí pre celú inštaláciu. Režim sqlite má súbor `data/tenants/<slug>/prenota.sqlite` s predponou `rzv_` a zámok `FileLock`.
+- F10a: režim mysql má jednu databázu s predponou `t_<slug>_rzv_` (pomlčka → podčiarkovník) a zámok `GET_LOCK` s menom firmy (`MysqlLock` s menným priestorom).
+- F10a: najdlhší názov tabuľky má pri slugu s 31 znakmi najviac 64 znakov. Dlhé meno zámku `MysqlLock` skráti s md5.
+- F10a: register firiem je tabuľka `prenota_tenants` (`App\Registry`), v režime sqlite v `data/registry.sqlite`. Má stav, plán, `trial_ends_at`, `paid_until` a `created_at`.
+- F10a: stavy sú `trial`, `active`, `past_due`, `expired` a `suspended`. Zmena stavu mení len riadok registra, údaje firmy ostanú na mieste.
+- F10a: `tenant:create` má `--status` (predvolene `active`) a `--trial-days` (predvolene 30 pri stave trial). `tenant:list` ukáže stav a dátumy a má filter `--status`.
+- F10a: app zatiaľ stav neuplatňuje; firma v každom stave funguje. Pravidlá skúšobnej doby patria do F10b.
+- F10a: založenie firmy robí `App\Provisioner` (záznam v registri, schéma, účet vlastníka s rolou settings). Rovnakú triedu použije registrácia v F10b.
+- F10a: nastavenia a voľby firmy sú v databáze firmy, tabuľka `app_options` (`Support\DbOptions`, `Support\OptionsConfig`, nastavenia v kľúči `rzv_settings`).
+- F10a: dôvod: oba režimy majú jedno miesto údajov, záloha firmy je jedna databáza a viac serverov nepotrebuje zdieľaný disk pre nastavenia.
+- F10a: účty firmy sú v tabuľke `app_users` (e-mail, meno, rola, `password_hash`, obnova hesla). Rola settings je správca s nastaveniami, manager správca bez nich, worker pracovník.
+- F10a: pracovník je účet s rolou worker, ktorý je vybraný pri aktívnom pracovníkovi (`workers.user_id`). Bez prepojenia je účet hosť.
+- F10a: tabuľky `app_users` a `app_options` sú v `Schema::app()`, mimo `Schema::mysql()` a `Schema::tables()`. Vytvorí ich len `Migrator::app()`.
+- F10a: WordPress volá `Migrator::schema()` a `migrateV5()`, Grav `Migrator::run()`. Ani jeden nevolá `app()`, preto tabuľky app vo WordPresse ani v Grave nevzniknú.
+- F10a: prihlásenie je na `/login`, `/logout` a `/password-reset` (stránky `Page\LoginPage` jadra). Heslá sú `password_hash`, najmenej 10 znakov.
+- F10a: relácia je súbor PHP v `data/sessions` (cookie `prenota_sid`, HttpOnly, SameSite=Lax, Secure pri https, bez domény). Prihlásenie dá relácii nové ID, relácia patrí jednej firme a vyprší po 12 hodinách nečinnosti.
+- F10a: po 10 neúspešných prihláseniach z jednej adresy za hodinu je prihlásenie zablokované (429, `Api\Throttle` nad cache firmy). Úspešné prihlásenie počítadlo vynuluje.
+- F10a: formuláre prihlásenia majú token relácie v `_wpnonce`. Token REST je `Security\SessionToken` v `X-WP-Nonce` alebo `_wpnonce`, stavy 401 a 403 sú ako v Grave.
+- F10a: obnova hesla odpovie vždy rovnako. Odkaz platí hodinu a jeden raz; v databáze je len sha256 tokenu.
+- F10a: menu, obrazovky a skripty administrácie zostaví `Page\AdminShell` jadra pre Grav aj app. Štýl `assets/admin-shell.css` z F9b je teraz `admin-ui/shell.css`.
+- F10a: samostatné stránky jadra (`?rzv_ical`, `?rzv_voucher`, `?rzv_rate`) obsluhuje `Page\StandalonePages` pre Grav aj app. Predvolené nastavenia s funkciami dodá `Defaults::callbacks()`.
+- F10a: e-maily idú cez `Support\SmtpTransport` (STARTTLS, TLS, AUTH PLAIN a LOGIN, prílohy cez `Support\MimeMessage`). Odosielateľ je adresa platformy s menom firmy, Reply-To je `business_email`.
+- F10a: cache firmy je `Support\FileCache` v `data/tenants/<slug>/cache`. Adresy dodá `App\TenantUrls` z hostiteľa firmy.
+- F10a: `php app/bin/prenota cron` z cronu systému každú minútu spustí pre každú firmu jednorazové udalosti a raz za 15 minút `Cron::tick`. Jadro firmy sa po každej firme zruší (`Kernel::reset`).
+- F10a: webová stránka nastavenia nie je; inštaláciu nastaví len príkaz `setup`.
+- F10a: overenie: f-test a1-app v oboch režimoch (setup, register, oddelenie firiem, rezervácia s e-mailom a .ics v zachytávači SMTP, prihlásenie, token, roly, obnova hesla, stránky jadra, cron), unit testy app a jadra.
 
 ## 5. Pravidlá počas prestavby
 

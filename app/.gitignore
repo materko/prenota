@@ -1,0 +1,3 @@
+# Konfigurácia (heslá, kľúč inštalácie) a údaje firiem nepatria do repozitára.
+/config/
+/data/

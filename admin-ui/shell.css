@@ -1,8 +1,9 @@
 /*
- * - Administrácia Prenota v Grave: menu vľavo a plocha obrazovky ako v administrácii WordPressu.
+ * - Administrácia Prenota mimo WordPressu (Grav, app): menu vľavo a plocha obrazovky ako v administrácii WordPressu.
+ * - Stránku zostaví Prenota\Core\Page\AdminShell; triedy rzv-grav-* ostali z F9b.
  * - Základné písmo, tlačidlá, polia a tabuľky dodá admin-ui/host.css.
- * - Tlačidlo knižnice médií (.rzv-media-btn) je len vo WordPresse; v Grave ostane pole na adresu obrázka.
- * - Rýchla oprava v Kontrole (.rzv-quickfix) je trasa WordPressu; v Grave ostane odkaz na úpravu záznamu.
+ * - Tlačidlo knižnice médií (.rzv-media-btn) je len vo WordPresse; mimo neho ostane pole na adresu obrázka.
+ * - Rýchla oprava v Kontrole (.rzv-quickfix) je trasa WordPressu; mimo neho ostane odkaz na úpravu záznamu.
  */
 body.rzv-grav-admin { display: flex; align-items: flex-start; gap: 24px; padding: 0; min-height: 100vh; }
 .rzv-grav-menu { flex: 0 0 190px; align-self: stretch; background: #1d2327; color: #f0f0f1; padding: 10px 0; }

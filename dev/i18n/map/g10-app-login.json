@@ -1,0 +1,62 @@
+[
+ {
+  "msgid": "Log in",
+  "sk": "Prihlásiť sa"
+ },
+ {
+  "msgid": "Log out",
+  "sk": "Odhlásiť sa"
+ },
+ {
+  "msgid": "Forgot your password?",
+  "sk": "Zabudli ste heslo?"
+ },
+ {
+  "msgid": "Reset password",
+  "sk": "Obnoviť heslo"
+ },
+ {
+  "msgid": "New password",
+  "sk": "Nové heslo"
+ },
+ {
+  "msgid": "Set password",
+  "sk": "Nastaviť heslo"
+ },
+ {
+  "msgid": "Set a new password – %s",
+  "sk": "Nastavenie nového hesla – %s"
+ },
+ {
+  "msgid": "Open this link to set a new password (valid for 1 hour):\n%s",
+  "sk": "Nové heslo nastavíte na tejto adrese (platí 1 hodinu):\n%s"
+ },
+ {
+  "msgid": "If you did not ask for it, ignore this email.",
+  "sk": "Ak ste o to nežiadali, tento e-mail ignorujte."
+ },
+ {
+  "msgid": "Invalid email or password.",
+  "sk": "Nesprávny e-mail alebo heslo."
+ },
+ {
+  "msgid": "The form expired. Please try again.",
+  "sk": "Platnosť formulára vypršala. Skúste to znova."
+ },
+ {
+  "msgid": "If an account with this email exists, we sent it a link to set a new password.",
+  "sk": "Ak účet s týmto e-mailom existuje, poslali sme naň odkaz na nastavenie nového hesla."
+ },
+ {
+  "msgid": "The link is invalid or has expired.",
+  "sk": "Odkaz je neplatný alebo jeho platnosť vypršala."
+ },
+ {
+  "msgid": "The password was changed. You can log in now.",
+  "sk": "Heslo bolo zmenené. Teraz sa môžete prihlásiť."
+ },
+ {
+  "msgid": "The password must have at least %d characters.",
+  "sk": "Heslo musí mať aspoň %d znakov."
+ }
+]
