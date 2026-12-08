@@ -1,0 +1,18 @@
+enabled: true
+# local = rezervácie v tomto Grave (jadro Prenota, SQLite v user/data/prenota/)
+# remote = formulár z webu s pluginom Prenota pre WordPress (nastavenie site)
+mode: local
+# Stránka s formulárom [prenota]; naň vedú odkazy v e-mailoch (správa a zrušenie rezervácie)
+booking_route: /
+# Cesta REST API formulára; nesmie byť verzovaný základ pluginu API (Grav 2, /api/v1)
+rest_prefix: /api/rzv/v1
+# Jazyk textov a e-mailov, napr. sk_SK; prázdne = jazyk stránky Grav
+locale: ''
+# Adresa webu pre odkazy v e-mailoch z plánovača (CLI), napr. https://salon.sk; prázdne = adresa poslednej požiadavky
+base_url: ''
+# Kľúč na podpisy a šifrovanie; prázdne = náhodný kľúč v user/data/prenota/secret.key
+secret: ''
+# Režim remote: adresa WordPressu s pluginom Prenota (bez lomky na konci), napr. https://salon.prenota.sk
+site: ''
+# Režim remote: true = formulár v iframe namiesto priameho vloženia
+frame: false

@@ -1,0 +1,60 @@
+name: Prenota
+slug: prenota
+type: plugin
+version: 0.6.0
+description: Rezervácie Prenota v Grave (jadro so SQLite) alebo formulár z webu s pluginom pre WordPress, shortcode [prenota].
+icon: calendar
+author:
+  name: Parmigiana s.r.o.
+license: proprietary
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+  - { name: shortcode-core, version: '>=5.0.0' }
+  - { name: email, version: '>=3.0.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: Zapnutý
+      default: 1
+      options: { 1: Áno, 0: Nie }
+      validate: { type: bool }
+    mode:
+      type: select
+      label: Režim
+      default: local
+      options:
+        local: Rezervácie v tomto Grave
+        remote: Formulár z webu s pluginom pre WordPress
+    booking_route:
+      type: text
+      label: Stránka rezervácie
+      default: /
+      help: Cesta stránky s [prenota]. Naň vedú odkazy v e-mailoch.
+    rest_prefix:
+      type: text
+      label: Cesta REST API
+      default: /api/rzv/v1
+    locale:
+      type: text
+      label: Jazyk
+      placeholder: sk_SK
+      help: Prázdne = jazyk stránky Grav.
+    base_url:
+      type: url
+      label: Adresa webu pre e-maily z plánovača
+      placeholder: https://salon.sk
+      help: Grav Scheduler beží bez požiadavky. Prázdne = adresa poslednej požiadavky na web.
+    site:
+      type: url
+      label: Adresa webu s rezerváciami (režim remote)
+      placeholder: https://salon.prenota.sk
+      help: WordPress s pluginom Prenota, bez lomky na konci.
+    frame:
+      type: toggle
+      label: Zobraziť v iframe (režim remote)
+      default: 0
+      options: { 1: Áno, 0: Nie }
+      validate: { type: bool }

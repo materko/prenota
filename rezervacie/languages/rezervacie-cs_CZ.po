@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T13:36:08+00:00\n"
+"POT-Creation-Date: 2026-12-08T14:58:34+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -50,7 +50,7 @@ msgstr "Platí pro"
 #: Admin/Commerce/CommerceScreens.php:80
 #: Admin/Commerce/CommerceScreens.php:214
 #: Admin/Commerce/CommerceScreens.php:274
-#: includes/class-frontend.php:323
+#: Page/Widget.php:265
 msgid "Validity"
 msgstr "Platnost"
 
@@ -213,8 +213,8 @@ msgstr "Obsah"
 #: Admin/Records/CatalogScreens.php:542
 #: Admin/Records/CatalogScreens.php:592
 #: Domain/Mailer.php:44
+#: Page/Widget.php:272
 #: includes/admin/class-catalog.php:431
-#: includes/class-frontend.php:330
 #: admin-ui/calendar.js:225
 #: admin-ui/calendar.js:276
 #: admin-ui/catalog.js:101
@@ -259,8 +259,8 @@ msgstr "U hodnotového poukazu – částka, kterou zákazník čerpá."
 #: Admin/Lists/WaitlistPage.php:80
 #: Admin/Stats/StatsPage.php:350
 #: Catalog/Tree.php:140
-#: includes/class-frontend.php:223
-#: includes/class-frontend.php:229
+#: Page/Widget.php:161
+#: Page/Widget.php:167
 #: admin-ui/calendar.js:221
 msgid "Service"
 msgstr "Služba"
@@ -351,7 +351,7 @@ msgstr "pro: %s"
 #: Admin/Lists/BookingsPage.php:119
 #: Admin/Lists/RatingsPage.php:104
 #: Admin/Lists/WaitlistPage.php:84
-#: includes/class-frontend.php:334
+#: Page/Widget.php:276
 #: admin-ui/calendar.js:229
 #: admin-ui/payments.js:191
 msgid "Status"
@@ -396,8 +396,8 @@ msgstr "E-mail kupujícího"
 #: Admin/Records/CustomerScreens.php:110
 #: Admin/Records/StaffScreens.php:48
 #: Admin/Records/StaffScreens.php:77
+#: Page/Widget.php:183
 #: Settings/Tabs.php:119
-#: includes/class-frontend.php:245
 #: admin-ui/calendar.js:120
 msgid "Phone"
 msgstr "Telefon"
@@ -458,7 +458,7 @@ msgstr "Dárkový poukaz"
 #: Admin/Commerce/PaymentsPage.php:65
 #: Admin/Lists/BookingsExport.php:110
 #: Domain/Payments.php:56
-#: includes/class-frontend.php:331
+#: Page/Widget.php:273
 #: admin-ui/calendar.js:279
 msgid "Paid"
 msgstr "Zaplaceno"
@@ -568,8 +568,8 @@ msgid "Does not exist."
 msgstr "Neexistuje."
 
 #: Admin/Crud/Fields.php:180
+#: Page/Widget.php:243
 #: includes/admin/class-crud.php:334
-#: includes/class-frontend.php:301
 #: admin-ui/crud.js:396
 #: admin-ui/settings.js:152
 msgid "Yes"
@@ -739,7 +739,7 @@ msgstr "Doplněk"
 #: Admin/Sync/SyncPage.php:176
 #: Admin/Sync/SyncPage.php:315
 #: Domain/Mailer.php:40
-#: includes/class-frontend.php:234
+#: Page/Widget.php:172
 #: admin-ui/calendar.js:223
 msgid "Staff member"
 msgstr "Pracovník"
@@ -754,8 +754,8 @@ msgstr "Otázka"
 #: Admin/Records/CatalogScreens.php:66
 #: Admin/Records/CatalogScreens.php:108
 #: Admin/Records/CatalogScreens.php:296
+#: Page/Widget.php:159
 #: includes/admin/class-catalog.php:424
-#: includes/class-frontend.php:221
 msgid "Category"
 msgstr "Kategorie"
 
@@ -812,13 +812,13 @@ msgstr "ID"
 
 #: Admin/Lists/BookingsExport.php:66
 #: Admin/Records/CustomerScreens.php:96
-#: includes/class-frontend.php:242
+#: Page/Widget.php:180
 msgid "First name"
 msgstr "Jméno"
 
 #: Admin/Lists/BookingsExport.php:67
 #: Admin/Records/CustomerScreens.php:101
-#: includes/class-frontend.php:243
+#: Page/Widget.php:181
 #: admin-ui/calendar.js:119
 msgid "Last name"
 msgstr "Příjmení"
@@ -829,7 +829,7 @@ msgstr "Příjmení"
 #: Admin/Records/CustomerScreens.php:105
 #: Admin/Records/StaffScreens.php:47
 #: Admin/Records/StaffScreens.php:72
-#: includes/class-frontend.php:244
+#: Page/Widget.php:182
 #: admin-ui/calendar.js:121
 msgid "Email"
 msgstr "E-mail"
@@ -880,9 +880,9 @@ msgstr "Konec"
 #: Admin/Records/CatalogScreens.php:188
 #: Admin/Records/CatalogScreens.php:357
 #: Admin/Records/CatalogScreens.php:524
+#: Page/Widget.php:174
 #: includes/admin/class-catalog.php:436
 #: includes/admin/class-commerce.php:31
-#: includes/class-frontend.php:236
 msgid "Add-ons"
 msgstr "Doplňkové služby"
 
@@ -899,7 +899,7 @@ msgstr "Zákazník"
 #: Admin/Records/CustomerScreens.php:218
 #: Admin/Records/StaffScreens.php:223
 #: Admin/Records/StaffScreens.php:266
-#: includes/class-frontend.php:246
+#: Page/Widget.php:184
 #: admin-ui/calendar.js:538
 msgid "Note"
 msgstr "Poznámka"
@@ -937,8 +937,8 @@ msgstr "Rezervace"
 #: Domain/Mailer.php:116
 #: Domain/Mailer.php:225
 #: Page/RatingPage.php:118
+#: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
-#: includes/class-frontend.php:267
 #: admin-ui/calendar.js:92
 #: admin-ui/calendar.js:516
 msgid "New booking"
@@ -994,7 +994,7 @@ msgstr "Termín"
 
 #: Admin/Lists/BookingsPage.php:118
 #: Domain/Stripe.php:111
-#: includes/class-frontend.php:307
+#: Page/Widget.php:249
 msgid "Payment"
 msgstr "Platba"
 
@@ -1216,7 +1216,7 @@ msgstr "Služby a kategorie"
 #: Admin/Records/CatalogScreens.php:270
 #: Admin/Records/CatalogScreens.php:309
 #: Admin/Records/CatalogScreens.php:539
-#: includes/class-frontend.php:233
+#: Page/Widget.php:171
 msgid "Duration"
 msgstr "Trvání"
 
@@ -1225,7 +1225,7 @@ msgid "missing"
 msgstr "chybí"
 
 #: Admin/Records/CatalogScreens.php:80
-#: includes/class-frontend.php:232
+#: Page/Widget.php:170
 msgid "from"
 msgstr "od"
 
@@ -1543,7 +1543,7 @@ msgid "Required answer (verification)"
 msgstr "Požadovaná odpověď (ověření)"
 
 #: Admin/Records/CatalogScreens.php:761
-#: includes/class-frontend.php:302
+#: Page/Widget.php:244
 msgid "No"
 msgstr "Ne"
 
@@ -2317,18 +2317,18 @@ msgid "This payment is no longer valid."
 msgstr "Tato platba již není aktuální."
 
 #: Api/PaymentApi.php:157
-#: includes/class-frontend.php:310
+#: Page/Widget.php:252
 msgid "Scan the QR code in your banking app."
 msgstr "Naskenujte QR kód v aplikaci banky."
 
 #: Api/PaymentApi.php:159
-#: includes/class-frontend.php:336
+#: Page/Widget.php:278
 #: admin-ui/payments.js:191
 msgid "Amount"
 msgstr "Částka"
 
 #: Api/PaymentApi.php:161
-#: includes/class-frontend.php:337
+#: Page/Widget.php:279
 msgid "Reference"
 msgstr "VS"
 
@@ -3234,7 +3234,7 @@ msgid "Voucher"
 msgstr "Poukaz"
 
 #: Domain/Payments.php:43
-#: includes/class-frontend.php:225
+#: Page/Widget.php:163
 msgid "Other"
 msgstr "Jiné"
 
@@ -3568,6 +3568,661 @@ msgstr "Variabilní symbol:"
 msgid "Print / save as PDF"
 msgstr "Vytisknout / uložit jako PDF"
 
+#: Page/Widget.php:135
+#: Page/Widget.php:146
+#: includes/admin/class-settingspage.php:41
+#: includes/class-embed.php:151
+#: includes/class-frontend.php:106
+#: includes/class-frontend.php:138
+msgid "Loading…"
+msgstr "Načítám…"
+
+#: Page/Widget.php:145
+#: includes/class-frontend.php:105
+msgid "Booking requires JavaScript."
+msgstr "Rezervace vyžaduje JavaScript."
+
+#: Page/Widget.php:158
+msgid "Select a category"
+msgstr "Vyberte kategorii"
+
+#: Page/Widget.php:160
+msgid "Online booking is coming soon. Please call us to book."
+msgstr "Online rezervace se připravuje. Objednejte se prosím telefonicky."
+
+#: Page/Widget.php:162
+msgid "Change"
+msgstr "Změnit"
+
+#: Page/Widget.php:164
+#: Page/Widget.php:165
+#: Page/Widget.php:166
+msgctxt "service count"
+msgid "service"
+msgid_plural "services"
+msgstr[0] "služba"
+msgstr[1] "služby"
+msgstr[2] "služeb"
+
+#: Page/Widget.php:168
+msgid "Appointment"
+msgstr "Termín"
+
+#: Page/Widget.php:169
+#: Page/Widget.php:263
+msgid "Your details"
+msgstr "Vaše údaje"
+
+#: Page/Widget.php:173
+msgid "Select a service"
+msgstr "Vyberte službu"
+
+#: Page/Widget.php:175
+msgid "Select a staff member"
+msgstr "Vyberte pracovníka"
+
+#: Page/Widget.php:176
+#: admin-ui/calendar.js:182
+msgid "Anyone available"
+msgstr "Kdokoli volný"
+
+#: Page/Widget.php:177
+msgid "Select a date"
+msgstr "Vyberte datum"
+
+#: Page/Widget.php:178
+msgid "Select a time"
+msgstr "Vyberte čas"
+
+#: Page/Widget.php:179
+msgid "Enter your details"
+msgstr "Vyplňte vaše údaje"
+
+#: Page/Widget.php:185
+msgid "I agree to the terms and conditions"
+msgstr "Souhlasím se všeobecnými obchodními podmínkami"
+
+#: Page/Widget.php:186
+#: Settings/Tabs.php:348
+msgid "Privacy policy"
+msgstr "Zásady ochrany osobních údajů"
+
+#: Page/Widget.php:187
+msgid "I want to receive news and offers"
+msgstr "Chci dostávat novinky a nabídky"
+
+#: Page/Widget.php:188
+msgid "I agree to the"
+msgstr "Souhlasím se"
+
+#: Page/Widget.php:189
+msgid "terms and conditions"
+msgstr "všeobecnými obchodními podmínkami"
+
+#: Page/Widget.php:190
+msgid "Terms and Conditions"
+msgstr "Všeobecné obchodní podmínky"
+
+#: Page/Widget.php:191
+msgid "Select all options"
+msgstr "Označit všechny možnosti"
+
+#: Page/Widget.php:192
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: Page/Widget.php:193
+#: admin-ui/catalog.js:76
+msgid "Close"
+msgstr "Zavřít"
+
+#: Page/Widget.php:194
+msgid "required"
+msgstr "povinné"
+
+#: Page/Widget.php:195
+msgid "Got it"
+msgstr "Rozumím"
+
+#: Page/Widget.php:196
+msgid "Consent to the terms is missing"
+msgstr "Chybí souhlas s podmínkami"
+
+#: Page/Widget.php:197
+msgid "You can submit the booking only after agreeing to the terms and conditions. Please check the box."
+msgstr "Rezervaci lze odeslat jen se souhlasem se všeobecnými obchodními podmínkami. Zaškrtněte ho, prosím."
+
+#: Page/Widget.php:202
+msgid "Book"
+msgstr "Rezervovat"
+
+#: Page/Widget.php:203
+msgid "There are no available times on this day."
+msgstr "V tento den nejsou volné termíny."
+
+#: Page/Widget.php:204
+msgid "Join the waitlist for this day"
+msgstr "Přihlásit se jako náhradník na tento den"
+
+#: Page/Widget.php:205
+msgid "You're on the waitlist. We'll email you if a time slot opens up."
+msgstr "Jste na seznamu náhradníků. Pokud se termín uvolní, pošleme vám e-mail."
+
+#: Page/Widget.php:206
+msgid "Your booking is confirmed"
+msgstr "Rezervace je potvrzena"
+
+#: Page/Widget.php:207
+msgid "Your booking was received and is awaiting confirmation"
+msgstr "Rezervace byla přijata a čeká na potvrzení"
+
+#: Page/Widget.php:208
+msgid "We've sent a confirmation to your email."
+msgstr "Potvrzení jsme vám zaslali na e-mail."
+
+#: Page/Widget.php:210
+#: admin-ui/calendar.js:248
+msgid "Cancel booking"
+msgstr "Zrušit rezervaci"
+
+#: Page/Widget.php:211
+msgid "Are you sure you want to cancel this booking?"
+msgstr "Opravdu chcete zrušit tuto rezervaci?"
+
+#: Page/Widget.php:212
+msgid "Your booking has been cancelled."
+msgstr "Rezervace byla zrušena."
+
+#: Page/Widget.php:213
+msgid "Your booking"
+msgstr "Vaše rezervace"
+
+#: Page/Widget.php:215
+msgctxt "month name"
+msgid "January"
+msgstr "leden"
+
+#: Page/Widget.php:216
+msgctxt "month name"
+msgid "February"
+msgstr "únor"
+
+#: Page/Widget.php:217
+msgctxt "month name"
+msgid "March"
+msgstr "březen"
+
+#: Page/Widget.php:218
+msgctxt "month name"
+msgid "April"
+msgstr "duben"
+
+#: Page/Widget.php:219
+msgctxt "month name"
+msgid "May"
+msgstr "květen"
+
+#: Page/Widget.php:220
+msgctxt "month name"
+msgid "June"
+msgstr "červen"
+
+#: Page/Widget.php:221
+msgctxt "month name"
+msgid "July"
+msgstr "červenec"
+
+#: Page/Widget.php:222
+msgctxt "month name"
+msgid "August"
+msgstr "srpen"
+
+#: Page/Widget.php:223
+msgctxt "month name"
+msgid "September"
+msgstr "září"
+
+#: Page/Widget.php:224
+msgctxt "month name"
+msgid "October"
+msgstr "říjen"
+
+#: Page/Widget.php:225
+msgctxt "month name"
+msgid "November"
+msgstr "listopad"
+
+#: Page/Widget.php:226
+msgctxt "month name"
+msgid "December"
+msgstr "prosinec"
+
+#: Page/Widget.php:229
+msgctxt "short weekday"
+msgid "Mon"
+msgstr "PO"
+
+#: Page/Widget.php:230
+msgctxt "short weekday"
+msgid "Tue"
+msgstr "ÚT"
+
+#: Page/Widget.php:231
+msgctxt "short weekday"
+msgid "Wed"
+msgstr "ST"
+
+#: Page/Widget.php:232
+msgctxt "short weekday"
+msgid "Thu"
+msgstr "ČT"
+
+#: Page/Widget.php:233
+msgctxt "short weekday"
+msgid "Fri"
+msgstr "PÁ"
+
+#: Page/Widget.php:234
+msgctxt "short weekday"
+msgid "Sat"
+msgstr "SO"
+
+#: Page/Widget.php:235
+msgctxt "short weekday"
+msgid "Sun"
+msgstr "NE"
+
+#: Page/Widget.php:237
+msgid "Morning"
+msgstr "Dopoledne"
+
+#: Page/Widget.php:238
+msgid "Afternoon"
+msgstr "Odpoledne"
+
+#: Page/Widget.php:239
+msgid "Summary"
+msgstr "Shrnutí"
+
+#: Page/Widget.php:240
+#: admin-ui/calendar.js:279
+msgid "Total"
+msgstr "Celkem"
+
+#: Page/Widget.php:241
+msgid "min."
+msgstr "min."
+
+#: Page/Widget.php:242
+msgid "Something went wrong. Please try again."
+msgstr "Nastala chyba. Zkuste to prosím znovu."
+
+#: Page/Widget.php:245
+msgid "— select —"
+msgstr "— vyberte —"
+
+#: Page/Widget.php:246
+msgid "Discount code or gift voucher"
+msgstr "Slevový kód nebo poukaz"
+
+#: Page/Widget.php:247
+msgid "Apply"
+msgstr "Uplatnit"
+
+#: Page/Widget.php:248
+msgid "remove"
+msgstr "odstranit"
+
+#: Page/Widget.php:250
+msgid "Pay online by card"
+msgstr "Zaplatit kartou online"
+
+#: Page/Widget.php:251
+msgid "Pay by bank transfer / QR code"
+msgstr "Zaplatit převodem / QR kódem"
+
+#: Page/Widget.php:253
+msgid "Payment is required to complete the booking"
+msgstr "K dokončení rezervace je potřeba platba"
+
+#: Page/Widget.php:254
+msgid "We hold your time slot until"
+msgstr "Termín držíme do"
+
+#: Page/Widget.php:255
+msgid "Payment was successful. Thank you!"
+msgstr "Platba proběhla úspěšně. Děkujeme!"
+
+#: Page/Widget.php:256
+msgid "Payment was not completed."
+msgstr "Platba nebyla dokončena."
+
+#: Page/Widget.php:257
+msgid "Pay online now"
+msgstr "Zaplatit online nyní"
+
+#: Page/Widget.php:258
+msgid "Redirecting to the payment gateway…"
+msgstr "Přesměrovávám na platební bránu…"
+
+#: Page/Widget.php:259
+#: includes/class-install.php:102
+msgid "Gift vouchers"
+msgstr "Dárkové poukazy"
+
+#: Page/Widget.php:260
+msgid "Order a voucher"
+msgstr "Objednat poukaz"
+
+#: Page/Widget.php:261
+msgid "Who is this voucher for (name on the voucher)"
+msgstr "Pro koho je poukaz (jméno na poukazu)"
+
+#: Page/Widget.php:262
+msgid "Personal message"
+msgstr "Věnování"
+
+#: Page/Widget.php:264
+msgid "First and last name"
+msgstr "Jméno a příjmení"
+
+#: Page/Widget.php:266
+#: Settings/Tabs.php:157
+#: Settings/Tabs.php:539
+msgid "days"
+msgstr "dní"
+
+#: Page/Widget.php:267
+msgid "Thank you for your order!"
+msgstr "Děkujeme za objednávku!"
+
+#: Page/Widget.php:268
+msgid "Your voucher is active — we sent it to your email."
+msgstr "Poukaz je aktivní – zaslali jsme ho na váš e-mail."
+
+#: Page/Widget.php:269
+msgid "We'll email you the voucher as soon as payment is received."
+msgstr "Poukaz vám zašleme e-mailem hned po přijetí platby."
+
+#: Page/Widget.php:270
+msgid "View voucher"
+msgstr "Zobrazit poukaz"
+
+#: Page/Widget.php:271
+msgid "Discount code"
+msgstr "Slevový kód"
+
+#. translators: %s: remaining amount due
+#: Page/Widget.php:275
+#, php-format
+msgid "(%s remaining)"
+msgstr "(zbývá %s)"
+
+#: Page/Widget.php:277
+msgid "Rate your visit"
+msgstr "Ohodnotit návštěvu"
+
+#: Page/Widget.php:280
+msgid "Recipient"
+msgstr "Příjemce"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:95
+msgid "Booking received – awaiting confirmation"
+msgstr "Rezervace přijata – čeká na potvrzení"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:97
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for your booking. Your request is awaiting confirmation.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za rezervaci. Vaše žádost čeká na potvrzení.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:104
+msgid "Booking confirmed – {sluzba} {datum} {cas}"
+msgstr "Rezervace potvrzena – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:106
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking is confirmed.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace je potvrzena.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:112
+msgid "Booking cancelled – {sluzba} {datum} {cas}"
+msgstr "Rezervace zrušena – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:114
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking has been cancelled.\n"
+"\n"
+"{detail}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace byla zrušena.\n"
+"\n"
+"{detail}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:119
+msgid "Booking changed – {sluzba} {datum} {cas}"
+msgstr "Změna rezervace – {sluzba} {datum} {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:121
+msgid ""
+"Hello {meno},\n"
+"\n"
+"your booking has been changed.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Manage / cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"vaše rezervace byla změněna.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Spravovat / zrušit: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:127
+msgid "Reminder: {sluzba} {datum} at {cas}"
+msgstr "Připomínka: {sluzba} {datum} v {cas}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:129
+msgid ""
+"Hello {meno},\n"
+"\n"
+"this is a reminder of your booking.\n"
+"\n"
+"{detail}\n"
+"\n"
+"If you cannot make it, please cancel: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"připomínáme vaši rezervaci.\n"
+"\n"
+"{detail}\n"
+"\n"
+"Pokud nemůžete přijít, zrušte ji prosím: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:135
+msgid "A time slot opened up – {sluzba} {datum}"
+msgstr "Uvolnil se termín – {sluzba} {datum}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:137
+msgid ""
+"Hello {meno},\n"
+"\n"
+"a time slot you were interested in has opened up ({sluzba}, {datum}).\n"
+"Book it as soon as possible: {rezervacia}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"uvolnil se termín, o který jste měli zájem ({sluzba}, {datum}).\n"
+"Rezervujte si ho co nejdříve: {rezervacia}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:156
+msgid ""
+"Payment by bank transfer:\n"
+"IBAN: {iban}\n"
+"Amount: {suma}\n"
+"Variable symbol: {vs}\n"
+"QR payment: {qr_odkaz}"
+msgstr ""
+"Platba převodem:\n"
+"IBAN: {iban}\n"
+"Částka: {suma}\n"
+"Variabilní symbol: {vs}\n"
+"QR platba: {qr_odkaz}"
+
+#: Settings/Defaults.php:164
+msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
+msgstr "Darujte zážitek – poukaz zašleme e-mailem hned po zaplacení."
+
+#: Settings/Defaults.php:169
+msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
+msgstr "Poukaz lze uplatnit při online rezervaci zadáním kódu nebo osobně na provozovně."
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:176
+msgid "Voucher order {kod}"
+msgstr "Objednávka poukazu {kod}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:178
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for ordering the voucher \"{poukazka}\" ({cena}).\n"
+"We will e-mail it to you once the payment is received.\n"
+"\n"
+"{platba}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za objednávku poukazu „{poukazka}“ ({cena}).\n"
+"Po přijetí platby vám ho zašleme e-mailem.\n"
+"\n"
+"{platba}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:185
+msgid "Your gift voucher {kod}"
+msgstr "Váš dárkový poukaz {kod}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:187
+msgid ""
+"Hello {meno},\n"
+"\n"
+"here is your voucher \"{poukazka}\".\n"
+"Code: {kod}\n"
+"Valid until: {platnost}\n"
+"\n"
+"You can print or forward the voucher: {odkaz}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"zasíláme váš poukaz „{poukazka}“.\n"
+"Kód: {kod}\n"
+"Platnost do: {platnost}\n"
+"\n"
+"Poukaz si můžete vytisknout nebo přeposlat: {odkaz}\n"
+"\n"
+"{prevadzka}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:204
+msgid "How satisfied were you? – {sluzba}"
+msgstr "Jak jste byli spokojeni? – {sluzba}"
+
+#. translators: Keep the {tokens} unchanged.
+#: Settings/Defaults.php:206
+msgid ""
+"Hello {meno},\n"
+"\n"
+"thank you for your visit. We would appreciate it if you could let us know how satisfied you were – it only takes a few seconds:\n"
+"{hodnotenie}\n"
+"\n"
+"{prevadzka}"
+msgstr ""
+"Dobrý den {meno},\n"
+"\n"
+"děkujeme za návštěvu. Budeme rádi, když nám dáte vědět, jak jste byli spokojeni – zabere to pár sekund:\n"
+"{hodnotenie}\n"
+"\n"
+"{prevadzka}"
+
 #: Settings/Saver.php:53
 msgid "The IBAN is not valid – please check it."
 msgstr "IBAN není platný – zkontrolujte ho."
@@ -3621,12 +4276,6 @@ msgstr "hodin před termínem"
 #: Settings/Tabs.php:155
 msgid "Bookings in advance"
 msgstr "Rezervace dopředu"
-
-#: Settings/Tabs.php:157
-#: Settings/Tabs.php:539
-#: includes/class-frontend.php:324
-msgid "days"
-msgstr "dní"
 
 #: Settings/Tabs.php:161
 msgid "Time interval"
@@ -3804,11 +4453,6 @@ msgstr "Obchodní podmínky – odkaz"
 #: Settings/Tabs.php:340
 msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
 msgstr "Nepovinné. Pokud je vyplněný, formulář odkazuje na tuto adresu (stránka nebo PDF) místo textu výše."
-
-#: Settings/Tabs.php:348
-#: includes/class-frontend.php:248
-msgid "Privacy policy"
-msgstr "Zásady ochrany osobních údajů"
 
 #: Settings/Tabs.php:351
 msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
@@ -4717,13 +5361,6 @@ msgstr "Více intervalů oddělte čárkou (např. polední pauza). Formát HH:M
 msgid "Booking settings"
 msgstr "Nastavení rezervací"
 
-#: includes/admin/class-settingspage.php:41
-#: includes/class-embed.php:151
-#: includes/class-frontend.php:135
-#: includes/class-frontend.php:193
-msgid "Loading…"
-msgstr "Načítám…"
-
 #: includes/bridge/class-settingsextras.php:23
 msgid "— None —"
 msgstr "— žádná —"
@@ -4770,643 +5407,9 @@ msgstr "Službu nelze přidat do ceníku – její kategorie není propojená s 
 msgid "The price list did not accept the row."
 msgstr "Ceník řádek nepřijal."
 
-#: includes/class-frontend.php:134
-msgid "Booking requires JavaScript."
-msgstr "Rezervace vyžaduje JavaScript."
-
-#: includes/class-frontend.php:220
-msgid "Select a category"
-msgstr "Vyberte kategorii"
-
-#: includes/class-frontend.php:222
-msgid "Online booking is coming soon. Please call us to book."
-msgstr "Online rezervace se připravuje. Objednejte se prosím telefonicky."
-
-#: includes/class-frontend.php:224
-msgid "Change"
-msgstr "Změnit"
-
-#: includes/class-frontend.php:226
-#: includes/class-frontend.php:227
-#: includes/class-frontend.php:228
-msgctxt "service count"
-msgid "service"
-msgid_plural "services"
-msgstr[0] "služba"
-msgstr[1] "služby"
-msgstr[2] "služeb"
-
-#: includes/class-frontend.php:230
-msgid "Appointment"
-msgstr "Termín"
-
-#: includes/class-frontend.php:231
-#: includes/class-frontend.php:321
-msgid "Your details"
-msgstr "Vaše údaje"
-
-#: includes/class-frontend.php:235
-msgid "Select a service"
-msgstr "Vyberte službu"
-
-#: includes/class-frontend.php:237
-msgid "Select a staff member"
-msgstr "Vyberte pracovníka"
-
-#: includes/class-frontend.php:238
-#: admin-ui/calendar.js:182
-msgid "Anyone available"
-msgstr "Kdokoli volný"
-
-#: includes/class-frontend.php:239
-msgid "Select a date"
-msgstr "Vyberte datum"
-
-#: includes/class-frontend.php:240
-msgid "Select a time"
-msgstr "Vyberte čas"
-
-#: includes/class-frontend.php:241
-msgid "Enter your details"
-msgstr "Vyplňte vaše údaje"
-
-#: includes/class-frontend.php:247
-msgid "I agree to the terms and conditions"
-msgstr "Souhlasím se všeobecnými obchodními podmínkami"
-
-#: includes/class-frontend.php:249
-msgid "I want to receive news and offers"
-msgstr "Chci dostávat novinky a nabídky"
-
-#: includes/class-frontend.php:250
-msgid "I agree to the"
-msgstr "Souhlasím se"
-
-#: includes/class-frontend.php:251
-msgid "terms and conditions"
-msgstr "všeobecnými obchodními podmínkami"
-
-#: includes/class-frontend.php:252
-msgid "Terms and Conditions"
-msgstr "Všeobecné obchodní podmínky"
-
-#: includes/class-frontend.php:253
-msgid "Select all options"
-msgstr "Označit všechny možnosti"
-
-#: includes/class-frontend.php:254
-msgid "Details"
-msgstr "Podrobnosti"
-
-#: includes/class-frontend.php:255
-#: admin-ui/catalog.js:76
-msgid "Close"
-msgstr "Zavřít"
-
-#: includes/class-frontend.php:256
-msgid "required"
-msgstr "povinné"
-
-#: includes/class-frontend.php:257
-msgid "Got it"
-msgstr "Rozumím"
-
-#: includes/class-frontend.php:258
-msgid "Consent to the terms is missing"
-msgstr "Chybí souhlas s podmínkami"
-
-#: includes/class-frontend.php:259
-msgid "You can submit the booking only after agreeing to the terms and conditions. Please check the box."
-msgstr "Rezervaci lze odeslat jen se souhlasem se všeobecnými obchodními podmínkami. Zaškrtněte ho, prosím."
-
-#: includes/class-frontend.php:260
-msgid "Book"
-msgstr "Rezervovat"
-
-#: includes/class-frontend.php:261
-msgid "There are no available times on this day."
-msgstr "V tento den nejsou volné termíny."
-
-#: includes/class-frontend.php:262
-msgid "Join the waitlist for this day"
-msgstr "Přihlásit se jako náhradník na tento den"
-
-#: includes/class-frontend.php:263
-msgid "You're on the waitlist. We'll email you if a time slot opens up."
-msgstr "Jste na seznamu náhradníků. Pokud se termín uvolní, pošleme vám e-mail."
-
-#: includes/class-frontend.php:264
-msgid "Your booking is confirmed"
-msgstr "Rezervace je potvrzena"
-
-#: includes/class-frontend.php:265
-msgid "Your booking was received and is awaiting confirmation"
-msgstr "Rezervace byla přijata a čeká na potvrzení"
-
-#: includes/class-frontend.php:266
-msgid "We've sent a confirmation to your email."
-msgstr "Potvrzení jsme vám zaslali na e-mail."
-
-#: includes/class-frontend.php:268
-#: admin-ui/calendar.js:248
-msgid "Cancel booking"
-msgstr "Zrušit rezervaci"
-
-#: includes/class-frontend.php:269
-msgid "Are you sure you want to cancel this booking?"
-msgstr "Opravdu chcete zrušit tuto rezervaci?"
-
-#: includes/class-frontend.php:270
-msgid "Your booking has been cancelled."
-msgstr "Rezervace byla zrušena."
-
-#: includes/class-frontend.php:271
-msgid "Your booking"
-msgstr "Vaše rezervace"
-
-#: includes/class-frontend.php:273
-msgctxt "month name"
-msgid "January"
-msgstr "leden"
-
-#: includes/class-frontend.php:274
-msgctxt "month name"
-msgid "February"
-msgstr "únor"
-
-#: includes/class-frontend.php:275
-msgctxt "month name"
-msgid "March"
-msgstr "březen"
-
-#: includes/class-frontend.php:276
-msgctxt "month name"
-msgid "April"
-msgstr "duben"
-
-#: includes/class-frontend.php:277
-msgctxt "month name"
-msgid "May"
-msgstr "květen"
-
-#: includes/class-frontend.php:278
-msgctxt "month name"
-msgid "June"
-msgstr "červen"
-
-#: includes/class-frontend.php:279
-msgctxt "month name"
-msgid "July"
-msgstr "červenec"
-
-#: includes/class-frontend.php:280
-msgctxt "month name"
-msgid "August"
-msgstr "srpen"
-
-#: includes/class-frontend.php:281
-msgctxt "month name"
-msgid "September"
-msgstr "září"
-
-#: includes/class-frontend.php:282
-msgctxt "month name"
-msgid "October"
-msgstr "říjen"
-
-#: includes/class-frontend.php:283
-msgctxt "month name"
-msgid "November"
-msgstr "listopad"
-
-#: includes/class-frontend.php:284
-msgctxt "month name"
-msgid "December"
-msgstr "prosinec"
-
-#: includes/class-frontend.php:287
-msgctxt "short weekday"
-msgid "Mon"
-msgstr "PO"
-
-#: includes/class-frontend.php:288
-msgctxt "short weekday"
-msgid "Tue"
-msgstr "ÚT"
-
-#: includes/class-frontend.php:289
-msgctxt "short weekday"
-msgid "Wed"
-msgstr "ST"
-
-#: includes/class-frontend.php:290
-msgctxt "short weekday"
-msgid "Thu"
-msgstr "ČT"
-
-#: includes/class-frontend.php:291
-msgctxt "short weekday"
-msgid "Fri"
-msgstr "PÁ"
-
-#: includes/class-frontend.php:292
-msgctxt "short weekday"
-msgid "Sat"
-msgstr "SO"
-
-#: includes/class-frontend.php:293
-msgctxt "short weekday"
-msgid "Sun"
-msgstr "NE"
-
-#: includes/class-frontend.php:295
-msgid "Morning"
-msgstr "Dopoledne"
-
-#: includes/class-frontend.php:296
-msgid "Afternoon"
-msgstr "Odpoledne"
-
-#: includes/class-frontend.php:297
-msgid "Summary"
-msgstr "Shrnutí"
-
-#: includes/class-frontend.php:298
-#: admin-ui/calendar.js:279
-msgid "Total"
-msgstr "Celkem"
-
-#: includes/class-frontend.php:299
-msgid "min."
-msgstr "min."
-
-#: includes/class-frontend.php:300
-msgid "Something went wrong. Please try again."
-msgstr "Nastala chyba. Zkuste to prosím znovu."
-
-#: includes/class-frontend.php:303
-msgid "— select —"
-msgstr "— vyberte —"
-
-#: includes/class-frontend.php:304
-msgid "Discount code or gift voucher"
-msgstr "Slevový kód nebo poukaz"
-
-#: includes/class-frontend.php:305
-msgid "Apply"
-msgstr "Uplatnit"
-
-#: includes/class-frontend.php:306
-msgid "remove"
-msgstr "odstranit"
-
-#: includes/class-frontend.php:308
-msgid "Pay online by card"
-msgstr "Zaplatit kartou online"
-
-#: includes/class-frontend.php:309
-msgid "Pay by bank transfer / QR code"
-msgstr "Zaplatit převodem / QR kódem"
-
-#: includes/class-frontend.php:311
-msgid "Payment is required to complete the booking"
-msgstr "K dokončení rezervace je potřeba platba"
-
-#: includes/class-frontend.php:312
-msgid "We hold your time slot until"
-msgstr "Termín držíme do"
-
-#: includes/class-frontend.php:313
-msgid "Payment was successful. Thank you!"
-msgstr "Platba proběhla úspěšně. Děkujeme!"
-
-#: includes/class-frontend.php:314
-msgid "Payment was not completed."
-msgstr "Platba nebyla dokončena."
-
-#: includes/class-frontend.php:315
-msgid "Pay online now"
-msgstr "Zaplatit online nyní"
-
-#: includes/class-frontend.php:316
-msgid "Redirecting to the payment gateway…"
-msgstr "Přesměrovávám na platební bránu…"
-
-#: includes/class-frontend.php:317
-#: includes/class-install.php:102
-msgid "Gift vouchers"
-msgstr "Dárkové poukazy"
-
-#: includes/class-frontend.php:318
-msgid "Order a voucher"
-msgstr "Objednat poukaz"
-
-#: includes/class-frontend.php:319
-msgid "Who is this voucher for (name on the voucher)"
-msgstr "Pro koho je poukaz (jméno na poukazu)"
-
-#: includes/class-frontend.php:320
-msgid "Personal message"
-msgstr "Věnování"
-
-#: includes/class-frontend.php:322
-msgid "First and last name"
-msgstr "Jméno a příjmení"
-
-#: includes/class-frontend.php:325
-msgid "Thank you for your order!"
-msgstr "Děkujeme za objednávku!"
-
-#: includes/class-frontend.php:326
-msgid "Your voucher is active — we sent it to your email."
-msgstr "Poukaz je aktivní – zaslali jsme ho na váš e-mail."
-
-#: includes/class-frontend.php:327
-msgid "We'll email you the voucher as soon as payment is received."
-msgstr "Poukaz vám zašleme e-mailem hned po přijetí platby."
-
-#: includes/class-frontend.php:328
-msgid "View voucher"
-msgstr "Zobrazit poukaz"
-
-#: includes/class-frontend.php:329
-msgid "Discount code"
-msgstr "Slevový kód"
-
-#. translators: %s: remaining amount due
-#: includes/class-frontend.php:333
-#, php-format
-msgid "(%s remaining)"
-msgstr "(zbývá %s)"
-
-#: includes/class-frontend.php:335
-msgid "Rate your visit"
-msgstr "Ohodnotit návštěvu"
-
-#: includes/class-frontend.php:338
-msgid "Recipient"
-msgstr "Příjemce"
-
 #: includes/class-install.php:76
 msgid "Staff member (bookings)"
 msgstr "Pracovník (rezervace)"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:85
-msgid "Booking received – awaiting confirmation"
-msgstr "Rezervace přijata – čeká na potvrzení"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:87
-msgid ""
-"Hello {meno},\n"
-"\n"
-"thank you for your booking. Your request is awaiting confirmation.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Manage / cancel: {odkaz}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"děkujeme za rezervaci. Vaše žádost čeká na potvrzení.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Spravovat / zrušit: {odkaz}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:89
-msgid "Booking confirmed – {sluzba} {datum} {cas}"
-msgstr "Rezervace potvrzena – {sluzba} {datum} {cas}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:91
-msgid ""
-"Hello {meno},\n"
-"\n"
-"your booking is confirmed.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Manage / cancel: {odkaz}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"vaše rezervace je potvrzena.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Spravovat / zrušit: {odkaz}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:93
-msgid "Booking cancelled – {sluzba} {datum} {cas}"
-msgstr "Rezervace zrušena – {sluzba} {datum} {cas}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:95
-msgid ""
-"Hello {meno},\n"
-"\n"
-"your booking has been cancelled.\n"
-"\n"
-"{detail}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"vaše rezervace byla zrušena.\n"
-"\n"
-"{detail}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:97
-msgid "Booking changed – {sluzba} {datum} {cas}"
-msgstr "Změna rezervace – {sluzba} {datum} {cas}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:99
-msgid ""
-"Hello {meno},\n"
-"\n"
-"your booking has been changed.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Manage / cancel: {odkaz}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"vaše rezervace byla změněna.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Spravovat / zrušit: {odkaz}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:101
-msgid "Reminder: {sluzba} {datum} at {cas}"
-msgstr "Připomínka: {sluzba} {datum} v {cas}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:103
-msgid ""
-"Hello {meno},\n"
-"\n"
-"this is a reminder of your booking.\n"
-"\n"
-"{detail}\n"
-"\n"
-"If you cannot make it, please cancel: {odkaz}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"připomínáme vaši rezervaci.\n"
-"\n"
-"{detail}\n"
-"\n"
-"Pokud nemůžete přijít, zrušte ji prosím: {odkaz}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:105
-msgid "A time slot opened up – {sluzba} {datum}"
-msgstr "Uvolnil se termín – {sluzba} {datum}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:107
-msgid ""
-"Hello {meno},\n"
-"\n"
-"a time slot you were interested in has opened up ({sluzba}, {datum}).\n"
-"Book it as soon as possible: {rezervacia}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"uvolnil se termín, o který jste měli zájem ({sluzba}, {datum}).\n"
-"Rezervujte si ho co nejdříve: {rezervacia}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:120
-msgid ""
-"Payment by bank transfer:\n"
-"IBAN: {iban}\n"
-"Amount: {suma}\n"
-"Variable symbol: {vs}\n"
-"QR payment: {qr_odkaz}"
-msgstr ""
-"Platba převodem:\n"
-"IBAN: {iban}\n"
-"Částka: {suma}\n"
-"Variabilní symbol: {vs}\n"
-"QR platba: {qr_odkaz}"
-
-#: includes/class-settings.php:124
-msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
-msgstr "Darujte zážitek – poukaz zašleme e-mailem hned po zaplacení."
-
-#: includes/class-settings.php:125
-msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
-msgstr "Poukaz lze uplatnit při online rezervaci zadáním kódu nebo osobně na provozovně."
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:128
-msgid "Voucher order {kod}"
-msgstr "Objednávka poukazu {kod}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:130
-msgid ""
-"Hello {meno},\n"
-"\n"
-"thank you for ordering the voucher \"{poukazka}\" ({cena}).\n"
-"We will e-mail it to you once the payment is received.\n"
-"\n"
-"{platba}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"děkujeme za objednávku poukazu „{poukazka}“ ({cena}).\n"
-"Po přijetí platby vám ho zašleme e-mailem.\n"
-"\n"
-"{platba}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:132
-msgid "Your gift voucher {kod}"
-msgstr "Váš dárkový poukaz {kod}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:134
-msgid ""
-"Hello {meno},\n"
-"\n"
-"here is your voucher \"{poukazka}\".\n"
-"Code: {kod}\n"
-"Valid until: {platnost}\n"
-"\n"
-"You can print or forward the voucher: {odkaz}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"zasíláme váš poukaz „{poukazka}“.\n"
-"Kód: {kod}\n"
-"Platnost do: {platnost}\n"
-"\n"
-"Poukaz si můžete vytisknout nebo přeposlat: {odkaz}\n"
-"\n"
-"{prevadzka}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:144
-msgid "How satisfied were you? – {sluzba}"
-msgstr "Jak jste byli spokojeni? – {sluzba}"
-
-#. translators: Keep the {tokens} unchanged.
-#: includes/class-settings.php:146
-msgid ""
-"Hello {meno},\n"
-"\n"
-"thank you for your visit. We would appreciate it if you could let us know how satisfied you were – it only takes a few seconds:\n"
-"{hodnotenie}\n"
-"\n"
-"{prevadzka}"
-msgstr ""
-"Dobrý den {meno},\n"
-"\n"
-"děkujeme za návštěvu. Budeme rádi, když nám dáte vědět, jak jste byli spokojeni – zabere to pár sekund:\n"
-"{hodnotenie}\n"
-"\n"
-"{prevadzka}"
 
 #: rezervacie.php:58
 msgid "Every 15 minutes"

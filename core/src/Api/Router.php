@@ -4,6 +4,7 @@
  * - Nájde trasu k požiadavke a zavolá jej obsluhu.
  * - Obsluha vráti pole alebo Response. Router z poľa urobí odpoveď JSON so stavom 200.
  * - Chybu obsluhy (DomainError) router nezachytí. Vrstva ju prevedie na svoj tvar chyby.
+ * - add() pridá trasu vrstvy za trasy jadra (napr. trasa, ktorú jadro nemá, alebo test).
  */
 
 declare(strict_types=1);
@@ -29,6 +30,15 @@ final class Router
     public function routes(): array
     {
         return $this->routes ??= Routes::all();
+    }
+
+    /**
+     * Pridá trasu za trasy jadra.
+     */
+    public function add(Route $route): void
+    {
+        $this->routes   = $this->routes();
+        $this->routes[] = $route;
     }
 
     /**

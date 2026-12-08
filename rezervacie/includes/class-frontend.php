@@ -65,36 +65,7 @@ class Frontend {
 	 * @return array{0:string,1:string} Triedy a hodnota atribútu style.
 	 */
 	public static function look( array $atts = array() ): array {
-		$s      = Settings::all();
-		$preset = in_array( $atts['preset'] ?? '', array( 'theme', 'light', 'dark', 'custom' ), true ) ? $atts['preset'] : (string) $s['look_preset'];
-		$btn    = in_array( $atts['buttons'] ?? '', array( 'pill', 'round', 'square' ), true ) ? $atts['buttons'] : (string) $s['look_buttons'];
-		$vars   = array( '--rzv-fallback' => (string) $s['color_primary'] );
-		$accent = sanitize_hex_color( (string) ( $atts['accent'] ?? '' ) );
-		if ( ! $accent && ( 'custom' === $preset || ! empty( $s['look_custom_color'] ) ) ) {
-			$accent = sanitize_hex_color( (string) $s['color_primary'] );
-		}
-		if ( $accent ) {
-			$vars['--rzv-user-accent'] = $accent;
-		}
-		if ( 'custom' === $preset ) {
-			$vars['--rzv-user-bg']   = sanitize_hex_color( (string) $s['look_color_bg'] ) ?: '#ffffff';
-			$vars['--rzv-user-text'] = sanitize_hex_color( (string) $s['look_color_text'] ) ?: '#222222';
-		}
-		$radius               = isset( $atts['radius'] ) && '' !== $atts['radius'] ? (int) $atts['radius'] : (int) $s['look_radius'];
-		$vars['--rzv-radius'] = max( 0, min( 40, $radius ) ) . 'px';
-		$vars['--rzv-width']  = max( 320, min( 1600, (int) $s['look_width'] ) ) . 'px';
-		$vars                 = (array) apply_filters( 'rezervacie_widget_style', $vars, $atts );
-		$style                = '';
-		foreach ( $vars as $k => $v ) {
-			if ( preg_match( '/^--[a-z0-9-]+$/', (string) $k ) && ! preg_match( '/[;{}<>]/', (string) $v ) ) {
-				$style .= $k . ':' . $v . ';';
-			}
-		}
-		$class = 'rzv-widget rzv-preset--' . $preset . ' rzv-buttons--' . $btn;
-		foreach ( preg_split( '/\s+/', (string) ( $atts['class'] ?? '' ) ) as $c ) {
-			$class .= '' !== $c ? ' ' . sanitize_html_class( $c ) : '';
-		}
-		return array( $class, $style );
+		return self::core()->look( $atts );
 	}
 
 	/**
@@ -145,34 +116,8 @@ class Frontend {
 	 * @return array<string,mixed> Hodnota atribútu data-config.
 	 */
 	public static function config( array $atts, string $mode = 'booking', ?array $request = null ): array {
-		$q = $request ?? $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odkaz so správou rezervácie (vlastný token) a návrat z platobnej brány, iba čítanie.
-		if ( 'vouchers' === $mode ) {
-			return array(
-				'api'   => esc_url_raw( rest_url( Rest::NS ) ),
-				'nonce' => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-				'mode'  => 'vouchers',
-				'i18n'  => self::i18n(),
-			);
-		}
-		$ids = array_merge(
-			array(
-				'category' => '',
-				'service'  => '',
-				'worker'   => '',
-			),
-			array_intersect_key( $atts, array_flip( array( 'category', 'service', 'worker' ) ) )
-		);
-		return array(
-			'api'     => esc_url_raw( rest_url( Rest::NS ) ),
-			'nonce'   => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
-			'color'   => Settings::get( 'color_primary' ),
-			'preset'  => array_map( 'intval', $ids ),
-			'manage'  => isset( $q['rzv_manage'] ) ? sanitize_text_field( wp_unslash( $q['rzv_manage'] ) ) : '',
-			'paid'    => isset( $q['rzv_paid'] ) ? sanitize_key( wp_unslash( $q['rzv_paid'] ) ) : ( isset( $q['rzv_pay'] ) ? 'cancel' : '' ),
-			'locale'  => I18n::current(),
-			'i18n'    => self::i18n(),
-			'modules' => apply_filters( 'rezervacie_widget_modules', array() ),
-		);
+		$q = wp_unslash( $request ?? $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- verejný odkaz so správou rezervácie (vlastný token) a návrat z platobnej brány, iba čítanie.
+		return self::core()->config( $atts, $mode, is_array( $q ) ? $q : array(), esc_url_raw( rest_url( Rest::NS ) ), is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '' );
 	}
 
 	/**
@@ -211,131 +156,9 @@ class Frontend {
 	}
 
 	/**
-	 * Preklady a texty pre JavaScript widget.
-	 *
-	 * @return array<string,string|string[]> Kľúč textu => text (mesiace a dni ako pole).
+	 * Formulár v jadre (vzhľad, konfigurácia a texty).
 	 */
-	private static function i18n(): array {
-		return array(
-			'category'         => __( 'Select a category', 'rezervacie' ),
-			'categoryDone'     => __( 'Category', 'rezervacie' ),
-			'noServices'       => __( 'Online booking is coming soon. Please call us to book.', 'rezervacie' ),
-			'serviceDone'      => __( 'Service', 'rezervacie' ),
-			'change'           => __( 'Change', 'rezervacie' ),
-			'other'            => __( 'Other', 'rezervacie' ),
-			'services1'        => _nx( 'service', 'services', 1, 'service count', 'rezervacie' ),
-			'services2'        => _nx( 'service', 'services', 2, 'service count', 'rezervacie' ),
-			'services5'        => _nx( 'service', 'services', 5, 'service count', 'rezervacie' ),
-			'stage1'           => __( 'Service', 'rezervacie' ),
-			'stage2'           => __( 'Appointment', 'rezervacie' ),
-			'stage3'           => __( 'Your details', 'rezervacie' ),
-			'from'             => __( 'from', 'rezervacie' ),
-			'duration'         => __( 'Duration', 'rezervacie' ),
-			'workerLabel'      => __( 'Staff member', 'rezervacie' ),
-			'service'          => __( 'Select a service', 'rezervacie' ),
-			'addons'           => __( 'Add-ons', 'rezervacie' ),
-			'worker'           => __( 'Select a staff member', 'rezervacie' ),
-			'anyWorker'        => __( 'Anyone available', 'rezervacie' ),
-			'date'             => __( 'Select a date', 'rezervacie' ),
-			'time'             => __( 'Select a time', 'rezervacie' ),
-			'details'          => __( 'Enter your details', 'rezervacie' ),
-			'firstName'        => __( 'First name', 'rezervacie' ),
-			'lastName'         => __( 'Last name', 'rezervacie' ),
-			'email'            => __( 'Email', 'rezervacie' ),
-			'phone'            => __( 'Phone', 'rezervacie' ),
-			'note'             => __( 'Note', 'rezervacie' ),
-			'terms'            => __( 'I agree to the terms and conditions', 'rezervacie' ),
-			'privacy'          => __( 'Privacy policy', 'rezervacie' ),
-			'marketing'        => __( 'I want to receive news and offers', 'rezervacie' ),
-			'termsPre'         => __( 'I agree to the', 'rezervacie' ),
-			'termsLink'        => __( 'terms and conditions', 'rezervacie' ),
-			'termsDocTitle'    => __( 'Terms and Conditions', 'rezervacie' ),
-			'selectAll'        => __( 'Select all options', 'rezervacie' ),
-			'consentMore'      => __( 'Details', 'rezervacie' ),
-			'close'            => __( 'Close', 'rezervacie' ),
-			'required'         => __( 'required', 'rezervacie' ),
-			'understood'       => __( 'Got it', 'rezervacie' ),
-			'termsTitle'       => __( 'Consent to the terms is missing', 'rezervacie' ),
-			'termsMissing'     => __( 'You can submit the booking only after agreeing to the terms and conditions. Please check the box.', 'rezervacie' ),
-			'book'             => __( 'Book', 'rezervacie' ),
-			'noTimes'          => __( 'There are no available times on this day.', 'rezervacie' ),
-			'waitlist'         => __( 'Join the waitlist for this day', 'rezervacie' ),
-			'waitlistOk'       => __( "You're on the waitlist. We'll email you if a time slot opens up.", 'rezervacie' ),
-			'confirmed'        => __( 'Your booking is confirmed', 'rezervacie' ),
-			'pending'          => __( 'Your booking was received and is awaiting confirmation', 'rezervacie' ),
-			'emailSent'        => __( "We've sent a confirmation to your email.", 'rezervacie' ),
-			'newBooking'       => __( 'New booking', 'rezervacie' ),
-			'cancel'           => __( 'Cancel booking', 'rezervacie' ),
-			'cancelAsk'        => __( 'Are you sure you want to cancel this booking?', 'rezervacie' ),
-			'cancelled'        => __( 'Your booking has been cancelled.', 'rezervacie' ),
-			'yourBooking'      => __( 'Your booking', 'rezervacie' ),
-			'months'           => array(
-				_x( 'January', 'month name', 'rezervacie' ),
-				_x( 'February', 'month name', 'rezervacie' ),
-				_x( 'March', 'month name', 'rezervacie' ),
-				_x( 'April', 'month name', 'rezervacie' ),
-				_x( 'May', 'month name', 'rezervacie' ),
-				_x( 'June', 'month name', 'rezervacie' ),
-				_x( 'July', 'month name', 'rezervacie' ),
-				_x( 'August', 'month name', 'rezervacie' ),
-				_x( 'September', 'month name', 'rezervacie' ),
-				_x( 'October', 'month name', 'rezervacie' ),
-				_x( 'November', 'month name', 'rezervacie' ),
-				_x( 'December', 'month name', 'rezervacie' ),
-			),
-			'days'             => array(
-				_x( 'Mon', 'short weekday', 'rezervacie' ),
-				_x( 'Tue', 'short weekday', 'rezervacie' ),
-				_x( 'Wed', 'short weekday', 'rezervacie' ),
-				_x( 'Thu', 'short weekday', 'rezervacie' ),
-				_x( 'Fri', 'short weekday', 'rezervacie' ),
-				_x( 'Sat', 'short weekday', 'rezervacie' ),
-				_x( 'Sun', 'short weekday', 'rezervacie' ),
-			),
-			'morning'          => __( 'Morning', 'rezervacie' ),
-			'afternoon'        => __( 'Afternoon', 'rezervacie' ),
-			'summary'          => __( 'Summary', 'rezervacie' ),
-			'total'            => __( 'Total', 'rezervacie' ),
-			'min'              => __( 'min.', 'rezervacie' ),
-			'error'            => __( 'Something went wrong. Please try again.', 'rezervacie' ),
-			'yes'              => __( 'Yes', 'rezervacie' ),
-			'no'               => __( 'No', 'rezervacie' ),
-			'choose'           => __( '— select —', 'rezervacie' ),
-			'codeLabel'        => __( 'Discount code or gift voucher', 'rezervacie' ),
-			'codeApply'        => __( 'Apply', 'rezervacie' ),
-			'codeRemove'       => __( 'remove', 'rezervacie' ),
-			'payTitle'         => __( 'Payment', 'rezervacie' ),
-			'payOnline'        => __( 'Pay online by card', 'rezervacie' ),
-			'payQr'            => __( 'Pay by bank transfer / QR code', 'rezervacie' ),
-			'payQrHint'        => __( 'Scan the QR code in your banking app.', 'rezervacie' ),
-			'payRequired'      => __( 'Payment is required to complete the booking', 'rezervacie' ),
-			'payUntil'         => __( 'We hold your time slot until', 'rezervacie' ),
-			'paidOk'           => __( 'Payment was successful. Thank you!', 'rezervacie' ),
-			'paidFail'         => __( 'Payment was not completed.', 'rezervacie' ),
-			'payOnlineNow'     => __( 'Pay online now', 'rezervacie' ),
-			'redirecting'      => __( 'Redirecting to the payment gateway…', 'rezervacie' ),
-			'vouchersTitle'    => __( 'Gift vouchers', 'rezervacie' ),
-			'voucherBuy'       => __( 'Order a voucher', 'rezervacie' ),
-			'recipient'        => __( 'Who is this voucher for (name on the voucher)', 'rezervacie' ),
-			'message'          => __( 'Personal message', 'rezervacie' ),
-			'buyer'            => __( 'Your details', 'rezervacie' ),
-			'buyerName'        => __( 'First and last name', 'rezervacie' ),
-			'validity'         => __( 'Validity', 'rezervacie' ),
-			'daysUnit'         => __( 'days', 'rezervacie' ),
-			'voucherOk'        => __( 'Thank you for your order!', 'rezervacie' ),
-			'voucherPaid'      => __( 'Your voucher is active — we sent it to your email.', 'rezervacie' ),
-			'voucherWait'      => __( "We'll email you the voucher as soon as payment is received.", 'rezervacie' ),
-			'voucherOpen'      => __( 'View voucher', 'rezervacie' ),
-			'couponLabel'      => __( 'Discount code', 'rezervacie' ),
-			'price'            => __( 'Price', 'rezervacie' ),
-			'paidLabel'        => __( 'Paid', 'rezervacie' ),
-			/* translators: %s: remaining amount due */
-			'dueRemaining'     => __( '(%s remaining)', 'rezervacie' ),
-			'status'           => __( 'Status', 'rezervacie' ),
-			'rateVisit'        => __( 'Rate your visit', 'rezervacie' ),
-			'amountLabel'      => __( 'Amount', 'rezervacie' ),
-			'refLabel'         => __( 'Reference', 'rezervacie' ),
-			'beneficiaryLabel' => __( 'Recipient', 'rezervacie' ),
-		);
+	private static function core(): \Prenota\Core\Page\Widget {
+		return Bridge\Wp::kernel()->get( \Prenota\Core\Page\Widget::class );
 	}
 }

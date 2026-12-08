@@ -1,0 +1,9 @@
+# Kontrola pluginu grav/prenota so stubmi Gravu (dev/grav/phpstan-stubs.php) a s jadrom z core/src.
+# Spustenie z koreňa repozitára: sh dev/core.sh vendor/bin/phpstan analyse -c ../dev/grav/phpstan.neon
+parameters:
+    level: 8
+    paths:
+        - ../../grav/prenota
+    scanFiles:
+        - phpstan-stubs.php
+    phpVersion: 80000

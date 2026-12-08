@@ -55,9 +55,10 @@ update_option(Settings::OPTION, $orig, false);
 Settings::flush();
 
 echo "Formulár a REST\n";
-$fi = new ReflectionMethod(Frontend::class, 'i18n');
-$t  = I18n::with('cs_CZ', fn() => $fi->invoke(null));
-$t2 = I18n::with('en_US', fn() => $fi->invoke(null));
+// Texty formulára zostaví od F9a jadro (Page\Widget::i18n), Frontend ho len volá.
+$fi = fn() => Rezervacie\Bridge\Wp::kernel()->get(Prenota\Core\Page\Widget::class)->i18n();
+$t  = I18n::with('cs_CZ', $fi);
+$t2 = I18n::with('en_US', $fi);
 $ok('texty formulára v cs sa líšia od en', $t !== $t2 && count($t) === count($t2));
 $call = function (string $lang) {
     $r = new WP_REST_Request('GET', '/rzv/v1/manage/neexistuje0');

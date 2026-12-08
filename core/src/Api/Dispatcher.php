@@ -1,0 +1,116 @@
+<?php
+
+/**
+ * - Obslúži požiadavku HTTP na trasu API rzv/v1 bez frameworku (Grav, app, vývojový hostiteľ).
+ * - Odpovede a chyby majú tvar REST API WordPressu: {code, message, data: {status}}.
+ * - Neznáma trasa dá 404 rest_no_route. Trasa bez prístupu dá 401 (neprihlásený) alebo 403 rest_forbidden.
+ * - Parametre sa zlúčia ako vo WP_REST_Request: z cesty, z adresy, z formulára a z JSON (neskorší prepíše skorší).
+ * - Verejná trasa s parametrom lang beží v jazyku zákazníka (vo WordPresse RestLocal::request_locale).
+ * - Výnimku inú ako DomainError dispatch() nezachytí; vrstva ju zapíše do logu a odpovie stavom 500.
+ */
+
+declare(strict_types=1);
+
+namespace Prenota\Core\Api;
+
+use Prenota\Core\DomainError;
+use Prenota\Core\Kernel;
+
+final class Dispatcher
+{
+    public function __construct(private Kernel $k)
+    {
+    }
+
+    /**
+     * Odpoveď na požiadavku.
+     *
+     * @param string               $method   Metóda HTTP.
+     * @param string               $route    Trasa bez základu API, napr. /days.
+     * @param array<string,mixed>  $query    Parametre adresy ($_GET).
+     * @param array<string,mixed>  $post     Parametre formulára ($_POST).
+     * @param string               $body     Surové telo.
+     * @param array<string,string> $headers  Hlavičky (meno bez ohľadu na veľkosť písmen).
+     * @param string               $ip       Adresa klienta (REMOTE_ADDR).
+     * @param bool                 $loggedIn Či je používateľ prihlásený (401 alebo 403 pri zákaze).
+     */
+    public function dispatch(
+        string $method,
+        string $route,
+        array $query,
+        array $post,
+        string $body,
+        array $headers,
+        string $ip,
+        bool $loggedIn
+    ): Reply {
+        $method = strtoupper($method);
+        $route  = '/' . trim($route, '/');
+        $found  = $this->k->get(Router::class)->find('HEAD' === $method ? 'GET' : $method, $route);
+        if (null === $found) {
+            return self::error('rest_no_route', 'No route was found matching the URL and request method.', 404);
+        }
+        [$r, $args] = $found;
+        if (!$r->allows($this->k->actor())) {
+            return self::error('rest_forbidden', 'Sorry, you are not allowed to do that.', $loggedIn ? 403 : 401);
+        }
+        $json = null;
+        $type = '';
+        foreach ($headers as $name => $value) {
+            if ('content-type' === strtolower(str_replace('_', '-', (string) $name))) {
+                $type = strtolower($value);
+            }
+        }
+        if (str_contains($type, 'json')) {
+            $decoded = json_decode($body, true);
+            $json    = is_array($decoded) ? $decoded : null;
+        }
+        /** @var array<string,mixed> $params */
+        $params = array_replace($args, $query, $post, $json ?? []);
+        $req    = new Request($method, $route, $params, $json, $headers, $body, $ip);
+        $lang   = $params['lang'] ?? '';
+        $locale = !str_starts_with($route, '/admin/') && is_string($lang) ? $lang : '';
+        try {
+            /** @var Response $res */
+            $res = $this->k->translator()->withLocale(
+                $locale,
+                fn (): Response => $this->k->get(Router::class)->handle($r, $req)
+            );
+        } catch (DomainError $e) {
+            $data   = $e->data();
+            $status = $e->status() ?? 500;
+            if (null !== $e->status()) {
+                $data = ['status' => $e->status()] + $data;
+            }
+            $error = ['code' => $e->errorCode(), 'message' => $e->getMessage(), 'data' => $data ?: null];
+            return self::json($error, $status);
+        }
+        if ($res->isPage()) {
+            return new Reply($res->status(), $res->headers(), $res->body());
+        }
+        if ('' !== $res->redirectUrl()) {
+            return new Reply($res->status(), $res->headers(), '');
+        }
+        return self::json($res->data(), $res->status(), $res->headers());
+    }
+
+    /**
+     * Chyba v tvare REST API WordPressu.
+     */
+    public static function error(string $code, string $message, int $status): Reply
+    {
+        return self::json(['code' => $code, 'message' => $message, 'data' => ['status' => $status]], $status);
+    }
+
+    /**
+     * Odpoveď JSON (kódovanie ako wp_json_encode).
+     *
+     * @param mixed                $data    Údaje.
+     * @param array<string,string> $headers Ďalšie hlavičky.
+     */
+    public static function json(mixed $data, int $status = 200, array $headers = []): Reply
+    {
+        $headers = ['Content-Type' => 'application/json; charset=UTF-8'] + $headers;
+        return new Reply($status, $headers, (string) json_encode($data, JSON_INVALID_UTF8_SUBSTITUTE));
+    }
+}

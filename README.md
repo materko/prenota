@@ -65,6 +65,7 @@ docker compose run --rm cli wp eval-file /dev-scripts/tests/f15-commerce.php   #
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f16-stats.php      # HTML štatistík pre 9 období; s argumentom rest odpoveď GET /admin/stats
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f17-cruds.php      # ostatné obrazovky CRUD (JSON na porovnanie pred a po); f17-seed.php seed|render|unseed pre HTML
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f18-lists.php      # rezervácie, čakacia listina, hodnotenia, kontrola, synchronizácia (JSON na porovnanie pred a po); f18-seed.php seed|render|unseed pre HTML
+sh dev/tests/g1-grav.sh   # plugin pre Grav v kontajneri prenota-grav (príprava: sh dev/grav/setup.sh): schéma, REST, e-maily, Scheduler, shortcode
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:

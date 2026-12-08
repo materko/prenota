@@ -49,7 +49,7 @@
 
 | Platforma | Postup |
 |---|---|
-| Grav | nainštaluj `shortcode-core` a priečinok `integrations/grav/prenota` skopíruj do `user/plugins/prenota`; v nastaveniach pluginu zadaj adresu webu s rezerváciami; na stránke napíš `[prenota]`, `[prenota service=3]`, `[prenota mode=vouchers]` alebo `[prenota frame=true]` |
+| Grav | plugin `grav/prenota` (od F9a) potrebuje pluginy `shortcode-core` a `email`. Do `user/plugins/prenota` ho s jadrom, formulárom a prekladmi zatiaľ skopíruje `dev/grav/sync.sh` (zip príde v F9c). Režim `local` má rezervácie priamo v Grave (SQLite v `user/data/prenota/`). Režim `remote` s adresou webu v nastavení `site` vloží formulár z WordPressu spôsobom A alebo B. Na stránke napíš `[prenota]`, `[prenota service=3]`, `[prenota mode=vouchers]`, `[prenota site="https://VAS-WEB"]` alebo `[prenota frame=true]` (len remote). Pripomienky potrebujú v systémovom crone `bin/grav scheduler` každú minútu (riadok vypíše `bin/grav scheduler -i`). Starý plugin `integrations/grav/prenota` (len vloženie) nový plugin nahrádza. |
 | Statický web (HTML) | vlož kód zo spôsobu A na miesto formulára |
 | WordPress bez pluginu Prenota | blok „Vlastné HTML“ a kód zo spôsobu A |
 | Webnode | blok „HTML kód“ a kód zo spôsobu A (vlastný kód vyžaduje platený balík) |
