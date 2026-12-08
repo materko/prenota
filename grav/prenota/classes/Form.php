@@ -7,6 +7,7 @@
  * - Štýly a skripty formulára (widget.css, qrcode.js, widget.js) sa pridajú raz na stránku, len ak je na nej formulár.
  * - Vlastné CSS z nastavení (look_css) a súbor prenota/widget.css v téme sa pridajú za widget.css.
  * - Režim remote (nastavenie mode: remote alebo parameter site=) vloží formulár z WordPressu cez embed.js.
+ * - Prihlásený účet Grav dostane v data-config token relácie (nonce), ako formulár vo WordPresse.
  */
 
 declare(strict_types=1);
@@ -60,11 +61,12 @@ final class Form
         $kernel = Layer::kernel($grav);
         $widget = $kernel->get(Widget::class);
         $api    = $kernel->urls()->rest();
+        $nonce  = Layer::token($grav);
         $html   = (string) preg_replace_callback(
             '/<div ' . self::ATTR . '="([^"]*)"><\/div>/',
-            static function (array $m) use ($widget, $api): string {
+            static function (array $m) use ($widget, $api, $nonce): string {
                 $atts = json_decode(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'), true);
-                return self::widget($widget, is_array($atts) ? $atts : [], $api);
+                return self::widget($widget, is_array($atts) ? $atts : [], $api, $nonce);
             },
             $html
         );
@@ -74,9 +76,10 @@ final class Form
     /**
      * Formulár jadra pre jeden shortcode.
      *
-     * @param array<string,mixed> $atts Parametre zo shortcodu.
+     * @param array<string,mixed> $atts  Parametre zo shortcodu.
+     * @param string              $nonce Token relácie prihláseného účtu, inak ''.
      */
-    private static function widget(Widget $widget, array $atts, string $api): string
+    private static function widget(Widget $widget, array $atts, string $api, string $nonce): string
     {
         $mode = 'vouchers' === ($atts['mode'] ?? '') ? 'vouchers' : 'booking';
         $sel  = ['category' => '', 'service' => '', 'worker' => ''];
@@ -90,7 +93,7 @@ final class Form
             'radius'  => isset($atts['radius']) ? (string) max(0, (int) $atts['radius']) : '',
             'class'   => (string) ($atts['class'] ?? ''),
         ];
-        $cfg = $widget->config($sel, $mode, self::query(), $api);
+        $cfg = $widget->config($sel, $mode, self::query(), $api, $nonce);
         $id  = 'vouchers' === $mode ? '' : 'rzv-' . bin2hex(random_bytes(3));
         return $widget->markup($cfg, $widget->look($look), $id);
     }

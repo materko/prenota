@@ -10,6 +10,8 @@
  * - Grav Scheduler potrebuje v systémovom crone riadok z príkazu bin/grav scheduler -i.
  * - Ten riadok spúšťa bin/grav scheduler každú minútu.
  * - E-maily idú cez plugin Email (Grav).
+ * - Administrácia (admin-ui) je pod nastavením admin_route (predvolene /prenota-admin) pre prihlásené účty.
+ * - Oprávnenia prenota.manage, prenota.settings a prenota.calendar sú v permissions.yaml; Grav ich ponúkne pri účtoch.
  */
 
 declare(strict_types=1);
@@ -17,6 +19,9 @@ declare(strict_types=1);
 namespace Grav\Plugin;
 
 use Grav\Common\Plugin;
+use Grav\Events\PermissionsRegisterEvent;
+use Grav\Framework\Acl\PermissionsReader;
+use Grav\Plugin\Prenota\AdminPage;
 use Grav\Plugin\Prenota\Form;
 use Grav\Plugin\Prenota\Layer;
 use Grav\Plugin\Prenota\Rest;
@@ -48,11 +53,20 @@ class PrenotaPlugin extends Plugin
             // Po pluginoch s prioritou 0 (Email zaregistruje $grav['Email'], Login používateľa).
             'onPluginsInitialized'   => ['onPluginsInitialized', -100],
             'onSchedulerInitialized' => ['onSchedulerInitialized', 0],
+            PermissionsRegisterEvent::class => ['onRegisterPermissions', 0],
         ];
     }
 
     /**
-     * Požiadavka na REST API dostane odpoveď hneď; inak sa pripoja shortcode, Twig a výstup stránky.
+     * Oprávnenia prenota.* pre účty Grav (permissions.yaml).
+     */
+    public function onRegisterPermissions(PermissionsRegisterEvent $event): void
+    {
+        $event->permissions->addActions(PermissionsReader::fromYaml('plugin://prenota/permissions.yaml'));
+    }
+
+    /**
+     * Požiadavka na REST API alebo administráciu dostane odpoveď hneď; inak sa pripoja shortcode, Twig a výstup.
      */
     public function onPluginsInitialized(): void
     {
@@ -63,6 +77,11 @@ class PrenotaPlugin extends Plugin
         if (null !== $route) {
             $this->enable(['onShutdown' => ['onShutdown', 0]]);
             $this->grav->close(Rest::handle($this->grav, $route));
+        }
+        $page = AdminPage::route($this->grav);
+        if (null !== $page) {
+            $this->enable(['onShutdown' => ['onShutdown', 0]]);
+            $this->grav->close(AdminPage::handle($this->grav, $page));
         }
         $this->enable([
             'onShortcodeHandlers' => ['onShortcodeHandlers', 0],

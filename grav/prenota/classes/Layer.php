@@ -7,6 +7,8 @@
  * - Kľúč aplikácie (Secrets) vznikne pri prvom spustení v secret.key, ak ho nedá nastavenie secret.
  * - Jazyk textov: nastavenie locale, inak jazyk stránky Grav, inak predvolený jazyk Grav, inak en_US.
  * - Časové pásmo: system.timezone, inak pásmo PHP.
+ * - Účty Grav dodajú jadru používateľov pre formulár pracovníka (GravRecordExtras) a návrat z Google (GravSyncExtras).
+ * - token() je token relácie pre prihlásený účet (administrácia a formulár), sessionId() ID relácie Grav.
  */
 
 declare(strict_types=1);
@@ -14,8 +16,11 @@ declare(strict_types=1);
 namespace Grav\Plugin\Prenota;
 
 use Grav\Common\Grav;
+use Prenota\Core\Admin\Records\RecordExtras;
+use Prenota\Core\Admin\Sync\SyncExtras;
 use Prenota\Core\Cron;
 use Prenota\Core\Kernel;
+use Prenota\Core\Security\SessionToken;
 use Prenota\Core\Settings\Defaults;
 use Prenota\Core\Storage\FileLock;
 use Prenota\Core\Storage\Migrator;
@@ -66,7 +71,8 @@ final class Layer
             }
             return Kernel::instance()->get(Defaults::class)->strip($all, $known);
         };
-        self::$actors = new GravActors($grav);
+        $accounts     = new GravAccounts($grav, $opts);
+        self::$actors = new GravActors($grav, $accounts);
         self::$queue  = new OptionsScheduler($opts, $clock);
         $kernel       = Kernel::boot(
             new Kernel(
@@ -87,17 +93,54 @@ final class Layer
                 self::secret($grav, $dir)
             )
         );
+        $export = static fn (): string => Kernel::instance()->urls()->admin(
+            AdminPage::EXPORT,
+            ['what' => 'customers', '_wpnonce' => self::token($grav)]
+        );
+        $kernel->bind(RecordExtras::class, new GravRecordExtras($accounts, $export));
+        $kernel->bind(SyncExtras::class, new GravSyncExtras($kernel));
         $kernel->get(Cron::class)->listen();
         self::migrate($kernel, $opts);
         return $kernel;
     }
 
     /**
-     * Či je návštevník prihlásený účtom Grav (pri zákaze trasy REST 403 namiesto 401).
+     * Účty Grav ako aktéri jadra (zostaví jadro, ak ešte nie je).
      */
-    public static function loggedIn(): bool
+    public static function actors(): GravActors
     {
-        return null !== self::$actors && self::$actors->loggedIn();
+        if (null === self::$actors) {
+            self::kernel();
+        }
+        if (null === self::$actors) {
+            throw new \RuntimeException('Prenota: actors are not ready.');
+        }
+        return self::$actors;
+    }
+
+    /**
+     * ID relácie Grav, alebo prázdny reťazec bez relácie.
+     */
+    public static function sessionId(Grav $grav): string
+    {
+        if (!isset($grav['session'])) {
+            return '';
+        }
+        $session = $grav['session'];
+        $id      = is_object($session) && method_exists($session, 'getId') ? $session->getId() : '';
+        return is_string($id) ? $id : '';
+    }
+
+    /**
+     * Token relácie prihláseného účtu (X-WP-Nonce administrácie a formulára), inak prázdny reťazec.
+     */
+    public static function token(Grav $grav): string
+    {
+        $actors = self::actors();
+        if (!$actors->loggedIn()) {
+            return '';
+        }
+        return self::kernel($grav)->get(SessionToken::class)->create(self::sessionId($grav), $actors->username());
     }
 
     /**

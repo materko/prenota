@@ -114,6 +114,28 @@ final class DispatcherTest extends TestCase
         self::assertSame(200, $this->call('GET', '/admin/echo')->status());
     }
 
+    public function testSessionToken(): void
+    {
+        $call = fn (string $route, bool $in, string $token): Reply => $this->t->kernel->get(Dispatcher::class)
+            ->dispatch('GET', $route, [], [], '', [], '10.1.2.3', $in, $token);
+        $cookie = [
+            'code' => 'rest_cookie_invalid_nonce', 'message' => 'Cookie check failed', 'data' => ['status' => 403],
+        ];
+        $this->t->actor->set(Actor::manager(1));
+        self::assertSame(200, $call('/admin/echo', true, Dispatcher::TOKEN_VALID)->status());
+        self::assertSame(200, $call('/admin/echo', true, Dispatcher::TOKEN_NONE)->status(), 'vrstva bez tokenu');
+        $missing = $call('/admin/echo', true, Dispatcher::TOKEN_MISSING);
+        self::assertSame(403, $missing->status());
+        self::assertSame($cookie, self::json($missing));
+        self::assertSame($cookie, self::json($call('/admin/echo', true, Dispatcher::TOKEN_INVALID)));
+        self::assertSame(200, $call('/echo/1', true, Dispatcher::TOKEN_MISSING)->status(), 'verejná bez tokenu');
+        self::assertSame(403, $call('/echo/1', true, Dispatcher::TOKEN_INVALID)->status(), 'zlý token ako WordPress');
+        self::assertSame(403, $call('/nope', true, Dispatcher::TOKEN_INVALID)->status(), 'pred hľadaním trasy');
+        $this->t->actor->set(Actor::guest());
+        self::assertSame(401, $call('/admin/echo', false, Dispatcher::TOKEN_MISSING)->status(), 'neprihlásený');
+        self::assertSame(200, $call('/echo/1', false, Dispatcher::TOKEN_INVALID)->status(), 'neprihlásený');
+    }
+
     public function testDomainErrorShape(): void
     {
         $r = $this->call('GET', '/fail/status');

@@ -162,6 +162,27 @@ materko/prenota
 - F9a: shortcode `[prenota]` zapíše do stránky zástupný prvok. `onOutputGenerated` ho pri každej požiadavke nahradí formulárom, preto token `rzv_manage` funguje aj s cache stránok.
 - F9a: e-maily idú cez plugin Email (`$grav['Email']`) s prílohou .ics. Dátumy formátuje `TranslatedFormatter` s názvami dní a mesiacov z prekladov.
 - F9a: `Settings\Defaults`, `Page\Widget` a `Cron` sú v jadre; WordPress ich volá z `class-settings.php` a `class-frontend.php`. `CurlHttpClient` je v jadre pre Grav a app.
+- F9b: administrácia v Grave je stránka pluginu pod nastavením `admin_route` (predvolene `/prenota-admin/<slug>` so slugom stránky WordPressu, kalendár je `/prenota-admin`).
+- F9b: admin2 (Grav 2) vie pridať stránku pluginu ako webový komponent (`admin-next/pages/<slug>.js`) a položku menu cez `onApiSidebarItems`.
+- F9b: admin2 prihlasuje cez JWT pluginu API a pustí len účty s `api.access`. Skripty admin-ui sú IIFE nad prvkami dokumentu a cookie relácie.
+- F9b: preto beží administrácia na vlastnej stránke s prihlásením pluginu Login. Neprihlásený návštevník ide na `/login` a po prihlásení sa vráti.
+- F9b: oprávnenia `prenota.manage`, `prenota.settings` a `prenota.calendar` sú v `grav/prenota/permissions.yaml`. Plugin ich zaregistruje cez `PermissionsRegisterEvent`, editor účtov admin2 ich ponúkne.
+- F9b: správca je účet s `admin.super`, `api.super` alebo `prenota.manage`. Nastavenia a synchronizáciu kalendárov smie `admin.super`, `api.super` alebo `prenota.settings`.
+- F9b: `workers.user_id` je číslo, preto účet Grav dostane stále ID vo voľbe `prenota_accounts` (`GravAccounts`). Správca vyberie účet vo formulári pracovníka ako vo WordPresse.
+- F9b: pracovník je účet s `prenota.calendar`, ktorý je vybraný pri aktívnom pracovníkovi. Bez prepojenia je účet hosť.
+- F9b: token relácie je HMAC kľúča aplikácie z ID relácie Grav a mena účtu (`Security\SessionToken`). Stránka ho odovzdá v `nonce`, skripty ho pošlú v hlavičke `X-WP-Nonce`.
+- F9b: `Dispatcher` dostane stav tokenu. Zlý token prihláseného účtu dá 403 `rest_cookie_invalid_nonce` pri každej trase, ako vo WordPresse.
+- F9b: chýbajúci token prihláseného účtu dá 403 `rest_cookie_invalid_nonce` pri trase správy. WordPress bez nonce berie používateľa ako hosťa a vráti 401.
+- F9b: bez platného tokenu je prihlásený účet pre jadro hosť. Formulár na stránke dostane token prihláseného účtu ako vo WordPresse.
+- F9b: `admin-ui/i18n.js` nahradí `wp.i18n` mimo WordPressu (`__`, `_x`, `_n`, `_nx`, `sprintf`, `setLocaleData`). Výraz plural-forms vyhodnotí parser bez eval.
+- F9b: Grav a vývojový hostiteľ (`?locale=sk_SK`) vložia pred skript súbor JED JSON `rezervacie-<jazyk>-<md5>.json`. md5 je z cesty `admin-ui/<súbor>.js` (overené pre všetkých 8 súborov).
+- F9b: menu má poradie a texty WordPressu. Stránky Prepojenie s cenníkom a Import a export sú len vo WordPresse.
+- F9b: tlačidlo knižnice médií a rýchla oprava v Kontrole sú v Grave skryté (`assets/admin-shell.css`). Ostane pole adresy obrázka a odkaz na úpravu záznamu.
+- F9b: export zákazníkov je stránka `rzv-export` s tokenom v `_wpnonce`, návrat z Google je stránka `rzv-google-oauth`. Obe robia to isté ako admin-post vo WordPresse.
+- F9b: export rezervácií ide cez `GET /admin/export`, lebo Grav nedodá `ListsExtras`.
+- F9b: `host.css` je v `admin-ui/`, lebo ho používa Grav aj vývojový hostiteľ. `dev/grav/sync.sh` skopíruje do pluginu `admin-ui/`, `assets/admin.css` a JSON prekladov.
+- F9b: overenie: f-test g2-grav-admin (účty a role, 36 volaní REST podľa roly, token, 23 obrazoviek, preklady, rezervácia správcu a pracovníka), test v jsdom (kalendár, CRUD s uložením, nastavenia, zoznam rezervácií, pracovník).
+- F9b: pole „WordPress user“ vo formulári pracovníka má v Grave text WordPressu. Nový text by zmenil POT.
 
 ## 5. Pravidlá počas prestavby
 

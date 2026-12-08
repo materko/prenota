@@ -81,6 +81,56 @@ namespace Grav\Common {
     }
 }
 
+namespace Grav\Common\User\Interfaces {
+    interface UserInterface
+    {
+        public function get(string $name, mixed $default = null, ?string $separator = null): mixed;
+
+        public function authorize(string $action, ?string $scope = null): ?bool;
+    }
+}
+
+namespace Grav\Common {
+    class Uri
+    {
+        public static function addNonce(string $url, string $action, string $nonceParamName = 'nonce'): string
+        {
+            return $url;
+        }
+    }
+}
+
+namespace Grav\Framework\Acl {
+    class Permissions
+    {
+        /**
+         * @param array<int|string,mixed> $actions
+         */
+        public function addActions(array $actions): void
+        {
+        }
+    }
+
+    class PermissionsReader
+    {
+        /**
+         * @return array<int|string,mixed>
+         */
+        public static function fromYaml(string $filename): array
+        {
+            return [];
+        }
+    }
+}
+
+namespace Grav\Events {
+    class PermissionsRegisterEvent
+    {
+        /** @var \Grav\Framework\Acl\Permissions */
+        public $permissions;
+    }
+}
+
 namespace Grav\Framework\Psr7 {
     class Response
     {

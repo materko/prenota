@@ -5,6 +5,8 @@
  * - Cesta sa berie z REQUEST_URI bez základu webu (inštalácia v podpriečinku) a bez jazyka Grav.
  * - Adresa klienta je REMOTE_ADDR ako vo WordPresse (obmedzenie pokusov v jadre).
  * - Odpoveď sa neukladá do vyrovnávacej pamäte. Neočakávaná chyba dá 500 v tvare chyby REST WordPressu a zápis do logu.
+ * - Prihlásený účet Grav posiela token relácie v hlavičke X-WP-Nonce (Security\SessionToken), ako nonce wp_rest.
+ * - Bez platného tokenu je prihlásený účet pre jadro hosť; trasy administrácie vrátia 403 rest_cookie_invalid_nonce.
  */
 
 declare(strict_types=1);
@@ -15,6 +17,7 @@ use Grav\Common\Grav;
 use Grav\Framework\Psr7\Response;
 use Prenota\Core\Api\Dispatcher;
 use Prenota\Core\Api\Reply;
+use Prenota\Core\Security\SessionToken;
 
 final class Rest
 {
@@ -23,9 +26,7 @@ final class Rest
      */
     public static function route(Grav $grav): ?string
     {
-        $path   = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
-        $root   = rtrim((string) $grav['uri']->rootUrl(false), '/');
-        $path   = '' !== $root && str_starts_with($path, $root . '/') ? substr($path, strlen($root)) : $path;
+        $path   = self::path($grav);
         $prefix = Layer::restPrefix($grav);
         if ($path === $prefix) {
             return '/';
@@ -34,21 +35,43 @@ final class Rest
     }
 
     /**
+     * Cesta požiadavky bez základu webu (inštalácia v podpriečinku), napr. /api/rzv/v1/days.
+     */
+    public static function path(Grav $grav): string
+    {
+        $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+        $root = rtrim((string) $grav['uri']->rootUrl(false), '/');
+        return '' !== $root && str_starts_with($path, $root . '/') ? substr($path, strlen($root)) : $path;
+    }
+
+    /**
      * Odpoveď na požiadavku REST.
      */
     public static function handle(Grav $grav, string $route): Response
     {
         try {
-            $kernel = Layer::kernel($grav);
-            $reply  = $kernel->get(Dispatcher::class)->dispatch(
+            $kernel  = Layer::kernel($grav);
+            $headers = self::headers($_SERVER);
+            $actors  = Layer::actors();
+            $token   = Dispatcher::TOKEN_NONE;
+            if ($actors->loggedIn()) {
+                $token = $kernel->get(SessionToken::class)->state(
+                    SessionToken::sent($headers, $_GET, $_POST),
+                    Layer::sessionId($grav),
+                    $actors->username()
+                );
+                $actors->trust(Dispatcher::TOKEN_VALID === $token);
+            }
+            $reply = $kernel->get(Dispatcher::class)->dispatch(
                 (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'),
                 $route,
                 $_GET,
                 $_POST,
                 (string) file_get_contents('php://input'),
-                self::headers($_SERVER),
+                $headers,
                 (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
-                Layer::loggedIn()
+                $actors->loggedIn(),
+                $token
             );
         } catch (\Throwable $e) {
             if (isset($grav['log'])) {

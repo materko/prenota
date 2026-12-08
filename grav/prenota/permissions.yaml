@@ -1,0 +1,16 @@
+# Oprávnenia Prenota pre účty Grav (plugin ich zaregistruje cez PermissionsRegisterEvent).
+# - prenota.manage: správca rezervácií, všetky stránky administrácie okrem nastavení (vo WordPresse rzv_manage).
+# - prenota.settings: nastavenia firmy a synchronizácia kalendárov (vo WordPresse manage_options).
+# - prenota.calendar: pracovník, len vlastný kalendár; účet treba vybrať vo formulári pracovníka (vo WordPresse rzv_worker).
+# - Účet s admin.super alebo api.super má všetky tri.
+actions:
+  prenota:
+    type: access
+    label: Prenota
+    actions:
+      manage:
+        label: Manage bookings
+      settings:
+        label: Settings and calendar sync
+      calendar:
+        label: Own calendar (staff member)

@@ -9,6 +9,8 @@
  * - Zoznamy F8g: /bookings sú rezervácie, /waitlist čakacia listina, /ratings hodnotenia, /health kontrola a /sync synchronizácia kalendárov.
  * - Rýchla oprava v kontrole (/admin/quickfix) a návrat z Google sú trasy WordPressu, tu nefungujú.
  * - Štýly administrácie pluginu (rezervacie/assets/admin.css) sú na /assets/admin.css, ako ich WordPress načíta na stránkach pluginu.
+ * - Základné štýly hostiteľa sú v admin-ui/host.css (rovnaké používa Grav).
+ * - Jazyk vyberie parameter ?locale=sk_SK alebo cs_CZ (ostane v cookie); texty skriptov dodá admin-ui/i18n.js s JSON z rezervacie/languages.
  * - Predvolené nastavenia sú v dev/standalone/settings.json, uložené zmeny v dev/_standalone/settings.json. E-maily sa nezasielajú.
  */
 
@@ -32,7 +34,7 @@ use Prenota\Core\Support\ArrayCache;
 use Prenota\Core\Support\ArrayOptions;
 use Prenota\Core\Support\ListenerEvents;
 use Prenota\Core\Support\ListScheduler;
-use Prenota\Core\Support\NullTranslator;
+use Prenota\Core\Support\L10nTranslator;
 use Prenota\Core\Support\PlainFormatter;
 use Prenota\Core\Support\StaticActor;
 use Prenota\Core\Support\StaticUrls;
@@ -51,9 +53,9 @@ require $root . '/core/src/functions.php';
 
 $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
-// Súbory admin-ui (JS a CSS) a základné štýly hostiteľa.
-if (str_starts_with($path, '/admin-ui/') || '/host.css' === $path || '/assets/admin.css' === $path) {
-    $file = '/host.css' === $path ? __DIR__ . '/host.css' : ('/assets/admin.css' === $path ? $root . '/rezervacie/assets/admin.css' : $root . $path);
+// Súbory admin-ui (JS a CSS) a štýly pluginu.
+if (str_starts_with($path, '/admin-ui/') || '/assets/admin.css' === $path) {
+    $file = '/assets/admin.css' === $path ? $root . '/rezervacie/assets/admin.css' : $root . $path;
     if (!is_file($file) || str_contains($path, '..')) {
         http_response_code(404);
         return true;
@@ -122,11 +124,13 @@ if (!is_dir($data)) {
 }
 $clock  = new SystemClock(new \DateTimeZone('Europe/Bratislava'));
 $worker = (int) ($_GET['worker'] ?? $_COOKIE['f8_worker'] ?? 0);
+$locale = (string) preg_replace('/[^A-Za-z_]/', '', (string) ($_GET['locale'] ?? $_COOKIE['f8_locale'] ?? 'en_US'));
+$t      = new L10nTranslator($root . '/rezervacie/languages', $locale);
 $actor  = new StaticActor($worker > 0 ? Actor::worker($worker) : Actor::manager(1));
 $kernel = new Kernel(
     $clock,
     new FileConfig(__DIR__ . '/settings.json', $data . '/settings.json'),
-    new NullTranslator('en_US'),
+    $t,
     new LogMail(),
     new NoHttp(),
     new ListenerEvents(),
@@ -193,6 +197,21 @@ if ('' === $crud && !isset($lists[$path]) && !in_array($path, ['/', '/catalog', 
     return true;
 }
 setcookie('f8_worker', (string) $worker);
+setcookie('f8_locale', $t->locale());
+// Pred prvý skript admin-ui náhrada wp.i18n, pred každý skript jeho preklady (JED JSON ako vo WordPresse).
+ob_start(static function (string $html) use ($root, $t): string {
+    $first = true;
+    return (string) preg_replace_callback('#<script src="/admin-ui/(\w+)\.js\?ver=\d+"></script>#', static function (array $m) use (&$first, $root, $t): string {
+        $file = $root . '/rezervacie/languages/rezervacie-' . $t->locale() . '-' . md5('admin-ui/' . $m[1] . '.js') . '.json';
+        $json = is_file($file) ? (string) file_get_contents($file) : '';
+        $out  = $first ? '<script src="/admin-ui/i18n.js"></script>' : '';
+        $first = false;
+        if ('' !== $json) {
+            $out .= '<script>( function( domain, translations ) { var localeData = translations.locale_data[ domain ] || translations.locale_data.messages; localeData[""].domain = domain; wp.i18n.setLocaleData( localeData, domain ); } )( "rezervacie", ' . $json . ' );</script>';
+        }
+        return $out . $m[0];
+    }, $html);
+});
 $ver     = (string) max(array_map('filemtime', glob($root . '/admin-ui/*.{js,css}', GLOB_BRACE) ?: [__FILE__]));
 $catalog = '/catalog' === $path;
 $screen  = '/settings' === $path ? 'settings' : ($catalog ? 'catalog' : ('' !== $crud ? 'crud' : ('/payments' === $path ? 'payments' : ('/stats' === $path ? 'stats' : 'calendar'))));
@@ -206,7 +225,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prenota – admin-ui (dev)</title>
-<link rel="stylesheet" href="/host.css?ver=<?= $ver ?>">
+<link rel="stylesheet" href="/admin-ui/host.css?ver=<?= $ver ?>">
 <?php if (in_array($screen, ['crud', 'payments', 'stats', 'lists', 'sync'], true)) : ?>
 <link rel="stylesheet" href="/admin-ui/calendar.css?ver=<?= $ver ?>">
 <link rel="stylesheet" href="/assets/admin.css?ver=<?= $ver ?>">
@@ -219,6 +238,7 @@ header('Content-Type: text/html; charset=utf-8');
   <a href="/crud/rzv-services">Services</a> · <a href="/crud/rzv-categories">Categories</a> · <a href="/crud/rzv-workers">Staff</a> · <a href="/crud/rzv-addons">Add-ons</a> · <a href="/crud/rzv-resources">Rooms and items</a> · <a href="/crud/rzv-fields">Form questions</a> · <a href="/crud/rzv-blocked">Blocked times</a> · <a href="/crud/rzv-customers">Customers</a> · <a href="/crud/rzv-tags">Customer tags</a> · <a href="/crud/rzv-rentals">Rentals</a> ·
   <a href="/crud/rzv-coupons">Discount codes</a> · <a href="/crud/rzv-voucher-types">Voucher offer</a> · <a href="/crud/rzv-vouchers">Sold vouchers</a> · <a href="/payments">Payments</a> · <a href="/stats">Statistics</a> ·
   <a href="/bookings">All bookings</a> · <a href="/waitlist">Waitlist</a> · <a href="/ratings">Ratings</a> · <a href="/health">Check</a> · <a href="/sync">Calendar sync</a> ·
+  <a href="?locale=en_US">en</a> · <a href="?locale=sk_SK">sk</a> · <a href="?locale=cs_CZ">cs</a> ·
   <?= $worker > 0 ? 'staff member #' . $worker : 'manager' ?> · <a href="?worker=0">manager</a><?php foreach ($workers as $w) : ?> · <a href="?worker=<?= (int) $w['id'] ?>"><?= htmlspecialchars((string) $w['name']) ?></a><?php endforeach; ?></p>
 <?php if ('crud' === $screen) : ?>
 <?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'slug' => $crud, 'page' => '/crud/' . $crud]; ?>

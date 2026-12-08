@@ -11,6 +11,7 @@ dependencies:
   - { name: grav, version: '>=1.7.0' }
   - { name: shortcode-core, version: '>=5.0.0' }
   - { name: email, version: '>=3.0.0' }
+  - { name: login, version: '>=3.0.0' }
 
 form:
   validation: strict
@@ -37,6 +38,11 @@ form:
       type: text
       label: Cesta REST API
       default: /api/rzv/v1
+    admin_route:
+      type: text
+      label: Cesta administrácie
+      default: /prenota-admin
+      help: Kalendár a ďalšie stránky pre prihlásené účty s oprávnením prenota.manage, prenota.settings alebo prenota.calendar.
     locale:
       type: text
       label: Jazyk

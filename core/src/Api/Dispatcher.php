@@ -7,6 +7,9 @@
  * - Parametre sa zlúčia ako vo WP_REST_Request: z cesty, z adresy, z formulára a z JSON (neskorší prepíše skorší).
  * - Verejná trasa s parametrom lang beží v jazyku zákazníka (vo WordPresse RestLocal::request_locale).
  * - Výnimku inú ako DomainError dispatch() nezachytí; vrstva ju zapíše do logu a odpovie stavom 500.
+ * - Vrstva s prihlásením cez cookie odovzdá stav tokenu relácie (Security\SessionToken), ako X-WP-Nonce vo WordPresse.
+ * - Neplatný token prihláseného používateľa dá 403 rest_cookie_invalid_nonce pri každej trase.
+ * - Chýbajúci token prihláseného používateľa dá 403 rest_cookie_invalid_nonce pri trase, ktorá nie je verejná.
  */
 
 declare(strict_types=1);
@@ -18,6 +21,15 @@ use Prenota\Core\Kernel;
 
 final class Dispatcher
 {
+    /**
+     * Vrstva token relácie nepoužíva (WordPress, vývojový hostiteľ).
+     */
+    public const TOKEN_NONE = '';
+
+    public const TOKEN_VALID   = 'valid';
+    public const TOKEN_MISSING = 'missing';
+    public const TOKEN_INVALID = 'invalid';
+
     public function __construct(private Kernel $k)
     {
     }
@@ -33,6 +45,7 @@ final class Dispatcher
      * @param array<string,string> $headers  Hlavičky (meno bez ohľadu na veľkosť písmen).
      * @param string               $ip       Adresa klienta (REMOTE_ADDR).
      * @param bool                 $loggedIn Či je používateľ prihlásený (401 alebo 403 pri zákaze).
+     * @param string               $token    Stav tokenu relácie (TOKEN_*), len pri prihlásení cez cookie.
      */
     public function dispatch(
         string $method,
@@ -42,8 +55,12 @@ final class Dispatcher
         string $body,
         array $headers,
         string $ip,
-        bool $loggedIn
+        bool $loggedIn,
+        string $token = self::TOKEN_NONE
     ): Reply {
+        if ($loggedIn && self::TOKEN_INVALID === $token) {
+            return self::cookieError();
+        }
         $method = strtoupper($method);
         $route  = '/' . trim($route, '/');
         $found  = $this->k->get(Router::class)->find('HEAD' === $method ? 'GET' : $method, $route);
@@ -51,6 +68,9 @@ final class Dispatcher
             return self::error('rest_no_route', 'No route was found matching the URL and request method.', 404);
         }
         [$r, $args] = $found;
+        if ($loggedIn && self::TOKEN_MISSING === $token && Route::PUBLIC !== $r->access()) {
+            return self::cookieError();
+        }
         if (!$r->allows($this->k->actor())) {
             return self::error('rest_forbidden', 'Sorry, you are not allowed to do that.', $loggedIn ? 403 : 401);
         }
@@ -100,6 +120,14 @@ final class Dispatcher
     public static function error(string $code, string $message, int $status): Reply
     {
         return self::json(['code' => $code, 'message' => $message, 'data' => ['status' => $status]], $status);
+    }
+
+    /**
+     * Chyba zlého alebo chýbajúceho tokenu relácie (vo WordPresse rest_cookie_check_errors).
+     */
+    private static function cookieError(): Reply
+    {
+        return self::error('rest_cookie_invalid_nonce', 'Cookie check failed', 403);
     }
 
     /**

@@ -1,5 +1,6 @@
 /*
- * - Vývojový hostiteľ admin-ui: základné písmo, tlačidlá a polia, ktoré vo WordPresse dodá administrácia.
+ * - Hostitelia admin-ui bez WordPressu (Grav, vývojový hostiteľ): základné písmo, tlačidlá a polia, ktoré vo WordPresse dodá administrácia.
+ * - WordPress tento súbor nenačíta.
  */
 body { margin: 0; padding: 16px 24px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2327; background: #f0f0f1; }
 h1 { font-size: 23px; font-weight: 400; display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }

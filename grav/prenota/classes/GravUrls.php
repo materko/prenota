@@ -3,7 +3,8 @@
 /**
  * - Adresy webu Grav pre jadro: základ webu, stránka rezervácie (nastavenie booking_route) a základ REST.
  * - Verejné súbory pluginu sú v user/plugins/prenota/ (napr. assets/vendor/qrcode.js).
- * - admin() je dočasná adresa, kým F9b nepridá stránky administrácie.
+ * - admin() je stránka administrácie Grav (AdminPage) pod admin_route, napr. /prenota-admin/rzv-bookings?edit=5.
+ * - Kalendár (rzv-calendar) je samotná cesta admin_route.
  */
 
 declare(strict_types=1);
@@ -50,7 +51,8 @@ final class GravUrls implements Urls
 
     public function admin(string $page, array $query = []): string
     {
-        return $this->home('/admin/prenota') . '?' . http_build_query(['page' => $page] + $query);
+        $url = $this->home(AdminPage::base($this->grav) . ('rzv-calendar' === $page ? '' : '/' . $page));
+        return $query ? $url . '?' . http_build_query($query) : $url;
     }
 
     public function asset(string $path): string

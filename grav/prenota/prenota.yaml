@@ -16,3 +16,5 @@ secret: ''
 site: ''
 # Režim remote: true = formulár v iframe namiesto priameho vloženia
 frame: false
+# Cesta administrácie (kalendár, rezervácie, služby, nastavenia…) pre prihlásené účty s oprávnením prenota.*
+admin_route: /prenota-admin
