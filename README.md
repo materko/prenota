@@ -1,6 +1,6 @@
 # Prenota – rezervačný systém pre WordPress
 
-Online rezervačný systém pre salón (náhrada za Bookio): služby, pracovníci, prenájmy, online formulár,
+Online rezervačný systém pre salón: služby, pracovníci, prenájmy, online formulár,
 kalendár, e-maily, storno, čakacia listina, zľavové kódy, darčekové poukážky a permanentky,
 QR platby (PAY by square), online platby kartou (Stripe), hodnotenia, vernostný program a štatistiky.
 
