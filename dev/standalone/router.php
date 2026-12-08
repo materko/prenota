@@ -6,6 +6,8 @@
  * - Databáza je v dev/_standalone/prenota.sqlite; pri prvom spustení vznikne s ukážkovými dátami.
  * - Prihlásenie nie je; každá požiadavka beží ako správca. Pracovníka vyberie parameter ?worker=ID na stránke.
  * - Stránky: / je kalendár, /catalog sú služby a kategórie, /settings sú nastavenia, /crud/<slug> sú zoznamy CRUD, /payments sú platby a /stats štatistiky.
+ * - Zoznamy F8g: /bookings sú rezervácie, /waitlist čakacia listina, /ratings hodnotenia, /health kontrola a /sync synchronizácia kalendárov.
+ * - Rýchla oprava v kontrole (/admin/quickfix) a návrat z Google sú trasy WordPressu, tu nefungujú.
  * - Štýly administrácie pluginu (rezervacie/assets/admin.css) sú na /assets/admin.css, ako ich WordPress načíta na stránkach pluginu.
  * - Predvolené nastavenia sú v dev/standalone/settings.json, uložené zmeny v dev/_standalone/settings.json. E-maily sa nezasielajú.
  */
@@ -185,7 +187,8 @@ if (str_starts_with($path, '/api/rzv/v1/')) {
 
 // Stránky administrácie z admin-ui: kalendár (/), služby a kategórie (/catalog), nastavenia (/settings), CRUD (/crud/<slug>), platby (/payments) a štatistiky (/stats).
 $crud = preg_match('#^/crud/(rzv-[a-z0-9-]+)$#', $path, $m) ? $m[1] : '';
-if ('' === $crud && !in_array($path, ['/', '/catalog', '/settings', '/payments', '/stats'], true)) {
+$lists = ['/bookings' => 'rzv-bookings', '/waitlist' => 'rzv-waitlist', '/ratings' => 'rzv-ratings', '/health' => 'rzv-health', '/sync' => 'rzv-sync'];
+if ('' === $crud && !isset($lists[$path]) && !in_array($path, ['/', '/catalog', '/settings', '/payments', '/stats'], true)) {
     http_response_code(404);
     return true;
 }
@@ -193,6 +196,7 @@ setcookie('f8_worker', (string) $worker);
 $ver     = (string) max(array_map('filemtime', glob($root . '/admin-ui/*.{js,css}', GLOB_BRACE) ?: [__FILE__]));
 $catalog = '/catalog' === $path;
 $screen  = '/settings' === $path ? 'settings' : ($catalog ? 'catalog' : ('' !== $crud ? 'crud' : ('/payments' === $path ? 'payments' : ('/stats' === $path ? 'stats' : 'calendar'))));
+$screen  = isset($lists[$path]) ? ('/sync' === $path ? 'sync' : 'lists') : $screen;
 $workers = $kernel->repo(Prenota\Core\Storage\Repository\Tables::class)->all('workers');
 header('Content-Type: text/html; charset=utf-8');
 ?>
@@ -203,7 +207,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prenota – admin-ui (dev)</title>
 <link rel="stylesheet" href="/host.css?ver=<?= $ver ?>">
-<?php if (in_array($screen, ['crud', 'payments', 'stats'], true)) : ?>
+<?php if (in_array($screen, ['crud', 'payments', 'stats', 'lists', 'sync'], true)) : ?>
 <link rel="stylesheet" href="/admin-ui/calendar.css?ver=<?= $ver ?>">
 <link rel="stylesheet" href="/assets/admin.css?ver=<?= $ver ?>">
 <?php else : ?>
@@ -214,6 +218,7 @@ header('Content-Type: text/html; charset=utf-8');
 <p class="rzv-dev-note">Dev host without WordPress · <a href="/">Calendar</a> · <a href="/catalog">Services and categories</a> · <a href="/settings">Settings</a> ·
   <a href="/crud/rzv-services">Services</a> · <a href="/crud/rzv-categories">Categories</a> · <a href="/crud/rzv-workers">Staff</a> · <a href="/crud/rzv-addons">Add-ons</a> · <a href="/crud/rzv-resources">Rooms and items</a> · <a href="/crud/rzv-fields">Form questions</a> · <a href="/crud/rzv-blocked">Blocked times</a> · <a href="/crud/rzv-customers">Customers</a> · <a href="/crud/rzv-tags">Customer tags</a> · <a href="/crud/rzv-rentals">Rentals</a> ·
   <a href="/crud/rzv-coupons">Discount codes</a> · <a href="/crud/rzv-voucher-types">Voucher offer</a> · <a href="/crud/rzv-vouchers">Sold vouchers</a> · <a href="/payments">Payments</a> · <a href="/stats">Statistics</a> ·
+  <a href="/bookings">All bookings</a> · <a href="/waitlist">Waitlist</a> · <a href="/ratings">Ratings</a> · <a href="/health">Check</a> · <a href="/sync">Calendar sync</a> ·
   <?= $worker > 0 ? 'staff member #' . $worker : 'manager' ?> · <a href="?worker=0">manager</a><?php foreach ($workers as $w) : ?> · <a href="?worker=<?= (int) $w['id'] ?>"><?= htmlspecialchars((string) $w['name']) ?></a><?php endforeach; ?></p>
 <?php if ('crud' === $screen) : ?>
 <?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'slug' => $crud, 'page' => '/crud/' . $crud]; ?>
@@ -225,6 +230,16 @@ header('Content-Type: text/html; charset=utf-8');
 <div class="wrap rzv-admin" id="rzv-payments"><h1>Payments</h1><p>Loading…</p></div>
 <script>window.rzvPaymentsHost = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 <script src="/admin-ui/payments.js?ver=<?= $ver ?>"></script>
+<?php elseif ('lists' === $screen || 'sync' === $screen) : ?>
+<?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'page' => $path, 'screen' => $lists[$path]]; ?>
+<div class="<?= 'sync' === $screen ? 'wrap' : 'wrap rzv-admin' ?>" id="<?= $lists[$path] ?>"></div>
+<?php if ('rzv-bookings' === $lists[$path]) : ?>
+<?php $rzv = ['api' => '/api/rzv/v1', 'headers' => new \stdClass()] + $kernel->get(Prenota\Core\Api\AdminApi::class)->bootstrap(new Request('GET', '/admin/bootstrap')); ?>
+<script>window.RZV = <?= json_encode($rzv, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script src="/admin-ui/calendar.js?ver=<?= $ver ?>"></script>
+<?php endif; ?>
+<script>window.<?= 'sync' === $screen ? 'rzvSyncHost' : 'rzvListsHost' ?> = <?= json_encode($host, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script src="/admin-ui/<?= $screen ?>.js?ver=<?= $ver ?>"></script>
 <?php elseif ('stats' === $screen) : ?>
 <?php $host = ['api' => '/api/rzv/v1', 'headers' => new \stdClass(), 'page' => '/stats']; ?>
 <div class="wrap rzv-admin rzv-stats" id="rzv-stats"><h1>Statistics</h1><p>Loading…</p></div>

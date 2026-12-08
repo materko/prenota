@@ -3,6 +3,7 @@
 /**
  * - Zoznam trás API jadra pod základom rzv/v1 (cesty a mená sa nemenia).
  * - Rýchlu opravu z Kontroly zatiaľ obsluhuje vrstva (napojenie na Listino).
+ * - Návrat z prihlásenia Google ostal koncovým bodom vrstvy (admin-post rezervacie_google_oauth).
  */
 
 declare(strict_types=1);
@@ -59,6 +60,23 @@ final class Routes
             ['/admin/crud/(?P<slug>[a-z0-9-]+)/action', 'POST', CrudApi::class, 'action', $m],
             ['/admin/payments', 'GET', CrudApi::class, 'payments', $m],
             ['/admin/stats', 'GET', StatsApi::class, 'get', $m],
+            ['/admin/bookings', 'GET', ListsApi::class, 'bookings', $m],
+            ['/admin/bookings/(?P<id>\d+)/status', 'POST', ListsApi::class, 'status', $m],
+            ['/admin/export', 'GET', ListsApi::class, 'export', $m],
+            ['/admin/waitlist', 'GET', ListsApi::class, 'waitlist', $m],
+            ['/admin/waitlist/(?P<id>\d+)/delete', 'POST', ListsApi::class, 'waitlistDelete', $m],
+            ['/admin/ratings', 'GET', ListsApi::class, 'ratings', $m],
+            ['/admin/ratings/(?P<id>\d+)/status', 'POST', ListsApi::class, 'ratingStatus', $m],
+            ['/admin/ratings/(?P<id>\d+)/delete', 'POST', ListsApi::class, 'ratingDelete', $m],
+            ['/admin/ratings/(?P<id>\d+)/reply', 'POST', ListsApi::class, 'ratingReply', $m],
+            ['/admin/health', 'GET', HealthApi::class, 'get', $m],
+            ['/admin/sync', 'GET', SyncApi::class, 'list', $s],
+            ['/admin/sync/form', 'GET', SyncApi::class, 'form', $s],
+            ['/admin/sync/save', 'POST', SyncApi::class, 'save', $s],
+            ['/admin/sync/(?P<id>\d+)/delete', 'POST', SyncApi::class, 'delete', $s],
+            ['/admin/sync/(?P<id>\d+)/now', 'POST', SyncApi::class, 'now', $s],
+            ['/admin/sync/google-app', 'POST', SyncApi::class, 'googleApp', $s],
+            ['/admin/sync/google-connect', 'POST', SyncApi::class, 'googleConnect', $s],
         ];
         return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
     }

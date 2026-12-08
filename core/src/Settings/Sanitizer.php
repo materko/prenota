@@ -70,8 +70,10 @@ class Sanitizer
 
     /**
      * Adresa na uloženie: bez nepovolených znakov a s povoleným protokolom, inak prázdny reťazec.
+     *
+     * @param list<string>|null $protocols Povolené protokoly; null znamená zoznam WordPressu.
      */
-    public function url(string $value): string
+    public function url(string $value, ?array $protocols = null): string
     {
         $url = str_replace(' ', '%20', ltrim($value));
         $url = (string) preg_replace('|[^a-z0-9-~+_.?#=!&;,/:%@$\|*\'()\[\]\x80-\xff]|i', '', $url);
@@ -93,7 +95,8 @@ class Sanitizer
         if ('/' === $url[0]) {
             return $url;
         }
-        if (preg_match('/^([^:\/?#]+):/', $url, $m) && !in_array(strtolower($m[1]), self::PROTOCOLS, true)) {
+        $allowed = $protocols ?? self::PROTOCOLS;
+        if (preg_match('/^([^:\/?#]+):/', $url, $m) && !in_array(strtolower($m[1]), $allowed, true)) {
             return '';
         }
         return $url;

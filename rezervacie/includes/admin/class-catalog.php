@@ -12,7 +12,6 @@ use Rezervacie\Addons;
 use Rezervacie\Cennik;
 use Rezervacie\Db;
 use Rezervacie\Health;
-use Rezervacie\Settings;
 use Rezervacie\Skills;
 use Rezervacie\Tree;
 
@@ -52,7 +51,8 @@ class Catalog {
 		}
 		$n      = Health::counts();
 		$bubble = $n['error'] + $n['warn'] ? ' <span class="awaiting-mod">' . (int) ( $n['error'] + $n['warn'] ) . '</span>' : '';
-		add_submenu_page( 'rzv-calendar', __( 'Check – what is missing', 'rezervacie' ), __( 'Check', 'rezervacie' ) . $bubble, $cap, 'rzv-health', array( self::class, 'render_health' ) );
+		$hook   = add_submenu_page( 'rzv-calendar', __( 'Check – what is missing', 'rezervacie' ), __( 'Check', 'rezervacie' ) . $bubble, $cap, 'rzv-health', array( self::class, 'render_health' ) );
+		add_action( 'load-' . $hook, Lists::loader( 'rzv-health' ) );
 		$cennik_title = __( 'Price list connection', 'rezervacie' );
 		add_submenu_page( 'rzv-calendar', $cennik_title, $cennik_title, 'manage_options', 'rzv-cennik', array( self::class, 'render_cennik' ) );
 		$tools_title = __( 'Import and export', 'rezervacie' );
@@ -97,58 +97,10 @@ class Catalog {
 	/* ---------- Kontrola ---------- */
 
 	/**
-	 * Obrazovka Kontrola: zoznam nedostatkov s rýchlym doplnením trvania a ceny.
+	 * Obrazovka Kontrola – obsah vykreslí admin-ui/lists.js (GET /admin/health), rýchlu opravu obsluhuje assets/admin.js.
 	 */
 	public static function render_health(): void {
-		$issues = Health::issues( true );
-		$types  = array(
-			'service'  => __( 'Service', 'rezervacie' ),
-			'addon'    => __( 'Add-on', 'rezervacie' ),
-			'worker'   => __( 'Staff member', 'rezervacie' ),
-			'field'    => __( 'Question', 'rezervacie' ),
-			'category' => __( 'Category', 'rezervacie' ),
-			'cennik'   => __( 'Price list', 'rezervacie' ),
-			'settings' => __( 'Setting', 'rezervacie' ),
-		);
-		echo '<div class="wrap rzv-admin"><h1>' . esc_html__( 'Check – what is missing', 'rezervacie' ) . '</h1>';
-		echo '<p class="description">' . esc_html__( 'The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here.', 'rezervacie' ) . '</p>';
-		if ( ! $issues ) {
-			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Everything is fine. Nothing is missing.', 'rezervacie' ) . '</p></div></div>';
-			return;
-		}
-		foreach ( Health::levels() as $level => $label ) {
-			$rows = array_filter( $issues, fn( $i ) => $i['level'] === $level );
-			if ( ! $rows ) {
-				continue;
-			}
-			printf( '<h2 class="rzv-health__h rzv-health__h--%s">%s <span class="count">(%d)</span></h2>', esc_attr( $level ), esc_html( $label ), count( $rows ) );
-			echo '<table class="widefat striped rzv-table rzv-health"><thead><tr><th style="width:110px">' . esc_html__( 'What', 'rezervacie' ) . '</th><th style="width:28%">' . esc_html__( 'Name', 'rezervacie' ) . '</th><th>' . esc_html__( 'Problem', 'rezervacie' ) . '</th><th style="width:230px">' . esc_html__( 'Fix', 'rezervacie' ) . '</th></tr></thead><tbody>';
-			foreach ( $rows as $i ) {
-				$quick = '';
-				if ( $i['quick'] ) {
-					$quick = sprintf(
-						'<form class="rzv-quickfix" data-type="%s" data-id="%d" data-field="%s"><input type="number" min="0" step="%s" class="small-text" required> %s <button class="button button-small button-primary">%s</button></form>',
-						esc_attr( $i['type'] ),
-						(int) $i['id'],
-						esc_attr( $i['quick'] ),
-						'duration' === $i['quick'] ? '5' : '0.01',
-						'duration' === $i['quick'] ? 'min' : esc_html( Settings::get( 'currency' ) ),
-						esc_html__( 'Save', 'rezervacie' )
-					);
-				}
-				$link = $i['url'] ? '<a class="button button-small" href="' . esc_url( $i['url'] ) . '">' . ( 'not_in_cennik' === $i['code'] ? esc_html__( 'Add to price list', 'rezervacie' ) : esc_html__( 'Open', 'rezervacie' ) ) . '</a>' : '';
-				printf(
-					'<tr><td>%s</td><td><strong>%s</strong></td><td>%s</td><td class="rzv-health__fix">%s %s</td></tr>',
-					esc_html( $types[ $i['type'] ] ?? $i['type'] ),
-					esc_html( $i['title'] ),
-					esc_html( $i['msg'] ),
-					$quick, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- formulár zložený vyššie z esc_attr/(int)/esc_html.
-					$link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- odkaz zložený vyššie z esc_url a pevného textu.
-				);
-			}
-			echo '</tbody></table>';
-		}
-		echo '</div>';
+		echo '<div class="wrap rzv-admin" id="rzv-health"></div>';
 	}
 
 	/* ---------- Prepojenie s cenníkom ---------- */

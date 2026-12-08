@@ -44,10 +44,11 @@ class Sanitizer extends \Prenota\Core\Settings\Sanitizer {
 	/**
 	 * Adresa na uloženie (esc_url_raw).
 	 *
-	 * @param string $value Vstup.
+	 * @param string             $value     Vstup.
+	 * @param array<string>|null $protocols Povolené protokoly; null znamená wp_allowed_protocols().
 	 */
-	public function url( string $value ): string {
-		return esc_url_raw( $value );
+	public function url( string $value, ?array $protocols = null ): string {
+		return esc_url_raw( $value, $protocols );
 	}
 
 	/**

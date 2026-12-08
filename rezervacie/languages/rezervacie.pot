@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T11:31:57+00:00\n"
+"POT-Creation-Date: 2026-12-08T13:36:08+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -36,7 +36,7 @@ msgid "Code"
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:72
-#: includes/admin/class-admin.php:168
+#: Admin/Lists/BookingsExport.php:109
 #: admin-ui/calendar.js:277
 msgid "Discount"
 msgstr ""
@@ -78,7 +78,7 @@ msgstr ""
 #: Admin/Records/StaffScreens.php:62
 #: Admin/Records/StaffScreens.php:153
 #: Domain/Vouchers.php:53
-#: includes/admin/class-catalog.php:489
+#: includes/admin/class-catalog.php:441
 #: admin-ui/catalog.js:478
 msgid "Active"
 msgstr ""
@@ -169,6 +169,7 @@ msgstr ""
 #: Admin/Commerce/CommerceScreens.php:198
 #: Admin/Commerce/CommerceScreens.php:227
 #: Admin/Commerce/CommerceScreens.php:395
+#: Admin/Health/HealthPage.php:89
 #: Admin/Records/CatalogScreens.php:62
 #: Admin/Records/CatalogScreens.php:103
 #: Admin/Records/CatalogScreens.php:268
@@ -182,10 +183,9 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:56
 #: Admin/Records/CustomerScreens.php:202
 #: Admin/Records/StaffScreens.php:46
-#: includes/admin/class-calendars.php:279
-#: includes/admin/class-calendars.php:338
-#: includes/admin/class-catalog.php:125
-#: includes/admin/class-catalog.php:474
+#: Admin/Sync/SyncPage.php:174
+#: Admin/Sync/SyncPage.php:235
+#: includes/admin/class-catalog.php:426
 #: admin-ui/catalog.js:478
 #: admin-ui/settings.js:142
 msgid "Name"
@@ -203,6 +203,8 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:212
 #: Admin/Commerce/CommerceScreens.php:362
+#: Admin/Lists/BookingsExport.php:108
+#: Admin/Lists/BookingsPage.php:117
 #: Admin/Records/CatalogScreens.php:79
 #: Admin/Records/CatalogScreens.php:151
 #: Admin/Records/CatalogScreens.php:276
@@ -210,9 +212,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:542
 #: Admin/Records/CatalogScreens.php:592
 #: Domain/Mailer.php:44
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-catalog.php:479
+#: includes/admin/class-catalog.php:431
 #: includes/class-frontend.php:330
 #: admin-ui/calendar.js:225
 #: admin-ui/calendar.js:276
@@ -237,7 +237,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:303
 #: Admin/Records/CatalogScreens.php:488
 #: Admin/Records/CatalogScreens.php:570
-#: includes/admin/class-catalog.php:475
+#: includes/admin/class-catalog.php:427
 msgid "Description"
 msgstr ""
 
@@ -251,12 +251,12 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:251
 #: Admin/Commerce/CommerceScreens.php:405
+#: Admin/Health/HealthPage.php:36
+#: Admin/Lists/BookingsExport.php:101
+#: Admin/Lists/BookingsPage.php:115
+#: Admin/Lists/WaitlistPage.php:80
 #: Admin/Stats/StatsPage.php:350
 #: Catalog/Tree.php:140
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-catalog.php:105
 #: includes/class-frontend.php:223
 #: includes/class-frontend.php:229
 #: admin-ui/calendar.js:221
@@ -344,10 +344,10 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:371
 #: Admin/Commerce/CommerceScreens.php:450
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-extras.php:112
+#: Admin/Lists/BookingsExport.php:107
+#: Admin/Lists/BookingsPage.php:119
+#: Admin/Lists/RatingsPage.php:104
+#: Admin/Lists/WaitlistPage.php:84
 #: includes/class-frontend.php:334
 #: admin-ui/calendar.js:229
 #: admin-ui/payments.js:191
@@ -387,13 +387,13 @@ msgid "Buyer email"
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:466
+#: Admin/Lists/BookingsExport.php:69
+#: Admin/Lists/BookingsExport.php:106
 #: Admin/Records/CustomerScreens.php:66
 #: Admin/Records/CustomerScreens.php:110
 #: Admin/Records/StaffScreens.php:48
 #: Admin/Records/StaffScreens.php:77
 #: Settings/Tabs.php:119
-#: includes/admin/class-admin.php:162
-#: includes/admin/class-admin.php:168
 #: includes/class-frontend.php:245
 #: admin-ui/calendar.js:120
 msgid "Phone"
@@ -453,8 +453,8 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:644
 #: Admin/Commerce/PaymentsPage.php:65
+#: Admin/Lists/BookingsExport.php:110
 #: Domain/Payments.php:56
-#: includes/admin/class-admin.php:168
 #: includes/class-frontend.php:331
 #: admin-ui/calendar.js:279
 msgid "Paid"
@@ -501,7 +501,7 @@ msgid "(ref. %s)"
 msgstr ""
 
 #: Admin/Commerce/PaymentsPage.php:63
-#: includes/admin/class-extras.php:106
+#: Admin/Lists/RatingsPage.php:81
 msgid "All"
 msgstr ""
 
@@ -535,7 +535,7 @@ msgstr ""
 
 #. translators: %s: record type, e.g. Staff member
 #: Admin/Crud/Engine.php:86
-#: includes/admin/class-calendars.php:328
+#: Admin/Sync/SyncPage.php:351
 #: includes/admin/class-crud.php:274
 #, php-format
 msgid "Edit: %s"
@@ -571,6 +571,615 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
+#: Admin/Health/Health.php:42
+msgid "Booking is not possible"
+msgstr ""
+
+#: Admin/Health/Health.php:43
+msgid "Needs completing / checking"
+msgstr ""
+
+#: Admin/Health/Health.php:44
+msgid "Recommendation"
+msgstr ""
+
+#: Admin/Health/Health.php:116
+msgid "Duration is missing"
+msgstr ""
+
+#: Admin/Health/Health.php:117
+msgid " – it is not filled in the price list. Fill it in here"
+msgstr ""
+
+#: Admin/Health/Health.php:118
+msgid " (it will also be written to the price list)"
+msgstr ""
+
+#: Admin/Health/Health.php:119
+msgid " or in the price list."
+msgstr ""
+
+#: Admin/Health/Health.php:124
+msgid "The rental has no item / room assigned."
+msgstr ""
+
+#: Admin/Health/Health.php:131
+msgid "No active staff member performs this service. Assign it under the staff member (What they do)."
+msgstr ""
+
+#. translators: %s: price text from the price list.
+#: Admin/Health/Health.php:143
+#, php-format
+msgid "The price in the price list is not a number (\"%s\"). Fill in the amount the booking should use."
+msgstr ""
+
+#: Admin/Health/Health.php:151
+msgid "The price is 0 – if the service is free, that is fine."
+msgstr ""
+
+#. translators: %s: starting price.
+#: Admin/Health/Health.php:157
+#, php-format
+msgid "The price is \"from %s\" – the booking uses this base amount."
+msgstr ""
+
+#: Admin/Health/Health.php:162
+msgid "Has no category – it will show in the \"Other\" group on the form."
+msgstr ""
+
+#: Admin/Health/Health.php:166
+msgid "The row is no longer in the price list (deleted). The service will be removed at the next sync; disconnect it if you want to keep it as a custom service."
+msgstr ""
+
+#. translators: %s: price list group name.
+#: Admin/Health/Health.php:174
+#, php-format
+msgid "The price list group \"%s\" is set to \"Do not import\" – the service is no longer updated from the price list."
+msgstr ""
+
+#: Admin/Health/Health.php:192
+msgid "The row is no longer in the price list. Deactivate or edit the add-on."
+msgstr ""
+
+#: Admin/Health/Health.php:205
+#: Admin/Health/Health.php:214
+#: Admin/Health/Health.php:239
+#: Admin/Health/HealthPage.php:41
+#: admin-ui/catalog.js:475
+msgid "Price list"
+msgstr ""
+
+#. translators: 1: number of rows, 2: list of names, 3: ellipsis if the list is truncated.
+#: Admin/Health/Health.php:207
+#, php-format
+msgid "The price list has %1$d rows not yet in bookings: %2$s%3$s. Run the sync."
+msgstr ""
+
+#: Admin/Health/Health.php:214
+msgid "The Listino (BS Cenník) plugin is an older version (no duration or write-back). Update it to 2.3 or newer."
+msgstr ""
+
+#: Admin/Health/Health.php:231
+msgid "Custom service in a category linked to the price list – it is not in the price list on the site."
+msgstr ""
+
+#: Admin/Health/Health.php:239
+msgid "The Listino plugin is active on the site – categories, services, prices and duration can be imported from it."
+msgstr ""
+
+#: Admin/Health/Health.php:249
+msgid "The add-on is not assigned to any service – the customer will not see it."
+msgstr ""
+
+#. translators: %s: price text from the price list.
+#: Admin/Health/Health.php:259
+#, php-format
+msgid "The price in the price list is not a number (\"%s\"). Fill in the amount."
+msgstr ""
+
+#: Admin/Health/Health.php:271
+msgid "A choice question needs at least two options."
+msgstr ""
+
+#. translators: %s: required answer value.
+#: Admin/Health/Health.php:282
+#, php-format
+msgid "The required answer (\"%s\") is not among the options – nobody could pass this question."
+msgstr ""
+
+#: Admin/Health/Health.php:290
+msgid "The question is not assigned to any service."
+msgstr ""
+
+#: Admin/Health/Health.php:298
+msgid "The staff member does not perform any service – set what they do."
+msgstr ""
+
+#: Admin/Health/Health.php:305
+msgid "No active staff member is set."
+msgstr ""
+
+#: Admin/Health/Health.php:306
+#: Admin/Records/CatalogScreens.php:85
+#: Admin/Records/CatalogScreens.php:179
+#: Admin/Records/StaffScreens.php:41
+#: Admin/Stats/StatsPage.php:318
+#: includes/admin/class-commerce.php:32
+msgid "Staff"
+msgstr ""
+
+#: Admin/Health/Health.php:317
+msgid "The category has no bookable service – it will not show on the form."
+msgstr ""
+
+#: Admin/Health/Health.php:327
+#: Settings/Tabs.php:128
+msgid "Booking page"
+msgstr ""
+
+#: Admin/Health/Health.php:327
+msgid "The page with the [rezervacie] form is not published – links from e-mails will not work."
+msgstr ""
+
+#: Admin/Health/HealthPage.php:37
+msgid "Add-on"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:38
+#: Admin/Lists/BookingsExport.php:103
+#: Admin/Lists/BookingsPage.php:116
+#: Admin/Lists/WaitlistPage.php:81
+#: Admin/Records/StaffScreens.php:194
+#: Admin/Records/StaffScreens.php:228
+#: Admin/Stats/StatsPage.php:320
+#: Admin/Sync/SyncPage.php:176
+#: Admin/Sync/SyncPage.php:315
+#: Domain/Mailer.php:40
+#: includes/class-frontend.php:234
+#: admin-ui/calendar.js:223
+msgid "Staff member"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:39
+#: Admin/Records/CatalogScreens.php:707
+#: Admin/Records/CatalogScreens.php:731
+msgid "Question"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:40
+#: Admin/Records/CatalogScreens.php:66
+#: Admin/Records/CatalogScreens.php:108
+#: Admin/Records/CatalogScreens.php:296
+#: includes/admin/class-catalog.php:424
+#: includes/class-frontend.php:221
+msgid "Category"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:42
+msgid "Setting"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:45
+#: Admin/Lists/RatingsPage.php:163
+#: includes/admin/class-crud.php:302
+#: admin-ui/crud.js:442
+#: admin-ui/settings.js:242
+msgid "Save"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:70
+msgid "Add to price list"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:71
+msgid "Open"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:80
+#: includes/admin/class-catalog.php:54
+#: includes/admin/class-catalog.php:204
+msgid "Check – what is missing"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:81
+msgid "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here."
+msgstr ""
+
+#: Admin/Health/HealthPage.php:86
+msgid "Everything is fine. Nothing is missing."
+msgstr ""
+
+#: Admin/Health/HealthPage.php:88
+msgid "What"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:90
+msgid "Problem"
+msgstr ""
+
+#: Admin/Health/HealthPage.php:91
+msgid "Fix"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:65
+#: Admin/Lists/BookingsExport.php:98
+msgid "ID"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:66
+#: Admin/Records/CustomerScreens.php:96
+#: includes/class-frontend.php:242
+msgid "First name"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:67
+#: Admin/Records/CustomerScreens.php:101
+#: includes/class-frontend.php:243
+#: admin-ui/calendar.js:119
+msgid "Last name"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:68
+#: Admin/Lists/BookingsExport.php:105
+#: Admin/Records/CustomerScreens.php:65
+#: Admin/Records/CustomerScreens.php:105
+#: Admin/Records/StaffScreens.php:47
+#: Admin/Records/StaffScreens.php:72
+#: includes/class-frontend.php:244
+#: admin-ui/calendar.js:121
+msgid "Email"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:70
+#: Admin/Records/CustomerScreens.php:68
+#: Admin/Records/CustomerScreens.php:115
+msgid "Tags"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:71
+#: Admin/Records/CustomerScreens.php:84
+msgid "Marketing"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:72
+#: Admin/Lists/BookingsExport.php:114
+#: Admin/Lists/BookingsPage.php:120
+#: admin-ui/payments.js:191
+msgid "Created"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:83
+#: includes/admin/class-catalog.php:463
+#: includes/admin/class-catalog.php:470
+#: includes/admin/class-catalog.php:471
+#: includes/admin/class-catalog.php:472
+msgid "yes"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:83
+#: includes/admin/class-catalog.php:463
+#: includes/admin/class-catalog.php:470
+#: includes/admin/class-catalog.php:471
+#: includes/admin/class-catalog.php:472
+msgid "no"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:99
+msgid "Start"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:100
+msgid "End"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:102
+#: Admin/Records/CatalogScreens.php:188
+#: Admin/Records/CatalogScreens.php:357
+#: Admin/Records/CatalogScreens.php:524
+#: includes/admin/class-catalog.php:436
+#: includes/admin/class-commerce.php:31
+#: includes/class-frontend.php:236
+msgid "Add-ons"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:104
+#: Admin/Lists/BookingsPage.php:114
+#: Admin/Lists/RatingsPage.php:102
+#: Admin/Lists/WaitlistPage.php:82
+#: admin-ui/calendar.js:220
+msgid "Customer"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:111
+#: Admin/Records/CustomerScreens.php:189
+#: Admin/Records/CustomerScreens.php:218
+#: Admin/Records/StaffScreens.php:223
+#: Admin/Records/StaffScreens.php:266
+#: includes/class-frontend.php:246
+#: admin-ui/calendar.js:538
+msgid "Note"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:112
+#: admin-ui/calendar.js:233
+msgid "Answers"
+msgstr ""
+
+#: Admin/Lists/BookingsExport.php:113
+#: includes/admin/class-catalog.php:442
+msgid "Source"
+msgstr ""
+
+#. translators: %s: customer name
+#. translators: %s: customer name.
+#: Admin/Lists/BookingsPage.php:78
+#: Calendar/Sync/Manager.php:555
+#: Domain/Mailer.php:119
+#, php-format
+msgid "Customer: %s"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:92
+#: Admin/Records/CustomerScreens.php:72
+#: Admin/Stats/StatsPage.php:192
+#: Admin/Stats/StatsPage.php:321
+#: Settings/Tabs.php:144
+#: includes/admin/class-admin.php:77
+#: includes/admin/class-admin.php:79
+msgid "Bookings"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:93
+#: Domain/Mailer.php:116
+#: Domain/Mailer.php:225
+#: Page/RatingPage.php:118
+#: includes/admin/class-calendar.php:22
+#: includes/class-frontend.php:267
+#: admin-ui/calendar.js:92
+#: admin-ui/calendar.js:516
+msgid "New booking"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:95
+#: Admin/Records/CustomerScreens.php:52
+msgid "Export CSV"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:102
+#: Admin/Records/StaffScreens.php:186
+#: Admin/Records/StaffScreens.php:244
+#: Admin/Stats/StatsPage.php:126
+msgid "From"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:103
+#: Admin/Records/StaffScreens.php:190
+#: Admin/Records/StaffScreens.php:250
+#: Admin/Stats/StatsPage.php:127
+msgid "To"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:104
+msgid "All statuses"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:105
+#: admin-ui/calendar.js:375
+msgid "All staff members"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:106
+msgid "All services"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:107
+msgid "Name, email, phone"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:108
+msgid "Filter"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:109
+msgid "Clear filter"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:113
+msgid "Date & time"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:118
+#: Domain/Stripe.php:111
+#: includes/class-frontend.php:307
+msgid "Payment"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:124
+msgid "No bookings for the selected filter."
+msgstr ""
+
+#. translators: %d: number of items
+#: Admin/Lists/BookingsPage.php:126
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: voucher amount
+#: Admin/Lists/BookingsPage.php:164
+#, php-format
+msgid "voucher −%s"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:190
+msgid "Confirm"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:193
+msgid "Showed up"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:194
+#: Domain/Booking.php:41
+msgid "No-show"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:196
+#: includes/admin/class-crud.php:243
+#: admin-ui/crud.js:323
+msgid "Edit"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:214
+msgid "paid"
+msgstr ""
+
+#. translators: %s: remaining amount due
+#: Admin/Lists/BookingsPage.php:219
+#, php-format
+msgid "due %s"
+msgstr ""
+
+#: Admin/Lists/BookingsPage.php:223
+msgid "on site"
+msgstr ""
+
+#. translators: %d: number of reviews
+#: Admin/Lists/RatingsPage.php:51
+#: Page/RatingPage.php:171
+#, php-format
+msgid "%d review"
+msgid_plural "%d reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Admin/Lists/RatingsPage.php:56
+#: Admin/Lists/WaitlistPage.php:47
+msgctxt "settings link"
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: link to the Settings page
+#: Admin/Lists/RatingsPage.php:61
+#, php-format
+msgid "Collecting reviews is turned off. Turn it on in %s."
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:69
+msgid "Reply saved."
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:73
+#: Admin/Stats/StatsPage.php:353
+msgid "Average"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:90
+msgid "Reviews"
+msgstr ""
+
+#. translators: 1: shortcode, 2: example attributes
+#: Admin/Lists/RatingsPage.php:95
+#, php-format
+msgid "Add it to the website with the shortcode %1$s (optionally %2$s)."
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:101
+msgid "Review"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:103
+msgid "Visit"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:108
+msgid "No reviews yet."
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:146
+msgid "Publish"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:149
+msgid "Hide"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:153
+#: Admin/Lists/WaitlistPage.php:72
+#: Admin/Sync/SyncPage.php:116
+#: includes/admin/class-crud.php:244
+#: admin-ui/crud.js:332
+msgid "Delete"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:154
+msgid "Delete this review?"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:161
+msgid "Edit reply"
+msgstr ""
+
+#: Admin/Lists/RatingsPage.php:161
+msgid "Reply"
+msgstr ""
+
+#. translators: %s: reply text
+#: Admin/Lists/RatingsPage.php:165
+#, php-format
+msgid "Reply: %s"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:39
+msgid "Waiting"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:40
+msgid "Notified"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:41
+msgctxt "waitlist status"
+msgid "Expired"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:42
+msgid "Booked"
+msgstr ""
+
+#. translators: %s: link to the Settings page
+#: Admin/Lists/WaitlistPage.php:52
+#, php-format
+msgid "The waitlist is turned off. Turn it on in %s."
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:66
+msgid "anyone"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:76
+#: Settings/Tabs.php:187
+msgid "Waitlist (substitutes)"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:79
+#: admin-ui/calendar.js:387
+msgid "Day"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:83
+msgid "Contact"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:85
+msgid "Signed up"
+msgstr ""
+
+#: Admin/Lists/WaitlistPage.php:89
+msgid "No one is waiting."
+msgstr ""
+
 #: Admin/Records/CatalogScreens.php:43
 #: Admin/Records/CatalogScreens.php:463
 #: Admin/Records/CatalogScreens.php:638
@@ -581,7 +1190,7 @@ msgstr ""
 
 #: Admin/Records/CatalogScreens.php:44
 #: Domain/Vouchers.php:349
-#: includes/admin/class-catalog.php:502
+#: includes/admin/class-catalog.php:454
 msgid "service"
 msgstr ""
 
@@ -594,15 +1203,6 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:51
 #: Admin/Records/CatalogScreens.php:435
 msgid "Services & categories"
-msgstr ""
-
-#: Admin/Records/CatalogScreens.php:66
-#: Admin/Records/CatalogScreens.php:108
-#: Admin/Records/CatalogScreens.php:296
-#: includes/admin/class-catalog.php:109
-#: includes/admin/class-catalog.php:472
-#: includes/class-frontend.php:221
-msgid "Category"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:73
@@ -625,22 +1225,13 @@ msgstr ""
 
 #: Admin/Records/CatalogScreens.php:83
 #: Admin/Records/CatalogScreens.php:170
-#: includes/admin/class-catalog.php:482
+#: includes/admin/class-catalog.php:434
 msgid "Capacity"
-msgstr ""
-
-#: Admin/Records/CatalogScreens.php:85
-#: Admin/Records/CatalogScreens.php:179
-#: Admin/Records/StaffScreens.php:41
-#: Admin/Stats/StatsPage.php:318
-#: includes/admin/class-commerce.php:32
-#: includes/class-health.php:195
-msgid "Staff"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:92
 #: Admin/Records/CatalogScreens.php:285
-#: includes/admin/class-catalog.php:487
+#: includes/admin/class-catalog.php:439
 msgid "Auto-confirm"
 msgstr ""
 
@@ -684,22 +1275,12 @@ msgstr ""
 msgid "Applies to staff members with manually selected services. Others are assigned services based on the \"What they do\" rule on their profile."
 msgstr ""
 
-#: Admin/Records/CatalogScreens.php:188
-#: Admin/Records/CatalogScreens.php:357
-#: Admin/Records/CatalogScreens.php:524
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-catalog.php:484
-#: includes/admin/class-commerce.php:31
-#: includes/class-frontend.php:236
-msgid "Add-ons"
-msgstr ""
-
 #: Admin/Records/CatalogScreens.php:193
 msgid "Add-ons scoped to \"all services\" are offered even without being checked."
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:197
-#: includes/admin/class-catalog.php:485
+#: includes/admin/class-catalog.php:437
 msgid "Rooms / equipment"
 msgstr ""
 
@@ -755,7 +1336,7 @@ msgstr ""
 
 #: Admin/Records/CatalogScreens.php:261
 #: Admin/Stats/StatsPage.php:355
-#: includes/admin/class-catalog.php:502
+#: includes/admin/class-catalog.php:454
 #: admin-ui/catalog.js:96
 msgid "rental"
 msgstr ""
@@ -777,7 +1358,7 @@ msgid "Cleanup after"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:342
-#: includes/admin/class-catalog.php:481
+#: includes/admin/class-catalog.php:433
 msgid "Deposit"
 msgstr ""
 
@@ -829,7 +1410,7 @@ msgstr ""
 
 #: Admin/Records/CatalogScreens.php:447
 #: Admin/Records/Support.php:143
-#: includes/admin/class-catalog.php:521
+#: includes/admin/class-catalog.php:473
 #: admin-ui/catalog.js:95
 #: admin-ui/catalog.js:125
 #: admin-ui/catalog.js:141
@@ -910,16 +1491,10 @@ msgstr ""
 msgid "Questions the customer fills in when booking a service or rental: open-ended (text, number, date), choice-based (list, radio, checkbox, yes/no), and verification questions – confirmation via checkbox, or a choice question with a required answer (a different answer stops the booking and shows the customer your message)."
 msgstr ""
 
-#: Admin/Records/CatalogScreens.php:707
-#: Admin/Records/CatalogScreens.php:731
-#: includes/admin/class-catalog.php:108
-msgid "Question"
-msgstr ""
-
 #: Admin/Records/CatalogScreens.php:709
 #: Admin/Records/CatalogScreens.php:736
-#: includes/admin/class-calendars.php:279
-#: includes/admin/class-catalog.php:471
+#: Admin/Sync/SyncPage.php:175
+#: includes/admin/class-catalog.php:423
 msgid "Type"
 msgstr ""
 
@@ -989,40 +1564,8 @@ msgstr ""
 msgid "customer"
 msgstr ""
 
-#: Admin/Records/CustomerScreens.php:52
-#: includes/admin/class-bookings.php:70
-msgid "Export CSV"
-msgstr ""
-
 #: Admin/Records/CustomerScreens.php:62
 msgid "blocked"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:65
-#: Admin/Records/CustomerScreens.php:105
-#: Admin/Records/StaffScreens.php:47
-#: Admin/Records/StaffScreens.php:72
-#: includes/admin/class-admin.php:162
-#: includes/admin/class-admin.php:168
-#: includes/class-frontend.php:244
-#: admin-ui/calendar.js:121
-msgid "Email"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:68
-#: Admin/Records/CustomerScreens.php:115
-#: includes/admin/class-admin.php:162
-msgid "Tags"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:72
-#: Admin/Stats/StatsPage.php:192
-#: Admin/Stats/StatsPage.php:321
-#: Settings/Tabs.php:144
-#: includes/admin/class-admin.php:78
-#: includes/admin/class-admin.php:80
-#: includes/admin/class-bookings.php:58
-msgid "Bookings"
 msgstr ""
 
 #. translators: %d: number of no-shows
@@ -1031,26 +1574,8 @@ msgstr ""
 msgid "%d× no-show"
 msgstr ""
 
-#: Admin/Records/CustomerScreens.php:84
-#: includes/admin/class-admin.php:162
-msgid "Marketing"
-msgstr ""
-
 #: Admin/Records/CustomerScreens.php:87
 msgid "History"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:96
-#: includes/admin/class-admin.php:162
-#: includes/class-frontend.php:242
-msgid "First name"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:101
-#: includes/admin/class-admin.php:162
-#: includes/class-frontend.php:243
-#: admin-ui/calendar.js:119
-msgid "Last name"
 msgstr ""
 
 #. translators: %s: link to the Customer tags page
@@ -1087,16 +1612,6 @@ msgstr ""
 
 #: Admin/Records/CustomerScreens.php:179
 msgid "Tag"
-msgstr ""
-
-#: Admin/Records/CustomerScreens.php:189
-#: Admin/Records/CustomerScreens.php:218
-#: Admin/Records/StaffScreens.php:223
-#: Admin/Records/StaffScreens.php:266
-#: includes/admin/class-admin.php:168
-#: includes/class-frontend.php:246
-#: admin-ui/calendar.js:538
-msgid "Note"
 msgstr ""
 
 #: Admin/Records/CustomerScreens.php:190
@@ -1139,7 +1654,7 @@ msgid "Working hours"
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:58
-#: includes/admin/class-catalog.php:521
+#: includes/admin/class-catalog.php:473
 msgid "custom"
 msgstr ""
 
@@ -1194,35 +1709,6 @@ msgstr ""
 
 #: Admin/Records/StaffScreens.php:183
 msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day."
-msgstr ""
-
-#: Admin/Records/StaffScreens.php:186
-#: Admin/Records/StaffScreens.php:244
-#: Admin/Stats/StatsPage.php:126
-#: includes/admin/class-bookings.php:83
-msgid "From"
-msgstr ""
-
-#: Admin/Records/StaffScreens.php:190
-#: Admin/Records/StaffScreens.php:250
-#: Admin/Stats/StatsPage.php:127
-#: includes/admin/class-bookings.php:84
-msgid "To"
-msgstr ""
-
-#: Admin/Records/StaffScreens.php:194
-#: Admin/Records/StaffScreens.php:228
-#: Admin/Stats/StatsPage.php:320
-#: Domain/Mailer.php:40
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-calendars.php:280
-#: includes/admin/class-calendars.php:395
-#: includes/admin/class-catalog.php:107
-#: includes/class-frontend.php:234
-#: admin-ui/calendar.js:223
-msgid "Staff member"
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:197
@@ -1350,7 +1836,7 @@ msgid "This year"
 msgstr ""
 
 #: Admin/Stats/StatsPage.php:120
-#: includes/admin/class-admin.php:93
+#: includes/admin/class-admin.php:94
 #: admin-ui/stats.js:91
 msgid "Statistics"
 msgstr ""
@@ -1480,11 +1966,6 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-#: Admin/Stats/StatsPage.php:353
-#: includes/admin/class-extras.php:88
-msgid "Average"
-msgstr ""
-
 #: Admin/Stats/StatsPage.php:378
 msgctxt "weekday abbreviation"
 msgid "Mon"
@@ -1536,6 +2017,237 @@ msgstr ""
 
 #: Admin/Stats/StatsPage.php:440
 msgid "Top customers"
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:58
+#: Calendar/Sync/Manager.php:187
+msgid "Unknown calendar type."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:67
+msgid "Enter a valid address (https://…)."
+msgstr ""
+
+#. translators: %s: error message.
+#: Admin/Sync/SyncActions.php:96
+#, php-format
+msgid "%s The connection is saved as disabled."
+msgstr ""
+
+#. translators: %s: result of the immediate sync, or empty string.
+#: Admin/Sync/SyncActions.php:103
+#, php-format
+msgid "Saved. %s"
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:115
+msgid "The connection is deleted. Events already written to the external calendar remain there."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:131
+msgid "The connection does not exist."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:157
+msgid "Google app credentials are saved."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:169
+msgid "First save the Google app's Client ID and Client Secret."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:198
+msgid "The account has more than one calendar – choose one and save again."
+msgstr ""
+
+#: Admin/Sync/SyncActions.php:200
+msgid "No calendar was found on the account."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:49
+#: includes/admin/class-calendars.php:40
+msgid "Calendar sync"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:91
+msgid "bookings → calendar"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:94
+msgid "events → blocked time"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:97
+msgid "move/delete → booking"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:104
+msgid "disabled"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:108
+#: Admin/Sync/SyncPage.php:310
+msgid "Everyone (entire business)"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:113
+#: includes/admin/class-catalog.php:203
+msgid "Sync now"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:118
+msgid "Delete this connection?"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:125
+#: includes/admin/class-admin.php:79
+msgid "All bookings"
+msgstr ""
+
+#. translators: %1$s: opening link tag to Google Cloud Console, %2$s: closing link tag.
+#: Admin/Sync/SyncPage.php:140
+#, php-format
+msgid "For Google Calendar, create an OAuth client of type \"Web application\" in %1$sGoogle Cloud Console%2$s, enable the Google Calendar API, and add this address to the allowed redirect URIs:"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:151
+msgid "Bookings are written to connected calendars, and their events block available time slots. Sync runs every 15 minutes; a booking is usually written within a minute."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:158
+msgid "Add CalDAV calendar"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:163
+msgid "Add .ics subscription feed"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:170
+msgid "Connect Google Calendar (Gmail)"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:177
+#: includes/admin/class-catalog.php:137
+msgid "Direction"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:178
+msgid "Last sync"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:182
+msgid "No calendar connected yet."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:184
+msgid "Google App"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:202
+msgid "Saved – fill in only to change it."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:205
+msgid "Save app credentials"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:208
+msgid "Booking subscription (.ics)"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:209
+msgid "Add these secret addresses to any calendar as a subscription (Outlook, Apple, Google, Thunderbird). The calendar fetches bookings itself, usually with a delay of a few hours; changes made there are not sent back."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:245
+msgid "– select a calendar –"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:249
+msgid "Calendars found"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:255
+#: Settings/Tabs.php:115
+msgid "Address"
+msgstr ""
+
+#. translators: %1$s: Nextcloud server address example, %2$s: iCloud server address example, %3$s: Fastmail server address example.
+#: Admin/Sync/SyncPage.php:265
+#, php-format
+msgid "Address of the calendar, the account, or just the server – calendars are found automatically. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:274
+msgid "User"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:282
+msgid "Password"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:290
+msgid "Password is saved – fill in only to change it."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:291
+msgid "We recommend an app password, not your main account password."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:295
+msgid ".ics address"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:302
+msgid "Secret calendar address in iCal format (Outlook: Share calendar → ICS, Google: Secret address in iCal format)."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:319
+msgid "Only this staff member's bookings go into the calendar, and events from the calendar only block their time slots."
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:334
+msgid "Write bookings to the calendar"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:335
+msgid "Apply a moved or deleted booking event in the calendar to the booking (the customer gets an email)"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:341
+msgid "Include the customer's name and contact details in the event"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:344
+msgid "Events from the calendar block available time slots"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:345
+msgid "Connection is enabled"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:346
+msgid "Sync"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:353
+#, php-format
+msgid "New connection: %s"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:360
+msgid "Save and verify connection"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:361
+msgid "← Back to list"
+msgstr ""
+
+#: Admin/Sync/SyncPage.php:380
+#: Admin/Sync/SyncPage.php:386
+#: includes/admin/class-admin.php:78
+#: includes/admin/class-calendar.php:22
+msgid "Calendar"
 msgstr ""
 
 #: Api/AdminApi.php:105
@@ -1751,11 +2463,13 @@ msgstr ""
 #: admin-ui/catalog.js:430
 #: admin-ui/crud.js:218
 #: admin-ui/crud.js:552
+#: admin-ui/lists.js:144
 #: admin-ui/payments.js:167
 #: admin-ui/payments.js:208
 #: admin-ui/settings.js:293
 #: admin-ui/settings.js:325
 #: admin-ui/stats.js:249
+#: admin-ui/sync.js:106
 msgid "unknown error"
 msgstr ""
 
@@ -1781,11 +2495,6 @@ msgstr ""
 
 #: Calendar/Sync/Manager.php:63
 msgid "ICS subscription feed (read-only)"
-msgstr ""
-
-#: Calendar/Sync/Manager.php:187
-#: includes/admin/class-calendars.php:89
-msgid "Unknown calendar type."
 msgstr ""
 
 #: Calendar/Sync/Manager.php:353
@@ -1818,15 +2527,6 @@ msgstr ""
 #: Calendar/Sync/Manager.php:514
 #, php-format
 msgid "%s – bookings"
-msgstr ""
-
-#. translators: %s: customer name.
-#. translators: %s: customer name
-#: Calendar/Sync/Manager.php:555
-#: Domain/Mailer.php:119
-#: includes/admin/class-bookings.php:80
-#, php-format
-msgid "Customer: %s"
 msgstr ""
 
 #. translators: %s: customer phone number.
@@ -1971,11 +2671,6 @@ msgstr ""
 
 #: Domain/Booking.php:40
 msgid "Completed"
-msgstr ""
-
-#: Domain/Booking.php:41
-#: includes/admin/class-bookings.php:114
-msgid "No-show"
 msgstr ""
 
 #: Domain/Booking.php:42
@@ -2401,17 +3096,6 @@ msgstr ""
 msgid "New booking (awaiting confirmation)"
 msgstr ""
 
-#: Domain/Mailer.php:116
-#: Domain/Mailer.php:225
-#: Page/RatingPage.php:118
-#: includes/admin/class-bookings.php:58
-#: includes/admin/class-calendar.php:22
-#: includes/class-frontend.php:267
-#: admin-ui/calendar.js:92
-#: admin-ui/calendar.js:516
-msgid "New booking"
-msgstr ""
-
 #. translators: %s: e-mail address.
 #: Domain/Mailer.php:121
 #, php-format
@@ -2677,12 +3361,6 @@ msgstr ""
 msgid "Payment has already been processed."
 msgstr ""
 
-#: Domain/Stripe.php:111
-#: includes/admin/class-bookings.php:101
-#: includes/class-frontend.php:307
-msgid "Payment"
-msgstr ""
-
 #: Domain/Stripe.php:117
 msgid "Booking is no longer valid."
 msgstr ""
@@ -2835,16 +3513,6 @@ msgstr ""
 msgid "Submit rating"
 msgstr ""
 
-#. translators: %d: number of reviews
-#: Page/RatingPage.php:171
-#: includes/admin/class-extras.php:90
-#: includes/admin/class-extras.php:94
-#, php-format
-msgid "%d review"
-msgid_plural "%d reviews"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: 1: voucher code, 2: business name.
 #: Page/VoucherPage.php:68
 #, php-format
@@ -2919,18 +3587,8 @@ msgstr ""
 msgid "Business name"
 msgstr ""
 
-#: Settings/Tabs.php:115
-#: includes/admin/class-calendars.php:350
-msgid "Address"
-msgstr ""
-
 #: Settings/Tabs.php:123
 msgid "Business email"
-msgstr ""
-
-#: Settings/Tabs.php:128
-#: includes/class-health.php:207
-msgid "Booking page"
 msgstr ""
 
 #: Settings/Tabs.php:131
@@ -2979,11 +3637,6 @@ msgstr ""
 
 #: Settings/Tabs.php:182
 msgid "Phone required"
-msgstr ""
-
-#: Settings/Tabs.php:187
-#: includes/admin/class-bookings.php:200
-msgid "Waitlist (substitutes)"
 msgstr ""
 
 #: Settings/Tabs.php:189
@@ -3335,7 +3988,7 @@ msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
 msgstr ""
 
 #: Settings/Tabs.php:569
-#: includes/admin/class-admin.php:91
+#: includes/admin/class-admin.php:92
 msgid "Ratings"
 msgstr ""
 
@@ -3603,492 +4256,76 @@ msgstr ""
 msgid "Parmigiana"
 msgstr ""
 
-#: includes/admin/class-admin.php:73
+#: includes/admin/class-admin.php:72
 msgid "My calendar"
-msgstr ""
-
-#: includes/admin/class-admin.php:79
-#: includes/admin/class-calendar.php:22
-#: includes/admin/class-calendars.php:380
-#: includes/admin/class-calendars.php:383
-msgid "Calendar"
-msgstr ""
-
-#: includes/admin/class-admin.php:80
-#: includes/admin/class-calendars.php:455
-msgid "All bookings"
 msgstr ""
 
 #: includes/admin/class-admin.php:89
 msgid "Waitlist"
 msgstr ""
 
-#: includes/admin/class-admin.php:97
+#: includes/admin/class-admin.php:98
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:140
-#: includes/admin/class-admin.php:153
-#: includes/admin/class-catalog.php:302
-#: includes/admin/class-catalog.php:336
-#: includes/admin/class-catalog.php:348
-#: includes/admin/class-catalog.php:365
-#: includes/admin/class-catalog.php:423
-#: includes/admin/class-catalog.php:537
+#: includes/admin/class-admin.php:142
+#: includes/admin/class-catalog.php:254
+#: includes/admin/class-catalog.php:288
+#: includes/admin/class-catalog.php:300
+#: includes/admin/class-catalog.php:317
+#: includes/admin/class-catalog.php:375
+#: includes/admin/class-catalog.php:489
 #: includes/admin/class-crud.php:167
 msgid "Insufficient permissions."
-msgstr ""
-
-#: includes/admin/class-admin.php:162
-#: includes/admin/class-admin.php:168
-msgid "ID"
-msgstr ""
-
-#: includes/admin/class-admin.php:162
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: admin-ui/payments.js:191
-msgid "Created"
-msgstr ""
-
-#: includes/admin/class-admin.php:164
-#: includes/admin/class-catalog.php:511
-#: includes/admin/class-catalog.php:518
-#: includes/admin/class-catalog.php:519
-#: includes/admin/class-catalog.php:520
-msgid "yes"
-msgstr ""
-
-#: includes/admin/class-admin.php:164
-#: includes/admin/class-catalog.php:511
-#: includes/admin/class-catalog.php:518
-#: includes/admin/class-catalog.php:519
-#: includes/admin/class-catalog.php:520
-msgid "no"
-msgstr ""
-
-#: includes/admin/class-admin.php:168
-msgid "Start"
-msgstr ""
-
-#: includes/admin/class-admin.php:168
-msgid "End"
-msgstr ""
-
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-extras.php:112
-#: admin-ui/calendar.js:220
-msgid "Customer"
-msgstr ""
-
-#: includes/admin/class-admin.php:168
-#: admin-ui/calendar.js:233
-msgid "Answers"
-msgstr ""
-
-#: includes/admin/class-admin.php:168
-#: includes/admin/class-catalog.php:490
-msgid "Source"
-msgstr ""
-
-#: includes/admin/class-bookings.php:85
-msgid "All statuses"
-msgstr ""
-
-#: includes/admin/class-bookings.php:89
-#: admin-ui/calendar.js:375
-msgid "All staff members"
-msgstr ""
-
-#: includes/admin/class-bookings.php:93
-msgid "All services"
-msgstr ""
-
-#: includes/admin/class-bookings.php:98
-msgid "Name, email, phone"
-msgstr ""
-
-#: includes/admin/class-bookings.php:99
-msgid "Filter"
-msgstr ""
-
-#: includes/admin/class-bookings.php:99
-msgid "Clear filter"
-msgstr ""
-
-#: includes/admin/class-bookings.php:101
-msgid "Date & time"
-msgstr ""
-
-#: includes/admin/class-bookings.php:103
-msgid "No bookings for the selected filter."
-msgstr ""
-
-#: includes/admin/class-bookings.php:109
-msgid "Confirm"
-msgstr ""
-
-#: includes/admin/class-bookings.php:113
-msgid "Showed up"
-msgstr ""
-
-#: includes/admin/class-bookings.php:117
-#: includes/admin/class-crud.php:243
-#: admin-ui/crud.js:323
-msgid "Edit"
-msgstr ""
-
-#. translators: %s: voucher amount
-#: includes/admin/class-bookings.php:135
-#, php-format
-msgid "voucher −%s"
-msgstr ""
-
-#. translators: %d: number of items
-#: includes/admin/class-bookings.php:148
-#, php-format
-msgid "%d item"
-msgid_plural "%d items"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/class-bookings.php:175
-msgid "paid"
-msgstr ""
-
-#. translators: %s: remaining amount due
-#: includes/admin/class-bookings.php:179
-#, php-format
-msgid "due %s"
-msgstr ""
-
-#: includes/admin/class-bookings.php:181
-msgid "on site"
-msgstr ""
-
-#: includes/admin/class-bookings.php:195
-msgid "Waiting"
-msgstr ""
-
-#: includes/admin/class-bookings.php:196
-msgid "Notified"
-msgstr ""
-
-#: includes/admin/class-bookings.php:197
-msgctxt "waitlist status"
-msgid "Expired"
-msgstr ""
-
-#: includes/admin/class-bookings.php:198
-msgid "Booked"
-msgstr ""
-
-#. translators: %s: link to the Settings page
-#: includes/admin/class-bookings.php:205
-#, php-format
-msgid "The waitlist is turned off. Turn it on in %s."
-msgstr ""
-
-#: includes/admin/class-bookings.php:206
-#: includes/admin/class-extras.php:80
-msgctxt "settings link"
-msgid "Settings"
-msgstr ""
-
-#: includes/admin/class-bookings.php:210
-#: admin-ui/calendar.js:387
-msgid "Day"
-msgstr ""
-
-#: includes/admin/class-bookings.php:210
-msgid "Contact"
-msgstr ""
-
-#: includes/admin/class-bookings.php:210
-msgid "Signed up"
-msgstr ""
-
-#: includes/admin/class-bookings.php:212
-msgid "No one is waiting."
-msgstr ""
-
-#: includes/admin/class-bookings.php:219
-msgid "anyone"
-msgstr ""
-
-#: includes/admin/class-bookings.php:226
-#: includes/admin/class-calendars.php:309
-#: includes/admin/class-crud.php:244
-#: includes/admin/class-extras.php:131
-#: admin-ui/crud.js:332
-msgid "Delete"
 msgstr ""
 
 #: includes/admin/class-calendar.php:25
 msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
 msgstr ""
 
-#: includes/admin/class-calendars.php:44
-#: includes/admin/class-calendars.php:55
-msgid "Calendar sync"
-msgstr ""
-
-#: includes/admin/class-calendars.php:100
-msgid "Enter a valid address (https://…)."
-msgstr ""
-
-#: includes/admin/class-calendars.php:136
-msgid "The account has more than one calendar – choose one and save again."
-msgstr ""
-
-#: includes/admin/class-calendars.php:138
-msgid "No calendar was found on the account."
-msgstr ""
-
-#. translators: %s: error message.
-#: includes/admin/class-calendars.php:151
-#, php-format
-msgid "%s The connection is saved as disabled."
-msgstr ""
-
-#. translators: %s: result of the immediate sync, or empty string.
-#: includes/admin/class-calendars.php:155
-#, php-format
-msgid "Saved. %s"
-msgstr ""
-
-#: includes/admin/class-calendars.php:166
-msgid "The connection is deleted. Events already written to the external calendar remain there."
-msgstr ""
-
-#: includes/admin/class-calendars.php:178
-msgid "The connection does not exist."
-msgstr ""
-
-#: includes/admin/class-calendars.php:201
-msgid "Google app credentials are saved."
-msgstr ""
-
-#: includes/admin/class-calendars.php:211
-msgid "First save the Google app's Client ID and Client Secret."
-msgstr ""
-
-#: includes/admin/class-calendars.php:225
-#: includes/admin/class-calendars.php:510
+#: includes/admin/class-calendars.php:60
 msgid "You do not have permission."
 msgstr ""
 
-#: includes/admin/class-calendars.php:236
+#: includes/admin/class-calendars.php:71
 msgid "The Google sign-in expired or is invalid – try again."
 msgstr ""
 
-#: includes/admin/class-calendars.php:243
+#: includes/admin/class-calendars.php:78
 #, php-format
 msgid "Google did not grant access (%s)."
 msgstr ""
 
-#: includes/admin/class-calendars.php:244
+#: includes/admin/class-calendars.php:79
 msgid "Google did not grant access."
 msgstr ""
 
-#: includes/admin/class-calendars.php:255
+#: includes/admin/class-calendars.php:90
 msgid "Google Calendar"
 msgstr ""
 
-#: includes/admin/class-calendars.php:266
+#: includes/admin/class-calendars.php:101
 msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
 msgstr ""
 
-#: includes/admin/class-calendars.php:275
-msgid "Bookings are written to connected calendars, and their events block available time slots. Sync runs every 15 minutes; a booking is usually written within a minute."
-msgstr ""
-
-#: includes/admin/class-calendars.php:276
-msgid "Add CalDAV calendar"
-msgstr ""
-
-#: includes/admin/class-calendars.php:277
-msgid "Add .ics subscription feed"
-msgstr ""
-
-#: includes/admin/class-calendars.php:278
-msgid "Connect Google Calendar (Gmail)"
-msgstr ""
-
-#: includes/admin/class-calendars.php:280
-#: includes/admin/class-catalog.php:185
-msgid "Direction"
-msgstr ""
-
-#: includes/admin/class-calendars.php:281
-msgid "Last sync"
-msgstr ""
-
-#: includes/admin/class-calendars.php:284
-msgid "No calendar connected yet."
-msgstr ""
-
-#: includes/admin/class-calendars.php:289
-msgid "bookings → calendar"
-msgstr ""
-
-#: includes/admin/class-calendars.php:292
-msgid "events → blocked time"
-msgstr ""
-
-#: includes/admin/class-calendars.php:295
-msgid "move/delete → booking"
-msgstr ""
-
-#: includes/admin/class-calendars.php:298
-msgid "disabled"
-msgstr ""
-
-#: includes/admin/class-calendars.php:300
-#: includes/admin/class-calendars.php:390
-msgid "Everyone (entire business)"
-msgstr ""
-
-#: includes/admin/class-calendars.php:307
-#: includes/admin/class-catalog.php:251
-msgid "Sync now"
-msgstr ""
-
-#: includes/admin/class-calendars.php:309
-msgid "Delete this connection?"
-msgstr ""
-
-#: includes/admin/class-calendars.php:330
-#, php-format
-msgid "New connection: %s"
-msgstr ""
-
-#: includes/admin/class-calendars.php:343
-msgid "– select a calendar –"
-msgstr ""
-
-#: includes/admin/class-calendars.php:347
-msgid "Calendars found"
-msgstr ""
-
-#. translators: %1$s: Nextcloud server address example, %2$s: iCloud server address example, %3$s: Fastmail server address example.
-#: includes/admin/class-calendars.php:355
-#, php-format
-msgid "Address of the calendar, the account, or just the server – calendars are found automatically. Nextcloud: %1$s, iCloud: %2$s, Fastmail: %3$s."
-msgstr ""
-
-#: includes/admin/class-calendars.php:362
-msgid "User"
-msgstr ""
-
-#: includes/admin/class-calendars.php:364
-msgid "Password"
-msgstr ""
-
-#: includes/admin/class-calendars.php:366
-msgid "Password is saved – fill in only to change it."
-msgstr ""
-
-#: includes/admin/class-calendars.php:366
-msgid "We recommend an app password, not your main account password."
-msgstr ""
-
-#: includes/admin/class-calendars.php:370
-msgid ".ics address"
-msgstr ""
-
-#: includes/admin/class-calendars.php:372
-msgid "Secret calendar address in iCal format (Outlook: Share calendar → ICS, Google: Secret address in iCal format)."
-msgstr ""
-
-#: includes/admin/class-calendars.php:396
-msgid "Only this staff member's bookings go into the calendar, and events from the calendar only block their time slots."
-msgstr ""
-
-#: includes/admin/class-calendars.php:400
-msgid "Write bookings to the calendar"
-msgstr ""
-
-#: includes/admin/class-calendars.php:401
-msgid "Apply a moved or deleted booking event in the calendar to the booking (the customer gets an email)"
-msgstr ""
-
-#: includes/admin/class-calendars.php:402
-msgid "Include the customer's name and contact details in the event"
-msgstr ""
-
-#: includes/admin/class-calendars.php:404
-msgid "Events from the calendar block available time slots"
-msgstr ""
-
-#: includes/admin/class-calendars.php:405
-msgid "Connection is enabled"
-msgstr ""
-
-#: includes/admin/class-calendars.php:406
-msgid "Sync"
-msgstr ""
-
-#: includes/admin/class-calendars.php:408
-msgid "Save and verify connection"
-msgstr ""
-
-#: includes/admin/class-calendars.php:409
-msgid "← Back to list"
-msgstr ""
-
-#. translators: %1$s: opening link tag to Google Cloud Console, %2$s: closing link tag.
-#: includes/admin/class-calendars.php:419
-#, php-format
-msgid "For Google Calendar, create an OAuth client of type \"Web application\" in %1$sGoogle Cloud Console%2$s, enable the Google Calendar API, and add this address to the allowed redirect URIs:"
-msgstr ""
-
-#: includes/admin/class-calendars.php:423
-msgid "Google App"
-msgstr ""
-
-#: includes/admin/class-calendars.php:441
-msgid "Saved – fill in only to change it."
-msgstr ""
-
-#: includes/admin/class-calendars.php:444
-msgid "Save app credentials"
-msgstr ""
-
-#: includes/admin/class-calendars.php:452
-msgid "Booking subscription (.ics)"
-msgstr ""
-
-#: includes/admin/class-calendars.php:453
-msgid "Add these secret addresses to any calendar as a subscription (Outlook, Apple, Google, Thunderbird). The calendar fetches bookings itself, usually with a delay of a few hours; changes made there are not sent back."
-msgstr ""
-
-#: includes/admin/class-catalog.php:49
-#: includes/admin/class-catalog.php:169
+#: includes/admin/class-catalog.php:48
+#: includes/admin/class-catalog.php:121
 #: admin-ui/catalog.js:451
 msgid "Services and categories"
 msgstr ""
 
-#: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:113
-#: includes/admin/class-catalog.php:252
-msgid "Check – what is missing"
-msgstr ""
-
-#: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:179
+#: includes/admin/class-catalog.php:54
+#: includes/admin/class-catalog.php:131
 msgid "Check"
 msgstr ""
 
 #: includes/admin/class-catalog.php:56
-#: includes/admin/class-catalog.php:160
+#: includes/admin/class-catalog.php:112
 msgid "Price list connection"
 msgstr ""
 
 #: includes/admin/class-catalog.php:58
-#: includes/admin/class-catalog.php:390
+#: includes/admin/class-catalog.php:342
 msgid "Import and export"
 msgstr ""
 
@@ -4100,281 +4337,228 @@ msgstr ""
 msgid "Editing services needs JavaScript."
 msgstr ""
 
-#: includes/admin/class-catalog.php:106
-msgid "Add-on"
-msgstr ""
-
-#. translators: 1: number of rows, 2: list of names, 3: ellipsis if the list is truncated.
-#: includes/admin/class-catalog.php:110
-#: includes/class-health.php:145
-#: includes/class-health.php:148
-#: includes/class-health.php:159
-#: admin-ui/catalog.js:475
-msgid "Price list"
-msgstr ""
-
-#: includes/admin/class-catalog.php:111
-msgid "Setting"
-msgstr ""
-
-#: includes/admin/class-catalog.php:114
-msgid "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here."
-msgstr ""
-
-#: includes/admin/class-catalog.php:116
-msgid "Everything is fine. Nothing is missing."
-msgstr ""
-
-#: includes/admin/class-catalog.php:125
-msgid "What"
-msgstr ""
-
-#: includes/admin/class-catalog.php:125
-msgid "Problem"
-msgstr ""
-
-#: includes/admin/class-catalog.php:125
-msgid "Fix"
-msgstr ""
-
-#: includes/admin/class-catalog.php:136
-#: includes/admin/class-crud.php:302
-#: includes/admin/class-extras.php:133
-#: admin-ui/crud.js:442
-#: admin-ui/settings.js:242
-msgid "Save"
-msgstr ""
-
-#: includes/admin/class-catalog.php:139
-msgid "Add to price list"
-msgstr ""
-
-#: includes/admin/class-catalog.php:139
-msgid "Open"
-msgstr ""
-
 #. translators: %s: link to the Services and categories page
-#: includes/admin/class-catalog.php:169
+#: includes/admin/class-catalog.php:121
 #, php-format
 msgid "The Listino plugin is not active on this site. Add services and categories manually in %s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:176
+#: includes/admin/class-catalog.php:128
 msgid "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later."
 msgstr ""
 
 #. translators: %s: link to the Check page
-#: includes/admin/class-catalog.php:179
+#: includes/admin/class-catalog.php:131
 #, php-format
 msgid "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them."
 msgstr ""
 
-#: includes/admin/class-catalog.php:184
+#: includes/admin/class-catalog.php:136
 msgid "Take from price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:184
+#: includes/admin/class-catalog.php:136
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-catalog.php:187
+#: includes/admin/class-catalog.php:139
 msgid "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended."
 msgstr ""
 
-#: includes/admin/class-catalog.php:188
+#: includes/admin/class-catalog.php:140
 msgid "From price list to bookings only. You cannot change the name and price of linked services here."
 msgstr ""
 
-#: includes/admin/class-catalog.php:195
+#: includes/admin/class-catalog.php:147
 msgid "New rows"
 msgstr ""
 
-#: includes/admin/class-catalog.php:197
+#: includes/admin/class-catalog.php:149
 msgid "Take new price list rows as services right away"
 msgstr ""
 
-#: includes/admin/class-catalog.php:198
+#: includes/admin/class-catalog.php:150
 msgid "While they have no duration or staff member, customers do not see them. Check flags them."
 msgstr ""
 
-#: includes/admin/class-catalog.php:202
+#: includes/admin/class-catalog.php:154
 msgid "What to take from the price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:202
+#: includes/admin/class-catalog.php:154
 msgid "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher."
 msgstr ""
 
-#: includes/admin/class-catalog.php:203
+#: includes/admin/class-catalog.php:155
 msgid "Price list category / subcategory"
 msgstr ""
 
-#: includes/admin/class-catalog.php:203
+#: includes/admin/class-catalog.php:155
 msgid "Rows"
 msgstr ""
 
-#: includes/admin/class-catalog.php:203
+#: includes/admin/class-catalog.php:155
 msgid "Take as"
 msgstr ""
 
-#: includes/admin/class-catalog.php:212
+#: includes/admin/class-catalog.php:164
 msgid "rows"
 msgstr ""
 
 #. translators: %d: number of skipped rows
-#: includes/admin/class-catalog.php:215
+#: includes/admin/class-catalog.php:167
 #, php-format
 msgid ", skipped: %d"
 msgstr ""
 
 #. translators: %s: category sync mode name
-#: includes/admin/class-catalog.php:221
+#: includes/admin/class-catalog.php:173
 #, php-format
 msgid "as category (%s)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:229
+#: includes/admin/class-catalog.php:181
 msgid "Save and sync"
 msgstr ""
 
 #. translators: 1: date and time of the last sync, 2: new services, 3: new add-ons, 4: new categories, 5: updated records, 6: records written to the price list
-#: includes/admin/class-catalog.php:239
+#: includes/admin/class-catalog.php:191
 #, php-format
 msgid "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d."
 msgstr ""
 
-#: includes/admin/class-catalog.php:252
+#: includes/admin/class-catalog.php:204
 msgid "Open price list"
 msgstr ""
 
 #. translators: 1: new services, 2: new add-ons, 3: updated records, 4: removed records, 5: errors found, 6: warnings found
-#: includes/admin/class-catalog.php:285
+#: includes/admin/class-catalog.php:237
 #, php-format
 msgid "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings."
 msgstr ""
 
-#: includes/admin/class-catalog.php:324
+#: includes/admin/class-catalog.php:276
 msgid "Saved. Taking from the price list is off. Existing services stay. They no longer update."
 msgstr ""
 
-#: includes/admin/class-catalog.php:384
+#: includes/admin/class-catalog.php:336
 msgid "Import complete."
 msgstr ""
 
-#: includes/admin/class-catalog.php:385
+#: includes/admin/class-catalog.php:337
 msgid "You did not select a file."
 msgstr ""
 
-#: includes/admin/class-catalog.php:386
+#: includes/admin/class-catalog.php:338
 msgid "The file is not a booking catalog export."
 msgstr ""
 
-#: includes/admin/class-catalog.php:394
+#: includes/admin/class-catalog.php:346
 msgid "Export categories, services, and settings"
 msgstr ""
 
-#: includes/admin/class-catalog.php:395
+#: includes/admin/class-catalog.php:347
 msgid "Full export (JSON)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:395
+#: includes/admin/class-catalog.php:347
 msgid "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site."
 msgstr ""
 
-#: includes/admin/class-catalog.php:396
+#: includes/admin/class-catalog.php:348
 msgid "Download JSON"
 msgstr ""
 
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:349
 msgid "Service table (CSV for Excel)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:349
 msgid "an overview: category, name, duration, price, staff members, add-ons, status."
 msgstr ""
 
-#: includes/admin/class-catalog.php:398
+#: includes/admin/class-catalog.php:350
 msgid "Download CSV"
 msgstr ""
 
-#: includes/admin/class-catalog.php:400
+#: includes/admin/class-catalog.php:352
 msgid "Import (JSON)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:400
+#: includes/admin/class-catalog.php:352
 msgid "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change."
 msgstr ""
 
-#: includes/admin/class-catalog.php:401
+#: includes/admin/class-catalog.php:353
 msgid "Import the catalog? This overwrites records with the same ID."
 msgstr ""
 
-#: includes/admin/class-catalog.php:404
+#: includes/admin/class-catalog.php:356
 msgid "Import"
 msgstr ""
 
-#: includes/admin/class-catalog.php:405
+#: includes/admin/class-catalog.php:357
 msgid "Customers, export CSV"
 msgstr ""
 
-#: includes/admin/class-catalog.php:406
+#: includes/admin/class-catalog.php:358
 msgid "Booking list, export"
 msgstr ""
 
 #. translators: 1: customers export link, 2: bookings export link
-#: includes/admin/class-catalog.php:408
+#: includes/admin/class-catalog.php:360
 #, php-format
 msgid "Customers: %1$s. Bookings: %2$s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:410
+#: includes/admin/class-catalog.php:362
 msgid "Price list, tools"
 msgstr ""
 
 #. translators: %s: price list tools link
-#: includes/admin/class-catalog.php:412
+#: includes/admin/class-catalog.php:364
 #, php-format
 msgid "Price list: %s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:414
+#: includes/admin/class-catalog.php:366
 msgid "Other exports"
 msgstr ""
 
-#: includes/admin/class-catalog.php:473
+#: includes/admin/class-catalog.php:425
 msgid "Subcategory"
 msgstr ""
 
-#: includes/admin/class-catalog.php:476
+#: includes/admin/class-catalog.php:428
 #: admin-ui/catalog.js:478
 msgid "Duration (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:477
+#: includes/admin/class-catalog.php:429
 msgid "Before (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:478
+#: includes/admin/class-catalog.php:430
 msgid "After (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:480
+#: includes/admin/class-catalog.php:432
 msgid "Price from"
 msgstr ""
 
-#: includes/admin/class-catalog.php:483
+#: includes/admin/class-catalog.php:435
 msgid "Staff members"
 msgstr ""
 
-#: includes/admin/class-catalog.php:486
+#: includes/admin/class-catalog.php:438
 msgid "Questions"
 msgstr ""
 
-#: includes/admin/class-catalog.php:488
+#: includes/admin/class-catalog.php:440
 msgid "In form"
 msgstr ""
 
-#: includes/admin/class-catalog.php:491
+#: includes/admin/class-catalog.php:443
 msgid "Price list row"
 msgstr ""
 
@@ -4517,64 +4701,6 @@ msgstr ""
 #: admin-ui/crud.js:377
 #: admin-ui/settings.js:125
 msgid "Separate multiple intervals with a comma (e.g. a lunch break). Format HH:MM-HH:MM."
-msgstr ""
-
-#: includes/admin/class-extras.php:74
-msgid "Reviews"
-msgstr ""
-
-#. translators: %s: link to the Settings page
-#: includes/admin/class-extras.php:79
-#, php-format
-msgid "Collecting reviews is turned off. Turn it on in %s."
-msgstr ""
-
-#: includes/admin/class-extras.php:85
-msgid "Reply saved."
-msgstr ""
-
-#. translators: 1: shortcode, 2: example attributes
-#: includes/admin/class-extras.php:99
-#, php-format
-msgid "Add it to the website with the shortcode %1$s (optionally %2$s)."
-msgstr ""
-
-#: includes/admin/class-extras.php:112
-msgid "Review"
-msgstr ""
-
-#: includes/admin/class-extras.php:112
-msgid "Visit"
-msgstr ""
-
-#: includes/admin/class-extras.php:114
-msgid "No reviews yet."
-msgstr ""
-
-#: includes/admin/class-extras.php:131
-msgid "Publish"
-msgstr ""
-
-#: includes/admin/class-extras.php:131
-msgid "Hide"
-msgstr ""
-
-#: includes/admin/class-extras.php:131
-msgid "Delete this review?"
-msgstr ""
-
-#: includes/admin/class-extras.php:132
-msgid "Edit reply"
-msgstr ""
-
-#: includes/admin/class-extras.php:132
-msgid "Reply"
-msgstr ""
-
-#. translators: %s: reply text
-#: includes/admin/class-extras.php:141
-#, php-format
-msgid "Reply: %s"
 msgstr ""
 
 #: includes/admin/class-settingspage.php:41
@@ -5009,133 +5135,6 @@ msgstr ""
 
 #: includes/class-frontend.php:338
 msgid "Recipient"
-msgstr ""
-
-#: includes/class-health.php:26
-msgid "Booking is not possible"
-msgstr ""
-
-#: includes/class-health.php:27
-msgid "Needs completing / checking"
-msgstr ""
-
-#: includes/class-health.php:28
-msgid "Recommendation"
-msgstr ""
-
-#: includes/class-health.php:93
-msgid "Duration is missing"
-msgstr ""
-
-#: includes/class-health.php:93
-msgid " – it is not filled in the price list. Fill it in here"
-msgstr ""
-
-#: includes/class-health.php:93
-msgid " (it will also be written to the price list)"
-msgstr ""
-
-#: includes/class-health.php:93
-msgid " or in the price list."
-msgstr ""
-
-#: includes/class-health.php:97
-msgid "The rental has no item / room assigned."
-msgstr ""
-
-#: includes/class-health.php:102
-msgid "No active staff member performs this service. Assign it under the staff member (What they do)."
-msgstr ""
-
-#. translators: %s: price text from the price list.
-#: includes/class-health.php:107
-#, php-format
-msgid "The price in the price list is not a number (\"%s\"). Fill in the amount the booking should use."
-msgstr ""
-
-#: includes/class-health.php:109
-msgid "The price is 0 – if the service is free, that is fine."
-msgstr ""
-
-#. translators: %s: starting price.
-#: includes/class-health.php:113
-#, php-format
-msgid "The price is \"from %s\" – the booking uses this base amount."
-msgstr ""
-
-#: includes/class-health.php:116
-msgid "Has no category – it will show in the \"Other\" group on the form."
-msgstr ""
-
-#: includes/class-health.php:119
-msgid "The row is no longer in the price list (deleted). The service will be removed at the next sync; disconnect it if you want to keep it as a custom service."
-msgstr ""
-
-#. translators: %s: price list group name.
-#: includes/class-health.php:122
-#, php-format
-msgid "The price list group \"%s\" is set to \"Do not import\" – the service is no longer updated from the price list."
-msgstr ""
-
-#: includes/class-health.php:134
-msgid "The row is no longer in the price list. Deactivate or edit the add-on."
-msgstr ""
-
-#: includes/class-health.php:145
-#, php-format
-msgid "The price list has %1$d rows not yet in bookings: %2$s%3$s. Run the sync."
-msgstr ""
-
-#: includes/class-health.php:148
-msgid "The Listino (BS Cenník) plugin is an older version (no duration or write-back). Update it to 2.3 or newer."
-msgstr ""
-
-#: includes/class-health.php:154
-msgid "Custom service in a category linked to the price list – it is not in the price list on the site."
-msgstr ""
-
-#: includes/class-health.php:159
-msgid "The Listino plugin is active on the site – categories, services, prices and duration can be imported from it."
-msgstr ""
-
-#: includes/class-health.php:164
-msgid "The add-on is not assigned to any service – the customer will not see it."
-msgstr ""
-
-#. translators: %s: price text from the price list.
-#: includes/class-health.php:169
-#, php-format
-msgid "The price in the price list is not a number (\"%s\"). Fill in the amount."
-msgstr ""
-
-#: includes/class-health.php:176
-msgid "A choice question needs at least two options."
-msgstr ""
-
-#. translators: %s: required answer value.
-#: includes/class-health.php:181
-#, php-format
-msgid "The required answer (\"%s\") is not among the options – nobody could pass this question."
-msgstr ""
-
-#: includes/class-health.php:184
-msgid "The question is not assigned to any service."
-msgstr ""
-
-#: includes/class-health.php:191
-msgid "The staff member does not perform any service – set what they do."
-msgstr ""
-
-#: includes/class-health.php:195
-msgid "No active staff member is set."
-msgstr ""
-
-#: includes/class-health.php:201
-msgid "The category has no bookable service – it will not show on the form."
-msgstr ""
-
-#: includes/class-health.php:207
-msgid "The page with the [rezervacie] form is not published – links from e-mails will not work."
 msgstr ""
 
 #: includes/class-install.php:76

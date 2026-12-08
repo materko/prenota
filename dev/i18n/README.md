@@ -32,7 +32,7 @@
 
 ## Pravidlá pre texty v JavaScripte
 
-- `admin.js`, `admin-ui/calendar.js`, `admin-ui/catalog.js`, `admin-ui/settings.js`, `admin-ui/crud.js`, `admin-ui/payments.js` a `admin-ui/stats.js` (administrácia): `__( 'Text', 'rezervacie' )` cez `wp.i18n`. Skript má vo WordPresse závislosť `wp-i18n` a `wp_set_script_translations()`. Skripty `admin-ui` bez `wp.i18n` ukážu anglické texty.
+- `admin.js`, `admin-ui/calendar.js`, `admin-ui/catalog.js`, `admin-ui/settings.js`, `admin-ui/crud.js`, `admin-ui/payments.js`, `admin-ui/stats.js`, `admin-ui/lists.js` a `admin-ui/sync.js` (administrácia): `__( 'Text', 'rezervacie' )` cez `wp.i18n`. Skript má vo WordPresse závislosť `wp-i18n` a `wp_set_script_translations()`. Skripty `admin-ui` bez `wp.i18n` ukážu anglické texty.
 - `widget.js` beží aj na cudzích weboch bez WordPressu. Texty berie len z `cfg.i18n`, ktoré pripraví `Frontend::i18n()` v PHP.
 - `embed.js` beží na cudzom webe pred načítaním konfigurácie. Texty pred načítaním má v malom slovníku podľa jazyka stránky.
 

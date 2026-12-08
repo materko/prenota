@@ -83,7 +83,9 @@ foreach (Admin::cruds() as $slug => $crud) {
 echo "Obrazovky administrácie\n";
 foreach ($pages as $name => [$cb, $get]) {
     [$html, $err] = $render($cb, $get);
-    $ok($name . ('' !== $err ? " – $err" : ' (' . strlen($html) . ' B)'), '' === $err && strlen($html) > 50);
+    // Obrazovka v JS vypíše len prázdny kontajner, ktorý môže mať menej ako 50 B.
+    $host = (bool) preg_match('#^<div class="wrap[a-z -]*" id="rzv-[a-z-]+"></div>$#', $html);
+    $ok($name . ('' !== $err ? " – $err" : ' (' . strlen($html) . ' B)'), '' === $err && (strlen($html) > 50 || $host));
 }
 $_GET = $_REQUEST = [];
 
