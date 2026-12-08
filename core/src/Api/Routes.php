@@ -58,6 +58,7 @@ final class Routes
             ['/admin/crud/(?P<slug>[a-z0-9-]+)/delete', 'POST', CrudApi::class, 'delete', $m],
             ['/admin/crud/(?P<slug>[a-z0-9-]+)/action', 'POST', CrudApi::class, 'action', $m],
             ['/admin/payments', 'GET', CrudApi::class, 'payments', $m],
+            ['/admin/stats', 'GET', StatsApi::class, 'get', $m],
         ];
         return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
     }

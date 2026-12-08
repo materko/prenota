@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T09:04:56+00:00\n"
+"POT-Creation-Date: 2026-12-08T10:11:07+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #: Admin/Commerce/CommerceScreens.php:61
+#: Admin/Stats/StatsPage.php:238
 #: includes/admin/class-commerce.php:27
-#: includes/admin/class-stats.php:140
 msgid "Discount codes"
 msgstr ""
 
@@ -36,7 +36,7 @@ msgid "Code"
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:72
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: admin-ui/calendar.js:277
 msgid "Discount"
 msgstr ""
@@ -208,7 +208,7 @@ msgstr ""
 #: includes/admin/class-admin.php:165
 #: includes/admin/class-admin.php:436
 #: includes/admin/class-admin.php:475
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-bookings.php:101
 #: includes/admin/class-catalog.php:636
 #: includes/admin/class-extras.php:59
@@ -251,12 +251,12 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:251
 #: Admin/Commerce/CommerceScreens.php:405
+#: Admin/Stats/StatsPage.php:350
 #: Catalog/Tree.php:140
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-bookings.php:101
 #: includes/admin/class-bookings.php:210
 #: includes/admin/class-catalog.php:262
-#: includes/admin/class-stats.php:197
 #: includes/class-frontend.php:223
 #: includes/class-frontend.php:229
 #: admin-ui/calendar.js:221
@@ -344,7 +344,7 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:371
 #: Admin/Commerce/CommerceScreens.php:450
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-bookings.php:101
 #: includes/admin/class-bookings.php:210
 #: includes/admin/class-extras.php:279
@@ -392,8 +392,8 @@ msgstr ""
 #: includes/admin/class-admin.php:340
 #: includes/admin/class-admin.php:722
 #: includes/admin/class-admin.php:754
-#: includes/admin/class-admin.php:1020
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1021
+#: includes/admin/class-admin.php:1027
 #: includes/class-frontend.php:245
 #: admin-ui/calendar.js:120
 msgid "Phone"
@@ -454,7 +454,7 @@ msgstr ""
 #: Admin/Commerce/CommerceScreens.php:644
 #: Admin/Commerce/PaymentsPage.php:65
 #: Domain/Payments.php:56
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/class-frontend.php:331
 #: admin-ui/calendar.js:279
 msgid "Paid"
@@ -569,6 +569,277 @@ msgstr ""
 #: admin-ui/crud.js:384
 #: admin-ui/settings.js:152
 msgid "Yes"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:56
+msgid "This month"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:61
+msgid "Last month"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:65
+msgid "Last 30 days"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:66
+msgid "Next 30 days"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:68
+msgid "This year"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:120
+#: includes/admin/class-admin.php:952
+#: admin-ui/stats.js:91
+msgid "Statistics"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:126
+#: includes/admin/class-admin.php:640
+#: includes/admin/class-admin.php:675
+#: includes/admin/class-bookings.php:83
+msgid "From"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:127
+#: includes/admin/class-admin.php:641
+#: includes/admin/class-admin.php:681
+#: includes/admin/class-bookings.php:84
+msgid "To"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:128
+msgid "Show"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:192
+#: Admin/Stats/StatsPage.php:321
+#: Settings/Tabs.php:144
+#: includes/admin/class-admin.php:725
+#: includes/admin/class-admin.php:918
+#: includes/admin/class-admin.php:920
+#: includes/admin/class-bookings.php:58
+msgid "Bookings"
+msgstr ""
+
+#. translators: %d: total number of bookings, including cancelled
+#: Admin/Stats/StatsPage.php:195
+#, php-format
+msgid "%d including cancelled"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:198
+msgid "Revenue (after discounts)"
+msgstr ""
+
+#. translators: %s: average revenue per booking, formatted as money
+#: Admin/Stats/StatsPage.php:201
+#, php-format
+msgid "average %s"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:204
+msgid "Payments received"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:206
+msgid "online, by transfer and on site"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:209
+#: includes/admin/class-admin.php:714
+#: includes/admin/class-admin.php:845
+#: includes/admin/class-admin.php:924
+msgid "Customers"
+msgstr ""
+
+#. translators: 1: number of new customers, 2: number of returning customers
+#: Admin/Stats/StatsPage.php:213
+#, php-format
+msgid "%1$d new, %2$d returning"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:219
+#: Settings/Tabs.php:309
+msgid "Cancelled"
+msgstr ""
+
+#. translators: %d: number of cancelled bookings
+#. translators: %d: number of no-show bookings
+#: Admin/Stats/StatsPage.php:222
+#: Admin/Stats/StatsPage.php:228
+#, php-format
+msgid "%d booking"
+msgid_plural "%d bookings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Admin/Stats/StatsPage.php:225
+msgid "No-shows"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:230
+msgid "Online"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:230
+msgid "bookings via the web"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:232
+#: Settings/Tabs.php:508
+msgid "Vouchers"
+msgstr ""
+
+#. translators: %d: number of vouchers sold
+#: Admin/Stats/StatsPage.php:235
+#, php-format
+msgid "%d sold"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:240
+msgid "used in bookings"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:243
+#: Admin/Stats/StatsPage.php:324
+msgid "Rating"
+msgstr ""
+
+#. translators: %d: number of ratings
+#: Admin/Stats/StatsPage.php:246
+#, php-format
+msgid "%d rating"
+msgid_plural "%d ratings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: date, 2: number of bookings, 3: revenue formatted as money
+#: Admin/Stats/StatsPage.php:277
+#, php-format
+msgid "%1$s: %2$d bookings, %3$s"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:278
+msgctxt "short date format"
+msgid "n/j"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:288
+msgid "Bookings by day"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:289
+msgid "Number of bookings by day"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:318
+#: includes/admin/class-admin.php:106
+#: includes/admin/class-admin.php:192
+#: includes/admin/class-admin.php:315
+#: includes/admin/class-admin.php:929
+#: includes/class-health.php:195
+msgid "Staff"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:320
+#: Domain/Mailer.php:40
+#: includes/admin/class-admin.php:642
+#: includes/admin/class-admin.php:659
+#: includes/admin/class-admin.php:1027
+#: includes/admin/class-bookings.php:101
+#: includes/admin/class-bookings.php:210
+#: includes/admin/class-calendars.php:280
+#: includes/admin/class-calendars.php:395
+#: includes/admin/class-catalog.php:264
+#: includes/class-frontend.php:234
+#: admin-ui/calendar.js:223
+msgid "Staff member"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:322
+#: Admin/Stats/StatsPage.php:352
+msgid "Revenue"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:323
+msgid "Utilization"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:348
+msgid "Services and rentals"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:351
+msgid "Count"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:353
+#: includes/admin/class-extras.php:255
+msgid "Average"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:355
+#: includes/admin/class-catalog.php:659
+#: includes/admin/class-extras.php:51
+#: admin-ui/catalog.js:96
+msgid "rental"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:378
+msgctxt "weekday abbreviation"
+msgid "Mon"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:379
+msgctxt "weekday abbreviation"
+msgid "Tue"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:380
+msgctxt "weekday abbreviation"
+msgid "Wed"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:381
+msgctxt "weekday abbreviation"
+msgid "Thu"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:382
+msgctxt "weekday abbreviation"
+msgid "Fri"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:383
+msgctxt "weekday abbreviation"
+msgid "Sat"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:384
+msgctxt "weekday abbreviation"
+msgid "Sun"
+msgstr ""
+
+#. translators: 1: weekday abbreviation, 2: hour, 3: number of bookings
+#: Admin/Stats/StatsPage.php:395
+#, php-format
+msgid "%1$s %2$d:00 – %3$d bookings"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:405
+msgid "When customers book"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:420
+msgid "Booking status"
+msgstr ""
+
+#: Admin/Stats/StatsPage.php:440
+msgid "Top customers"
 msgstr ""
 
 #: Api/AdminApi.php:105
@@ -788,6 +1059,7 @@ msgstr ""
 #: admin-ui/payments.js:208
 #: admin-ui/settings.js:293
 #: admin-ui/settings.js:325
+#: admin-ui/stats.js:249
 msgid "unknown error"
 msgstr ""
 
@@ -1388,21 +1660,6 @@ msgstr ""
 msgid "Service name"
 msgstr ""
 
-#: Domain/Mailer.php:40
-#: includes/admin/class-admin.php:642
-#: includes/admin/class-admin.php:659
-#: includes/admin/class-admin.php:1026
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-calendars.php:280
-#: includes/admin/class-calendars.php:395
-#: includes/admin/class-catalog.php:264
-#: includes/admin/class-stats.php:182
-#: includes/class-frontend.php:234
-#: admin-ui/calendar.js:223
-msgid "Staff member"
-msgstr ""
-
 #: Domain/Mailer.php:42
 msgid "Start time"
 msgstr ""
@@ -1994,17 +2251,6 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-#. translators: %d: total number of bookings, including cancelled
-#: Settings/Tabs.php:144
-#: includes/admin/class-admin.php:725
-#: includes/admin/class-admin.php:918
-#: includes/admin/class-admin.php:920
-#: includes/admin/class-bookings.php:58
-#: includes/admin/class-stats.php:127
-#: includes/admin/class-stats.php:182
-msgid "Bookings"
-msgstr ""
-
 #: Settings/Tabs.php:148
 msgid "Create booking at the latest"
 msgstr ""
@@ -2169,12 +2415,6 @@ msgstr ""
 
 #: Settings/Tabs.php:308
 msgid "Changed"
-msgstr ""
-
-#. translators: %d: number of cancelled bookings
-#: Settings/Tabs.php:309
-#: includes/admin/class-stats.php:134
-msgid "Cancelled"
 msgstr ""
 
 #: Settings/Tabs.php:310
@@ -2359,12 +2599,6 @@ msgstr ""
 
 #: Settings/Tabs.php:499
 msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
-msgstr ""
-
-#. translators: %d: number of vouchers sold
-#: Settings/Tabs.php:508
-#: includes/admin/class-stats.php:139
-msgid "Vouchers"
 msgstr ""
 
 #: Settings/Tabs.php:515
@@ -2737,15 +2971,6 @@ msgid "Capacity"
 msgstr ""
 
 #: includes/admin/class-admin.php:106
-#: includes/admin/class-admin.php:192
-#: includes/admin/class-admin.php:315
-#: includes/admin/class-admin.php:929
-#: includes/admin/class-stats.php:182
-#: includes/class-health.php:195
-msgid "Staff"
-msgstr ""
-
-#: includes/admin/class-admin.php:106
 #: includes/admin/class-extras.php:60
 msgid "none – cannot be booked"
 msgstr ""
@@ -2799,7 +3024,7 @@ msgstr ""
 #: includes/admin/class-admin.php:200
 #: includes/admin/class-admin.php:427
 #: includes/admin/class-admin.php:928
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-catalog.php:641
 #: includes/admin/class-extras.php:132
 #: includes/class-frontend.php:236
@@ -2910,8 +3135,8 @@ msgstr ""
 #: includes/admin/class-admin.php:335
 #: includes/admin/class-admin.php:721
 #: includes/admin/class-admin.php:749
-#: includes/admin/class-admin.php:1020
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1021
+#: includes/admin/class-admin.php:1027
 #: includes/class-frontend.php:244
 #: admin-ui/calendar.js:121
 msgid "Email"
@@ -3106,20 +3331,6 @@ msgstr ""
 msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the whole business. Weekly repeat repeats the time slot every week on the same day."
 msgstr ""
 
-#: includes/admin/class-admin.php:640
-#: includes/admin/class-admin.php:675
-#: includes/admin/class-bookings.php:83
-#: includes/admin/class-stats.php:113
-msgid "From"
-msgstr ""
-
-#: includes/admin/class-admin.php:641
-#: includes/admin/class-admin.php:681
-#: includes/admin/class-bookings.php:84
-#: includes/admin/class-stats.php:115
-msgid "To"
-msgstr ""
-
 #: includes/admin/class-admin.php:642
 #: admin-ui/calendar.js:532
 msgid "Whole business"
@@ -3147,7 +3358,7 @@ msgstr ""
 #: includes/admin/class-admin.php:697
 #: includes/admin/class-admin.php:843
 #: includes/admin/class-admin.php:866
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/class-frontend.php:246
 #: admin-ui/calendar.js:538
 msgid "Note"
@@ -3177,14 +3388,6 @@ msgstr ""
 msgid "The end must be after the start."
 msgstr ""
 
-#. translators: 1: number of new customers, 2: number of returning customers
-#: includes/admin/class-admin.php:714
-#: includes/admin/class-admin.php:845
-#: includes/admin/class-admin.php:924
-#: includes/admin/class-stats.php:132
-msgid "Customers"
-msgstr ""
-
 #: includes/admin/class-admin.php:715
 msgid "customer"
 msgstr ""
@@ -3200,7 +3403,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:723
 #: includes/admin/class-admin.php:759
-#: includes/admin/class-admin.php:1020
+#: includes/admin/class-admin.php:1021
 msgid "Tags"
 msgstr ""
 
@@ -3211,7 +3414,7 @@ msgid "%d× no-show"
 msgstr ""
 
 #: includes/admin/class-admin.php:734
-#: includes/admin/class-admin.php:1020
+#: includes/admin/class-admin.php:1021
 msgid "Marketing"
 msgstr ""
 
@@ -3220,13 +3423,13 @@ msgid "History"
 msgstr ""
 
 #: includes/admin/class-admin.php:740
-#: includes/admin/class-admin.php:1020
+#: includes/admin/class-admin.php:1021
 #: includes/class-frontend.php:242
 msgid "First name"
 msgstr ""
 
 #: includes/admin/class-admin.php:745
-#: includes/admin/class-admin.php:1020
+#: includes/admin/class-admin.php:1021
 #: includes/class-frontend.php:243
 #: admin-ui/calendar.js:119
 msgid "Last name"
@@ -3327,17 +3530,12 @@ msgstr ""
 msgid "Waitlist"
 msgstr ""
 
-#: includes/admin/class-admin.php:952
-#: includes/admin/class-stats.php:104
-msgid "Statistics"
-msgstr ""
-
-#: includes/admin/class-admin.php:955
+#: includes/admin/class-admin.php:956
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:998
-#: includes/admin/class-admin.php:1011
+#: includes/admin/class-admin.php:999
+#: includes/admin/class-admin.php:1012
 #: includes/admin/class-catalog.php:459
 #: includes/admin/class-catalog.php:493
 #: includes/admin/class-catalog.php:505
@@ -3348,19 +3546,19 @@ msgstr ""
 msgid "Insufficient permissions."
 msgstr ""
 
-#: includes/admin/class-admin.php:1020
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1021
+#: includes/admin/class-admin.php:1027
 msgid "ID"
 msgstr ""
 
-#: includes/admin/class-admin.php:1020
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1021
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-bookings.php:101
 #: admin-ui/payments.js:191
 msgid "Created"
 msgstr ""
 
-#: includes/admin/class-admin.php:1022
+#: includes/admin/class-admin.php:1023
 #: includes/admin/class-catalog.php:668
 #: includes/admin/class-catalog.php:675
 #: includes/admin/class-catalog.php:676
@@ -3368,7 +3566,7 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
-#: includes/admin/class-admin.php:1022
+#: includes/admin/class-admin.php:1023
 #: includes/admin/class-catalog.php:668
 #: includes/admin/class-catalog.php:675
 #: includes/admin/class-catalog.php:676
@@ -3376,15 +3574,15 @@ msgstr ""
 msgid "no"
 msgstr ""
 
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 msgid "Start"
 msgstr ""
 
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 msgid "End"
 msgstr ""
 
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-bookings.php:101
 #: includes/admin/class-bookings.php:210
 #: includes/admin/class-extras.php:279
@@ -3392,12 +3590,12 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: admin-ui/calendar.js:233
 msgid "Answers"
 msgstr ""
 
-#: includes/admin/class-admin.php:1026
+#: includes/admin/class-admin.php:1027
 #: includes/admin/class-catalog.php:647
 msgid "Source"
 msgstr ""
@@ -4149,13 +4347,6 @@ msgstr ""
 msgid "Price list row"
 msgstr ""
 
-#: includes/admin/class-catalog.php:659
-#: includes/admin/class-extras.php:51
-#: includes/admin/class-stats.php:202
-#: admin-ui/catalog.js:96
-msgid "rental"
-msgstr ""
-
 #: includes/admin/class-commerce.php:28
 msgid "Vouchers – offering"
 msgstr ""
@@ -4343,11 +4534,6 @@ msgstr ""
 msgid "Reply saved."
 msgstr ""
 
-#: includes/admin/class-extras.php:255
-#: includes/admin/class-stats.php:197
-msgid "Average"
-msgstr ""
-
 #. translators: 1: shortcode, 2: example attributes
 #: includes/admin/class-extras.php:266
 #, php-format
@@ -4402,190 +4588,6 @@ msgstr ""
 #: includes/class-frontend.php:135
 #: includes/class-frontend.php:193
 msgid "Loading…"
-msgstr ""
-
-#: includes/admin/class-stats.php:32
-msgid "This month"
-msgstr ""
-
-#: includes/admin/class-stats.php:33
-msgid "Last month"
-msgstr ""
-
-#: includes/admin/class-stats.php:34
-msgid "Last 30 days"
-msgstr ""
-
-#: includes/admin/class-stats.php:35
-msgid "Next 30 days"
-msgstr ""
-
-#: includes/admin/class-stats.php:36
-msgid "This year"
-msgstr ""
-
-#: includes/admin/class-stats.php:117
-msgid "Show"
-msgstr ""
-
-#: includes/admin/class-stats.php:127
-#, php-format
-msgid "%d including cancelled"
-msgstr ""
-
-#. translators: %s: average revenue per booking, formatted as money
-#: includes/admin/class-stats.php:129
-msgid "Revenue (after discounts)"
-msgstr ""
-
-#: includes/admin/class-stats.php:129
-#, php-format
-msgid "average %s"
-msgstr ""
-
-#: includes/admin/class-stats.php:130
-msgid "Payments received"
-msgstr ""
-
-#: includes/admin/class-stats.php:130
-msgid "online, by transfer and on site"
-msgstr ""
-
-#: includes/admin/class-stats.php:132
-#, php-format
-msgid "%1$d new, %2$d returning"
-msgstr ""
-
-#: includes/admin/class-stats.php:134
-#: includes/admin/class-stats.php:136
-#, php-format
-msgid "%d booking"
-msgid_plural "%d bookings"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of no-show bookings
-#: includes/admin/class-stats.php:136
-msgid "No-shows"
-msgstr ""
-
-#: includes/admin/class-stats.php:137
-msgid "Online"
-msgstr ""
-
-#: includes/admin/class-stats.php:137
-msgid "bookings via the web"
-msgstr ""
-
-#: includes/admin/class-stats.php:139
-#, php-format
-msgid "%d sold"
-msgstr ""
-
-#: includes/admin/class-stats.php:140
-msgid "used in bookings"
-msgstr ""
-
-#. translators: %d: number of ratings
-#: includes/admin/class-stats.php:142
-#: includes/admin/class-stats.php:182
-msgid "Rating"
-msgstr ""
-
-#: includes/admin/class-stats.php:142
-#, php-format
-msgid "%d rating"
-msgid_plural "%d ratings"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/class-stats.php:160
-msgid "Bookings by day"
-msgstr ""
-
-#: includes/admin/class-stats.php:160
-msgid "Number of bookings by day"
-msgstr ""
-
-#. translators: 1: date, 2: number of bookings, 3: revenue formatted as money
-#: includes/admin/class-stats.php:169
-#, php-format
-msgid "%1$s: %2$d bookings, %3$s"
-msgstr ""
-
-#: includes/admin/class-stats.php:170
-msgctxt "short date format"
-msgid "n/j"
-msgstr ""
-
-#: includes/admin/class-stats.php:182
-#: includes/admin/class-stats.php:197
-msgid "Revenue"
-msgstr ""
-
-#: includes/admin/class-stats.php:182
-msgid "Utilization"
-msgstr ""
-
-#: includes/admin/class-stats.php:197
-msgid "Services and rentals"
-msgstr ""
-
-#: includes/admin/class-stats.php:197
-msgid "Count"
-msgstr ""
-
-#: includes/admin/class-stats.php:212
-msgid "When customers book"
-msgstr ""
-
-#: includes/admin/class-stats.php:219
-msgctxt "weekday abbreviation"
-msgid "Mon"
-msgstr ""
-
-#: includes/admin/class-stats.php:220
-msgctxt "weekday abbreviation"
-msgid "Tue"
-msgstr ""
-
-#: includes/admin/class-stats.php:221
-msgctxt "weekday abbreviation"
-msgid "Wed"
-msgstr ""
-
-#: includes/admin/class-stats.php:222
-msgctxt "weekday abbreviation"
-msgid "Thu"
-msgstr ""
-
-#: includes/admin/class-stats.php:223
-msgctxt "weekday abbreviation"
-msgid "Fri"
-msgstr ""
-
-#: includes/admin/class-stats.php:224
-msgctxt "weekday abbreviation"
-msgid "Sat"
-msgstr ""
-
-#: includes/admin/class-stats.php:225
-msgctxt "weekday abbreviation"
-msgid "Sun"
-msgstr ""
-
-#. translators: 1: weekday abbreviation, 2: hour, 3: number of bookings
-#: includes/admin/class-stats.php:237
-#, php-format
-msgid "%1$s %2$d:00 – %3$d bookings"
-msgstr ""
-
-#: includes/admin/class-stats.php:249
-msgid "Booking status"
-msgstr ""
-
-#: includes/admin/class-stats.php:254
-msgid "Top customers"
 msgstr ""
 
 #: includes/bridge/class-settingsextras.php:23

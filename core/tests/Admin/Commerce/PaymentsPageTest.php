@@ -89,6 +89,20 @@ final class PaymentsPageTest extends DomainTestCase
         self::assertCount(3, $bad['rows'], 'neznámy stav = všetky okrem zrušených');
     }
 
+    /**
+     * @dataProvider databases
+     */
+    public function testEntitiesDecoded(string $driver): void
+    {
+        $t = $this->kernel($driver, ['currency' => '&euro;&nbsp;']);
+        Fixtures::insert($t->kernel->db(), 'payments', [
+            'method' => 'cash', 'amount' => 30, 'status' => 'pending', 'created_at' => '2027-03-01 09:00:00',
+        ]);
+        $data = $t->kernel->get(PaymentsPage::class)->data('');
+        self::assertSame("30,00 €\u{a0}", $data['rows'][0]['amount'], 'entity HTML z formátu sa dekódujú');
+        self::assertStringNotContainsString('&', $data['sum']);
+    }
+
     public function testExtrasDefault(): void
     {
         self::assertSame('', (new TestKernel())->kernel->get(CommerceExtras::class)->voucherPageUrl());

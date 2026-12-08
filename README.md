@@ -62,6 +62,7 @@ sh dev/tests/f12-migrate.sh new.zip after fresh old-<commit>.zip   # aktualizác
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f13-admin-ui.php   # dáta RZV a skripty kalendára (JSON na porovnanie pred a po)
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f14-settings.php   # záložky nastavení a uloženie každej záložky (JSON na porovnanie pred a po)
 docker compose run --rm cli wp eval-file /dev-scripts/tests/f15-commerce.php   # zľavové kódy, poukážky a platby (JSON na porovnanie pred a po)
+docker compose run --rm cli wp eval-file /dev-scripts/tests/f16-stats.php      # HTML štatistík pre 9 období; s argumentom rest odpoveď GET /admin/stats
 ```
 
 Kontrola kódu (PHP_CodeSniffer s WordPress Coding Standards + PHPCompatibilityWP, PHPStan úroveň 6, `php -l`) – musí prejsť bez chýb aj varovaní:
@@ -86,7 +87,7 @@ Pravidlá sú v `phpcs.xml.dist` a `phpstan.neon.dist`. Zámerné výnimky: pria
 Preklady (slovenčina, čeština; angličtina je v kóde): `sh dev/i18n/build.sh` zostaví `rezervacie/languages/`. Postup a pravidlá sú v `dev/i18n/README.md`.
 
 Administrácia v JS bez WordPressu (`admin-ui/`, F8): vývojový hostiteľ `dev/standalone/router.php` spustí jadro so SQLite a REST API.
-Spustenie: `podman run --rm -p 127.0.0.1:8090:8090 -v <repozitár>:/app -w /app php:8.0-cli php -S 0.0.0.0:8090 dev/standalone/router.php`, potom `http://localhost:8090/` (kalendár) `http://localhost:8090/catalog` (služby a kategórie) `http://localhost:8090/settings` (nastavenia), `http://localhost:8090/crud/rzv-coupons` (aj `rzv-voucher-types`, `rzv-vouchers`) a `http://localhost:8090/payments`.
+Spustenie: `podman run --rm -p 127.0.0.1:8090:8090 -v <repozitár>:/app -w /app php:8.0-cli php -S 0.0.0.0:8090 dev/standalone/router.php`, potom `http://localhost:8090/` (kalendár) `http://localhost:8090/catalog` (služby a kategórie) `http://localhost:8090/settings` (nastavenia), `http://localhost:8090/crud/rzv-coupons` (aj `rzv-voucher-types`, `rzv-vouchers`) `http://localhost:8090/payments` a `http://localhost:8090/stats`.
 Databáza vznikne s ukážkovými dátami v `dev/_standalone/` (zmazaním priečinka sa obnoví). `?worker=ID` ukáže pohľad pracovníka.
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
@@ -98,5 +99,5 @@ Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.
 - `rezervacie/includes/sync/` – kalendáre: `Manager` (fronta, preberanie zmien), `Google`, `Caldav`, `Icsurl`, `Ical` (parser/generátor), `Feed` (odber), `Secrets`
 - `rezervacie/includes/admin/` – administrácia (kalendár, zoznamy, nastavenia, štatistiky)
 - `rezervacie/assets/` – formulár na webe (`widget.js`), doplnky obrazoviek administrácie (`admin.js`), `vendor/qrcode.js` (MIT)
-- `admin-ui/` – administrácia v JS nad REST, spoločná pre WordPress, Grav a app: kalendár a editor rezervácie (`calendar.js`, `calendar.css`), služby a kategórie (`catalog.js`, `catalog.css`), nastavenia (`settings.js`, `settings.css`), všeobecný CRUD (`crud.js`), platby (`payments.js`)
+- `admin-ui/` – administrácia v JS nad REST, spoločná pre WordPress, Grav a app: kalendár a editor rezervácie (`calendar.js`, `calendar.css`), služby a kategórie (`catalog.js`, `catalog.css`), nastavenia (`settings.js`, `settings.css`), všeobecný CRUD (`crud.js`), platby (`payments.js`), štatistiky (`stats.js`)
 - `dev/` – Docker, inštalačný skript, testy

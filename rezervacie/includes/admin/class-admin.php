@@ -949,7 +949,8 @@ class Admin {
 		Commerce::menu_payments();
 		$hook = add_submenu_page( 'rzv-calendar', __( 'Ratings', 'rezervacie' ), __( 'Ratings', 'rezervacie' ), $cap, 'rzv-ratings', array( Extras::class, 'render_ratings' ) );
 		add_action( 'load-' . $hook, array( Extras::class, 'handle_ratings' ) );
-		add_submenu_page( 'rzv-calendar', __( 'Statistics', 'rezervacie' ), __( 'Statistics', 'rezervacie' ), $cap, 'rzv-stats', array( Stats::class, 'render' ) );
+		$hook = add_submenu_page( 'rzv-calendar', __( 'Statistics', 'rezervacie' ), __( 'Statistics', 'rezervacie' ), $cap, 'rzv-stats', array( Stats::class, 'render' ) );
+		add_action( 'load-' . $hook, array( Stats::class, 'assets' ) );
 		Catalog::menu( 'bottom' );
 		do_action( 'rezervacie_admin_menu', 'rzv-calendar' );
 		$hook = add_submenu_page( 'rzv-calendar', __( 'Settings', 'rezervacie' ), __( 'Settings', 'rezervacie' ), 'manage_options', 'rzv-settings', array( SettingsPage::class, 'render' ) );

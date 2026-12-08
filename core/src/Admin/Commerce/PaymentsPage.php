@@ -47,7 +47,7 @@ final class PaymentsPage
                 'id'           => (int) $p['id'],
                 'created'      => $this->date($p['created_at']),
                 'what'         => $this->what($p),
-                'amount'       => $fmt->money($p['amount']),
+                'amount'       => self::plain($fmt->money($p['amount'])),
                 'reference'    => (string) $p['reference'],
                 'method'       => $methods[$p['method']] ?? (string) $p['method'],
                 'status'       => (string) $p['status'],
@@ -58,7 +58,7 @@ final class PaymentsPage
         }
         return [
             'status'  => $status,
-            'sum'     => $fmt->money($repo->paymentsPaidSince($this->k->localNow('Y-m-01'))),
+            'sum'     => self::plain($fmt->money($repo->paymentsPaidSince($this->k->localNow('Y-m-01')))),
             'filters' => [
                 ['', __('All', 'rezervacie')],
                 ['pending', __('Pending', 'rezervacie')],
@@ -103,5 +103,13 @@ final class PaymentsPage
     private function date(mixed $dt): string
     {
         return $this->k->get(Mailer::class)->date(is_string($dt) ? $dt : '');
+    }
+
+    /**
+     * Text pre textContent v admin-ui: entity HTML z formátu (napr. &nbsp; v tisícoch) sa dekódujú.
+     */
+    private static function plain(string $text): string
+    {
+        return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 }
