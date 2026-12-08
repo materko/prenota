@@ -21,7 +21,7 @@ final class Wp {
 	 */
 	public static function kernel(): Kernel {
 		if ( ! Kernel::booted() ) {
-			Kernel::boot(
+			$kernel = Kernel::boot(
 				new Kernel(
 					new Clock(),
 					new Config(),
@@ -40,6 +40,7 @@ final class Wp {
 					wp_salt( 'auth' )
 				)
 			);
+			$kernel->bind( \Prenota\Core\Catalog\CatalogExtras::class, new CatalogExtras() );
 		}
 		return Kernel::instance();
 	}

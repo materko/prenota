@@ -67,10 +67,22 @@ class Catalog {
 		if ( 'rzv-catalog' !== $page ) {
 			return;
 		}
-		wp_enqueue_style( 'rzv-catalog', REZERVACIE_URL . 'assets/catalog.css', array( 'dashicons' ), REZERVACIE_VERSION );
-		wp_enqueue_script( 'rzv-catalog', REZERVACIE_URL . 'assets/catalog.js', array( 'jquery', 'jquery-ui-sortable', 'wp-api-fetch', 'wp-i18n' ), REZERVACIE_VERSION, true );
+		wp_enqueue_style( 'rzv-catalog', REZERVACIE_URL . 'admin-ui/catalog.css', array( 'dashicons' ), REZERVACIE_VERSION );
+		wp_enqueue_script( 'rzv-catalog', REZERVACIE_URL . 'admin-ui/catalog.js', array( 'wp-i18n' ), REZERVACIE_VERSION, true );
 		wp_set_script_translations( 'rzv-catalog', 'rezervacie', REZERVACIE_DIR . 'languages' );
-		wp_add_inline_script( 'rzv-catalog', 'window.rzvCatalog = ' . wp_json_encode( Tree::get(), JSON_UNESCAPED_UNICODE ) . ';', 'before' );
+		// Odkazy sú šablóny relatívne k wp-admin; {page} a {id} doplní skript.
+		$host = array(
+			'api'   => esc_url_raw( rest_url( 'rzv/v1' ) ),
+			'nonce' => wp_create_nonce( 'wp_rest' ),
+			// Ako wp.apiFetch: poznámky a chyby z REST v jazyku používateľa.
+			'query' => '?_locale=user',
+			'links' => array(
+				'detail' => 'admin.php?page={page}&edit={id}',
+				'health' => 'admin.php?page=rzv-health',
+				'tools'  => 'admin.php?page=rzv-tools',
+			),
+		);
+		wp_add_inline_script( 'rzv-catalog', 'window.rzvCatalog = ' . wp_json_encode( Tree::get(), JSON_UNESCAPED_UNICODE ) . ";\nwindow.rzvCatalogHost = " . wp_json_encode( $host ) . ';', 'before' );
 	}
 
 	/* ---------- pomocné funkcie pre CRUD ---------- */
@@ -233,7 +245,7 @@ class Catalog {
 	/* ---------- Služby a kategórie ---------- */
 
 	/**
-	 * Obrazovka editora – obsah vykreslí assets/catalog.js.
+	 * Obrazovka editora – obsah vykreslí admin-ui/catalog.js.
 	 */
 	public static function render_catalog(): void {
 		echo '<div class="wrap rzc-wrap"><div id="rzc-app"><p>' . esc_html__( 'Loading services…', 'rezervacie' ) . '</p></div><noscript>' . esc_html__( 'Editing services needs JavaScript.', 'rezervacie' ) . '</noscript></div>';

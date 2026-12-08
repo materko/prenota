@@ -84,7 +84,7 @@ Pravidlá sú v `phpcs.xml.dist` a `phpstan.neon.dist`. Zámerné výnimky: pria
 Preklady (slovenčina, čeština; angličtina je v kóde): `sh dev/i18n/build.sh` zostaví `rezervacie/languages/`. Postup a pravidlá sú v `dev/i18n/README.md`.
 
 Administrácia v JS bez WordPressu (`admin-ui/`, F8): vývojový hostiteľ `dev/standalone/router.php` spustí jadro so SQLite a REST API.
-Spustenie: `podman run --rm -p 127.0.0.1:8090:8090 -v <repozitár>:/app -w /app php:8.0-cli php -S 0.0.0.0:8090 dev/standalone/router.php`, potom `http://localhost:8090/`.
+Spustenie: `podman run --rm -p 127.0.0.1:8090:8090 -v <repozitár>:/app -w /app php:8.0-cli php -S 0.0.0.0:8090 dev/standalone/router.php`, potom `http://localhost:8090/` (kalendár) a `http://localhost:8090/catalog` (služby a kategórie).
 Databáza vznikne s ukážkovými dátami v `dev/_standalone/` (zmazaním priečinka sa obnoví). `?worker=ID` ukáže pohľad pracovníka.
 
 Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.zip`, overenie čistou inštaláciou: `sh dev/test-zip.sh <verzia>` (vo WSL).
@@ -96,5 +96,5 @@ Balík na inštaláciu: `python dev/build-zip.py` → `dist/rezervacie-<verzia>.
 - `rezervacie/includes/sync/` – kalendáre: `Manager` (fronta, preberanie zmien), `Google`, `Caldav`, `Icsurl`, `Ical` (parser/generátor), `Feed` (odber), `Secrets`
 - `rezervacie/includes/admin/` – administrácia (kalendár, zoznamy, nastavenia, štatistiky)
 - `rezervacie/assets/` – formulár na webe (`widget.js`), doplnky obrazoviek administrácie (`admin.js`), `vendor/qrcode.js` (MIT)
-- `admin-ui/` – kalendár a editor rezervácie v JS nad REST (`calendar.js`, `calendar.css`), spoločné pre WordPress, Grav a app
+- `admin-ui/` – administrácia v JS nad REST, spoločná pre WordPress, Grav a app: kalendár a editor rezervácie (`calendar.js`, `calendar.css`), služby a kategórie (`catalog.js`, `catalog.css`)
 - `dev/` – Docker, inštalačný skript, testy

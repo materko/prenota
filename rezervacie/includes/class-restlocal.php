@@ -12,7 +12,7 @@ use Prenota\Core\Storage\Repository\RestRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Strom katalógu a rýchla oprava (napojenie na Listino) a jazyk verejných požiadaviek.
+ * Rýchla oprava (napojenie na Listino) a jazyk verejných požiadaviek.
  */
 class RestLocal {
 
@@ -30,29 +30,6 @@ class RestLocal {
 			I18n::apply( I18n::sanitize( $request['lang'] ) );
 		}
 		return $response;
-	}
-
-	/**
-	 * Administrácia: strom kategórií a služieb pre editor „Služby a kategórie“.
-	 *
-	 * @return array<string,mixed> Strom s revíziou.
-	 */
-	public static function tree_get() {
-		return Tree::get();
-	}
-
-	/**
-	 * Administrácia: uloženie celého stromu kategórií a služieb.
-	 *
-	 * @param \WP_REST_Request $r Požiadavka REST.
-	 * @return array<string,mixed>|\WP_Error Nový strom alebo chyba.
-	 */
-	public static function tree_save( \WP_REST_Request $r ) {
-		$res = Tree::save( $r->get_json_params() ?: array() );
-		if ( is_wp_error( $res ) ) {
-			$res->add_data( array( 'status' => 'rzv_conflict' === $res->get_error_code() ? 409 : 400 ) );
-		}
-		return $res;
 	}
 
 	/**

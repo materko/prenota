@@ -1,8 +1,27 @@
-/* Rezervácie – obrazovka „Služby a kategórie“: celý katalóg na jednom mieste (vzor: BS Cenník). */
-( function ( $ ) {
+/*
+ * - admin-ui: obrazovka „Služby a kategórie“ ukáže celý katalóg na jednom mieste (vzor: BS Cenník).
+ * - Hostiteľ odovzdá strom vo window.rzvCatalog a nastavenie vo window.rzvCatalogHost: api, headers alebo nonce, query, links.
+ * - Odkaz, ktorý v links chýba, obrazovka nevykreslí.
+ * - Texty idú cez wp.i18n, ak ho hostiteľ načíta; inak ostanú anglické.
+ * - Presun riadkov robí vlastný sortable bez jQuery a s rovnakým pravidlom ako jQuery UI (tolerance pointer).
+ */
+( function () {
 	'use strict';
 
-	var __ = wp.i18n.__, _x = wp.i18n._x, _n = wp.i18n._n, sprintf = wp.i18n.sprintf;
+	const I18N = ( window.wp && window.wp.i18n ) || {
+		__: ( t ) => t,
+		_x: ( t ) => t,
+		_n: ( s, p, n ) => ( n === 1 ? s : p ),
+		sprintf( f, ...a ) {
+			let i = 0;
+			return String( f ).replace( /%(?:(\d+)\$)?[sd]/g, ( m, n ) => String( a[ n ? n - 1 : i++ ] ) );
+		},
+	};
+	var __ = I18N.__, _x = I18N._x, _n = I18N._n, sprintf = I18N.sprintf;
+	const H = window.rzvCatalogHost || {};
+	const LINKS = H.links || {};
+	/* Odkaz zo šablóny hostiteľa, napr. 'admin.php?page={page}&edit={id}'; bez šablóny null. */
+	const link = ( name, vars ) => ( LINKS[ name ] ? String( LINKS[ name ] ).replace( /\{(\w+)\}/g, ( m, k ) => String( ( vars || {} )[ k ] ) ) : null );
 
 	const KIND_LABELS = {
 		service: _x( 'service', 'item being deleted', 'rezervacie' ),
@@ -67,7 +86,7 @@
 		const rental = it.kind === 'rental';
 		const issues = it.issues || [];
 		const worst = issues.some( ( i ) => i.level === 'error' ) ? 'error' : ( issues.length ? 'warn' : '' );
-		const detail = it.id ? 'admin.php?page=' + ( rental ? 'rzv-rentals' : 'rzv-services' ) + '&edit=' + it.id : null;
+		const detail = it.id ? link( 'detail', { page: rental ? 'rzv-rentals' : 'rzv-services', id: it.id } ) : null;
 		return h( 'li', { class: 'rzc-item' + ( it.active === 0 ? ' is-off' : '' ) + ( worst ? ' has-' + worst : '' ), 'data-id': it.id || 0 },
 			h( 'span', { class: 'rzc-handle', title: __( 'Move (drag and drop)', 'rezervacie' ) }, icon( 'menu' ) ),
 			h( 'span', { class: 'rzc-name-wrap' },
@@ -161,10 +180,167 @@
 		}, 12000 );
 	}
 
+	/* ───────── presun myšou a dotykom (náhrada jQuery UI sortable, os y, tolerance pointer) ───────── */
+
+	const SORT = new WeakMap(); // zoznam → nastavenie
+	let drag = null; // prebiehajúci presun
+
+	/* Pravidlo jQuery UI pre položky aktuálneho zoznamu: ukazovateľ v položke, pohyb hore → pred ňu, dole → za ňu. */
+	function pickRow( rows, y, dir ) {
+		if ( ! dir ) return null;
+		for ( let i = rows.length - 1; i >= 0; i-- ) {
+			const r = rows[ i ];
+			if ( r.self || ! ( y >= r.top && y < r.top + r.height ) ) continue;
+			if ( dir === 'up' ? r.phBefore : r.phAfter ) continue;
+			return { index: i, after: dir === 'down' };
+		}
+		return null;
+	}
+	/*
+	 * Vstup do iného zoznamu: položka s najbližším horným okrajom; pod jej polovicou ide miesto za ňu.
+	 * jQuery UI meria výšku položiek len v zozname, ktorý bol počas presunu aktuálny; inde je výška 0.
+	 */
+	function pickNearest( rows, y, measured ) {
+		let dist = 10000, best = null;
+		for ( let i = rows.length - 1; i >= 0; i-- ) {
+			const r = rows[ i ];
+			if ( r.self || r.hidden ) continue;
+			if ( Math.abs( y - r.top ) < dist ) {
+				dist = Math.abs( y - r.top );
+				best = { index: i, after: y - r.top > ( measured ? r.height / 2 : 0 ) };
+			}
+		}
+		return best;
+	}
+
+	const itemsOf = ( box, o ) => [ ...box.children ].filter( ( c ) => c.matches( o.items ) && ! c.classList.contains( 'ui-sortable-placeholder' ) );
+	const pageTop = ( r ) => r.top + window.scrollY;
+
+	function rowsOf( box ) {
+		const ph = drag.ph;
+		return itemsOf( box, SORT.get( box ) ).map( ( el ) => {
+			const r = el.getBoundingClientRect();
+			return { el, top: pageTop( r ), height: r.height, self: el === drag.item, hidden: ! el.getClientRects().length, phBefore: ph.nextElementSibling === el, phAfter: ph.previousElementSibling === el };
+		} );
+	}
+
+	function place( hit, rows ) {
+		const el = rows[ hit.index ].el;
+		el.parentNode.insertBefore( drag.ph, hit.after ? el.nextSibling : el );
+	}
+
+	function sortable( box, o ) {
+		if ( SORT.has( box ) ) return;
+		SORT.set( box, o );
+		box.classList.add( 'ui-sortable' );
+		itemsOf( box, o ).forEach( ( it ) => it.querySelectorAll( o.handle ).forEach( ( hd ) => hd.classList.add( 'ui-sortable-handle' ) ) );
+		box.addEventListener( 'mousedown', ( e ) => { if ( e.button === 0 ) dragDown( e, box, o, null ); } );
+		box.addEventListener( 'pointerdown', ( e ) => { if ( e.pointerType !== 'mouse' && e.isPrimary ) dragDown( e, box, o, e.pointerId ); } );
+	}
+
+	function dragDown( e, box, o, pid ) {
+		if ( drag ) return; // vnorený zoznam už presun prevzal
+		const t = e.target;
+		if ( ! ( t instanceof Element ) || t.closest( 'input, textarea, button, select, option' ) ) return;
+		let item = t;
+		while ( item && item.parentElement !== box ) item = item.parentElement;
+		if ( ! item || ! item.matches( o.items ) ) return;
+		const hd = t.closest( o.handle );
+		if ( ! hd || ! item.contains( hd ) ) return;
+		e.preventDefault();
+		drag = { box, o, item, pid, x0: e.pageX, y0: e.pageY, started: false };
+		const names = pid === null ? [ 'mousemove', 'mouseup' ] : [ 'pointermove', 'pointerup', 'pointercancel' ];
+		drag.off = () => names.forEach( ( n ) => document.removeEventListener( n, dragEvent, true ) );
+		names.forEach( ( n ) => document.addEventListener( n, dragEvent, true ) );
+	}
+
+	function dragEvent( e ) {
+		if ( ! drag || ( drag.pid !== null && e.pointerId !== drag.pid ) ) return;
+		if ( /move$/.test( e.type ) ) dragMove( e ); else dragUp();
+	}
+
+	function dragStart() {
+		const d = drag, el = d.item, cs = getComputedStyle( el ), r = el.getBoundingClientRect();
+		const px = ( v ) => parseFloat( v ) || 0;
+		const padY = px( cs.paddingTop ) + px( cs.paddingBottom );
+		const bb = cs.boxSizing === 'border-box';
+		d.prev = el.previousElementSibling;
+		d.parent = el.parentNode;
+		d.cur = d.box;
+		d.seen = new Set( [ d.box ] );
+		d.lastY = d.y0;
+		d.boxes = d.o.connectWith ? [ ...document.querySelectorAll( d.o.connectWith ) ].filter( ( b ) => SORT.has( b ) ) : [ d.box ];
+		/* Pomocník je samotný riadok (helper: original): absolútna poloha, rovnaký rozmer, vodorovne ostáva na mieste. */
+		el.style.width = ( bb ? r.width : r.width - px( cs.paddingLeft ) - px( cs.paddingRight ) - px( cs.borderLeftWidth ) - px( cs.borderRightWidth ) ) + 'px';
+		el.style.height = ( bb ? r.height : r.height - padY - px( cs.borderTopWidth ) - px( cs.borderBottomWidth ) ) + 'px';
+		const ph = document.createElement( el.nodeName );
+		ph.className = 'ui-sortable-placeholder ' + d.o.placeholder;
+		el.after( ph );
+		el.style.position = 'absolute';
+		el.style.top = '0px';
+		d.top = r.top - el.getBoundingClientRect().top;
+		el.style.top = d.top + 'px';
+		el.style.zIndex = '1000';
+		el.classList.add( 'ui-sortable-helper' );
+		/* forcePlaceholderSize: výška obsahu miesta = výška obsahu riadka. */
+		const pcs = getComputedStyle( ph );
+		const content = el.clientHeight - padY;
+		ph.style.height = ( pcs.boxSizing === 'border-box' ? content + px( pcs.paddingTop ) + px( pcs.paddingBottom ) + px( pcs.borderTopWidth ) + px( pcs.borderBottomWidth ) : content ) + 'px';
+		d.ph = ph;
+		d.started = true;
+	}
+
+	function dragMove( e ) {
+		const d = drag, y = e.pageY;
+		if ( ! d.started ) {
+			if ( Math.max( Math.abs( e.pageX - d.x0 ), Math.abs( y - d.y0 ) ) < 1 ) return;
+			dragStart();
+		}
+		e.preventDefault();
+		d.item.style.top = ( d.top + y - d.y0 ) + 'px';
+		/* Posun stránky pri okraji okna (jQuery UI: 20 px, krok 20 px). */
+		if ( e.clientY < 20 ) window.scrollBy( 0, -20 );
+		else if ( window.innerHeight - e.clientY < 20 ) window.scrollBy( 0, 20 );
+		const dir = y > d.lastY ? 'down' : ( y < d.lastY ? 'up' : false );
+		let rows = rowsOf( d.cur );
+		const hit = pickRow( rows, y, dir );
+		if ( hit ) place( hit, rows );
+		/* Iný prepojený zoznam pod ukazovateľom (connectWith). */
+		if ( d.boxes.length > 1 ) {
+			let inner = null;
+			d.boxes.forEach( ( b ) => {
+				const r = b.getBoundingClientRect();
+				if ( b.getClientRects().length && y > pageTop( r ) && y < pageTop( r ) + r.height && ! ( inner && b.contains( inner ) ) ) inner = b;
+			} );
+			if ( inner && inner !== d.cur ) {
+				rows = rowsOf( inner );
+				const near = pickNearest( rows, y, d.seen.has( inner ) );
+				if ( near ) place( near, rows ); else inner.appendChild( d.ph );
+				d.cur = inner;
+				d.seen.add( inner );
+			}
+		}
+		d.lastY = y;
+	}
+
+	function dragUp() {
+		const d = drag;
+		d.off();
+		drag = null;
+		if ( ! d.started ) return;
+		const el = d.item;
+		d.ph.before( el );
+		[ 'width', 'height', 'position', 'top', 'left', 'zIndex' ].forEach( ( p ) => { el.style[ p ] = ''; } );
+		el.classList.remove( 'ui-sortable-helper' );
+		d.ph.remove();
+		if ( d.prev !== el.previousElementSibling || d.parent !== el.parentNode ) d.o.update();
+	}
+
 	function initSortables( root ) {
-		const opts = { axis: 'y', tolerance: 'pointer', placeholder: 'rzc-placeholder', forcePlaceholderSize: true, update: () => setDirty( true ) };
-		$( root ).find( '.rzc-items' ).addBack( '.rzc-items' ).sortable( Object.assign( {}, opts, { handle: '.rzc-handle', connectWith: '.rzc-items' } ) );
-		$( root ).find( '.rzc-pks' ).addBack( '.rzc-pks' ).sortable( Object.assign( {}, opts, { handle: '.rzc-pk-handle', items: '> .rzc-pk' } ) );
+		const opts = { placeholder: 'rzc-placeholder', update: () => setDirty( true ) };
+		const all = ( sel ) => ( root.matches( sel ) ? [ root ] : [] ).concat( [ ...root.querySelectorAll( sel ) ] );
+		all( '.rzc-items' ).forEach( ( b ) => sortable( b, Object.assign( {}, opts, { handle: '.rzc-handle', connectWith: '.rzc-items', items: '*' } ) ) );
+		all( '.rzc-pks' ).forEach( ( b ) => sortable( b, Object.assign( {}, opts, { handle: '.rzc-pk-handle', items: '.rzc-pk' } ) ) );
 	}
 
 	function updateCounts() {
@@ -232,7 +408,14 @@
 		const btn = app.querySelector( '.rzc-save' );
 		btn.disabled = true;
 		btn.textContent = __( 'Saving…', 'rezervacie' );
-		wp.apiFetch( { path: '/rzv/v1/admin/tree', method: 'POST', data: serialize() } )
+		fetch( H.api + '/admin/tree' + ( H.query || '' ), {
+			method: 'POST',
+			headers: Object.assign( { 'Content-Type': 'application/json' }, H.headers || { 'X-WP-Nonce': H.nonce } ),
+			credentials: 'same-origin',
+			body: JSON.stringify( serialize() ),
+		} )
+			/* Chyba REST bez textu skončí ako „unknown error“, rovnako ako pri wp.apiFetch. */
+			.then( ( r ) => r.json().then( ( j ) => { if ( ! r.ok ) throw new Error( j.message || '' ); return j; } ) )
 			.then( ( t ) => {
 				const notes = t.notes || [];
 				tree = t;
@@ -282,13 +465,13 @@
 					n.error ? h( 'strong', null, sprintf( _n( '%d service cannot be booked', '%d services cannot be booked', n.error, 'rezervacie' ), n.error ) ) : null, n.error && n.warn ? ', ' : '',
 					/* translators: %d: number of items to check */
 					n.warn ? sprintf( __( '%d to check', 'rezervacie' ), n.warn ) : '', '. ',
-					h( 'a', { href: 'admin.php?page=rzv-health' }, __( 'Show what needs completing', 'rezervacie' ) ) ) : null,
+					link( 'health' ) ? h( 'a', { href: link( 'health' ) }, __( 'Show what needs completing', 'rezervacie' ) ) : null ) : null,
 				h( 'div', { class: 'rzc-tools' },
 					h( 'span', { class: 'rzc-search' }, icon( 'search' ), h( 'input', { type: 'search', class: 'rzc-in', placeholder: __( 'Search for a service…', 'rezervacie' ), oninput: ( e ) => { q = e.target.value; search( q, onlyBad ); } } ) ),
 					h( 'label', { class: 'rzc-filter' }, h( 'input', { type: 'checkbox', onchange: ( e ) => { onlyBad = e.target.checked; search( q, onlyBad ); } } ), ' ' + __( 'only to complete', 'rezervacie' ) ),
 					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.add( 'is-open' ) ); saveOpen(); } }, __( 'Expand all', 'rezervacie' ) ),
 					h( 'button', { type: 'button', class: 'button', onclick: () => { app.querySelectorAll( '.rzc-kat' ).forEach( ( k ) => k.classList.remove( 'is-open' ) ); saveOpen(); } }, __( 'Collapse all', 'rezervacie' ) ),
-					h( 'a', { class: 'button', href: 'admin.php?page=rzv-tools' }, icon( 'download' ), ' ', __( 'Export', 'rezervacie' ) ),
+					link( 'tools' ) ? h( 'a', { class: 'button', href: link( 'tools' ) }, icon( 'download' ), ' ', __( 'Export', 'rezervacie' ) ) : null,
 					c.url ? h( 'a', { class: 'button', href: c.url }, icon( 'tag' ), ' ', __( 'Price list', 'rezervacie' ) ) : null
 				),
 				/* translators: %s: currency code */
@@ -311,7 +494,7 @@
 			h( 'div', { id: 'rzc-toasts', 'aria-live': 'polite' } )
 		);
 
-		$( kats ).sortable( { handle: '.rzc-kat-handle', axis: 'y', items: '> .rzc-kat:not(.rzc-kat--fixed)', placeholder: 'rzc-placeholder', forcePlaceholderSize: true, update: () => setDirty( true ) } );
+		sortable( kats, { handle: '.rzc-kat-handle', items: '.rzc-kat:not(.rzc-kat--fixed)', placeholder: 'rzc-placeholder', update: () => setDirty( true ) } );
 		initSortables( kats );
 		setDirty( false );
 	}
@@ -341,4 +524,4 @@
 	} );
 
 	render();
-}( jQuery ) );
+}() );

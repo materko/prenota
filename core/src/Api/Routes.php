@@ -2,7 +2,7 @@
 
 /**
  * - Zoznam trás API jadra pod základom rzv/v1 (cesty a mená sa nemenia).
- * - Strom katalógu a rýchlu opravu z Kontroly zatiaľ obsluhuje vrstva (napojenie na Listino).
+ * - Rýchlu opravu z Kontroly zatiaľ obsluhuje vrstva (napojenie na Listino).
  */
 
 declare(strict_types=1);
@@ -47,6 +47,8 @@ final class Routes
             ['/admin/customers', 'GET', AdminApi::class, 'customers', $c],
             ['/admin/blocked', 'POST', AdminApi::class, 'block', $c],
             ['/admin/blocked/(?P<id>\d+)', 'DELETE', AdminApi::class, 'unblock', $c],
+            ['/admin/tree', 'GET', CatalogApi::class, 'tree', $m],
+            ['/admin/tree', 'POST', CatalogApi::class, 'saveTree', $m],
         ];
         return array_map(fn(array $r): Route => new Route($r[0], $r[1], $r[2], $r[3], $r[4]), $t);
     }

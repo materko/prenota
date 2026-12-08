@@ -12,3 +12,16 @@ h1 { font-size: 23px; font-weight: 400; display: flex; gap: 10px; align-items: c
 .button:disabled { opacity: .5; cursor: default; }
 input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], input[type=number], select, textarea { font: inherit; padding: 2px 6px; min-height: 30px; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; }
 .description { color: #646970; }
+.wrap { max-width: 1100px; }
+/* Ikony dashicons sú vo WordPresse písmo; tu ich nahradia znaky. */
+.dashicons { display: inline-block; width: 20px; height: 20px; font-size: 16px; line-height: 20px; text-align: center; vertical-align: middle; font-style: normal; }
+.dashicons-menu::before { content: "\2630"; }
+.dashicons-admin-generic::before { content: "\2699"; }
+.dashicons-admin-links::before { content: "\1F517"; font-size: 13px; }
+.dashicons-arrow-right-alt2::before { content: "\203A"; }
+.dashicons-download::before { content: "\2913"; }
+.dashicons-plus-alt2::before { content: "+"; font-weight: 700; }
+.dashicons-search::before { content: "\2315"; }
+.dashicons-tag::before { content: "\1F3F7"; font-size: 13px; }
+.dashicons-trash::before { content: "\2715"; }
+.dashicons-warning::before { content: "\26A0"; }

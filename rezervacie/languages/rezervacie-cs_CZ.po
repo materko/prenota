@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T22:43:29+00:00\n"
+"POT-Creation-Date: 2026-12-08T07:03:39+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -21,7 +21,7 @@ msgstr "Neplatný rozsah."
 
 #: Api/AdminApi.php:204
 #: Api/PublicApi.php:200
-#: includes/class-restlocal.php:70
+#: includes/class-restlocal.php:47
 msgid "Invalid request."
 msgstr "Neplatný požadavek."
 
@@ -237,7 +237,7 @@ msgid "Google refused the login: %s"
 msgstr "Google odmítl přihlášení: %s"
 
 #: Calendar/Sync/Google.php:337
-#: assets/catalog.js:247
+#: admin-ui/catalog.js:430
 msgid "unknown error"
 msgstr "neznámá chyba"
 
@@ -375,6 +375,62 @@ msgstr "Spojení se nezdařilo: %s"
 #, php-format
 msgid "%1$s: HTTP %2$d %3$s"
 msgstr "%1$s: HTTP %2$d %3$s"
+
+#: Catalog/Tree.php:95
+msgid "Invalid data."
+msgstr "Neplatná data."
+
+#: Catalog/Tree.php:100
+msgid "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved."
+msgstr "Služby mezitím změnil někdo jiný (nebo jiné okno, nebo synchronizace s ceníkem). Načtěte stránku znovu – vaše změny se neuložily."
+
+#: Catalog/Tree.php:140
+#: includes/admin/class-admin.php:1013
+#: includes/admin/class-bookings.php:101
+#: includes/admin/class-bookings.php:210
+#: includes/admin/class-catalog.php:262
+#: includes/admin/class-commerce.php:245
+#: includes/admin/class-commerce.php:387
+#: includes/admin/class-stats.php:197
+#: includes/class-frontend.php:223
+#: includes/class-frontend.php:229
+#: admin-ui/calendar.js:221
+msgid "Service"
+msgstr "Služba"
+
+#: Catalog/Tree.php:174
+msgid "New subcategory"
+msgstr "Nová podkategorie"
+
+#: Catalog/Tree.php:175
+msgid "New category"
+msgstr "Nová kategorie"
+
+#. translators: %s: service name.
+#: Catalog/Tree.php:213
+#, php-format
+msgid "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link."
+msgstr "„%s“ se už z ceníku nepřebírá (v ceníku zůstává). Vrátit se to dá v Propojení s ceníkem."
+
+#. translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted.
+#: Catalog/Tree.php:228
+#, php-format
+msgid "\"%1$s\" was not deleted, only deactivated (%2$s)."
+msgstr "„%1$s“ se nesmazala, jen deaktivovala (%2$s)."
+
+#: Catalog/Tree.php:230
+msgid "has bookings"
+msgstr "má rezervace"
+
+#: Catalog/Tree.php:230
+msgid "is from the price list"
+msgstr "je z ceníku"
+
+#. translators: %d: number of rows.
+#: Catalog/Tree.php:247
+#, php-format
+msgid "Changes to %d rows were written to the price list."
+msgstr "Do ceníku se zapsaly změny %d řádků."
 
 #: Domain/Addons.php:31
 #: Domain/Fields.php:57
@@ -793,7 +849,7 @@ msgid "Customer's last name"
 msgstr "Příjmení zákazníka"
 
 #: Domain/Mailer.php:39
-#: assets/catalog.js:74
+#: admin-ui/catalog.js:93
 msgid "Service name"
 msgstr "Název služby"
 
@@ -805,7 +861,7 @@ msgstr "Název služby"
 #: includes/admin/class-bookings.php:210
 #: includes/admin/class-calendars.php:280
 #: includes/admin/class-calendars.php:395
-#: includes/admin/class-catalog.php:252
+#: includes/admin/class-catalog.php:264
 #: includes/admin/class-stats.php:182
 #: includes/class-frontend.php:234
 #: admin-ui/calendar.js:223
@@ -817,7 +873,7 @@ msgid "Start time"
 msgstr "Čas začátku"
 
 #: Domain/Mailer.php:43
-#: assets/catalog.js:80
+#: admin-ui/catalog.js:99
 msgid "Duration in minutes"
 msgstr "Doba trvání v minutách"
 
@@ -828,7 +884,7 @@ msgstr "Doba trvání v minutách"
 #: includes/admin/class-admin.php:469
 #: includes/admin/class-admin.php:1013
 #: includes/admin/class-bookings.php:101
-#: includes/admin/class-catalog.php:624
+#: includes/admin/class-catalog.php:636
 #: includes/admin/class-commerce.php:209
 #: includes/admin/class-commerce.php:345
 #: includes/admin/class-extras.php:59
@@ -836,7 +892,7 @@ msgstr "Doba trvání v minutách"
 #: includes/class-frontend.php:330
 #: admin-ui/calendar.js:225
 #: admin-ui/calendar.js:276
-#: assets/catalog.js:82
+#: admin-ui/catalog.js:101
 msgid "Price"
 msgstr "Cena"
 
@@ -1236,14 +1292,14 @@ msgstr "Nezaplacený"
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:551
 #: includes/admin/class-admin.php:619
-#: includes/admin/class-catalog.php:634
+#: includes/admin/class-catalog.php:646
 #: includes/admin/class-commerce.php:90
 #: includes/admin/class-commerce.php:163
 #: includes/admin/class-commerce.php:216
 #: includes/admin/class-commerce.php:298
 #: includes/admin/class-extras.php:62
 #: includes/admin/class-extras.php:171
-#: assets/catalog.js:295
+#: admin-ui/catalog.js:478
 msgid "Active"
 msgstr "Aktivní"
 
@@ -1307,7 +1363,7 @@ msgstr "Objednávka poukazu %s"
 
 #: Domain/Vouchers.php:349
 #: includes/admin/class-admin.php:81
-#: includes/admin/class-catalog.php:647
+#: includes/admin/class-catalog.php:659
 msgid "service"
 msgstr "služba"
 
@@ -1511,22 +1567,22 @@ msgstr "Služby a kategorie"
 #: includes/admin/class-admin.php:844
 #: includes/admin/class-calendars.php:279
 #: includes/admin/class-calendars.php:338
-#: includes/admin/class-catalog.php:270
-#: includes/admin/class-catalog.php:619
+#: includes/admin/class-catalog.php:282
+#: includes/admin/class-catalog.php:631
 #: includes/admin/class-commerce.php:206
 #: includes/admin/class-commerce.php:221
 #: includes/admin/class-commerce.php:377
 #: includes/admin/class-extras.php:57
 #: includes/admin/class-extras.php:67
 #: includes/admin/class-settingspage.php:781
-#: assets/catalog.js:295
+#: admin-ui/catalog.js:478
 msgid "Name"
 msgstr "Název"
 
 #: includes/admin/class-admin.php:96
 #: includes/admin/class-admin.php:117
-#: includes/admin/class-catalog.php:254
-#: includes/admin/class-catalog.php:617
+#: includes/admin/class-catalog.php:266
+#: includes/admin/class-catalog.php:629
 #: includes/admin/class-extras.php:72
 #: includes/class-frontend.php:221
 msgid "Category"
@@ -1552,7 +1608,7 @@ msgstr "od"
 
 #: includes/admin/class-admin.php:99
 #: includes/admin/class-admin.php:178
-#: includes/admin/class-catalog.php:627
+#: includes/admin/class-catalog.php:639
 msgid "Capacity"
 msgstr "Kapacita"
 
@@ -1571,7 +1627,7 @@ msgid "none – cannot be booked"
 msgstr "žádný – nelze rezervovat"
 
 #: includes/admin/class-admin.php:101
-#: includes/admin/class-catalog.php:632
+#: includes/admin/class-catalog.php:644
 #: includes/admin/class-extras.php:61
 msgid "Auto-confirm"
 msgstr "Autom. potvrzení"
@@ -1579,7 +1635,7 @@ msgstr "Autom. potvrzení"
 #: includes/admin/class-admin.php:124
 #: includes/admin/class-admin.php:284
 #: includes/admin/class-admin.php:447
-#: includes/admin/class-catalog.php:620
+#: includes/admin/class-catalog.php:632
 #: includes/admin/class-commerce.php:226
 #: includes/admin/class-extras.php:79
 msgid "Description"
@@ -1629,7 +1685,7 @@ msgstr "Platí pro pracovníky s ručním výběrem služeb. Ostatním se služb
 #: includes/admin/class-admin.php:421
 #: includes/admin/class-admin.php:921
 #: includes/admin/class-admin.php:1013
-#: includes/admin/class-catalog.php:629
+#: includes/admin/class-catalog.php:641
 #: includes/admin/class-extras.php:132
 #: includes/class-frontend.php:236
 msgid "Add-ons"
@@ -1640,7 +1696,7 @@ msgid "Add-ons scoped to \"all services\" are offered even without being checked
 msgstr "Doplňky s rozsahem „u všech služeb“ se nabídnou i bez zaškrtnutí."
 
 #: includes/admin/class-admin.php:202
-#: includes/admin/class-catalog.php:630
+#: includes/admin/class-catalog.php:642
 msgid "Rooms / equipment"
 msgstr "Místnosti / přístroje"
 
@@ -1706,12 +1762,12 @@ msgid "Linked to the price list"
 msgstr "Propojené s ceníkem"
 
 #: includes/admin/class-admin.php:262
-#: includes/admin/class-catalog.php:128
-#: includes/admin/class-catalog.php:666
-#: assets/catalog.js:76
-#: assets/catalog.js:106
-#: assets/catalog.js:122
-#: assets/catalog.js:273
+#: includes/admin/class-catalog.php:140
+#: includes/admin/class-catalog.php:678
+#: admin-ui/catalog.js:95
+#: admin-ui/catalog.js:125
+#: admin-ui/catalog.js:141
+#: admin-ui/catalog.js:456
 msgid "price list"
 msgstr "ceník"
 
@@ -1781,7 +1837,7 @@ msgid "Working hours"
 msgstr "Pracovní doba"
 
 #: includes/admin/class-admin.php:318
-#: includes/admin/class-catalog.php:666
+#: includes/admin/class-catalog.php:678
 msgid "custom"
 msgstr "vlastní"
 
@@ -1878,14 +1934,14 @@ msgstr "Otázky, které zákazník vyplní při rezervaci služby nebo pronájmu
 
 #: includes/admin/class-admin.php:547
 #: includes/admin/class-admin.php:556
-#: includes/admin/class-catalog.php:253
+#: includes/admin/class-catalog.php:265
 msgid "Question"
 msgstr "Otázka"
 
 #: includes/admin/class-admin.php:548
 #: includes/admin/class-admin.php:561
 #: includes/admin/class-calendars.php:279
-#: includes/admin/class-catalog.php:616
+#: includes/admin/class-catalog.php:628
 msgid "Type"
 msgstr "Typ"
 
@@ -2246,12 +2302,12 @@ msgstr "Nastavení"
 
 #: includes/admin/class-admin.php:985
 #: includes/admin/class-admin.php:998
-#: includes/admin/class-catalog.php:447
-#: includes/admin/class-catalog.php:481
+#: includes/admin/class-catalog.php:459
 #: includes/admin/class-catalog.php:493
-#: includes/admin/class-catalog.php:510
-#: includes/admin/class-catalog.php:568
-#: includes/admin/class-catalog.php:682
+#: includes/admin/class-catalog.php:505
+#: includes/admin/class-catalog.php:522
+#: includes/admin/class-catalog.php:580
+#: includes/admin/class-catalog.php:694
 #: includes/admin/class-commerce.php:580
 #: includes/admin/class-commerce.php:608
 #: includes/admin/class-crud.php:167
@@ -2272,18 +2328,18 @@ msgid "Created"
 msgstr "Vytvořeno"
 
 #: includes/admin/class-admin.php:1009
-#: includes/admin/class-catalog.php:656
-#: includes/admin/class-catalog.php:663
-#: includes/admin/class-catalog.php:664
-#: includes/admin/class-catalog.php:665
+#: includes/admin/class-catalog.php:668
+#: includes/admin/class-catalog.php:675
+#: includes/admin/class-catalog.php:676
+#: includes/admin/class-catalog.php:677
 msgid "yes"
 msgstr "ano"
 
 #: includes/admin/class-admin.php:1009
-#: includes/admin/class-catalog.php:656
-#: includes/admin/class-catalog.php:663
-#: includes/admin/class-catalog.php:664
-#: includes/admin/class-catalog.php:665
+#: includes/admin/class-catalog.php:668
+#: includes/admin/class-catalog.php:675
+#: includes/admin/class-catalog.php:676
+#: includes/admin/class-catalog.php:677
 msgid "no"
 msgstr "ne"
 
@@ -2294,20 +2350,6 @@ msgstr "Začátek"
 #: includes/admin/class-admin.php:1013
 msgid "End"
 msgstr "Konec"
-
-#: includes/admin/class-admin.php:1013
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-catalog.php:250
-#: includes/admin/class-commerce.php:245
-#: includes/admin/class-commerce.php:387
-#: includes/admin/class-stats.php:197
-#: includes/class-frontend.php:223
-#: includes/class-frontend.php:229
-#: includes/class-tree.php:143
-#: admin-ui/calendar.js:221
-msgid "Service"
-msgstr "Služba"
 
 #: includes/admin/class-admin.php:1013
 #: includes/admin/class-bookings.php:101
@@ -2341,7 +2383,7 @@ msgid "Answers"
 msgstr "Odpovědi"
 
 #: includes/admin/class-admin.php:1013
-#: includes/admin/class-catalog.php:635
+#: includes/admin/class-catalog.php:647
 msgid "Source"
 msgstr "Zdroj"
 
@@ -2574,7 +2616,7 @@ msgid "Connect Google Calendar (Gmail)"
 msgstr "Připojit Kalendář Google (Gmail)"
 
 #: includes/admin/class-calendars.php:280
-#: includes/admin/class-catalog.php:330
+#: includes/admin/class-catalog.php:342
 msgid "Direction"
 msgstr "Směr"
 
@@ -2608,7 +2650,7 @@ msgid "Everyone (entire business)"
 msgstr "Všichni (celá provozovna)"
 
 #: includes/admin/class-calendars.php:307
-#: includes/admin/class-catalog.php:396
+#: includes/admin/class-catalog.php:408
 msgid "Sync now"
 msgstr "Synchronizovat teď"
 
@@ -2734,383 +2776,383 @@ msgid "Add these secret addresses to any calendar as a subscription (Outlook, Ap
 msgstr "Tyto tajné adresy přidejte do libovolného kalendáře jako odběr (Outlook, Apple, Google, Thunderbird). Kalendář si rezervace načítá sám, obvykle se zpožděním několika hodin; změny v něm se zpět nepřenášejí."
 
 #: includes/admin/class-catalog.php:49
-#: includes/admin/class-catalog.php:314
-#: assets/catalog.js:268
+#: includes/admin/class-catalog.php:326
+#: admin-ui/catalog.js:451
 msgid "Services and categories"
 msgstr "Služby a kategorie"
 
 #: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:258
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:409
 msgid "Check – what is missing"
 msgstr "Kontrola – co chybí"
 
 #: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:324
+#: includes/admin/class-catalog.php:336
 msgid "Check"
 msgstr "Kontrola"
 
 #: includes/admin/class-catalog.php:56
-#: includes/admin/class-catalog.php:305
+#: includes/admin/class-catalog.php:317
 msgid "Price list connection"
 msgstr "Propojení s ceníkem"
 
 #: includes/admin/class-catalog.php:58
-#: includes/admin/class-catalog.php:535
+#: includes/admin/class-catalog.php:547
 msgid "Import and export"
 msgstr "Import a export"
 
 #. translators: %d: price list row number
-#: includes/admin/class-catalog.php:127
+#: includes/admin/class-catalog.php:139
 #, php-format
 msgid "Linked to price list, row %d"
 msgstr "Propojeno s ceníkem, řádek č. %d"
 
-#: includes/admin/class-catalog.php:144
+#: includes/admin/class-catalog.php:156
 msgid "A change to the name, price, or duration also writes to the price list on the site."
 msgstr "Změna názvu, ceny nebo trvání se zapíše i do ceníku na webu."
 
-#: includes/admin/class-catalog.php:145
+#: includes/admin/class-catalog.php:157
 msgid "The name and price come from the price list. Change them there. Add the duration here while it is missing from the price list."
 msgstr "Název a cena se přebírají z ceníku. Změňte je tam. Trvání doplníte tu, dokud v ceníku chybí."
 
-#: includes/admin/class-catalog.php:145
+#: includes/admin/class-catalog.php:157
 msgid "The connection to the price list is off."
 msgstr "Propojení s ceníkem je vypnuté."
 
 #. translators: %d: price list row number
-#: includes/admin/class-catalog.php:147
+#: includes/admin/class-catalog.php:159
 #, php-format
 msgid "row %d"
 msgstr "řádek č. %d"
 
 #. translators: 1: row note (e.g. "row 12"), 2: price shown in the price list
-#: includes/admin/class-catalog.php:150
+#: includes/admin/class-catalog.php:162
 #, php-format
 msgid "%1$s, price in price list: \"%2$s\""
 msgstr "%1$s, cena v ceníku: „%2$s“"
 
-#: includes/admin/class-catalog.php:152
+#: includes/admin/class-catalog.php:164
 msgid "Unlink from the price list? The record stays as its own and stops updating."
 msgstr "Odpojit od ceníku? Záznam zůstane jako vlastní a přestane se aktualizovat."
 
 #. translators: %s: price shown in the price list
-#: includes/admin/class-catalog.php:153
-#: assets/catalog.js:76
+#: includes/admin/class-catalog.php:165
+#: admin-ui/catalog.js:95
 msgid "Linked to price list"
 msgstr "Propojeno s ceníkem"
 
-#: includes/admin/class-catalog.php:154
+#: includes/admin/class-catalog.php:166
 msgid "Unlink"
 msgstr "Odpojit"
 
-#: includes/admin/class-catalog.php:204
+#: includes/admin/class-catalog.php:216
 msgid "(inactive)"
 msgstr "(neaktivní)"
 
-#: includes/admin/class-catalog.php:219
+#: includes/admin/class-catalog.php:231
 msgid "– whole category"
 msgstr "– celá kategorie"
 
-#: includes/admin/class-catalog.php:228
-#: assets/catalog.js:259
+#: includes/admin/class-catalog.php:240
+#: admin-ui/catalog.js:442
 msgid "No category"
 msgstr "Bez kategorie"
 
-#: includes/admin/class-catalog.php:239
+#: includes/admin/class-catalog.php:251
 msgid "Loading services…"
 msgstr "Načítám služby…"
 
-#: includes/admin/class-catalog.php:239
+#: includes/admin/class-catalog.php:251
 msgid "Editing services needs JavaScript."
 msgstr "K úpravě služeb je potřeba JavaScript."
 
-#: includes/admin/class-catalog.php:251
+#: includes/admin/class-catalog.php:263
 msgid "Add-on"
 msgstr "Doplněk"
 
 #. translators: 1: number of rows, 2: list of names, 3: ellipsis if the list is truncated.
-#: includes/admin/class-catalog.php:255
+#: includes/admin/class-catalog.php:267
 #: includes/class-health.php:145
 #: includes/class-health.php:148
 #: includes/class-health.php:159
-#: assets/catalog.js:292
+#: admin-ui/catalog.js:475
 msgid "Price list"
 msgstr "Ceník"
 
-#: includes/admin/class-catalog.php:256
+#: includes/admin/class-catalog.php:268
 msgid "Setting"
 msgstr "Nastavení"
 
-#: includes/admin/class-catalog.php:259
+#: includes/admin/class-catalog.php:271
 msgid "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here."
 msgstr "Systém průběžně kontroluje služby, pronájmy, doplňky, otázky, pracovníky a propojení s ceníkem. Chybějící trvání nebo cenu doplníte přímo tu."
 
-#: includes/admin/class-catalog.php:261
+#: includes/admin/class-catalog.php:273
 msgid "Everything is fine. Nothing is missing."
 msgstr "Vše je v pořádku. Nic nechybí."
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "What"
 msgstr "Co"
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "Problem"
 msgstr "Problém"
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "Fix"
 msgstr "Doplnit"
 
-#: includes/admin/class-catalog.php:281
+#: includes/admin/class-catalog.php:293
 #: includes/admin/class-crud.php:302
 #: includes/admin/class-extras.php:300
 #: includes/admin/class-settingspage.php:827
 msgid "Save"
 msgstr "Uložit"
 
-#: includes/admin/class-catalog.php:284
+#: includes/admin/class-catalog.php:296
 msgid "Add to price list"
 msgstr "Přidat do ceníku"
 
-#: includes/admin/class-catalog.php:284
+#: includes/admin/class-catalog.php:296
 msgid "Open"
 msgstr "Otevřít"
 
 #. translators: %s: link to the Services and categories page
-#: includes/admin/class-catalog.php:314
+#: includes/admin/class-catalog.php:326
 #, php-format
 msgid "The Listino plugin is not active on this site. Add services and categories manually in %s."
 msgstr "Plugin Listino není na tomto webu aktivní. Služby a kategorie zadejte ručně v %s."
 
-#: includes/admin/class-catalog.php:321
+#: includes/admin/class-catalog.php:333
 msgid "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later."
 msgstr "Listino (BS Ceník) je starší verze. Nemá sloupec „Trvání“ ani zpětný zápis. Aktualizujte ho na verzi 2.3 nebo novější."
 
 #. translators: %s: link to the Check page
-#: includes/admin/class-catalog.php:324
+#: includes/admin/class-catalog.php:336
 #, php-format
 msgid "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them."
 msgstr "Kategorie, služby, ceny a trvání lze přebírat z ceníku na webu. %s ukáže, co chybí: trvání, cena jako číslo nebo pracovník. Doplníte to tu. Vlastní služby mimo ceník můžete přidávat dál. Synchronizace se jich nedotkne."
 
-#: includes/admin/class-catalog.php:329
+#: includes/admin/class-catalog.php:341
 msgid "Take from price list"
 msgstr "Přebírat z ceníku"
 
-#: includes/admin/class-catalog.php:329
+#: includes/admin/class-catalog.php:341
 msgid "Enabled"
 msgstr "Zapnuto"
 
-#: includes/admin/class-catalog.php:332
+#: includes/admin/class-catalog.php:344
 msgid "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended."
 msgstr "Oboustranně. Změna názvu, ceny nebo trvání v rezervacích se zapíše i do ceníku. Doporučeno."
 
-#: includes/admin/class-catalog.php:333
+#: includes/admin/class-catalog.php:345
 msgid "From price list to bookings only. You cannot change the name and price of linked services here."
 msgstr "Jen z ceníku do rezervací. Název a cenu propojených služeb tu nelze měnit."
 
-#: includes/admin/class-catalog.php:340
+#: includes/admin/class-catalog.php:352
 msgid "New rows"
 msgstr "Nové řádky"
 
-#: includes/admin/class-catalog.php:342
+#: includes/admin/class-catalog.php:354
 msgid "Take new price list rows as services right away"
 msgstr "Nové řádky ceníku hned přebírat jako služby"
 
-#: includes/admin/class-catalog.php:343
+#: includes/admin/class-catalog.php:355
 msgid "While they have no duration or staff member, customers do not see them. Check flags them."
 msgstr "Dokud nemají trvání nebo pracovníka, zákazník je nevidí. Kontrola na ně upozorní."
 
-#: includes/admin/class-catalog.php:347
+#: includes/admin/class-catalog.php:359
 msgid "What to take from the price list"
 msgstr "Co se má přebírat z ceníku"
 
-#: includes/admin/class-catalog.php:347
+#: includes/admin/class-catalog.php:359
 msgid "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher."
 msgstr "Režim určíte pro celou skupinu. Řádek vynecháte odškrtnutím v seznamu „řádky“. V ceníku zůstane, v rezervacích se nezobrazí, například dárkový poukaz."
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Price list category / subcategory"
 msgstr "Kategorie / podkategorie ceníku"
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Rows"
 msgstr "Řádků"
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Take as"
 msgstr "Přebírat jako"
 
-#: includes/admin/class-catalog.php:357
+#: includes/admin/class-catalog.php:369
 msgid "rows"
 msgstr "řádky"
 
 #. translators: %d: number of skipped rows
-#: includes/admin/class-catalog.php:360
+#: includes/admin/class-catalog.php:372
 #, php-format
 msgid ", skipped: %d"
 msgstr ", vynecháno: %d"
 
 #. translators: %s: category sync mode name
-#: includes/admin/class-catalog.php:366
+#: includes/admin/class-catalog.php:378
 #, php-format
 msgid "as category (%s)"
 msgstr "jako kategorie (%s)"
 
-#: includes/admin/class-catalog.php:374
+#: includes/admin/class-catalog.php:386
 msgid "Save and sync"
 msgstr "Uložit a synchronizovat"
 
 #. translators: 1: date and time of the last sync, 2: new services, 3: new add-ons, 4: new categories, 5: updated records, 6: records written to the price list
-#: includes/admin/class-catalog.php:384
+#: includes/admin/class-catalog.php:396
 #, php-format
 msgid "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d."
 msgstr "Poslední synchronizace: %1$s. Nové služby: %2$d. Nové doplňky: %3$d. Nové kategorie: %4$d. Aktualizováno: %5$d. Zapsáno do ceníku: %6$d."
 
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:409
 msgid "Open price list"
 msgstr "Otevřít ceník"
 
 #. translators: 1: new services, 2: new add-ons, 3: updated records, 4: removed records, 5: errors found, 6: warnings found
-#: includes/admin/class-catalog.php:430
+#: includes/admin/class-catalog.php:442
 #, php-format
 msgid "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings."
 msgstr "Synchronizováno. Nové služby: %1$d. Nové doplňky: %2$d. Aktualizováno: %3$d. Odstraněno: %4$d. Kontrola našla %5$d chyb a %6$d upozornění."
 
-#: includes/admin/class-catalog.php:469
+#: includes/admin/class-catalog.php:481
 msgid "Saved. Taking from the price list is off. Existing services stay. They no longer update."
 msgstr "Uloženo. Přebírání z ceníku je vypnuté. Existující služby zůstaly. Už se neaktualizují."
 
-#: includes/admin/class-catalog.php:529
+#: includes/admin/class-catalog.php:541
 msgid "Import complete."
 msgstr "Import hotový."
 
-#: includes/admin/class-catalog.php:530
+#: includes/admin/class-catalog.php:542
 msgid "You did not select a file."
 msgstr "Nevybrali jste soubor."
 
-#: includes/admin/class-catalog.php:531
+#: includes/admin/class-catalog.php:543
 msgid "The file is not a booking catalog export."
 msgstr "Soubor není export katalogu rezervací."
 
-#: includes/admin/class-catalog.php:539
+#: includes/admin/class-catalog.php:551
 msgid "Export categories, services, and settings"
 msgstr "Export kategorií, služeb a nastavení"
 
-#: includes/admin/class-catalog.php:540
+#: includes/admin/class-catalog.php:552
 msgid "Full export (JSON)"
 msgstr "Úplný export (JSON)"
 
-#: includes/admin/class-catalog.php:540
+#: includes/admin/class-catalog.php:552
 msgid "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site."
 msgstr "kategorie, služby, pronájmy, doplňky, otázky, místnosti a přístroje, se všemi vazbami (kdo co dělá a které doplňky a otázky patří ke které službě). Slouží jako záloha nebo k přenosu na jiný web."
 
-#: includes/admin/class-catalog.php:541
+#: includes/admin/class-catalog.php:553
 msgid "Download JSON"
 msgstr "Stáhnout JSON"
 
-#: includes/admin/class-catalog.php:542
+#: includes/admin/class-catalog.php:554
 msgid "Service table (CSV for Excel)"
 msgstr "Tabulka služeb (CSV pro Excel)"
 
-#: includes/admin/class-catalog.php:542
+#: includes/admin/class-catalog.php:554
 msgid "an overview: category, name, duration, price, staff members, add-ons, status."
 msgstr "přehled: kategorie, název, trvání, cena, pracovníci, doplňky, stav."
 
-#: includes/admin/class-catalog.php:543
+#: includes/admin/class-catalog.php:555
 msgid "Download CSV"
 msgstr "Stáhnout CSV"
 
-#: includes/admin/class-catalog.php:545
+#: includes/admin/class-catalog.php:557
 msgid "Import (JSON)"
 msgstr "Import (JSON)"
 
-#: includes/admin/class-catalog.php:545
+#: includes/admin/class-catalog.php:557
 msgid "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change."
 msgstr "Importuje úplný export. Záznamy se stejným ID přepíše. Nové přidá. Nic nesmaže. Rezervace a zákazníci se nemění."
 
-#: includes/admin/class-catalog.php:546
+#: includes/admin/class-catalog.php:558
 msgid "Import the catalog? This overwrites records with the same ID."
 msgstr "Importovat katalog? Záznamy se stejným ID přepíše."
 
-#: includes/admin/class-catalog.php:549
+#: includes/admin/class-catalog.php:561
 msgid "Import"
 msgstr "Importovat"
 
-#: includes/admin/class-catalog.php:550
+#: includes/admin/class-catalog.php:562
 msgid "Customers, export CSV"
 msgstr "Zákazníci, export CSV"
 
-#: includes/admin/class-catalog.php:551
+#: includes/admin/class-catalog.php:563
 msgid "Booking list, export"
 msgstr "Seznam rezervací, export"
 
 #. translators: 1: customers export link, 2: bookings export link
-#: includes/admin/class-catalog.php:553
+#: includes/admin/class-catalog.php:565
 #, php-format
 msgid "Customers: %1$s. Bookings: %2$s."
 msgstr "Zákazníci: %1$s. Rezervace: %2$s."
 
-#: includes/admin/class-catalog.php:555
+#: includes/admin/class-catalog.php:567
 msgid "Price list, tools"
 msgstr "Ceník, nástroje"
 
 #. translators: %s: price list tools link
-#: includes/admin/class-catalog.php:557
+#: includes/admin/class-catalog.php:569
 #, php-format
 msgid "Price list: %s."
 msgstr "Ceník: %s."
 
-#: includes/admin/class-catalog.php:559
+#: includes/admin/class-catalog.php:571
 msgid "Other exports"
 msgstr "Další exporty"
 
-#: includes/admin/class-catalog.php:618
+#: includes/admin/class-catalog.php:630
 msgid "Subcategory"
 msgstr "Podkategorie"
 
-#: includes/admin/class-catalog.php:621
-#: assets/catalog.js:295
+#: includes/admin/class-catalog.php:633
+#: admin-ui/catalog.js:478
 msgid "Duration (min)"
 msgstr "Trvání (min)"
 
-#: includes/admin/class-catalog.php:622
+#: includes/admin/class-catalog.php:634
 msgid "Before (min)"
 msgstr "Před (min)"
 
-#: includes/admin/class-catalog.php:623
+#: includes/admin/class-catalog.php:635
 msgid "After (min)"
 msgstr "Po (min)"
 
-#: includes/admin/class-catalog.php:625
+#: includes/admin/class-catalog.php:637
 msgid "Price from"
 msgstr "Cena od"
 
-#: includes/admin/class-catalog.php:626
+#: includes/admin/class-catalog.php:638
 #: includes/admin/class-extras.php:118
 msgid "Deposit"
 msgstr "Záloha"
 
-#: includes/admin/class-catalog.php:628
+#: includes/admin/class-catalog.php:640
 msgid "Staff members"
 msgstr "Pracovníci"
 
-#: includes/admin/class-catalog.php:631
+#: includes/admin/class-catalog.php:643
 msgid "Questions"
 msgstr "Otázky"
 
-#: includes/admin/class-catalog.php:633
+#: includes/admin/class-catalog.php:645
 msgid "In form"
 msgstr "Ve formuláři"
 
-#: includes/admin/class-catalog.php:636
+#: includes/admin/class-catalog.php:648
 msgid "Price list row"
 msgstr "Řádek ceníku"
 
-#: includes/admin/class-catalog.php:647
+#: includes/admin/class-catalog.php:659
 #: includes/admin/class-extras.php:51
 #: includes/admin/class-stats.php:202
-#: assets/catalog.js:77
+#: admin-ui/catalog.js:96
 msgid "rental"
 msgstr "pronájem"
 
@@ -3467,7 +3509,7 @@ msgid "Received"
 msgstr "Přijatá"
 
 #: includes/admin/class-crud.php:185
-#: assets/catalog.js:241
+#: admin-ui/catalog.js:424
 msgid "Saved."
 msgstr "Uloženo."
 
@@ -4694,7 +4736,7 @@ msgid "Details"
 msgstr "Podrobnosti"
 
 #: includes/class-frontend.php:255
-#: assets/catalog.js:57
+#: admin-ui/catalog.js:76
 msgid "Close"
 msgstr "Zavřít"
 
@@ -5370,48 +5412,6 @@ msgstr ""
 "\n"
 "{prevadzka}"
 
-#: includes/class-tree.php:110
-msgid "Invalid data."
-msgstr "Neplatná data."
-
-#: includes/class-tree.php:113
-msgid "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved."
-msgstr "Služby mezitím změnil někdo jiný (nebo jiné okno, nebo synchronizace s ceníkem). Načtěte stránku znovu – vaše změny se neuložily."
-
-#: includes/class-tree.php:173
-msgid "New subcategory"
-msgstr "Nová podkategorie"
-
-#: includes/class-tree.php:173
-msgid "New category"
-msgstr "Nová kategorie"
-
-#. translators: %s: service name.
-#: includes/class-tree.php:205
-#, php-format
-msgid "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link."
-msgstr "„%s“ se už z ceníku nepřebírá (v ceníku zůstává). Vrátit se to dá v Propojení s ceníkem."
-
-#. translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted.
-#: includes/class-tree.php:216
-#, php-format
-msgid "\"%1$s\" was not deleted, only deactivated (%2$s)."
-msgstr "„%1$s“ se nesmazala, jen deaktivovala (%2$s)."
-
-#: includes/class-tree.php:216
-msgid "has bookings"
-msgstr "má rezervace"
-
-#: includes/class-tree.php:216
-msgid "is from the price list"
-msgstr "je z ceníku"
-
-#. translators: %d: number of rows.
-#: includes/class-tree.php:232
-#, php-format
-msgid "Changes to %d rows were written to the price list."
-msgstr "Do ceníku se zapsaly změny %d řádků."
-
 #: rezervacie.php:58
 msgid "Every 15 minutes"
 msgstr "Každých 15 minut"
@@ -5547,8 +5547,8 @@ msgid "Allow overlap with another booking / blocked time"
 msgstr "Povolit překrytí s jinou rezervací / blokací"
 
 #: admin-ui/calendar.js:246
-#: assets/catalog.js:245
-#: assets/catalog.js:309
+#: admin-ui/catalog.js:428
+#: admin-ui/catalog.js:492
 msgid "Save changes"
 msgstr "Uložit změny"
 
@@ -5561,7 +5561,7 @@ msgid "Cancel this booking? The customer will get an email if notification is ch
 msgstr "Zrušit rezervaci? Zákazník dostane e-mail, pokud je zaškrtnuté upozornění."
 
 #: admin-ui/calendar.js:267
-#: assets/catalog.js:234
+#: admin-ui/catalog.js:410
 msgid "Saving…"
 msgstr "Ukládám…"
 
@@ -5634,6 +5634,283 @@ msgstr "Blokovaných časech"
 msgid "Block"
 msgstr "Blokovat"
 
+#: admin-ui/catalog.js:27
+msgctxt "item being deleted"
+msgid "service"
+msgstr "službu"
+
+#: admin-ui/catalog.js:28
+msgctxt "item being deleted"
+msgid "subcategory"
+msgstr "podkategorii"
+
+#: admin-ui/catalog.js:29
+msgctxt "item being deleted"
+msgid "category"
+msgstr "kategorii"
+
+#: admin-ui/catalog.js:68
+msgid "You have unsaved changes"
+msgstr "Máte neuložené změny"
+
+#: admin-ui/catalog.js:68
+msgid "Everything is saved"
+msgstr "Vše je uloženo"
+
+#: admin-ui/catalog.js:91
+msgid "Move (drag and drop)"
+msgstr "Přesunout (chytněte a táhněte)"
+
+#: admin-ui/catalog.js:93
+msgid "The name is taken from the price list. Change it there."
+msgstr "Název se přebírá z ceníku. Změňte ho tam."
+
+#: admin-ui/catalog.js:95
+#, js-format
+msgid "- price in price list: %s"
+msgstr "- cena v ceníku: %s"
+
+#: admin-ui/catalog.js:96
+msgid "Rental without a staff member"
+msgstr "Pronájem bez pracovníka"
+
+#: admin-ui/catalog.js:97
+msgid "cannot be booked"
+msgstr "nelze rezervovat"
+
+#: admin-ui/catalog.js:97
+msgid "to complete"
+msgstr "doplnit"
+
+#: admin-ui/catalog.js:100
+msgid "Buffer after the service in minutes"
+msgstr "Rezerva po službě v minutách"
+
+#: admin-ui/catalog.js:100
+msgid "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it."
+msgstr "Čas po službě (úklid, příprava). Zákazník ho nevidí. Další termín se nabídne až po něm."
+
+#: admin-ui/catalog.js:101
+msgid "The price is taken from the price list."
+msgstr "Cena se přebírá z ceníku."
+
+#: admin-ui/catalog.js:101
+msgid "Price \"from\""
+msgstr "Cena „od“"
+
+#: admin-ui/catalog.js:102
+msgid "Active - can be booked"
+msgstr "Aktivní – lze rezervovat"
+
+#: admin-ui/catalog.js:103
+msgid "Details: staff members, add-ons, questions, breaks, deposit..."
+msgstr "Podrobnosti: pracovníci, doplňky, otázky, přestávky, záloha…"
+
+#: admin-ui/catalog.js:104
+msgid "Delete service"
+msgstr "Smazat službu"
+
+#: admin-ui/catalog.js:123
+msgid "Move subcategory"
+msgstr "Přesunout podkategorii"
+
+#: admin-ui/catalog.js:124
+msgid "Subcategory name"
+msgstr "Název podkategorie"
+
+#: admin-ui/catalog.js:125
+msgid "Subcategory from the price list"
+msgstr "Podkategorie z ceníku"
+
+#: admin-ui/catalog.js:126
+msgid "Delete subcategory"
+msgstr "Smazat podkategorii"
+
+#: admin-ui/catalog.js:129
+#: admin-ui/catalog.js:148
+msgid "Add service"
+msgstr "Přidat službu"
+
+#: admin-ui/catalog.js:138
+msgid "Move category"
+msgstr "Přesunout kategorii"
+
+#: admin-ui/catalog.js:139
+msgid "Expand / collapse"
+msgstr "Rozbalit / sbalit"
+
+#: admin-ui/catalog.js:140
+msgid "Category name, e.g. Skin treatment"
+msgstr "Název kategorie, např. Ošetření pleti"
+
+#: admin-ui/catalog.js:140
+msgid "Category name"
+msgstr "Název kategorie"
+
+#: admin-ui/catalog.js:141
+msgid "Category from the price list"
+msgstr "Kategorie z ceníku"
+
+#: admin-ui/catalog.js:143
+msgid "Show category in the online form"
+msgstr "Zobrazit kategorii v online formuláři"
+
+#: admin-ui/catalog.js:143
+msgid "in form"
+msgstr "ve formuláři"
+
+#: admin-ui/catalog.js:144
+msgid "Delete entire category"
+msgstr "Smazat celou kategorii"
+
+#: admin-ui/catalog.js:156
+msgid "Add subcategory"
+msgstr "Přidat podkategorii"
+
+#. translators: %d: number of services inside the deleted category or subcategory
+#: admin-ui/catalog.js:167
+#, js-format
+msgid ", together with %d services"
+msgstr ", i s %d službami"
+
+#. translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any
+#: admin-ui/catalog.js:169
+#, js-format
+msgid ""
+"Delete %1$s \"%2$s\"%3$s?\n"
+"\n"
+"Services that already have bookings or come from the price list will not be deleted. They will only be deactivated."
+msgstr ""
+"Smazat %1$s „%2$s“%3$s?\n"
+"\n"
+"Služby, které už mají rezervace nebo jsou z ceníku, se nesmažou. Jen se deaktivují."
+
+#. translators: %s: name of the deleted item, or its kind if it has no name
+#: admin-ui/catalog.js:177
+#, js-format
+msgid "Deleted: %s. Final only after saving."
+msgstr "Smazáno: %s. Definitivní až po uložení."
+
+#: admin-ui/catalog.js:177
+msgid "Undo"
+msgstr "Zpět"
+
+#. translators: %d: number of services in the category
+#: admin-ui/catalog.js:353
+#, js-format
+msgid "%d service"
+msgid_plural "%d services"
+msgstr[0] "%d služba"
+msgstr[1] "%d služby"
+msgstr[2] "%d služeb"
+
+#: admin-ui/catalog.js:353
+#, js-format
+msgid "%d to complete"
+msgstr "%d na doplnění"
+
+#: admin-ui/catalog.js:407
+msgid "Nothing to save. Everything is up to date."
+msgstr "Není co uložit. Vše je aktuální."
+
+#. translators: %s: error message
+#: admin-ui/catalog.js:430
+#, js-format
+msgid "Could not save: %s"
+msgstr "Nepodařilo se uložit: %s"
+
+#: admin-ui/catalog.js:453
+msgid "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service."
+msgstr "Všechny kategorie a služby na jednom místě. Pište přímo do řádků, Enter přidá další řádek, pořadí změníte tažením. Pracovníky, doplňky, otázky a další podrobnosti nastavíte přes ozubené kolečko u služby."
+
+#: admin-ui/catalog.js:455
+msgid "Services marked"
+msgstr "Služby označené"
+
+#: admin-ui/catalog.js:457
+msgid "are taken from the price list"
+msgstr "se přebírají z ceníku"
+
+#: admin-ui/catalog.js:458
+msgid "- a change to the name, price, or duration also writes to the price list there."
+msgstr "- změna názvu, ceny nebo trvání se zapíše i tam."
+
+#: admin-ui/catalog.js:458
+msgid "- change the name and price in the price list."
+msgstr "- název a cenu měňte v ceníku."
+
+#: admin-ui/catalog.js:460
+msgid "Connection settings"
+msgstr "Nastavení propojení"
+
+#: admin-ui/catalog.js:461
+msgid "Services can be taken from the price list on the site ->"
+msgstr "Služby lze přebrat z ceníku na webu →"
+
+#: admin-ui/catalog.js:463
+msgid "Something is missing:"
+msgstr "Něco chybí:"
+
+#. translators: %d: number of services that cannot be booked
+#: admin-ui/catalog.js:465
+#, js-format
+msgid "%d service cannot be booked"
+msgid_plural "%d services cannot be booked"
+msgstr[0] "%d služba nelze rezervovat"
+msgstr[1] "%d služby nelze rezervovat"
+msgstr[2] "%d služeb nelze rezervovat"
+
+#. translators: %d: number of items to check
+#: admin-ui/catalog.js:467
+#, js-format
+msgid "%d to check"
+msgstr "%d na kontrolu"
+
+#: admin-ui/catalog.js:468
+msgid "Show what needs completing"
+msgstr "Zobrazit, co je třeba doplnit"
+
+#: admin-ui/catalog.js:470
+msgid "Search for a service…"
+msgstr "Hledat službu…"
+
+#: admin-ui/catalog.js:471
+msgid "only to complete"
+msgstr "jen na doplnění"
+
+#: admin-ui/catalog.js:472
+msgid "Expand all"
+msgstr "Rozbalit vše"
+
+#: admin-ui/catalog.js:473
+msgid "Collapse all"
+msgstr "Sbalit vše"
+
+#: admin-ui/catalog.js:474
+msgid "Export"
+msgstr "Export"
+
+#: admin-ui/catalog.js:478
+msgid "+ after (min)"
+msgstr "+ po (min)"
+
+#: admin-ui/catalog.js:478
+#, js-format
+msgid "Price (%s)"
+msgstr "Cena (%s)"
+
+#: admin-ui/catalog.js:488
+msgid "Add category"
+msgstr "Přidat kategorii"
+
+#: admin-ui/catalog.js:491
+msgid "Discard all unsaved changes?"
+msgstr "Zahodit všechny neuložené změny?"
+
+#: admin-ui/catalog.js:491
+msgid "Discard changes"
+msgstr "Zahodit změny"
+
 #: assets/admin.js:14
 msgid "Select image"
 msgstr "Vybrat obrázek"
@@ -5649,280 +5926,3 @@ msgstr "Zaškrtněte, co pracovník NEDĚLÁ. Všechno ostatní dělá – i slu
 #: assets/admin.js:60
 msgid "Filled in"
 msgstr "doplněno"
-
-#: assets/catalog.js:8
-msgctxt "item being deleted"
-msgid "service"
-msgstr "službu"
-
-#: assets/catalog.js:9
-msgctxt "item being deleted"
-msgid "subcategory"
-msgstr "podkategorii"
-
-#: assets/catalog.js:10
-msgctxt "item being deleted"
-msgid "category"
-msgstr "kategorii"
-
-#: assets/catalog.js:49
-msgid "You have unsaved changes"
-msgstr "Máte neuložené změny"
-
-#: assets/catalog.js:49
-msgid "Everything is saved"
-msgstr "Vše je uloženo"
-
-#: assets/catalog.js:72
-msgid "Move (drag and drop)"
-msgstr "Přesunout (chytněte a táhněte)"
-
-#: assets/catalog.js:74
-msgid "The name is taken from the price list. Change it there."
-msgstr "Název se přebírá z ceníku. Změňte ho tam."
-
-#: assets/catalog.js:76
-#, js-format
-msgid "- price in price list: %s"
-msgstr "- cena v ceníku: %s"
-
-#: assets/catalog.js:77
-msgid "Rental without a staff member"
-msgstr "Pronájem bez pracovníka"
-
-#: assets/catalog.js:78
-msgid "cannot be booked"
-msgstr "nelze rezervovat"
-
-#: assets/catalog.js:78
-msgid "to complete"
-msgstr "doplnit"
-
-#: assets/catalog.js:81
-msgid "Buffer after the service in minutes"
-msgstr "Rezerva po službě v minutách"
-
-#: assets/catalog.js:81
-msgid "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it."
-msgstr "Čas po službě (úklid, příprava). Zákazník ho nevidí. Další termín se nabídne až po něm."
-
-#: assets/catalog.js:82
-msgid "The price is taken from the price list."
-msgstr "Cena se přebírá z ceníku."
-
-#: assets/catalog.js:82
-msgid "Price \"from\""
-msgstr "Cena „od“"
-
-#: assets/catalog.js:83
-msgid "Active - can be booked"
-msgstr "Aktivní – lze rezervovat"
-
-#: assets/catalog.js:84
-msgid "Details: staff members, add-ons, questions, breaks, deposit..."
-msgstr "Podrobnosti: pracovníci, doplňky, otázky, přestávky, záloha…"
-
-#: assets/catalog.js:85
-msgid "Delete service"
-msgstr "Smazat službu"
-
-#: assets/catalog.js:104
-msgid "Move subcategory"
-msgstr "Přesunout podkategorii"
-
-#: assets/catalog.js:105
-msgid "Subcategory name"
-msgstr "Název podkategorie"
-
-#: assets/catalog.js:106
-msgid "Subcategory from the price list"
-msgstr "Podkategorie z ceníku"
-
-#: assets/catalog.js:107
-msgid "Delete subcategory"
-msgstr "Smazat podkategorii"
-
-#: assets/catalog.js:110
-#: assets/catalog.js:129
-msgid "Add service"
-msgstr "Přidat službu"
-
-#: assets/catalog.js:119
-msgid "Move category"
-msgstr "Přesunout kategorii"
-
-#: assets/catalog.js:120
-msgid "Expand / collapse"
-msgstr "Rozbalit / sbalit"
-
-#: assets/catalog.js:121
-msgid "Category name, e.g. Skin treatment"
-msgstr "Název kategorie, např. Ošetření pleti"
-
-#: assets/catalog.js:121
-msgid "Category name"
-msgstr "Název kategorie"
-
-#: assets/catalog.js:122
-msgid "Category from the price list"
-msgstr "Kategorie z ceníku"
-
-#: assets/catalog.js:124
-msgid "Show category in the online form"
-msgstr "Zobrazit kategorii v online formuláři"
-
-#: assets/catalog.js:124
-msgid "in form"
-msgstr "ve formuláři"
-
-#: assets/catalog.js:125
-msgid "Delete entire category"
-msgstr "Smazat celou kategorii"
-
-#: assets/catalog.js:137
-msgid "Add subcategory"
-msgstr "Přidat podkategorii"
-
-#. translators: %d: number of services inside the deleted category or subcategory
-#: assets/catalog.js:148
-#, js-format
-msgid ", together with %d services"
-msgstr ", i s %d službami"
-
-#. translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any
-#: assets/catalog.js:150
-#, js-format
-msgid ""
-"Delete %1$s \"%2$s\"%3$s?\n"
-"\n"
-"Services that already have bookings or come from the price list will not be deleted. They will only be deactivated."
-msgstr ""
-"Smazat %1$s „%2$s“%3$s?\n"
-"\n"
-"Služby, které už mají rezervace nebo jsou z ceníku, se nesmažou. Jen se deaktivují."
-
-#. translators: %s: name of the deleted item, or its kind if it has no name
-#: assets/catalog.js:158
-#, js-format
-msgid "Deleted: %s. Final only after saving."
-msgstr "Smazáno: %s. Definitivní až po uložení."
-
-#: assets/catalog.js:158
-msgid "Undo"
-msgstr "Zpět"
-
-#. translators: %d: number of services in the category
-#: assets/catalog.js:177
-#, js-format
-msgid "%d service"
-msgid_plural "%d services"
-msgstr[0] "%d služba"
-msgstr[1] "%d služby"
-msgstr[2] "%d služeb"
-
-#: assets/catalog.js:177
-#, js-format
-msgid "%d to complete"
-msgstr "%d na doplnění"
-
-#: assets/catalog.js:231
-msgid "Nothing to save. Everything is up to date."
-msgstr "Není co uložit. Vše je aktuální."
-
-#. translators: %s: error message
-#: assets/catalog.js:247
-#, js-format
-msgid "Could not save: %s"
-msgstr "Nepodařilo se uložit: %s"
-
-#: assets/catalog.js:270
-msgid "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service."
-msgstr "Všechny kategorie a služby na jednom místě. Pište přímo do řádků, Enter přidá další řádek, pořadí změníte tažením. Pracovníky, doplňky, otázky a další podrobnosti nastavíte přes ozubené kolečko u služby."
-
-#: assets/catalog.js:272
-msgid "Services marked"
-msgstr "Služby označené"
-
-#: assets/catalog.js:274
-msgid "are taken from the price list"
-msgstr "se přebírají z ceníku"
-
-#: assets/catalog.js:275
-msgid "- a change to the name, price, or duration also writes to the price list there."
-msgstr "- změna názvu, ceny nebo trvání se zapíše i tam."
-
-#: assets/catalog.js:275
-msgid "- change the name and price in the price list."
-msgstr "- název a cenu měňte v ceníku."
-
-#: assets/catalog.js:277
-msgid "Connection settings"
-msgstr "Nastavení propojení"
-
-#: assets/catalog.js:278
-msgid "Services can be taken from the price list on the site ->"
-msgstr "Služby lze přebrat z ceníku na webu →"
-
-#: assets/catalog.js:280
-msgid "Something is missing:"
-msgstr "Něco chybí:"
-
-#. translators: %d: number of services that cannot be booked
-#: assets/catalog.js:282
-#, js-format
-msgid "%d service cannot be booked"
-msgid_plural "%d services cannot be booked"
-msgstr[0] "%d služba nelze rezervovat"
-msgstr[1] "%d služby nelze rezervovat"
-msgstr[2] "%d služeb nelze rezervovat"
-
-#. translators: %d: number of items to check
-#: assets/catalog.js:284
-#, js-format
-msgid "%d to check"
-msgstr "%d na kontrolu"
-
-#: assets/catalog.js:285
-msgid "Show what needs completing"
-msgstr "Zobrazit, co je třeba doplnit"
-
-#: assets/catalog.js:287
-msgid "Search for a service…"
-msgstr "Hledat službu…"
-
-#: assets/catalog.js:288
-msgid "only to complete"
-msgstr "jen na doplnění"
-
-#: assets/catalog.js:289
-msgid "Expand all"
-msgstr "Rozbalit vše"
-
-#: assets/catalog.js:290
-msgid "Collapse all"
-msgstr "Sbalit vše"
-
-#: assets/catalog.js:291
-msgid "Export"
-msgstr "Export"
-
-#: assets/catalog.js:295
-msgid "+ after (min)"
-msgstr "+ po (min)"
-
-#: assets/catalog.js:295
-#, js-format
-msgid "Price (%s)"
-msgstr "Cena (%s)"
-
-#: assets/catalog.js:305
-msgid "Add category"
-msgstr "Přidat kategorii"
-
-#: assets/catalog.js:308
-msgid "Discard all unsaved changes?"
-msgstr "Zahodit všechny neuložené změny?"
-
-#: assets/catalog.js:308
-msgid "Discard changes"
-msgstr "Zahodit změny"

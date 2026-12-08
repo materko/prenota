@@ -1,4 +1,7 @@
-/* Obrazovka Služby a kategórie */
+/*
+ * - admin-ui: štýly obrazovky „Služby a kategórie“.
+ * - Tlačidlá (.button) a ikony (.dashicons) dodá hostiteľ; WordPress ich má v administrácii.
+ */
 .rzc-wrap { max-width: 1160px; padding-bottom: 90px; }
 .rzc-header h1 { font-size: 26px; margin: 10px 0 6px; }
 .rzc-intro { font-size: 14px; color: #50575e; max-width: 860px; margin: 0 0 14px; }
@@ -57,7 +60,7 @@
 .rzc-pk-name { font-weight: 600; flex: 0 1 380px; color: #0e7f87; }
 .rzc-pk-head .rzc-del { margin-left: auto; }
 
-.rzc-handle { cursor: grab; color: #a7aaad; display: inline-flex; justify-content: center; width: 20px; }
+.rzc-handle { cursor: grab; color: #a7aaad; display: inline-flex; justify-content: center; width: 20px; touch-action: none; }
 .rzc-handle:hover { color: #2271b1; }
 .rzc-del { border: 0; background: none; cursor: pointer; color: #a7aaad; padding: 4px; border-radius: 4px; }
 .rzc-del:hover { color: #d63638; background: #fcf0f1; }

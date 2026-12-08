@@ -28,8 +28,6 @@ class Rest {
 
 		$adm    = fn() => current_user_can( 'rzv_manage' );
 		$routes = array(
-			array( '/admin/tree', 'GET', 'tree_get', $adm ),
-			array( '/admin/tree', 'POST', 'tree_save', $adm ),
 			array( '/admin/quickfix', 'POST', 'quickfix', $adm ),
 		);
 		foreach ( $routes as [$path, $method, $cb, $perm] ) {

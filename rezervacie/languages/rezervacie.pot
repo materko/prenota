@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T22:43:29+00:00\n"
+"POT-Creation-Date: 2026-12-08T07:03:39+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: Api/AdminApi.php:204
 #: Api/PublicApi.php:200
-#: includes/class-restlocal.php:70
+#: includes/class-restlocal.php:47
 msgid "Invalid request."
 msgstr ""
 
@@ -236,7 +236,7 @@ msgid "Google refused the login: %s"
 msgstr ""
 
 #: Calendar/Sync/Google.php:337
-#: assets/catalog.js:247
+#: admin-ui/catalog.js:430
 msgid "unknown error"
 msgstr ""
 
@@ -373,6 +373,62 @@ msgstr ""
 #: Calendar/Sync/Provider.php:135
 #, php-format
 msgid "%1$s: HTTP %2$d %3$s"
+msgstr ""
+
+#: Catalog/Tree.php:95
+msgid "Invalid data."
+msgstr ""
+
+#: Catalog/Tree.php:100
+msgid "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved."
+msgstr ""
+
+#: Catalog/Tree.php:140
+#: includes/admin/class-admin.php:1013
+#: includes/admin/class-bookings.php:101
+#: includes/admin/class-bookings.php:210
+#: includes/admin/class-catalog.php:262
+#: includes/admin/class-commerce.php:245
+#: includes/admin/class-commerce.php:387
+#: includes/admin/class-stats.php:197
+#: includes/class-frontend.php:223
+#: includes/class-frontend.php:229
+#: admin-ui/calendar.js:221
+msgid "Service"
+msgstr ""
+
+#: Catalog/Tree.php:174
+msgid "New subcategory"
+msgstr ""
+
+#: Catalog/Tree.php:175
+msgid "New category"
+msgstr ""
+
+#. translators: %s: service name.
+#: Catalog/Tree.php:213
+#, php-format
+msgid "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link."
+msgstr ""
+
+#. translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted.
+#: Catalog/Tree.php:228
+#, php-format
+msgid "\"%1$s\" was not deleted, only deactivated (%2$s)."
+msgstr ""
+
+#: Catalog/Tree.php:230
+msgid "has bookings"
+msgstr ""
+
+#: Catalog/Tree.php:230
+msgid "is from the price list"
+msgstr ""
+
+#. translators: %d: number of rows.
+#: Catalog/Tree.php:247
+#, php-format
+msgid "Changes to %d rows were written to the price list."
 msgstr ""
 
 #: Domain/Addons.php:31
@@ -791,7 +847,7 @@ msgid "Customer's last name"
 msgstr ""
 
 #: Domain/Mailer.php:39
-#: assets/catalog.js:74
+#: admin-ui/catalog.js:93
 msgid "Service name"
 msgstr ""
 
@@ -803,7 +859,7 @@ msgstr ""
 #: includes/admin/class-bookings.php:210
 #: includes/admin/class-calendars.php:280
 #: includes/admin/class-calendars.php:395
-#: includes/admin/class-catalog.php:252
+#: includes/admin/class-catalog.php:264
 #: includes/admin/class-stats.php:182
 #: includes/class-frontend.php:234
 #: admin-ui/calendar.js:223
@@ -815,7 +871,7 @@ msgid "Start time"
 msgstr ""
 
 #: Domain/Mailer.php:43
-#: assets/catalog.js:80
+#: admin-ui/catalog.js:99
 msgid "Duration in minutes"
 msgstr ""
 
@@ -826,7 +882,7 @@ msgstr ""
 #: includes/admin/class-admin.php:469
 #: includes/admin/class-admin.php:1013
 #: includes/admin/class-bookings.php:101
-#: includes/admin/class-catalog.php:624
+#: includes/admin/class-catalog.php:636
 #: includes/admin/class-commerce.php:209
 #: includes/admin/class-commerce.php:345
 #: includes/admin/class-extras.php:59
@@ -834,7 +890,7 @@ msgstr ""
 #: includes/class-frontend.php:330
 #: admin-ui/calendar.js:225
 #: admin-ui/calendar.js:276
-#: assets/catalog.js:82
+#: admin-ui/catalog.js:101
 msgid "Price"
 msgstr ""
 
@@ -1234,14 +1290,14 @@ msgstr ""
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:551
 #: includes/admin/class-admin.php:619
-#: includes/admin/class-catalog.php:634
+#: includes/admin/class-catalog.php:646
 #: includes/admin/class-commerce.php:90
 #: includes/admin/class-commerce.php:163
 #: includes/admin/class-commerce.php:216
 #: includes/admin/class-commerce.php:298
 #: includes/admin/class-extras.php:62
 #: includes/admin/class-extras.php:171
-#: assets/catalog.js:295
+#: admin-ui/catalog.js:478
 msgid "Active"
 msgstr ""
 
@@ -1305,7 +1361,7 @@ msgstr ""
 
 #: Domain/Vouchers.php:349
 #: includes/admin/class-admin.php:81
-#: includes/admin/class-catalog.php:647
+#: includes/admin/class-catalog.php:659
 msgid "service"
 msgstr ""
 
@@ -1508,22 +1564,22 @@ msgstr ""
 #: includes/admin/class-admin.php:844
 #: includes/admin/class-calendars.php:279
 #: includes/admin/class-calendars.php:338
-#: includes/admin/class-catalog.php:270
-#: includes/admin/class-catalog.php:619
+#: includes/admin/class-catalog.php:282
+#: includes/admin/class-catalog.php:631
 #: includes/admin/class-commerce.php:206
 #: includes/admin/class-commerce.php:221
 #: includes/admin/class-commerce.php:377
 #: includes/admin/class-extras.php:57
 #: includes/admin/class-extras.php:67
 #: includes/admin/class-settingspage.php:781
-#: assets/catalog.js:295
+#: admin-ui/catalog.js:478
 msgid "Name"
 msgstr ""
 
 #: includes/admin/class-admin.php:96
 #: includes/admin/class-admin.php:117
-#: includes/admin/class-catalog.php:254
-#: includes/admin/class-catalog.php:617
+#: includes/admin/class-catalog.php:266
+#: includes/admin/class-catalog.php:629
 #: includes/admin/class-extras.php:72
 #: includes/class-frontend.php:221
 msgid "Category"
@@ -1549,7 +1605,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:99
 #: includes/admin/class-admin.php:178
-#: includes/admin/class-catalog.php:627
+#: includes/admin/class-catalog.php:639
 msgid "Capacity"
 msgstr ""
 
@@ -1568,7 +1624,7 @@ msgid "none – cannot be booked"
 msgstr ""
 
 #: includes/admin/class-admin.php:101
-#: includes/admin/class-catalog.php:632
+#: includes/admin/class-catalog.php:644
 #: includes/admin/class-extras.php:61
 msgid "Auto-confirm"
 msgstr ""
@@ -1576,7 +1632,7 @@ msgstr ""
 #: includes/admin/class-admin.php:124
 #: includes/admin/class-admin.php:284
 #: includes/admin/class-admin.php:447
-#: includes/admin/class-catalog.php:620
+#: includes/admin/class-catalog.php:632
 #: includes/admin/class-commerce.php:226
 #: includes/admin/class-extras.php:79
 msgid "Description"
@@ -1626,7 +1682,7 @@ msgstr ""
 #: includes/admin/class-admin.php:421
 #: includes/admin/class-admin.php:921
 #: includes/admin/class-admin.php:1013
-#: includes/admin/class-catalog.php:629
+#: includes/admin/class-catalog.php:641
 #: includes/admin/class-extras.php:132
 #: includes/class-frontend.php:236
 msgid "Add-ons"
@@ -1637,7 +1693,7 @@ msgid "Add-ons scoped to \"all services\" are offered even without being checked
 msgstr ""
 
 #: includes/admin/class-admin.php:202
-#: includes/admin/class-catalog.php:630
+#: includes/admin/class-catalog.php:642
 msgid "Rooms / equipment"
 msgstr ""
 
@@ -1703,12 +1759,12 @@ msgid "Linked to the price list"
 msgstr ""
 
 #: includes/admin/class-admin.php:262
-#: includes/admin/class-catalog.php:128
-#: includes/admin/class-catalog.php:666
-#: assets/catalog.js:76
-#: assets/catalog.js:106
-#: assets/catalog.js:122
-#: assets/catalog.js:273
+#: includes/admin/class-catalog.php:140
+#: includes/admin/class-catalog.php:678
+#: admin-ui/catalog.js:95
+#: admin-ui/catalog.js:125
+#: admin-ui/catalog.js:141
+#: admin-ui/catalog.js:456
 msgid "price list"
 msgstr ""
 
@@ -1778,7 +1834,7 @@ msgid "Working hours"
 msgstr ""
 
 #: includes/admin/class-admin.php:318
-#: includes/admin/class-catalog.php:666
+#: includes/admin/class-catalog.php:678
 msgid "custom"
 msgstr ""
 
@@ -1875,14 +1931,14 @@ msgstr ""
 
 #: includes/admin/class-admin.php:547
 #: includes/admin/class-admin.php:556
-#: includes/admin/class-catalog.php:253
+#: includes/admin/class-catalog.php:265
 msgid "Question"
 msgstr ""
 
 #: includes/admin/class-admin.php:548
 #: includes/admin/class-admin.php:561
 #: includes/admin/class-calendars.php:279
-#: includes/admin/class-catalog.php:616
+#: includes/admin/class-catalog.php:628
 msgid "Type"
 msgstr ""
 
@@ -2243,12 +2299,12 @@ msgstr ""
 
 #: includes/admin/class-admin.php:985
 #: includes/admin/class-admin.php:998
-#: includes/admin/class-catalog.php:447
-#: includes/admin/class-catalog.php:481
+#: includes/admin/class-catalog.php:459
 #: includes/admin/class-catalog.php:493
-#: includes/admin/class-catalog.php:510
-#: includes/admin/class-catalog.php:568
-#: includes/admin/class-catalog.php:682
+#: includes/admin/class-catalog.php:505
+#: includes/admin/class-catalog.php:522
+#: includes/admin/class-catalog.php:580
+#: includes/admin/class-catalog.php:694
 #: includes/admin/class-commerce.php:580
 #: includes/admin/class-commerce.php:608
 #: includes/admin/class-crud.php:167
@@ -2269,18 +2325,18 @@ msgid "Created"
 msgstr ""
 
 #: includes/admin/class-admin.php:1009
-#: includes/admin/class-catalog.php:656
-#: includes/admin/class-catalog.php:663
-#: includes/admin/class-catalog.php:664
-#: includes/admin/class-catalog.php:665
+#: includes/admin/class-catalog.php:668
+#: includes/admin/class-catalog.php:675
+#: includes/admin/class-catalog.php:676
+#: includes/admin/class-catalog.php:677
 msgid "yes"
 msgstr ""
 
 #: includes/admin/class-admin.php:1009
-#: includes/admin/class-catalog.php:656
-#: includes/admin/class-catalog.php:663
-#: includes/admin/class-catalog.php:664
-#: includes/admin/class-catalog.php:665
+#: includes/admin/class-catalog.php:668
+#: includes/admin/class-catalog.php:675
+#: includes/admin/class-catalog.php:676
+#: includes/admin/class-catalog.php:677
 msgid "no"
 msgstr ""
 
@@ -2290,20 +2346,6 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1013
 msgid "End"
-msgstr ""
-
-#: includes/admin/class-admin.php:1013
-#: includes/admin/class-bookings.php:101
-#: includes/admin/class-bookings.php:210
-#: includes/admin/class-catalog.php:250
-#: includes/admin/class-commerce.php:245
-#: includes/admin/class-commerce.php:387
-#: includes/admin/class-stats.php:197
-#: includes/class-frontend.php:223
-#: includes/class-frontend.php:229
-#: includes/class-tree.php:143
-#: admin-ui/calendar.js:221
-msgid "Service"
 msgstr ""
 
 #: includes/admin/class-admin.php:1013
@@ -2338,7 +2380,7 @@ msgid "Answers"
 msgstr ""
 
 #: includes/admin/class-admin.php:1013
-#: includes/admin/class-catalog.php:635
+#: includes/admin/class-catalog.php:647
 msgid "Source"
 msgstr ""
 
@@ -2570,7 +2612,7 @@ msgid "Connect Google Calendar (Gmail)"
 msgstr ""
 
 #: includes/admin/class-calendars.php:280
-#: includes/admin/class-catalog.php:330
+#: includes/admin/class-catalog.php:342
 msgid "Direction"
 msgstr ""
 
@@ -2604,7 +2646,7 @@ msgid "Everyone (entire business)"
 msgstr ""
 
 #: includes/admin/class-calendars.php:307
-#: includes/admin/class-catalog.php:396
+#: includes/admin/class-catalog.php:408
 msgid "Sync now"
 msgstr ""
 
@@ -2730,383 +2772,383 @@ msgid "Add these secret addresses to any calendar as a subscription (Outlook, Ap
 msgstr ""
 
 #: includes/admin/class-catalog.php:49
-#: includes/admin/class-catalog.php:314
-#: assets/catalog.js:268
+#: includes/admin/class-catalog.php:326
+#: admin-ui/catalog.js:451
 msgid "Services and categories"
 msgstr ""
 
 #: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:258
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:409
 msgid "Check – what is missing"
 msgstr ""
 
 #: includes/admin/class-catalog.php:55
-#: includes/admin/class-catalog.php:324
+#: includes/admin/class-catalog.php:336
 msgid "Check"
 msgstr ""
 
 #: includes/admin/class-catalog.php:56
-#: includes/admin/class-catalog.php:305
+#: includes/admin/class-catalog.php:317
 msgid "Price list connection"
 msgstr ""
 
 #: includes/admin/class-catalog.php:58
-#: includes/admin/class-catalog.php:535
+#: includes/admin/class-catalog.php:547
 msgid "Import and export"
 msgstr ""
 
 #. translators: %d: price list row number
-#: includes/admin/class-catalog.php:127
+#: includes/admin/class-catalog.php:139
 #, php-format
 msgid "Linked to price list, row %d"
 msgstr ""
 
-#: includes/admin/class-catalog.php:144
+#: includes/admin/class-catalog.php:156
 msgid "A change to the name, price, or duration also writes to the price list on the site."
 msgstr ""
 
-#: includes/admin/class-catalog.php:145
+#: includes/admin/class-catalog.php:157
 msgid "The name and price come from the price list. Change them there. Add the duration here while it is missing from the price list."
 msgstr ""
 
-#: includes/admin/class-catalog.php:145
+#: includes/admin/class-catalog.php:157
 msgid "The connection to the price list is off."
 msgstr ""
 
 #. translators: %d: price list row number
-#: includes/admin/class-catalog.php:147
+#: includes/admin/class-catalog.php:159
 #, php-format
 msgid "row %d"
 msgstr ""
 
 #. translators: 1: row note (e.g. "row 12"), 2: price shown in the price list
-#: includes/admin/class-catalog.php:150
+#: includes/admin/class-catalog.php:162
 #, php-format
 msgid "%1$s, price in price list: \"%2$s\""
 msgstr ""
 
-#: includes/admin/class-catalog.php:152
+#: includes/admin/class-catalog.php:164
 msgid "Unlink from the price list? The record stays as its own and stops updating."
 msgstr ""
 
 #. translators: %s: price shown in the price list
-#: includes/admin/class-catalog.php:153
-#: assets/catalog.js:76
+#: includes/admin/class-catalog.php:165
+#: admin-ui/catalog.js:95
 msgid "Linked to price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:154
+#: includes/admin/class-catalog.php:166
 msgid "Unlink"
 msgstr ""
 
-#: includes/admin/class-catalog.php:204
+#: includes/admin/class-catalog.php:216
 msgid "(inactive)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:219
+#: includes/admin/class-catalog.php:231
 msgid "– whole category"
 msgstr ""
 
-#: includes/admin/class-catalog.php:228
-#: assets/catalog.js:259
+#: includes/admin/class-catalog.php:240
+#: admin-ui/catalog.js:442
 msgid "No category"
 msgstr ""
 
-#: includes/admin/class-catalog.php:239
+#: includes/admin/class-catalog.php:251
 msgid "Loading services…"
 msgstr ""
 
-#: includes/admin/class-catalog.php:239
+#: includes/admin/class-catalog.php:251
 msgid "Editing services needs JavaScript."
 msgstr ""
 
-#: includes/admin/class-catalog.php:251
+#: includes/admin/class-catalog.php:263
 msgid "Add-on"
 msgstr ""
 
 #. translators: 1: number of rows, 2: list of names, 3: ellipsis if the list is truncated.
-#: includes/admin/class-catalog.php:255
+#: includes/admin/class-catalog.php:267
 #: includes/class-health.php:145
 #: includes/class-health.php:148
 #: includes/class-health.php:159
-#: assets/catalog.js:292
+#: admin-ui/catalog.js:475
 msgid "Price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:256
+#: includes/admin/class-catalog.php:268
 msgid "Setting"
 msgstr ""
 
-#: includes/admin/class-catalog.php:259
+#: includes/admin/class-catalog.php:271
 msgid "The system continuously checks services, rentals, add-ons, questions, staff members, and the price list connection. Add a missing duration or price here."
 msgstr ""
 
-#: includes/admin/class-catalog.php:261
+#: includes/admin/class-catalog.php:273
 msgid "Everything is fine. Nothing is missing."
 msgstr ""
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "What"
 msgstr ""
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "Problem"
 msgstr ""
 
-#: includes/admin/class-catalog.php:270
+#: includes/admin/class-catalog.php:282
 msgid "Fix"
 msgstr ""
 
-#: includes/admin/class-catalog.php:281
+#: includes/admin/class-catalog.php:293
 #: includes/admin/class-crud.php:302
 #: includes/admin/class-extras.php:300
 #: includes/admin/class-settingspage.php:827
 msgid "Save"
 msgstr ""
 
-#: includes/admin/class-catalog.php:284
+#: includes/admin/class-catalog.php:296
 msgid "Add to price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:284
+#: includes/admin/class-catalog.php:296
 msgid "Open"
 msgstr ""
 
 #. translators: %s: link to the Services and categories page
-#: includes/admin/class-catalog.php:314
+#: includes/admin/class-catalog.php:326
 #, php-format
 msgid "The Listino plugin is not active on this site. Add services and categories manually in %s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:321
+#: includes/admin/class-catalog.php:333
 msgid "Listino (BS Cenník) is an older version. It has no \"Duration\" column and no write-back. Update it to version 2.3 or later."
 msgstr ""
 
 #. translators: %s: link to the Check page
-#: includes/admin/class-catalog.php:324
+#: includes/admin/class-catalog.php:336
 #, php-format
 msgid "You can take categories, services, prices, and duration from the price list on the site. %s shows what is missing: duration, a price as a number, or a staff member. Add it here. You can keep adding custom services outside the price list. Sync does not change them."
 msgstr ""
 
-#: includes/admin/class-catalog.php:329
+#: includes/admin/class-catalog.php:341
 msgid "Take from price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:329
+#: includes/admin/class-catalog.php:341
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-catalog.php:332
+#: includes/admin/class-catalog.php:344
 msgid "Both directions. A change to the name, price, or duration in bookings also writes to the price list. Recommended."
 msgstr ""
 
-#: includes/admin/class-catalog.php:333
+#: includes/admin/class-catalog.php:345
 msgid "From price list to bookings only. You cannot change the name and price of linked services here."
 msgstr ""
 
-#: includes/admin/class-catalog.php:340
+#: includes/admin/class-catalog.php:352
 msgid "New rows"
 msgstr ""
 
-#: includes/admin/class-catalog.php:342
+#: includes/admin/class-catalog.php:354
 msgid "Take new price list rows as services right away"
 msgstr ""
 
-#: includes/admin/class-catalog.php:343
+#: includes/admin/class-catalog.php:355
 msgid "While they have no duration or staff member, customers do not see them. Check flags them."
 msgstr ""
 
-#: includes/admin/class-catalog.php:347
+#: includes/admin/class-catalog.php:359
 msgid "What to take from the price list"
 msgstr ""
 
-#: includes/admin/class-catalog.php:347
+#: includes/admin/class-catalog.php:359
 msgid "Set the mode for the whole group. To skip a row, clear its checkbox in the \"rows\" list. It stays in the price list but does not appear in bookings, for example a gift voucher."
 msgstr ""
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Price list category / subcategory"
 msgstr ""
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Rows"
 msgstr ""
 
-#: includes/admin/class-catalog.php:348
+#: includes/admin/class-catalog.php:360
 msgid "Take as"
 msgstr ""
 
-#: includes/admin/class-catalog.php:357
+#: includes/admin/class-catalog.php:369
 msgid "rows"
 msgstr ""
 
 #. translators: %d: number of skipped rows
-#: includes/admin/class-catalog.php:360
+#: includes/admin/class-catalog.php:372
 #, php-format
 msgid ", skipped: %d"
 msgstr ""
 
 #. translators: %s: category sync mode name
-#: includes/admin/class-catalog.php:366
+#: includes/admin/class-catalog.php:378
 #, php-format
 msgid "as category (%s)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:374
+#: includes/admin/class-catalog.php:386
 msgid "Save and sync"
 msgstr ""
 
 #. translators: 1: date and time of the last sync, 2: new services, 3: new add-ons, 4: new categories, 5: updated records, 6: records written to the price list
-#: includes/admin/class-catalog.php:384
+#: includes/admin/class-catalog.php:396
 #, php-format
 msgid "Last sync: %1$s. New services: %2$d. New add-ons: %3$d. New categories: %4$d. Updated: %5$d. Written to price list: %6$d."
 msgstr ""
 
-#: includes/admin/class-catalog.php:397
+#: includes/admin/class-catalog.php:409
 msgid "Open price list"
 msgstr ""
 
 #. translators: 1: new services, 2: new add-ons, 3: updated records, 4: removed records, 5: errors found, 6: warnings found
-#: includes/admin/class-catalog.php:430
+#: includes/admin/class-catalog.php:442
 #, php-format
 msgid "Synced. New services: %1$d. New add-ons: %2$d. Updated: %3$d. Removed: %4$d. Check found %5$d errors and %6$d warnings."
 msgstr ""
 
-#: includes/admin/class-catalog.php:469
+#: includes/admin/class-catalog.php:481
 msgid "Saved. Taking from the price list is off. Existing services stay. They no longer update."
 msgstr ""
 
-#: includes/admin/class-catalog.php:529
+#: includes/admin/class-catalog.php:541
 msgid "Import complete."
 msgstr ""
 
-#: includes/admin/class-catalog.php:530
+#: includes/admin/class-catalog.php:542
 msgid "You did not select a file."
 msgstr ""
 
-#: includes/admin/class-catalog.php:531
+#: includes/admin/class-catalog.php:543
 msgid "The file is not a booking catalog export."
 msgstr ""
 
-#: includes/admin/class-catalog.php:539
+#: includes/admin/class-catalog.php:551
 msgid "Export categories, services, and settings"
 msgstr ""
 
-#: includes/admin/class-catalog.php:540
+#: includes/admin/class-catalog.php:552
 msgid "Full export (JSON)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:540
+#: includes/admin/class-catalog.php:552
 msgid "categories, services, rentals, add-ons, questions, rooms, and equipment, with all links (who does what, and which add-ons and questions belong to which service). Use it as a backup or to move to another site."
 msgstr ""
 
-#: includes/admin/class-catalog.php:541
+#: includes/admin/class-catalog.php:553
 msgid "Download JSON"
 msgstr ""
 
-#: includes/admin/class-catalog.php:542
+#: includes/admin/class-catalog.php:554
 msgid "Service table (CSV for Excel)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:542
+#: includes/admin/class-catalog.php:554
 msgid "an overview: category, name, duration, price, staff members, add-ons, status."
 msgstr ""
 
-#: includes/admin/class-catalog.php:543
+#: includes/admin/class-catalog.php:555
 msgid "Download CSV"
 msgstr ""
 
-#: includes/admin/class-catalog.php:545
+#: includes/admin/class-catalog.php:557
 msgid "Import (JSON)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:545
+#: includes/admin/class-catalog.php:557
 msgid "This imports a full export. It overwrites records with the same ID. It adds new records. It deletes nothing. Bookings and customers do not change."
 msgstr ""
 
-#: includes/admin/class-catalog.php:546
+#: includes/admin/class-catalog.php:558
 msgid "Import the catalog? This overwrites records with the same ID."
 msgstr ""
 
-#: includes/admin/class-catalog.php:549
+#: includes/admin/class-catalog.php:561
 msgid "Import"
 msgstr ""
 
-#: includes/admin/class-catalog.php:550
+#: includes/admin/class-catalog.php:562
 msgid "Customers, export CSV"
 msgstr ""
 
-#: includes/admin/class-catalog.php:551
+#: includes/admin/class-catalog.php:563
 msgid "Booking list, export"
 msgstr ""
 
 #. translators: 1: customers export link, 2: bookings export link
-#: includes/admin/class-catalog.php:553
+#: includes/admin/class-catalog.php:565
 #, php-format
 msgid "Customers: %1$s. Bookings: %2$s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:555
+#: includes/admin/class-catalog.php:567
 msgid "Price list, tools"
 msgstr ""
 
 #. translators: %s: price list tools link
-#: includes/admin/class-catalog.php:557
+#: includes/admin/class-catalog.php:569
 #, php-format
 msgid "Price list: %s."
 msgstr ""
 
-#: includes/admin/class-catalog.php:559
+#: includes/admin/class-catalog.php:571
 msgid "Other exports"
 msgstr ""
 
-#: includes/admin/class-catalog.php:618
+#: includes/admin/class-catalog.php:630
 msgid "Subcategory"
 msgstr ""
 
-#: includes/admin/class-catalog.php:621
-#: assets/catalog.js:295
+#: includes/admin/class-catalog.php:633
+#: admin-ui/catalog.js:478
 msgid "Duration (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:622
+#: includes/admin/class-catalog.php:634
 msgid "Before (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:623
+#: includes/admin/class-catalog.php:635
 msgid "After (min)"
 msgstr ""
 
-#: includes/admin/class-catalog.php:625
+#: includes/admin/class-catalog.php:637
 msgid "Price from"
 msgstr ""
 
-#: includes/admin/class-catalog.php:626
+#: includes/admin/class-catalog.php:638
 #: includes/admin/class-extras.php:118
 msgid "Deposit"
 msgstr ""
 
-#: includes/admin/class-catalog.php:628
+#: includes/admin/class-catalog.php:640
 msgid "Staff members"
 msgstr ""
 
-#: includes/admin/class-catalog.php:631
+#: includes/admin/class-catalog.php:643
 msgid "Questions"
 msgstr ""
 
-#: includes/admin/class-catalog.php:633
+#: includes/admin/class-catalog.php:645
 msgid "In form"
 msgstr ""
 
-#: includes/admin/class-catalog.php:636
+#: includes/admin/class-catalog.php:648
 msgid "Price list row"
 msgstr ""
 
-#: includes/admin/class-catalog.php:647
+#: includes/admin/class-catalog.php:659
 #: includes/admin/class-extras.php:51
 #: includes/admin/class-stats.php:202
-#: assets/catalog.js:77
+#: admin-ui/catalog.js:96
 msgid "rental"
 msgstr ""
 
@@ -3460,7 +3502,7 @@ msgid "Received"
 msgstr ""
 
 #: includes/admin/class-crud.php:185
-#: assets/catalog.js:241
+#: admin-ui/catalog.js:424
 msgid "Saved."
 msgstr ""
 
@@ -4684,7 +4726,7 @@ msgid "Details"
 msgstr ""
 
 #: includes/class-frontend.php:255
-#: assets/catalog.js:57
+#: admin-ui/catalog.js:76
 msgid "Close"
 msgstr ""
 
@@ -5283,48 +5325,6 @@ msgid ""
 "{prevadzka}"
 msgstr ""
 
-#: includes/class-tree.php:110
-msgid "Invalid data."
-msgstr ""
-
-#: includes/class-tree.php:113
-msgid "Services were changed in the meantime by someone else (or another window, or a price list sync). Reload the page - your changes were not saved."
-msgstr ""
-
-#: includes/class-tree.php:173
-msgid "New subcategory"
-msgstr ""
-
-#: includes/class-tree.php:173
-msgid "New category"
-msgstr ""
-
-#. translators: %s: service name.
-#: includes/class-tree.php:205
-#, php-format
-msgid "\"%s\" is no longer synced from the price list (it stays in the price list). You can restore it in Price List Link."
-msgstr ""
-
-#. translators: %1$s: service name, %2$s: reason it was deactivated instead of deleted.
-#: includes/class-tree.php:216
-#, php-format
-msgid "\"%1$s\" was not deleted, only deactivated (%2$s)."
-msgstr ""
-
-#: includes/class-tree.php:216
-msgid "has bookings"
-msgstr ""
-
-#: includes/class-tree.php:216
-msgid "is from the price list"
-msgstr ""
-
-#. translators: %d: number of rows.
-#: includes/class-tree.php:232
-#, php-format
-msgid "Changes to %d rows were written to the price list."
-msgstr ""
-
 #: rezervacie.php:58
 msgid "Every 15 minutes"
 msgstr ""
@@ -5460,8 +5460,8 @@ msgid "Allow overlap with another booking / blocked time"
 msgstr ""
 
 #: admin-ui/calendar.js:246
-#: assets/catalog.js:245
-#: assets/catalog.js:309
+#: admin-ui/catalog.js:428
+#: admin-ui/catalog.js:492
 msgid "Save changes"
 msgstr ""
 
@@ -5474,7 +5474,7 @@ msgid "Cancel this booking? The customer will get an email if notification is ch
 msgstr ""
 
 #: admin-ui/calendar.js:267
-#: assets/catalog.js:234
+#: admin-ui/catalog.js:410
 msgid "Saving…"
 msgstr ""
 
@@ -5547,6 +5547,278 @@ msgstr ""
 msgid "Block"
 msgstr ""
 
+#: admin-ui/catalog.js:27
+msgctxt "item being deleted"
+msgid "service"
+msgstr ""
+
+#: admin-ui/catalog.js:28
+msgctxt "item being deleted"
+msgid "subcategory"
+msgstr ""
+
+#: admin-ui/catalog.js:29
+msgctxt "item being deleted"
+msgid "category"
+msgstr ""
+
+#: admin-ui/catalog.js:68
+msgid "You have unsaved changes"
+msgstr ""
+
+#: admin-ui/catalog.js:68
+msgid "Everything is saved"
+msgstr ""
+
+#: admin-ui/catalog.js:91
+msgid "Move (drag and drop)"
+msgstr ""
+
+#: admin-ui/catalog.js:93
+msgid "The name is taken from the price list. Change it there."
+msgstr ""
+
+#: admin-ui/catalog.js:95
+#, js-format
+msgid "- price in price list: %s"
+msgstr ""
+
+#: admin-ui/catalog.js:96
+msgid "Rental without a staff member"
+msgstr ""
+
+#: admin-ui/catalog.js:97
+msgid "cannot be booked"
+msgstr ""
+
+#: admin-ui/catalog.js:97
+msgid "to complete"
+msgstr ""
+
+#: admin-ui/catalog.js:100
+msgid "Buffer after the service in minutes"
+msgstr ""
+
+#: admin-ui/catalog.js:100
+msgid "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it."
+msgstr ""
+
+#: admin-ui/catalog.js:101
+msgid "The price is taken from the price list."
+msgstr ""
+
+#: admin-ui/catalog.js:101
+msgid "Price \"from\""
+msgstr ""
+
+#: admin-ui/catalog.js:102
+msgid "Active - can be booked"
+msgstr ""
+
+#: admin-ui/catalog.js:103
+msgid "Details: staff members, add-ons, questions, breaks, deposit..."
+msgstr ""
+
+#: admin-ui/catalog.js:104
+msgid "Delete service"
+msgstr ""
+
+#: admin-ui/catalog.js:123
+msgid "Move subcategory"
+msgstr ""
+
+#: admin-ui/catalog.js:124
+msgid "Subcategory name"
+msgstr ""
+
+#: admin-ui/catalog.js:125
+msgid "Subcategory from the price list"
+msgstr ""
+
+#: admin-ui/catalog.js:126
+msgid "Delete subcategory"
+msgstr ""
+
+#: admin-ui/catalog.js:129
+#: admin-ui/catalog.js:148
+msgid "Add service"
+msgstr ""
+
+#: admin-ui/catalog.js:138
+msgid "Move category"
+msgstr ""
+
+#: admin-ui/catalog.js:139
+msgid "Expand / collapse"
+msgstr ""
+
+#: admin-ui/catalog.js:140
+msgid "Category name, e.g. Skin treatment"
+msgstr ""
+
+#: admin-ui/catalog.js:140
+msgid "Category name"
+msgstr ""
+
+#: admin-ui/catalog.js:141
+msgid "Category from the price list"
+msgstr ""
+
+#: admin-ui/catalog.js:143
+msgid "Show category in the online form"
+msgstr ""
+
+#: admin-ui/catalog.js:143
+msgid "in form"
+msgstr ""
+
+#: admin-ui/catalog.js:144
+msgid "Delete entire category"
+msgstr ""
+
+#: admin-ui/catalog.js:156
+msgid "Add subcategory"
+msgstr ""
+
+#. translators: %d: number of services inside the deleted category or subcategory
+#: admin-ui/catalog.js:167
+#, js-format
+msgid ", together with %d services"
+msgstr ""
+
+#. translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any
+#: admin-ui/catalog.js:169
+#, js-format
+msgid ""
+"Delete %1$s \"%2$s\"%3$s?\n"
+"\n"
+"Services that already have bookings or come from the price list will not be deleted. They will only be deactivated."
+msgstr ""
+
+#. translators: %s: name of the deleted item, or its kind if it has no name
+#: admin-ui/catalog.js:177
+#, js-format
+msgid "Deleted: %s. Final only after saving."
+msgstr ""
+
+#: admin-ui/catalog.js:177
+msgid "Undo"
+msgstr ""
+
+#. translators: %d: number of services in the category
+#: admin-ui/catalog.js:353
+#, js-format
+msgid "%d service"
+msgid_plural "%d services"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin-ui/catalog.js:353
+#, js-format
+msgid "%d to complete"
+msgstr ""
+
+#: admin-ui/catalog.js:407
+msgid "Nothing to save. Everything is up to date."
+msgstr ""
+
+#. translators: %s: error message
+#: admin-ui/catalog.js:430
+#, js-format
+msgid "Could not save: %s"
+msgstr ""
+
+#: admin-ui/catalog.js:453
+msgid "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service."
+msgstr ""
+
+#: admin-ui/catalog.js:455
+msgid "Services marked"
+msgstr ""
+
+#: admin-ui/catalog.js:457
+msgid "are taken from the price list"
+msgstr ""
+
+#: admin-ui/catalog.js:458
+msgid "- a change to the name, price, or duration also writes to the price list there."
+msgstr ""
+
+#: admin-ui/catalog.js:458
+msgid "- change the name and price in the price list."
+msgstr ""
+
+#: admin-ui/catalog.js:460
+msgid "Connection settings"
+msgstr ""
+
+#: admin-ui/catalog.js:461
+msgid "Services can be taken from the price list on the site ->"
+msgstr ""
+
+#: admin-ui/catalog.js:463
+msgid "Something is missing:"
+msgstr ""
+
+#. translators: %d: number of services that cannot be booked
+#: admin-ui/catalog.js:465
+#, js-format
+msgid "%d service cannot be booked"
+msgid_plural "%d services cannot be booked"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items to check
+#: admin-ui/catalog.js:467
+#, js-format
+msgid "%d to check"
+msgstr ""
+
+#: admin-ui/catalog.js:468
+msgid "Show what needs completing"
+msgstr ""
+
+#: admin-ui/catalog.js:470
+msgid "Search for a service…"
+msgstr ""
+
+#: admin-ui/catalog.js:471
+msgid "only to complete"
+msgstr ""
+
+#: admin-ui/catalog.js:472
+msgid "Expand all"
+msgstr ""
+
+#: admin-ui/catalog.js:473
+msgid "Collapse all"
+msgstr ""
+
+#: admin-ui/catalog.js:474
+msgid "Export"
+msgstr ""
+
+#: admin-ui/catalog.js:478
+msgid "+ after (min)"
+msgstr ""
+
+#: admin-ui/catalog.js:478
+#, js-format
+msgid "Price (%s)"
+msgstr ""
+
+#: admin-ui/catalog.js:488
+msgid "Add category"
+msgstr ""
+
+#: admin-ui/catalog.js:491
+msgid "Discard all unsaved changes?"
+msgstr ""
+
+#: admin-ui/catalog.js:491
+msgid "Discard changes"
+msgstr ""
+
 #: assets/admin.js:14
 msgid "Select image"
 msgstr ""
@@ -5561,276 +5833,4 @@ msgstr ""
 
 #: assets/admin.js:60
 msgid "Filled in"
-msgstr ""
-
-#: assets/catalog.js:8
-msgctxt "item being deleted"
-msgid "service"
-msgstr ""
-
-#: assets/catalog.js:9
-msgctxt "item being deleted"
-msgid "subcategory"
-msgstr ""
-
-#: assets/catalog.js:10
-msgctxt "item being deleted"
-msgid "category"
-msgstr ""
-
-#: assets/catalog.js:49
-msgid "You have unsaved changes"
-msgstr ""
-
-#: assets/catalog.js:49
-msgid "Everything is saved"
-msgstr ""
-
-#: assets/catalog.js:72
-msgid "Move (drag and drop)"
-msgstr ""
-
-#: assets/catalog.js:74
-msgid "The name is taken from the price list. Change it there."
-msgstr ""
-
-#: assets/catalog.js:76
-#, js-format
-msgid "- price in price list: %s"
-msgstr ""
-
-#: assets/catalog.js:77
-msgid "Rental without a staff member"
-msgstr ""
-
-#: assets/catalog.js:78
-msgid "cannot be booked"
-msgstr ""
-
-#: assets/catalog.js:78
-msgid "to complete"
-msgstr ""
-
-#: assets/catalog.js:81
-msgid "Buffer after the service in minutes"
-msgstr ""
-
-#: assets/catalog.js:81
-msgid "Time after the service (cleanup, preparation). The customer does not see it. The next slot is offered only after it."
-msgstr ""
-
-#: assets/catalog.js:82
-msgid "The price is taken from the price list."
-msgstr ""
-
-#: assets/catalog.js:82
-msgid "Price \"from\""
-msgstr ""
-
-#: assets/catalog.js:83
-msgid "Active - can be booked"
-msgstr ""
-
-#: assets/catalog.js:84
-msgid "Details: staff members, add-ons, questions, breaks, deposit..."
-msgstr ""
-
-#: assets/catalog.js:85
-msgid "Delete service"
-msgstr ""
-
-#: assets/catalog.js:104
-msgid "Move subcategory"
-msgstr ""
-
-#: assets/catalog.js:105
-msgid "Subcategory name"
-msgstr ""
-
-#: assets/catalog.js:106
-msgid "Subcategory from the price list"
-msgstr ""
-
-#: assets/catalog.js:107
-msgid "Delete subcategory"
-msgstr ""
-
-#: assets/catalog.js:110
-#: assets/catalog.js:129
-msgid "Add service"
-msgstr ""
-
-#: assets/catalog.js:119
-msgid "Move category"
-msgstr ""
-
-#: assets/catalog.js:120
-msgid "Expand / collapse"
-msgstr ""
-
-#: assets/catalog.js:121
-msgid "Category name, e.g. Skin treatment"
-msgstr ""
-
-#: assets/catalog.js:121
-msgid "Category name"
-msgstr ""
-
-#: assets/catalog.js:122
-msgid "Category from the price list"
-msgstr ""
-
-#: assets/catalog.js:124
-msgid "Show category in the online form"
-msgstr ""
-
-#: assets/catalog.js:124
-msgid "in form"
-msgstr ""
-
-#: assets/catalog.js:125
-msgid "Delete entire category"
-msgstr ""
-
-#: assets/catalog.js:137
-msgid "Add subcategory"
-msgstr ""
-
-#. translators: %d: number of services inside the deleted category or subcategory
-#: assets/catalog.js:148
-#, js-format
-msgid ", together with %d services"
-msgstr ""
-
-#. translators: 1: label (category or subcategory), 2: name of the item, 3: note about services inside it, if any
-#: assets/catalog.js:150
-#, js-format
-msgid ""
-"Delete %1$s \"%2$s\"%3$s?\n"
-"\n"
-"Services that already have bookings or come from the price list will not be deleted. They will only be deactivated."
-msgstr ""
-
-#. translators: %s: name of the deleted item, or its kind if it has no name
-#: assets/catalog.js:158
-#, js-format
-msgid "Deleted: %s. Final only after saving."
-msgstr ""
-
-#: assets/catalog.js:158
-msgid "Undo"
-msgstr ""
-
-#. translators: %d: number of services in the category
-#: assets/catalog.js:177
-#, js-format
-msgid "%d service"
-msgid_plural "%d services"
-msgstr[0] ""
-msgstr[1] ""
-
-#: assets/catalog.js:177
-#, js-format
-msgid "%d to complete"
-msgstr ""
-
-#: assets/catalog.js:231
-msgid "Nothing to save. Everything is up to date."
-msgstr ""
-
-#. translators: %s: error message
-#: assets/catalog.js:247
-#, js-format
-msgid "Could not save: %s"
-msgstr ""
-
-#: assets/catalog.js:270
-msgid "All categories and services in one place. Type directly into the rows, Enter adds another row, drag to reorder. Set staff members, add-ons, questions, and other details via the gear icon next to the service."
-msgstr ""
-
-#: assets/catalog.js:272
-msgid "Services marked"
-msgstr ""
-
-#: assets/catalog.js:274
-msgid "are taken from the price list"
-msgstr ""
-
-#: assets/catalog.js:275
-msgid "- a change to the name, price, or duration also writes to the price list there."
-msgstr ""
-
-#: assets/catalog.js:275
-msgid "- change the name and price in the price list."
-msgstr ""
-
-#: assets/catalog.js:277
-msgid "Connection settings"
-msgstr ""
-
-#: assets/catalog.js:278
-msgid "Services can be taken from the price list on the site ->"
-msgstr ""
-
-#: assets/catalog.js:280
-msgid "Something is missing:"
-msgstr ""
-
-#. translators: %d: number of services that cannot be booked
-#: assets/catalog.js:282
-#, js-format
-msgid "%d service cannot be booked"
-msgid_plural "%d services cannot be booked"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: number of items to check
-#: assets/catalog.js:284
-#, js-format
-msgid "%d to check"
-msgstr ""
-
-#: assets/catalog.js:285
-msgid "Show what needs completing"
-msgstr ""
-
-#: assets/catalog.js:287
-msgid "Search for a service…"
-msgstr ""
-
-#: assets/catalog.js:288
-msgid "only to complete"
-msgstr ""
-
-#: assets/catalog.js:289
-msgid "Expand all"
-msgstr ""
-
-#: assets/catalog.js:290
-msgid "Collapse all"
-msgstr ""
-
-#: assets/catalog.js:291
-msgid "Export"
-msgstr ""
-
-#: assets/catalog.js:295
-msgid "+ after (min)"
-msgstr ""
-
-#: assets/catalog.js:295
-#, js-format
-msgid "Price (%s)"
-msgstr ""
-
-#: assets/catalog.js:305
-msgid "Add category"
-msgstr ""
-
-#: assets/catalog.js:308
-msgid "Discard all unsaved changes?"
-msgstr ""
-
-#: assets/catalog.js:308
-msgid "Discard changes"
 msgstr ""

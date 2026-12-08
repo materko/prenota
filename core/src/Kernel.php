@@ -80,6 +80,16 @@ final class Kernel
     }
 
     /**
+     * Zaregistruje hotový objekt služby (napr. podtriedu z vrstvy). get($class) ho potom vráti.
+     *
+     * @param class-string $class
+     */
+    public function bind(string $class, object $service): void
+    {
+        $this->services[$class] = $service;
+    }
+
+    /**
      * Repozitár nad databázou jadra (jeden objekt na triedu).
      *
      * @template T of Repository
