@@ -215,9 +215,9 @@ foreach (['g2-manager', 'g2-manager2', 'g2-super'] as $who) {
     $rzv = g2_host($pages[$who][1], 'RZV');
     g2_check("page.$who.calendar", 200 === $pages[$who][0] && ($rzv['nonce'] ?? '') === $tokens[$who], (string) $pages[$who][0]);
 }
-$expected = ['rzv-calendar', 'rzv-bookings', 'rzv-catalog', 'rzv-services', 'rzv-categories', 'rzv-workers', 'rzv-addons',
-    'rzv-resources', 'rzv-fields', 'rzv-blocked', 'rzv-customers', 'rzv-tags', 'rzv-coupons', 'rzv-voucher-types',
-    'rzv-vouchers', 'rzv-rentals', 'rzv-waitlist', 'rzv-payments', 'rzv-ratings', 'rzv-stats', 'rzv-health'];
+$expected = ['rzv-calendar', 'rzv-bookings', 'rzv-catalog', 'rzv-services', 'rzv-categories', 'rzv-addons', 'rzv-fields',
+    'rzv-rentals', 'rzv-workers', 'rzv-blocked', 'rzv-resources', 'rzv-customers', 'rzv-tags', 'rzv-coupons',
+    'rzv-voucher-types', 'rzv-vouchers', 'rzv-stats', 'rzv-health']; // čakacia listina, hodnotenia a platby sú vypnuté
 $menu = g2_menu($pages['g2-manager'][1]);
 g2_check('menu.manager_order', array_merge($expected, ['rzv-sync', 'rzv-settings']) === $menu, implode(',', $menu));
 g2_check('menu.manager2_no_settings', $expected === g2_menu($pages['g2-manager2'][1]));
@@ -226,6 +226,8 @@ $html = $pages['g2-manager'][1];
 g2_check('menu.sk_labels', str_contains($html, '<html lang="sk-SK"') && str_contains($html, '>Zoznam rezervácií</a>')
     && str_contains($html, '>Nastavenia</a>') && str_contains($html, '>Služby a kategórie</a>')
     && !str_contains($html, '>All bookings<'));
+g2_check('menu.groups', 7 === substr_count($html, 'class="rzv-grav-menu__group"')
+    && str_contains($html, '<li class="off" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
 g2_check('menu.logout', str_contains($html, '/login/task:login.logout/logout-nonce:'));
 $i18n = strpos($html, 'admin-ui/i18n.js');
 $data = strpos($html, 'wp.i18n.setLocaleData');

@@ -681,12 +681,14 @@ a1_check('isolation.session_other_tenant', 302 === $st && str_contains($h['locat
 a1_check('isolation.rest_other_tenant_401', 401 === $st, "status $st");
 
 // 8. Administrácia podľa roly (menu a poradie ako v Grave a WordPresse).
-$expected = ['rzv-calendar', 'rzv-bookings', 'rzv-catalog', 'rzv-services', 'rzv-categories', 'rzv-workers', 'rzv-addons',
-    'rzv-resources', 'rzv-fields', 'rzv-blocked', 'rzv-customers', 'rzv-tags', 'rzv-coupons', 'rzv-voucher-types',
-    'rzv-vouchers', 'rzv-rentals', 'rzv-waitlist', 'rzv-payments', 'rzv-ratings', 'rzv-stats', 'rzv-health'];
+$expected = ['rzv-calendar', 'rzv-bookings', 'rzv-catalog', 'rzv-services', 'rzv-categories', 'rzv-addons', 'rzv-fields',
+    'rzv-rentals', 'rzv-workers', 'rzv-blocked', 'rzv-resources', 'rzv-customers', 'rzv-tags', 'rzv-ratings',
+    'rzv-payments', 'rzv-coupons', 'rzv-voucher-types', 'rzv-vouchers', 'rzv-stats', 'rzv-health'];
 $menu = a1_menu($html);
 a1_check('admin.owner_menu', array_merge($expected, ['rzv-sync', 'rzv-settings', 'rzv-users']) === $menu, implode(',', $menu));
 a1_check('admin.sk_labels', str_contains($html, '>Zoznam rezervácií</a>') && str_contains($html, '>Nastavenia</a>'));
+a1_check('admin.menu_groups', 7 === substr_count($html, 'class="rzv-grav-menu__group"')
+    && str_contains($html, '<li class="off" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
 a1_check('admin.logout_link', str_contains($html, a1_base(A1_ACME) . '/logout?_wpnonce=' . $tok));
 a1_check('admin.calendar_script', str_contains($html, '/admin-ui/calendar.js'));
 a1_check('admin.account', str_contains($html, 'owner@acme.test'));

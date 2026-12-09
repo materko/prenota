@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T21:21:59+00:00\n"
+"POT-Creation-Date: 2026-12-09T00:41:40+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:61
 #: Admin/Stats/StatsPage.php:238
-#: Page/AdminShell.php:147
+#: Page/AdminShell.php:245
 #: includes/admin/class-commerce.php:37
 msgid "Discount codes"
 msgstr ""
@@ -319,7 +319,7 @@ msgid "Sell online"
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:324
-#: Page/AdminShell.php:149
+#: Page/AdminShell.php:247
 #: includes/admin/class-commerce.php:39
 msgid "Sold vouchers"
 msgstr ""
@@ -498,7 +498,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: Admin/Commerce/CommerceScreens.php:728
-#: Page/AdminShell.php:110
+#: Page/AdminShell.php:124
 #: Settings/Tabs.php:410
 #: includes/admin/class-commerce.php:72
 #: admin-ui/calendar.js:228
@@ -715,7 +715,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:179
 #: Admin/Records/StaffScreens.php:41
 #: Admin/Stats/StatsPage.php:318
-#: Page/AdminShell.php:142
+#: Page/AdminShell.php:240
 #: UsersPage.php:223
 #: includes/admin/class-commerce.php:32
 msgid "Staff"
@@ -789,7 +789,7 @@ msgid "Open"
 msgstr ""
 
 #: Admin/Health/HealthPage.php:80
-#: Page/AdminShell.php:115
+#: Page/AdminShell.php:129
 #: includes/admin/class-catalog.php:54
 #: includes/admin/class-catalog.php:204
 msgid "Check – what is missing"
@@ -901,7 +901,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:188
 #: Admin/Records/CatalogScreens.php:357
 #: Admin/Records/CatalogScreens.php:524
-#: Page/AdminShell.php:141
+#: Page/AdminShell.php:239
 #: Page/Widget.php:174
 #: includes/admin/class-catalog.php:436
 #: includes/admin/class-commerce.php:31
@@ -949,18 +949,19 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:72
 #: Admin/Stats/StatsPage.php:192
 #: Admin/Stats/StatsPage.php:321
-#: Page/AdminShell.php:98
-#: Page/AdminShell.php:317
+#: Page/AdminShell.php:112
+#: Page/AdminShell.php:201
+#: Page/AdminShell.php:415
 #: Settings/Tabs.php:144
-#: includes/admin/class-admin.php:77
-#: includes/admin/class-admin.php:79
+#: includes/admin/class-admin.php:80
+#: includes/admin/class-admin.php:82
 msgid "Bookings"
 msgstr ""
 
 #: Admin/Lists/BookingsPage.php:93
 #: Domain/Mailer.php:116
 #: Domain/Mailer.php:225
-#: Page/AdminShell.php:187
+#: Page/AdminShell.php:285
 #: Page/RatingPage.php:118
 #: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
@@ -1322,7 +1323,7 @@ msgstr ""
 #: Admin/Records/CatalogScreens.php:205
 #: Admin/Records/CatalogScreens.php:366
 #: Admin/Records/CatalogScreens.php:697
-#: Page/AdminShell.php:145
+#: Page/AdminShell.php:243
 #: includes/admin/class-commerce.php:35
 msgid "Form questions"
 msgstr ""
@@ -1360,7 +1361,7 @@ msgid "Show in online form"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:260
-#: Page/AdminShell.php:146
+#: Page/AdminShell.php:244
 #: includes/admin/class-commerce.php:36
 #: includes/class-cennik.php:34
 #: admin-ui/calendar.js:357
@@ -1589,7 +1590,8 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:45
 #: Admin/Records/CustomerScreens.php:192
 #: Admin/Stats/StatsPage.php:209
-#: Page/AdminShell.php:137
+#: Page/AdminShell.php:204
+#: Page/AdminShell.php:235
 #: includes/admin/class-commerce.php:27
 msgid "Customers"
 msgstr ""
@@ -1632,7 +1634,7 @@ msgid "Block online bookings"
 msgstr ""
 
 #: Admin/Records/CustomerScreens.php:166
-#: Page/AdminShell.php:138
+#: Page/AdminShell.php:236
 #: includes/admin/class-commerce.php:28
 msgid "Customer tags"
 msgstr ""
@@ -1734,7 +1736,7 @@ msgid "When \"anyone\" is selected, the booking goes to the staff member with hi
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:178
-#: Page/AdminShell.php:143
+#: Page/AdminShell.php:241
 #: includes/admin/class-commerce.php:33
 msgid "Blocked times"
 msgstr ""
@@ -1872,8 +1874,8 @@ msgid "This year"
 msgstr ""
 
 #: Admin/Stats/StatsPage.php:120
-#: Page/AdminShell.php:112
-#: includes/admin/class-admin.php:94
+#: Page/AdminShell.php:126
+#: includes/admin/class-admin.php:97
 #: admin-ui/stats.js:91
 msgid "Statistics"
 msgstr ""
@@ -2102,7 +2104,7 @@ msgid "No calendar was found on the account."
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:49
-#: Page/AdminShell.php:119
+#: Page/AdminShell.php:133
 #: includes/admin/class-calendars.php:40
 msgid "Calendar sync"
 msgstr ""
@@ -2138,8 +2140,8 @@ msgid "Delete this connection?"
 msgstr ""
 
 #: Admin/Sync/SyncPage.php:125
-#: Page/AdminShell.php:98
-#: includes/admin/class-admin.php:79
+#: Page/AdminShell.php:112
+#: includes/admin/class-admin.php:82
 msgid "All bookings"
 msgstr ""
 
@@ -2288,10 +2290,10 @@ msgstr ""
 
 #: Admin/Sync/SyncPage.php:380
 #: Admin/Sync/SyncPage.php:386
-#: Page/AdminShell.php:90
-#: Page/AdminShell.php:97
-#: Page/AdminShell.php:185
-#: includes/admin/class-admin.php:78
+#: Page/AdminShell.php:104
+#: Page/AdminShell.php:111
+#: Page/AdminShell.php:283
+#: includes/admin/class-admin.php:81
 #: includes/admin/class-calendar.php:22
 msgid "Calendar"
 msgstr ""
@@ -3532,90 +3534,107 @@ msgstr ""
 msgid "New waitlist entry - %1$s %2$s"
 msgstr ""
 
-#: Page/AdminShell.php:90
-#: Page/AdminShell.php:317
-#: includes/admin/class-admin.php:72
+#: Page/AdminShell.php:104
+#: Page/AdminShell.php:415
+#: includes/admin/class-admin.php:75
 msgid "My calendar"
 msgstr ""
 
-#: Page/AdminShell.php:99
+#: Page/AdminShell.php:113
 #: includes/admin/class-catalog.php:48
 #: includes/admin/class-catalog.php:121
 #: admin-ui/catalog.js:451
 msgid "Services and categories"
 msgstr ""
 
-#: Page/AdminShell.php:109
-#: includes/admin/class-admin.php:89
+#: Page/AdminShell.php:123
+#: includes/admin/class-admin.php:92
 msgid "Waitlist"
 msgstr ""
 
-#: Page/AdminShell.php:111
+#: Page/AdminShell.php:125
 #: Settings/Tabs.php:569
-#: includes/admin/class-admin.php:92
+#: includes/admin/class-admin.php:95
 msgid "Ratings"
 msgstr ""
 
-#: Page/AdminShell.php:114
+#: Page/AdminShell.php:128
 #: includes/admin/class-catalog.php:54
 #: includes/admin/class-catalog.php:131
 msgid "Check"
 msgstr ""
 
-#: Page/AdminShell.php:120
-#: includes/admin/class-admin.php:98
+#: Page/AdminShell.php:134
+#: Page/AdminShell.php:207
+#: includes/admin/class-admin.php:101
 msgid "Settings"
 msgstr ""
 
-#: Page/AdminShell.php:139
+#: Page/AdminShell.php:202
+msgid "Offer"
+msgstr ""
+
+#: Page/AdminShell.php:203
+msgid "Staff and resources"
+msgstr ""
+
+#: Page/AdminShell.php:205
+msgid "Sales"
+msgstr ""
+
+#: Page/AdminShell.php:206
+msgid "Reports"
+msgstr ""
+
+#: Page/AdminShell.php:237
 #: includes/admin/class-commerce.php:29
 msgid "Services – details"
 msgstr ""
 
-#: Page/AdminShell.php:140
+#: Page/AdminShell.php:238
 #: includes/admin/class-commerce.php:30
 msgid "Categories – details"
 msgstr ""
 
-#: Page/AdminShell.php:144
+#: Page/AdminShell.php:242
 #: includes/admin/class-commerce.php:34
 msgid "Rooms, equipment, items"
 msgstr ""
 
-#: Page/AdminShell.php:148
+#: Page/AdminShell.php:246
 #: includes/admin/class-commerce.php:38
 msgid "Vouchers – offering"
 msgstr ""
 
-#: Page/AdminShell.php:161
-#: Page/AdminShell.php:162
+#: Page/AdminShell.php:259
+#: Page/AdminShell.php:260
 #: AdminPages.php:128
 #: includes/admin/class-calendars.php:60
 msgid "You do not have permission."
 msgstr ""
 
-#: Page/AdminShell.php:189
+#: Page/AdminShell.php:287
 #: includes/admin/class-calendar.php:25
 msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
 msgstr ""
 
-#: Page/AdminShell.php:216
+#: Page/AdminShell.php:314
 #: includes/admin/class-catalog.php:94
 msgid "Loading services…"
 msgstr ""
 
-#: Page/AdminShell.php:217
+#: Page/AdminShell.php:315
 #: includes/admin/class-catalog.php:94
 msgid "Editing services needs JavaScript."
 msgstr ""
 
-#: Page/AdminShell.php:228
+#: Page/AdminShell.php:326
 #: includes/admin/class-settingspage.php:41
 #: admin-ui/settings.js:206
 msgid "Booking settings"
 msgstr ""
 
-#: Page/AdminShell.php:229
+#: Page/AdminShell.php:327
 #: Page/Widget.php:135
 #: Page/Widget.php:146
 #: includes/admin/class-settingspage.php:41
@@ -3625,28 +3644,36 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: Page/AdminShell.php:369
+#: Page/AdminShell.php:437
+msgid "Turned off in Settings"
+msgstr ""
+
+#: Page/AdminShell.php:441
+msgid "Turn on"
+msgstr ""
+
+#: Page/AdminShell.php:494
 #: includes/admin/class-calendars.php:71
 msgid "The Google sign-in expired or is invalid – try again."
 msgstr ""
 
-#: Page/AdminShell.php:374
+#: Page/AdminShell.php:499
 #: includes/admin/class-calendars.php:78
 #, php-format
 msgid "Google did not grant access (%s)."
 msgstr ""
 
-#: Page/AdminShell.php:375
+#: Page/AdminShell.php:500
 #: includes/admin/class-calendars.php:79
 msgid "Google did not grant access."
 msgstr ""
 
-#: Page/AdminShell.php:383
+#: Page/AdminShell.php:508
 #: includes/admin/class-calendars.php:90
 msgid "Google Calendar"
 msgstr ""
 
-#: Page/AdminShell.php:393
+#: Page/AdminShell.php:518
 #: includes/admin/class-calendars.php:101
 msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
 msgstr ""
@@ -5454,7 +5481,7 @@ msgstr ""
 msgid "Parmigiana"
 msgstr ""
 
-#: includes/admin/class-admin.php:142
+#: includes/admin/class-admin.php:179
 #: includes/admin/class-catalog.php:254
 #: includes/admin/class-catalog.php:288
 #: includes/admin/class-catalog.php:300

@@ -37,7 +37,8 @@ final class AdminShellTest extends DomainTestCase
         self::assertSame([AdminShell::CALENDAR], array_keys($shell->menu(Actor::worker(3, 5))));
         $manager = $shell->menu(Actor::manager(1)->withSettings(false));
         $keys    = array_keys($manager);
-        self::assertSame(['rzv-calendar', 'rzv-bookings', 'rzv-catalog'], array_slice($keys, 0, 3));
+        self::assertSame(['rzv-calendar', 'rzv-bookings', 'rzv-waitlist', 'rzv-catalog'], array_slice($keys, 0, 4));
+        self::assertSame(array_values(array_intersect(AdminShell::order(), $keys)), $keys);
         self::assertContains('rzv-services', $keys);
         self::assertContains('rzv-health', $keys);
         self::assertNotContains('rzv-settings', $keys);
@@ -78,6 +79,76 @@ final class AdminShellTest extends DomainTestCase
         self::assertSame('', AdminShell::translations('/nonexistent', 'sk_SK', 'admin-ui/crud.js'));
         $forbidden = $shell->forbidden();
         self::assertStringContainsString('You do not have permission.', $forbidden['body']);
+    }
+
+    public function testOrderAndGroups(): void
+    {
+        $order = AdminShell::order();
+        self::assertSame(AdminShell::CALENDAR, $order[0]);
+        self::assertSame(count($order), count(array_unique($order)));
+        self::assertSame(['x' => 3, 'a' => 1], AdminShell::ordered(['x' => 3, 'a' => 1]));
+        $menu = ['zz-extra' => 1, 'rzv-stats' => 1, AdminShell::CALENDAR => 1, 'rzv-settings' => 1];
+        $keys = array_keys(AdminShell::ordered($menu));
+        self::assertSame([AdminShell::CALENDAR, 'rzv-stats', 'rzv-settings', 'zz-extra'], $keys);
+        $groups = AdminShell::groups($menu);
+        self::assertSame(['Bookings', 'Reports', 'Settings'], array_column($groups, 0));
+        self::assertSame(['rzv-settings', 'zz-extra'], $groups[2][1]);
+        self::assertSame([], AdminShell::groups([]));
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testOffFollowsSettings(string $driver): void
+    {
+        $t     = $this->kernel($driver);
+        $shell = $t->kernel->get(AdminShell::class);
+        $c     = $t->kernel->config();
+        $c->save(['waitlist' => 0, 'ratings_enabled' => 0, 'qr_enabled' => 0, 'online_enabled' => 0] + $c->all());
+        $all = ['rzv-waitlist' => 'booking', 'rzv-ratings' => 'ratings', 'rzv-payments' => 'payments'];
+        self::assertSame($all, $shell->off());
+        $c->save(['waitlist' => 1, 'ratings_enabled' => 1, 'qr_enabled' => 1] + $c->all());
+        self::assertSame([], $shell->off());
+        $c->save(['qr_enabled' => 0, 'online_enabled' => 1] + $c->all());
+        self::assertSame([], $shell->off());
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testNavGroupsAndOffItems(string $driver): void
+    {
+        $t = $this->kernel($driver);
+        $c = $t->kernel->config();
+        $c->save(['waitlist' => 0, 'ratings_enabled' => 1, 'qr_enabled' => 1] + $c->all());
+        $shell = $t->kernel->get(AdminShell::class);
+        $doc   = static function (Actor $actor, string $page) use ($t, $shell): string {
+            $t->actor->set($actor);
+            return $shell->document($shell->menu($actor), $page, ['title' => 'T', 'body' => ''], [
+                'site' => 'S', 'account' => 'a', 'logout' => '', 'logoutText' => '',
+            ], static fn (string $rel): string => '/nonexistent/' . $rel);
+        };
+        $html = $doc(Actor::manager(1), 'rzv-services');
+        self::assertStringContainsString('<span class="rzv-grav-menu__head">Bookings</span>', $html);
+        self::assertStringContainsString('<span class="rzv-grav-menu__head">Staff and resources</span>', $html);
+        self::assertSame(7, substr_count($html, 'class="rzv-grav-menu__group"'));
+        $off = '#<li class="off" aria-disabled="true"><span title="Turned off in Settings">Waitlist</span>'
+            . '<a class="rzv-grav-menu__on" href="[^"]*rzv-settings[^"]*tab=booking">Turn on</a></li>#';
+        self::assertMatchesRegularExpression($off, $html);
+        self::assertDoesNotMatchRegularExpression('#<li[^>]*><a href="[^"]*rzv-waitlist"#', $html);
+        self::assertMatchesRegularExpression('#<li><a href="[^"]*rzv-ratings">Ratings</a></li>#', $html);
+        // Bez roly nastavení: položka je sivá, ale bez odkazu na zapnutie.
+        $html = $doc(Actor::manager(1)->withSettings(false), 'rzv-services');
+        self::assertStringContainsString('<span title="Turned off in Settings">Waitlist</span></li>', $html);
+        self::assertStringNotContainsString('rzv-grav-menu__on', $html);
+        // Otvorená stránka vypnutej funkcie ostane bežnou položkou.
+        $html = $doc(Actor::manager(1), 'rzv-waitlist');
+        $cur = '#<li class="current"><a href="[^"]*rzv-waitlist">Waitlist</a></li>#';
+        self::assertMatchesRegularExpression($cur, $html);
+        // Pracovník: jedna položka bez skupín.
+        $html = $doc(Actor::worker(3, 5), AdminShell::CALENDAR);
+        self::assertStringNotContainsString('rzv-grav-menu__group', $html);
+        self::assertStringContainsString('>My calendar</a></li>', $html);
     }
 
     /**

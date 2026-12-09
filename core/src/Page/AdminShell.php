@@ -3,7 +3,8 @@
 /**
  * - Stránka administrácie s admin-ui pre vrstvy bez WordPressu (Grav, app): menu, obrazovka a skripty.
  * - Adresa stránky obsahuje slug stránky z WordPressu (rzv-bookings, rzv-services…); kalendár je rzv-calendar.
- * - Menu má poradie a texty menu WordPressu; pracovník vidí len Môj kalendár.
+ * - Menu má texty menu WordPressu a skupiny GROUPS; pracovník vidí len Môj kalendár.
+ * - Položka vypnutej funkcie (čakacia listina, hodnotenia, platby) je sivá a má odkaz na kartu nastavení.
  * - Nastavenia a synchronizáciu kalendárov vidí len rola nastavení.
  * - Stránky Prepojenie s cenníkom a Import a export sú len vo WordPresse (plugin Listino, súbory katalógu).
  * - Texty skriptov dodá admin-ui/i18n.js so súbormi JED JSON z languages/ pre jazyk jadra.
@@ -59,6 +60,19 @@ final class AdminShell
         'X-Content-Type-Options' => 'nosniff',
         'X-Robots-Tag'           => 'noindex',
         'X-Frame-Options'        => 'SAMEORIGIN',
+    ];
+
+    /**
+     * Skupiny menu: kľúč => slugy v poradí; WordPress berie z nich len poradie (order()).
+     */
+    public const GROUPS = [
+        'bookings'  => [self::CALENDAR, 'rzv-bookings', 'rzv-waitlist'],
+        'offer'     => ['rzv-catalog', 'rzv-services', 'rzv-categories', 'rzv-addons', 'rzv-fields', 'rzv-rentals'],
+        'team'      => ['rzv-workers', 'rzv-blocked', 'rzv-resources'],
+        'customers' => ['rzv-customers', 'rzv-tags', 'rzv-ratings'],
+        'sales'     => ['rzv-payments', 'rzv-coupons', 'rzv-voucher-types', 'rzv-vouchers'],
+        'reports'   => ['rzv-stats', 'rzv-health'],
+        'settings'  => ['rzv-sync', 'rzv-settings', 'rzv-users'],
     ];
 
     private const JSON = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
@@ -123,7 +137,91 @@ final class AdminShell
             // Texty sú obyčajný text okrem bubliny Kontroly, ktorá je už HTML.
             $menu[$slug][0] = 'rzv-health' === $slug ? $m[0] : Html::esc($m[0]);
         }
-        return $menu;
+        return self::ordered($menu);
+    }
+
+    /**
+     * Slugy menu v poradí skupín GROUPS.
+     *
+     * @return list<string>
+     */
+    public static function order(): array
+    {
+        return array_merge(...array_values(self::GROUPS));
+    }
+
+    /**
+     * Položky v poradí order(); neznáme slugy (napr. z filtra vrstvy) ostanú za nimi v pôvodnom poradí.
+     *
+     * @template T
+     * @param array<string,T> $menu
+     * @return array<string,T>
+     */
+    public static function ordered(array $menu): array
+    {
+        $out = [];
+        foreach (self::order() as $slug) {
+            if (array_key_exists($slug, $menu)) {
+                $out[$slug] = $menu[$slug];
+            }
+        }
+        return $out + $menu;
+    }
+
+    /**
+     * Vypnuté funkcie: slug položky menu => karta nastavení, kde sa funkcia zapína.
+     *
+     * @return array<string,string>
+     */
+    public function off(): array
+    {
+        $c   = $this->k->config();
+        $off = [];
+        if (!$c->get('waitlist')) {
+            $off['rzv-waitlist'] = 'booking';
+        }
+        if (!$c->get('ratings_enabled')) {
+            $off['rzv-ratings'] = 'ratings';
+        }
+        if (!$c->get('qr_enabled') && !$c->get('online_enabled')) {
+            $off['rzv-payments'] = 'payments';
+        }
+        return $off;
+    }
+
+    /**
+     * Skupiny menu s nadpisom: [nadpis, slugy]; slug mimo GROUPS ide do poslednej skupiny, prázdne skupiny vypadnú.
+     *
+     * @param array<string,mixed> $menu
+     * @return list<array{0:string,1:list<string>}>
+     */
+    public static function groups(array $menu): array
+    {
+        $titles = [
+            'bookings'  => __('Bookings', 'rezervacie'),
+            'offer'     => __('Offer', 'rezervacie'),
+            'team'      => __('Staff and resources', 'rezervacie'),
+            'customers' => __('Customers', 'rezervacie'),
+            'sales'     => __('Sales', 'rezervacie'),
+            'reports'   => __('Reports', 'rezervacie'),
+            'settings'  => __('Settings', 'rezervacie'),
+        ];
+        $known = array_flip(self::order());
+        $rest  = array_values(array_filter(array_keys($menu), static fn ($s): bool => !isset($known[$s])));
+        $out   = [];
+        $last  = array_key_last(self::GROUPS);
+        foreach (self::GROUPS as $key => $slugs) {
+            $in = [];
+            foreach ($key === $last ? array_merge($slugs, $rest) : $slugs as $slug) {
+                if (array_key_exists($slug, $menu)) {
+                    $in[] = (string) $slug;
+                }
+            }
+            if (count($in) > 0) {
+                $out[] = [$titles[$key], $in];
+            }
+        }
+        return $out;
     }
 
     /**
@@ -316,9 +414,36 @@ final class AdminShell
         $urls = $this->k->urls();
         $head = $this->k->actor()->isWorker() ? __('My calendar', 'rezervacie') : __('Bookings', 'rezervacie');
         $out  = '<nav class="rzv-grav-menu"><p class="rzv-grav-menu__title">' . Html::esc($head) . '</p><ul>';
-        foreach ($menu as $slug => [$label]) {
-            $out .= '<li' . ($slug === $page ? ' class="current"' : '') . '><a href="'
-                . Html::attr($urls->admin($slug)) . '">' . $label . '</a></li>';
+        $item = static fn (string $slug, string $label): string => '<li' . ($slug === $page ? ' class="current"' : '')
+            . '><a href="' . Html::attr($urls->admin($slug)) . '">' . $label . '</a></li>';
+        if (count($menu) < 2) {
+            foreach ($menu as $slug => [$label]) {
+                $out .= $item($slug, $label);
+            }
+        } else {
+            $off = $this->off();
+            $set = isset($menu['rzv-settings']);
+            foreach (self::groups($menu) as [$title, $slugs]) {
+                $out .= '<li class="rzv-grav-menu__group"><span class="rzv-grav-menu__head">' . Html::esc($title)
+                    . '</span><ul>';
+                foreach ($slugs as $slug) {
+                    $label = $menu[$slug][0];
+                    if (!isset($off[$slug]) || $slug === $page) {
+                        $out .= $item($slug, $label);
+                        continue;
+                    }
+                    // Vypnutá funkcia: bez odkazu na stránku, rola nastavení má odkaz na kartu, kde ju zapne.
+                    $out .= '<li class="off" aria-disabled="true"><span title="'
+                        . Html::attr(__('Turned off in Settings', 'rezervacie')) . '">' . $label . '</span>';
+                    if ($set) {
+                        $out .= '<a class="rzv-grav-menu__on" href="'
+                            . Html::attr($urls->admin('rzv-settings', ['tab' => $off[$slug]])) . '">'
+                            . Html::esc(__('Turn on', 'rezervacie')) . '</a>';
+                    }
+                    $out .= '</li>';
+                }
+                $out .= '</ul></li>';
+            }
         }
         $out .= '</ul><p class="rzv-grav-menu__account">' . Html::esc($shell['account']);
         if ('' !== $shell['logout']) {

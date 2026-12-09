@@ -11,6 +11,7 @@ use Prenota\Core\Admin\Crud\Registry;
 use Prenota\Core\Admin\Lists\BookingsExport;
 use Prenota\Core\Api\AdminApi;
 use Prenota\Core\Api\Request;
+use Prenota\Core\Page\AdminShell;
 use Rezervacie\Access;
 use Rezervacie\Bridge\Wp;
 
@@ -35,6 +36,8 @@ class Admin {
 	 */
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
+		add_action( 'admin_menu', array( self::class, 'order_menu' ), 999 );
+		add_action( 'admin_head', array( self::class, 'menu_css' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'admin_post_rzv_export', array( self::class, 'export_csv' ) );
 	}
@@ -97,6 +100,40 @@ class Admin {
 		do_action( 'rezervacie_admin_menu', 'rzv-calendar' );
 		$hook = add_submenu_page( 'rzv-calendar', __( 'Settings', 'rezervacie' ), __( 'Settings', 'rezervacie' ), 'manage_options', 'rzv-settings', array( SettingsPage::class, 'render' ) );
 		add_action( 'load-' . $hook, array( SettingsPage::class, 'assets' ) );
+	}
+
+	/**
+	 * Zoradí podstránky Rezervácie podľa skupín jadra (AdminShell::order()) a vypnuté funkcie označí triedou.
+	 *
+	 * Slug mimo poradia jadra (Prepojenie s cenníkom, Import a export, stránky z filtra) ostane za predchádzajúcou
+	 * položkou. Položka vypnutej funkcie dostane triedu rzv-menu-off; stránka sa otvorí s upozornením ako predtým.
+	 */
+	public static function order_menu(): void {
+		global $submenu;
+		if ( empty( $submenu['rzv-calendar'] ) || ! Access::manager() ) {
+			return;
+		}
+		$rank  = array_flip( AdminShell::order() );
+		$off   = Wp::kernel()->get( AdminShell::class )->off();
+		$pos   = -1.0;
+		$keyed = array();
+		foreach ( array_values( $submenu['rzv-calendar'] ) as $i => $item ) {
+			$slug = (string) ( $item[2] ?? '' );
+			$pos  = isset( $rank[ $slug ] ) ? (float) $rank[ $slug ] : $pos + 0.001;
+			if ( isset( $off[ $slug ] ) ) {
+				$item[4] = trim( ( $item[4] ?? '' ) . ' rzv-menu-off' );
+			}
+			$keyed[] = array( $pos, $i, $item );
+		}
+		usort( $keyed, fn( $a, $b ) => array( $a[0], $a[1] ) <=> array( $b[0], $b[1] ) );
+		$submenu['rzv-calendar'] = array_column( $keyed, 2 ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- poradie podstránok vlastného menu.
+	}
+
+	/**
+	 * Sivá farba položiek menu vypnutých funkcií (menu je na každej stránke administrácie).
+	 */
+	public static function menu_css(): void {
+		echo '<style>#adminmenu .rzv-menu-off a{color:#8c8f94!important;opacity:.7}</style>';
 	}
 
 	/**

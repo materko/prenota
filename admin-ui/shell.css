@@ -1,6 +1,7 @@
 /*
  * - Administrácia Prenota mimo WordPressu (Grav, app): menu vľavo a plocha obrazovky ako v administrácii WordPressu.
  * - Stránku zostaví Prenota\Core\Page\AdminShell; triedy rzv-grav-* ostali z F9b.
+ * - Menu má skupiny s nadpisom (.rzv-grav-menu__head) a sivé položky vypnutých funkcií (li.off).
  * - Základné písmo, tlačidlá, polia a tabuľky dodá admin-ui/host.css.
  * - Tlačidlo knižnice médií (.rzv-media-btn) je len vo WordPresse; mimo neho ostane pole na adresu obrázka.
  * - Rýchla oprava v Kontrole (.rzv-quickfix) je trasa WordPressu; mimo neho ostane odkaz na úpravu záznamu.
@@ -12,6 +13,11 @@ body.rzv-grav-admin { display: flex; align-items: flex-start; gap: 24px; padding
 .rzv-grav-menu li a { display: block; padding: 6px 12px; color: #c3c4c7; text-decoration: none; }
 .rzv-grav-menu li a:hover { color: #72aee6; }
 .rzv-grav-menu li.current a { color: #fff; font-weight: 600; background: #2271b1; }
+.rzv-grav-menu__head { display: block; margin: 12px 0 2px; padding: 0 12px; color: #8c8f94; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.rzv-grav-menu__group:first-child .rzv-grav-menu__head { margin-top: 0; }
+.rzv-grav-menu li.off { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 6px 12px; color: #787c82; }
+.rzv-grav-menu li.off > span { cursor: not-allowed; }
+.rzv-grav-menu li.off a.rzv-grav-menu__on { display: inline; padding: 0; color: #72aee6; font-size: 11px; }
 .rzv-grav-menu .awaiting-mod { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #d63638; color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
 .rzv-grav-menu__account { margin: 16px 0 0; padding: 6px 12px; border-top: 1px solid #3c434a; color: #a7aaad; font-size: 12px; }
 .rzv-grav-menu__account a { color: #72aee6; }
@@ -20,5 +26,6 @@ body.rzv-grav-admin { display: flex; align-items: flex-start; gap: 24px; padding
 @media (max-width: 782px) {
     body.rzv-grav-admin { display: block; }
     .rzv-grav-menu li { display: inline-block; }
+    .rzv-grav-menu__group, .rzv-grav-menu__head { display: block; }
     .rzv-grav-main { padding: 12px; }
 }
