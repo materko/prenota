@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T21:21:59+00:00\n"
+"POT-Creation-Date: 2026-12-09T00:10:21+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -3727,7 +3727,7 @@ msgstr "Platnosť formulára vypršala. Skúste to znova."
 
 #: Page/LoginPage.php:148
 msgid "If an account with this email exists, we sent it a link to set a new password."
-msgstr "Ak účet s týmto e-mailom existuje, poslali sme naň odkaz na nastavenie nového hesla."
+msgstr "Ak účet s týmto e-mailom existuje, poslali sme na neho odkaz na nastavenie nového hesla."
 
 #: Page/LoginPage.php:153
 #: SignupPages.php:178
