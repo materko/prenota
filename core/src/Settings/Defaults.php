@@ -79,6 +79,8 @@ final class Defaults
             'hours_before'              => 1,     // Najneskôr X hodín vopred.
             'days_ahead'                => 30,    // Koľko dní do budúcnosti.
             'interval'                  => 15,    // Krok časov v minútach.
+            'calendar_buffer_before'    => 0,     // Rezerva pred udalosťou z kalendára (min).
+            'calendar_buffer_after'     => 0,     // Rezerva po udalosti z kalendára (min).
             'allow_worker_choice'       => 1,     // Zákazník si vyberá pracovníka.
             'waitlist'                  => 0,     // Čakacia listina (náhradníci).
             'waitlist_auto'             => 1,     // Pri uvoľnení automaticky upozorniť.

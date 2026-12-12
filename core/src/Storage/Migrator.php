@@ -23,7 +23,7 @@ use function Prenota\Core\__;
 final class Migrator
 {
     /** Verzia databázy, ktorú opisuje Schema. */
-    public const VERSION = 7;
+    public const VERSION = 8;
 
     /** Meno nastavenia s uloženou verziou databázy. */
     public const OPTION = 'rzv_db_version';

@@ -8,6 +8,8 @@
     "hours_before": 1,
     "days_ahead": 30,
     "interval": 15,
+    "calendar_buffer_before": 0,
+    "calendar_buffer_after": 0,
     "allow_worker_choice": 1,
     "waitlist": 0,
     "waitlist_auto": 1,

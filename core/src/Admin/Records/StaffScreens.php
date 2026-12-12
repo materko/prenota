@@ -262,6 +262,29 @@ final class StaffScreens
                     'type'  => 'date',
                 ],
                 [
+                    'key'      => 'buffer_before',
+                    'label'    => __('Buffer before', 'rezervacie'),
+                    'type'     => 'number',
+                    'nullable' => true,
+                    'min'      => 0,
+                    'step'     => 5,
+                    'suffix'   => 'min',
+                    'help'     => __(
+                        'Free time before the block, e.g. travel. Empty = calendar events use the value '
+                        . 'from Settings, other blocks 0.',
+                        'rezervacie'
+                    ),
+                ],
+                [
+                    'key'      => 'buffer_after',
+                    'label'    => __('Buffer after', 'rezervacie'),
+                    'type'     => 'number',
+                    'nullable' => true,
+                    'min'      => 0,
+                    'step'     => 5,
+                    'suffix'   => 'min',
+                ],
+                [
                     'key'   => 'note',
                     'label' => __('Note', 'rezervacie'),
                 ],
@@ -271,7 +294,7 @@ final class StaffScreens
     }
 
     /**
-     * Kontrola blokovaného času pred uložením: koniec po začiatku, prázdny pracovník a miestnosť ako null.
+     * Kontrola blokovaného času pred uložením: koniec po začiatku, prázdny pracovník, miestnosť a rezerva ako null.
      *
      * @param array<string,mixed> $data Očistené údaje.
      * @return array<string,mixed>
@@ -286,6 +309,14 @@ final class StaffScreens
         }
         foreach (['resource_id', 'worker_id'] as $key) {
             if ('' === ($data[$key] ?? null) || null === ($data[$key] ?? null)) {
+                $data[$key] = null;
+            }
+        }
+        foreach (['buffer_before', 'buffer_after'] as $key) {
+            // Prázdna rezerva ostane null (platí nastavenie), inak 0 až 720 minút.
+            if (isset($data[$key]) && '' !== $data[$key]) {
+                $data[$key] = max(0, min(720, (int) $data[$key]));
+            } elseif (array_key_exists($key, $data)) {
                 $data[$key] = null;
             }
         }

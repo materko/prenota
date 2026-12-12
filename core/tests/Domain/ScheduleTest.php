@@ -152,6 +152,116 @@ final class ScheduleTest extends DomainTestCase
     /**
      * @dataProvider databases
      */
+    public function testCalendarBlockUsesBufferFromSettings(string $driver): void
+    {
+        $t   = $this->kernel($driver, [
+            'hours'                  => $this->hours(),
+            'interval'               => 15,
+            'calendar_buffer_before' => 30,
+            'calendar_buffer_after'  => 15,
+        ]);
+        $db  = $t->kernel->db();
+        $svc = Fixtures::insert($db, 'services', ['name' => 'Strihanie', 'duration' => 60]);
+        $w   = Fixtures::insert($db, 'workers', ['name' => 'Jana', 'active' => 1]);
+        $db->insert('service_worker', ['service_id' => $svc, 'worker_id' => $w]);
+        // Súkromná udalosť zo synchronizovaného kalendára 13:00–14:00.
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'   => $w, 'start_at' => '2027-03-15 13:00:00', 'end_at' => '2027-03-15 14:00:00',
+            'calendar_id' => 1, 'remote_id' => 'ev1',
+        ]);
+
+        $schedule = $t->kernel->get(Slots::class)->make($svc, [], 0, 0, true);
+        self::assertNotNull($schedule);
+        $schedule->load('2027-03-15', '2027-03-15');
+
+        self::assertTrue($schedule->check($w, '2027-03-15 11:30:00', true), 'koniec 12:30 = 30 min pred udalosťou');
+        self::assertFalse($schedule->check($w, '2027-03-15 11:45:00', true), 'koniec 12:45 je v rezerve pred');
+        self::assertFalse($schedule->check($w, '2027-03-15 14:00:00', true), 'začiatok 14:00 je v rezerve po');
+        self::assertTrue($schedule->check($w, '2027-03-15 14:15:00', true), 'začiatok 14:15 po rezerve');
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testBlockOwnBufferOverridesSettingsAndManualBlockDefaultsToZero(string $driver): void
+    {
+        $t   = $this->kernel($driver, [
+            'hours'                  => $this->hours(),
+            'interval'               => 15,
+            'calendar_buffer_before' => 30,
+            'calendar_buffer_after'  => 30,
+        ]);
+        $db  = $t->kernel->db();
+        $svc = Fixtures::insert($db, 'services', ['name' => 'Strihanie', 'duration' => 30]);
+        $w   = Fixtures::insert($db, 'workers', ['name' => 'Jana', 'active' => 1]);
+        $db->insert('service_worker', ['service_id' => $svc, 'worker_id' => $w]);
+        // Udalosť z kalendára s vlastnou rezervou: 60 min pred, 0 po.
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'     => $w, 'start_at' => '2027-03-15 13:00:00', 'end_at' => '2027-03-15 13:30:00',
+            'calendar_id'   => 1, 'remote_id' => 'ev1', 'buffer_before' => 60, 'buffer_after' => 0,
+        ]);
+        // Ručný blok bez rezervy: nastavenie pre kalendár naň neplatí.
+        Fixtures::insert($db, 'blocked', [
+            'worker_id' => $w, 'start_at' => '2027-03-15 10:00:00', 'end_at' => '2027-03-15 10:30:00',
+        ]);
+        // Ručný blok s vlastnou rezervou po.
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'    => $w, 'start_at' => '2027-03-15 15:00:00', 'end_at' => '2027-03-15 15:30:00',
+            'buffer_after' => 20,
+        ]);
+
+        $schedule = $t->kernel->get(Slots::class)->make($svc, [], 0, 0, true);
+        self::assertNotNull($schedule);
+        $schedule->load('2027-03-15', '2027-03-15');
+
+        self::assertFalse($schedule->check($w, '2027-03-15 11:45:00', true), 'vlastná rezerva 60 min pred');
+        self::assertTrue($schedule->check($w, '2027-03-15 11:30:00', true), 'koniec 12:00 = 60 min pred');
+        self::assertTrue($schedule->check($w, '2027-03-15 13:30:00', true), 'vlastná rezerva po = 0 prepíše 30');
+        self::assertTrue($schedule->check($w, '2027-03-15 09:30:00', true), 'ručný blok: koniec presne na začiatku');
+        self::assertTrue($schedule->check($w, '2027-03-15 10:30:00', true), 'ručný blok: začiatok presne na konci');
+        self::assertFalse($schedule->check($w, '2027-03-15 15:45:00', true), 'ručný blok: vlastná rezerva po 20');
+        self::assertTrue($schedule->check($w, '2027-03-15 16:00:00', true), 'ručný blok: po rezerve');
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testBlockBufferReachesAcrossMidnightAndAppliesToWeeklyRepeat(string $driver): void
+    {
+        $open = ['open' => 1, 'intervals' => [['00:00', '24:00']]];
+        $t    = $this->kernel($driver, [
+            'hours'                 => array_fill(1, 7, $open),
+            'interval'              => 15,
+            'calendar_buffer_before' => 30,
+        ]);
+        $db  = $t->kernel->db();
+        $svc = Fixtures::insert($db, 'services', ['name' => 'Strihanie', 'duration' => 15]);
+        $w   = Fixtures::insert($db, 'workers', ['name' => 'Jana', 'active' => 1]);
+        $db->insert('service_worker', ['service_id' => $svc, 'worker_id' => $w]);
+        // Udalosť z kalendára nasledujúci deň o 00:15 – rezerva zasahuje do 15. 3. od 23:45.
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'   => $w, 'start_at' => '2027-03-16 00:15:00', 'end_at' => '2027-03-16 01:00:00',
+            'calendar_id' => 1, 'remote_id' => 'ev1',
+        ]);
+        // Týždenne opakovaný ručný blok s vlastnou rezervou pred (prvý výskyt o týždeň skôr).
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'     => $w, 'start_at' => '2027-03-08 12:00:00', 'end_at' => '2027-03-08 12:30:00',
+            'repeat_weekly' => 1, 'buffer_before' => 30,
+        ]);
+
+        $schedule = $t->kernel->get(Slots::class)->make($svc, [], 0, 0, true);
+        self::assertNotNull($schedule);
+        $schedule->load('2027-03-15', '2027-03-15');
+
+        self::assertFalse($schedule->check($w, '2027-03-15 23:45:00', true), 'rezerva cez polnoc');
+        self::assertTrue($schedule->check($w, '2027-03-15 23:30:00', true), 'pred rezervou');
+        self::assertFalse($schedule->check($w, '2027-03-15 11:30:00', true), 'rezerva opakovaného bloku');
+        self::assertTrue($schedule->check($w, '2027-03-15 11:15:00', true), 'pred rezervou opakovaného bloku');
+    }
+
+    /**
+     * @dataProvider databases
+     */
     public function testExcludedBookingIsIgnoredInCollisions(string $driver): void
     {
         $t   = $this->kernel($driver, ['hours' => $this->hours(), 'interval' => 15]);

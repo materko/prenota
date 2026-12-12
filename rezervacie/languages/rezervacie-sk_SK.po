@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T00:41:39+00:00\n"
+"POT-Creation-Date: 2026-12-12T01:27:22+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -164,7 +164,7 @@ msgid "What you are selling. Sales page: shortcode %s."
 msgstr "Čo predávate. Predajná stránka: shortcode %s."
 
 #: Admin/Commerce/CommerceScreens.php:195
-#: Settings/Tabs.php:512
+#: Settings/Tabs.php:529
 msgid "Sales page"
 msgstr "Predajná stránka"
 
@@ -503,7 +503,7 @@ msgstr[2] "%d vstupov"
 
 #: Admin/Commerce/CommerceScreens.php:728
 #: Page/AdminShell.php:126
-#: Settings/Tabs.php:410
+#: Settings/Tabs.php:427
 #: includes/admin/class-commerce.php:72
 #: admin-ui/calendar.js:228
 #: admin-ui/payments.js:114
@@ -563,7 +563,7 @@ msgid "Add: %s"
 msgstr "Pridať: %s"
 
 #: Admin/Crud/Engine.php:182
-#: Api/AdminApi.php:204
+#: Api/AdminApi.php:206
 #: Api/PublicApi.php:200
 #: Settings/Saver.php:41
 #: includes/class-restlocal.php:47
@@ -572,7 +572,7 @@ msgstr "Neplatná požiadavka."
 
 #: Admin/Crud/Engine.php:185
 #: Admin/Crud/Registry.php:65
-#: Api/AdminApi.php:223
+#: Api/AdminApi.php:225
 #: Api/PaymentApi.php:322
 #: Api/PaymentApi.php:336
 msgid "Does not exist."
@@ -924,9 +924,9 @@ msgstr "Zákazník"
 #: Admin/Records/CustomerScreens.php:189
 #: Admin/Records/CustomerScreens.php:218
 #: Admin/Records/StaffScreens.php:223
-#: Admin/Records/StaffScreens.php:266
+#: Admin/Records/StaffScreens.php:289
 #: Page/Widget.php:184
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "Note"
 msgstr "Poznámka"
 
@@ -970,7 +970,7 @@ msgstr "Rezervácie"
 #: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
 #: admin-ui/calendar.js:92
-#: admin-ui/calendar.js:542
+#: admin-ui/calendar.js:543
 msgid "New booking"
 msgstr "Nová rezervácia"
 
@@ -1197,7 +1197,7 @@ msgid "anyone"
 msgstr "ktokoľvek"
 
 #: Admin/Lists/WaitlistPage.php:76
-#: Settings/Tabs.php:187
+#: Settings/Tabs.php:204
 msgid "Waitlist (substitutes)"
 msgstr "Čakacia listina (náhradníci)"
 
@@ -1274,6 +1274,7 @@ msgid "Auto-confirm"
 msgstr "Autom. potvrdenie"
 
 #: Admin/Records/CatalogScreens.php:130
+#: Admin/Records/StaffScreens.php:266
 msgid "Buffer before"
 msgstr "Prestávka pred"
 
@@ -1282,6 +1283,7 @@ msgid "Preparation time – the staff member cannot have another booking during 
 msgstr "Príprava – v tomto čase nemôže mať pracovník inú rezerváciu."
 
 #: Admin/Records/CatalogScreens.php:141
+#: Admin/Records/StaffScreens.php:280
 msgid "Buffer after"
 msgstr "Prestávka po"
 
@@ -1631,7 +1633,7 @@ msgid "Bookings → Customer tags"
 msgstr "Rezervácie → Štítky zákazníkov"
 
 #: Admin/Records/CustomerScreens.php:133
-#: Settings/Tabs.php:365
+#: Settings/Tabs.php:382
 msgid "Marketing consent"
 msgstr "Súhlas s marketingom"
 
@@ -1756,7 +1758,7 @@ msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the
 msgstr "Dovolenky, sviatky, obedy, školenia. Bez pracovníka = blokuje celú prevádzku. Týždenné opakovanie zopakuje časový úsek každý týždeň v rovnaký deň."
 
 #: Admin/Records/StaffScreens.php:197
-#: admin-ui/calendar.js:558
+#: admin-ui/calendar.js:559
 msgid "Whole business"
 msgstr "Celá prevádzka"
 
@@ -1798,7 +1800,11 @@ msgstr "Opakovať každý týždeň"
 msgid "Repeat until"
 msgstr "Opakovať do"
 
-#: Admin/Records/StaffScreens.php:285
+#: Admin/Records/StaffScreens.php:272
+msgid "Free time before the block, e.g. travel. Empty = calendar events use the value from Settings, other blocks 0."
+msgstr "Voľný čas pred blokom, napr. na cestu. Prázdne = udalosť z kalendára berie hodnotu z Nastavení, ostatné bloky 0."
+
+#: Admin/Records/StaffScreens.php:308
 msgid "The end must be after the start."
 msgstr "Koniec musí byť po začiatku."
 
@@ -1921,7 +1927,7 @@ msgid "%1$d new, %2$d returning"
 msgstr "%1$d nových, %2$d vracajúcich sa"
 
 #: Admin/Stats/StatsPage.php:219
-#: Settings/Tabs.php:309
+#: Settings/Tabs.php:326
 msgid "Cancelled"
 msgstr "Zrušená"
 
@@ -1949,7 +1955,7 @@ msgid "bookings via the web"
 msgstr "rezervácií cez web"
 
 #: Admin/Stats/StatsPage.php:232
-#: Settings/Tabs.php:508
+#: Settings/Tabs.php:525
 msgid "Vouchers"
 msgstr "Poukážky"
 
@@ -2310,15 +2316,15 @@ msgstr "Kalendár"
 msgid "Invalid range."
 msgstr "Neplatný rozsah."
 
-#: Api/AdminApi.php:266
+#: Api/AdminApi.php:268
 msgid "This service is not assigned to you."
 msgstr "Túto službu nemáte priradenú."
 
-#: Api/AdminApi.php:337
+#: Api/AdminApi.php:339
 msgid "Invalid time."
 msgstr "Neplatný čas."
 
-#: Api/AdminApi.php:382
+#: Api/AdminApi.php:384
 #: includes/class-access.php:77
 msgid "You do not have permission for this action."
 msgstr "Na túto akciu nemáte oprávnenie."
@@ -2732,7 +2738,7 @@ msgid "Awaiting confirmation"
 msgstr "Čaká na potvrdenie"
 
 #: Domain/Booking.php:39
-#: Settings/Tabs.php:307
+#: Settings/Tabs.php:324
 msgid "Confirmed"
 msgstr "Potvrdená"
 
@@ -3043,7 +3049,7 @@ msgstr "Číslo"
 
 #: Domain/Fields.php:37
 #: Domain/Mailer.php:41
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "Date"
 msgstr "Dátum"
 
@@ -3214,7 +3220,7 @@ msgstr "Zrušená rezervácia"
 #: Page/VoucherPage.php:151
 #: PublicPage.php:55
 #: PublicPage.php:72
-#: includes/class-install.php:125
+#: includes/class-install.php:126
 msgid "Booking"
 msgstr "Rezervácia"
 
@@ -3563,7 +3569,7 @@ msgid "Waitlist"
 msgstr "Čakacia listina"
 
 #: Page/AdminShell.php:127
-#: Settings/Tabs.php:569
+#: Settings/Tabs.php:586
 #: includes/admin/class-admin.php:95
 msgid "Ratings"
 msgstr "Hodnotenia"
@@ -3920,7 +3926,7 @@ msgid "I agree to the terms and conditions"
 msgstr "Súhlasím so všeobecnými obchodnými podmienkami"
 
 #: Page/Widget.php:186
-#: Settings/Tabs.php:348
+#: Settings/Tabs.php:365
 msgid "Privacy policy"
 msgstr "Zásady ochrany osobných údajov"
 
@@ -4185,7 +4191,7 @@ msgstr "Presmerovávam na platobnú bránu…"
 #: Page/Widget.php:259
 #: PublicPage.php:55
 #: PublicPage.php:73
-#: includes/class-install.php:102
+#: includes/class-install.php:103
 msgid "Gift vouchers"
 msgstr "Darčekové poukážky"
 
@@ -4207,7 +4213,7 @@ msgstr "Meno a priezvisko"
 
 #: Page/Widget.php:266
 #: Settings/Tabs.php:157
-#: Settings/Tabs.php:539
+#: Settings/Tabs.php:556
 msgid "days"
 msgstr "dní"
 
@@ -4246,12 +4252,12 @@ msgid "Recipient"
 msgstr "Príjemca"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:117
+#: Settings/Defaults.php:119
 msgid "Booking received – awaiting confirmation"
 msgstr "Rezervácia prijatá – čaká na potvrdenie"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:119
+#: Settings/Defaults.php:121
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4274,12 +4280,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:126
+#: Settings/Defaults.php:128
 msgid "Booking confirmed – {sluzba} {datum} {cas}"
 msgstr "Rezervácia potvrdená – {sluzba} {datum} {cas}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:128
+#: Settings/Defaults.php:130
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4302,12 +4308,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:134
+#: Settings/Defaults.php:136
 msgid "Booking cancelled – {sluzba} {datum} {cas}"
 msgstr "Rezervácia zrušená – {sluzba} {datum} {cas}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:136
+#: Settings/Defaults.php:138
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4326,12 +4332,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:141
+#: Settings/Defaults.php:143
 msgid "Booking changed – {sluzba} {datum} {cas}"
 msgstr "Zmena rezervácie – {sluzba} {datum} {cas}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:143
+#: Settings/Defaults.php:145
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4354,12 +4360,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:149
+#: Settings/Defaults.php:151
 msgid "Reminder: {sluzba} {datum} at {cas}"
 msgstr "Pripomienka: {sluzba} {datum} o {cas}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:151
+#: Settings/Defaults.php:153
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4382,12 +4388,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:157
+#: Settings/Defaults.php:159
 msgid "A time slot opened up – {sluzba} {datum}"
 msgstr "Uvoľnil sa termín – {sluzba} {datum}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:159
+#: Settings/Defaults.php:161
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4404,7 +4410,7 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:178
+#: Settings/Defaults.php:180
 msgid ""
 "Payment by bank transfer:\n"
 "IBAN: {iban}\n"
@@ -4418,21 +4424,21 @@ msgstr ""
 "Variabilný symbol: {vs}\n"
 "QR platba: {qr_odkaz}"
 
-#: Settings/Defaults.php:186
+#: Settings/Defaults.php:188
 msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
 msgstr "Darujte zážitok – poukážku pošleme e-mailom hneď po zaplatení."
 
-#: Settings/Defaults.php:191
+#: Settings/Defaults.php:193
 msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
 msgstr "Poukážku je možné uplatniť pri online rezervácii zadaním kódu alebo na prevádzke."
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:198
+#: Settings/Defaults.php:200
 msgid "Voucher order {kod}"
 msgstr "Objednávka poukážky {kod}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:200
+#: Settings/Defaults.php:202
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4453,12 +4459,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:207
+#: Settings/Defaults.php:209
 msgid "Your gift voucher {kod}"
 msgstr "Vaša darčeková poukážka {kod}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:209
+#: Settings/Defaults.php:211
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4481,12 +4487,12 @@ msgstr ""
 "{prevadzka}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:226
+#: Settings/Defaults.php:228
 msgid "How satisfied were you? – {sluzba}"
 msgstr "Ako ste boli spokojní? – {sluzba}"
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:228
+#: Settings/Defaults.php:230
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4548,8 +4554,8 @@ msgid "Create booking at the latest"
 msgstr "Vytvorenie rezervácie najneskôr"
 
 #: Settings/Tabs.php:151
-#: Settings/Tabs.php:297
-#: Settings/Tabs.php:399
+#: Settings/Tabs.php:314
+#: Settings/Tabs.php:416
 msgid "hours before the appointment"
 msgstr "hodín pred termínom"
 
@@ -4566,582 +4572,594 @@ msgid "The step at which times are offered to customers."
 msgstr "Krok, po ktorom sa zákazníkom ponúkajú časy."
 
 #: Settings/Tabs.php:176
+msgid "Buffer before a calendar event"
+msgstr "Rezerva pred udalosťou z kalendára"
+
+#: Settings/Tabs.php:179
+msgid "Free time before a busy time from a synced calendar, e.g. travel. A blocked time can set its own value."
+msgstr "Voľný čas pred obsadeným časom zo synchronizovaného kalendára, napr. na cestu. Blokovaný čas môže mať vlastnú hodnotu."
+
+#: Settings/Tabs.php:187
+msgid "Buffer after a calendar event"
+msgstr "Rezerva po udalosti z kalendára"
+
+#: Settings/Tabs.php:193
 msgid "Staff member selection"
 msgstr "Výber pracovníka"
 
-#: Settings/Tabs.php:178
+#: Settings/Tabs.php:195
 msgid "Customer can choose a staff member"
 msgstr "Zákazník si môže vybrať pracovníka"
 
-#: Settings/Tabs.php:182
+#: Settings/Tabs.php:199
 msgid "Phone required"
 msgstr "Telefón povinný"
 
-#: Settings/Tabs.php:189
+#: Settings/Tabs.php:206
 msgid "When a day is full, the customer can join the waitlist"
 msgstr "Pri plnom dni sa zákazník môže prihlásiť ako náhradník"
 
-#: Settings/Tabs.php:193
+#: Settings/Tabs.php:210
 msgid "Automatically completed"
 msgstr "Automaticky zrealizované"
 
-#: Settings/Tabs.php:195
+#: Settings/Tabs.php:212
 msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
 msgstr "Potvrdené rezervácie hodinu po skončení označiť ako zrealizované (neprišiel označíte ručne)"
 
-#: Settings/Tabs.php:203
+#: Settings/Tabs.php:220
 msgid "Notify waitlist"
 msgstr "Upozorniť náhradníkov"
 
-#: Settings/Tabs.php:205
+#: Settings/Tabs.php:222
 msgid "Automatically email the waitlist when a booking is cancelled"
 msgstr "Pri zrušení rezervácie automaticky poslať e-mail náhradníkom"
 
-#: Settings/Tabs.php:210
-#: Settings/Tabs.php:214
+#: Settings/Tabs.php:227
+#: Settings/Tabs.php:231
 msgid "Business hours"
 msgstr "Pracovný čas prevádzky"
 
-#: Settings/Tabs.php:216
+#: Settings/Tabs.php:233
 msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
 msgstr "Určuje dostupné časy pre online rezervácie. Pracovník môže mať vlastný čas. Prestávky a dovolenky zadajte v Blokovaných časoch."
 
-#: Settings/Tabs.php:225
+#: Settings/Tabs.php:242
 msgid "Emails"
 msgstr "E-maily"
 
-#: Settings/Tabs.php:230
+#: Settings/Tabs.php:247
 msgid "Sender name"
 msgstr "Odosielateľ – meno"
 
-#: Settings/Tabs.php:234
+#: Settings/Tabs.php:251
 msgid "Sender email"
 msgstr "Odosielateľ – e-mail"
 
-#: Settings/Tabs.php:239
+#: Settings/Tabs.php:256
 msgid "Notifications to business"
 msgstr "Upozornenia prevádzke"
 
-#: Settings/Tabs.php:241
+#: Settings/Tabs.php:258
 msgid "Send an email about new / cancelled bookings"
 msgstr "Posielať e-mail o nových / zrušených rezerváciách"
 
-#: Settings/Tabs.php:245
+#: Settings/Tabs.php:262
 msgid "Copy to emails"
 msgstr "Kópia na e-maily"
 
-#: Settings/Tabs.php:246
+#: Settings/Tabs.php:263
 msgid "Comma-separated. Leave empty to use the business email."
 msgstr "Oddelené čiarkou. Prázdne = e-mail prevádzky."
 
-#: Settings/Tabs.php:250
+#: Settings/Tabs.php:267
 msgid "Reminder to customer"
 msgstr "Pripomienka zákazníkovi"
 
-#: Settings/Tabs.php:255
+#: Settings/Tabs.php:272
 msgid "When to remind"
 msgstr "Kedy pripomenúť"
 
-#: Settings/Tabs.php:258
+#: Settings/Tabs.php:275
 msgid "A set number of hours before the appointment"
 msgstr "Určený počet hodín pred termínom"
 
-#: Settings/Tabs.php:259
+#: Settings/Tabs.php:276
 msgid "A set number of days in advance, at a fixed time"
 msgstr "Určený počet dní vopred v pevnú hodinu"
 
-#: Settings/Tabs.php:264
+#: Settings/Tabs.php:281
 msgid "Hours before the appointment"
 msgstr "Hodín pred termínom"
 
-#: Settings/Tabs.php:266
+#: Settings/Tabs.php:283
 msgid "hours (for the \"number of hours\" option)"
 msgstr "hodín (pri voľbe „počet hodín“)"
 
-#: Settings/Tabs.php:270
+#: Settings/Tabs.php:287
 msgid "Days in advance"
 msgstr "Dní vopred"
 
-#: Settings/Tabs.php:272
+#: Settings/Tabs.php:289
 msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
 msgstr "dní (pri voľbe „počet dní“; 0 = v deň termínu)"
 
-#: Settings/Tabs.php:279
+#: Settings/Tabs.php:296
 msgid "At what time"
 msgstr "O koľkej"
 
-#: Settings/Tabs.php:281
+#: Settings/Tabs.php:298
 msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
 msgstr "Čas odoslania pri voľbe „počet dní“, napr. 08:00. Odosiela sa do 15 minút od tohto času."
 
-#: Settings/Tabs.php:289
+#: Settings/Tabs.php:306
 msgid "Repeat reminder"
 msgstr "Opakovať pripomienku"
 
-#: Settings/Tabs.php:291
+#: Settings/Tabs.php:308
 msgid "Send another reminder shortly before the appointment"
 msgstr "Poslať ešte jednu pripomienku krátko pred termínom"
 
-#: Settings/Tabs.php:295
+#: Settings/Tabs.php:312
 msgid "Second reminder"
 msgstr "Druhá pripomienka"
 
-#: Settings/Tabs.php:301
+#: Settings/Tabs.php:318
 msgid "Email footer"
 msgstr "Pätička e-mailov"
 
-#: Settings/Tabs.php:306
+#: Settings/Tabs.php:323
 msgid "Pending (awaiting)"
 msgstr "Prijatá (čaká)"
 
-#: Settings/Tabs.php:308
+#: Settings/Tabs.php:325
 msgid "Changed"
 msgstr "Zmenená"
 
-#: Settings/Tabs.php:310
+#: Settings/Tabs.php:327
 msgid "Reminder"
 msgstr "Pripomienka"
 
-#: Settings/Tabs.php:311
+#: Settings/Tabs.php:328
 msgid "Waitlist – slot available"
 msgstr "Náhradník – uvoľnený termín"
 
-#: Settings/Tabs.php:315
+#: Settings/Tabs.php:332
 msgid "Consents"
 msgstr "Súhlasy"
 
-#: Settings/Tabs.php:319
+#: Settings/Tabs.php:336
 msgid "Select all"
 msgstr "Označiť všetko"
 
-#: Settings/Tabs.php:321
+#: Settings/Tabs.php:338
 msgid "Show a \"Select all\" option above the consents"
 msgstr "Zobraziť nad súhlasmi voľbu „Označiť všetky možnosti“"
 
-#: Settings/Tabs.php:325
+#: Settings/Tabs.php:342
 msgid "Terms and conditions"
 msgstr "Všeobecné obchodné podmienky"
 
-#: Settings/Tabs.php:328
+#: Settings/Tabs.php:345
 msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
 msgstr "Zákazník s nimi musí súhlasiť. Vo formulári sa otvoria v okne. Odseky oddeľte prázdnym riadkom, nadpis začnite „## “. Značky: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text zo záložky Storno). Na samostatnú stránku ich vložíte shortcodom [rezervacie_dokument typ=\"vop\"]."
 
-#: Settings/Tabs.php:338
+#: Settings/Tabs.php:355
 msgid "Terms and conditions – link"
 msgstr "Obchodné podmienky – odkaz"
 
-#: Settings/Tabs.php:340
+#: Settings/Tabs.php:357
 msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
 msgstr "Nepovinné. Ak je vyplnený, formulár odkazuje na túto adresu (stránka alebo PDF) namiesto textu vyššie."
 
-#: Settings/Tabs.php:351
+#: Settings/Tabs.php:368
 msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
 msgstr "Rovnaký zápis a značky ako pri podmienkach. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
 
-#: Settings/Tabs.php:359
+#: Settings/Tabs.php:376
 msgid "Privacy policy – link"
 msgstr "Ochrana osobných údajov – odkaz"
 
-#: Settings/Tabs.php:361
+#: Settings/Tabs.php:378
 msgid "Optional. If filled in, it is used instead of the text above."
 msgstr "Nepovinné. Ak je vyplnený, použije sa namiesto textu vyššie."
 
-#: Settings/Tabs.php:367
+#: Settings/Tabs.php:384
 msgid "Ask for optional marketing consent in the form"
 msgstr "Pýtať si vo formulári nepovinný súhlas s marketingom"
 
-#: Settings/Tabs.php:371
+#: Settings/Tabs.php:388
 msgid "Marketing consent – wording"
 msgstr "Súhlas s marketingom – znenie"
 
-#: Settings/Tabs.php:376
+#: Settings/Tabs.php:393
 msgid "Marketing consent – details"
 msgstr "Súhlas s marketingom – podrobnosti"
 
-#: Settings/Tabs.php:379
+#: Settings/Tabs.php:396
 msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
 msgstr "Rozbalí sa po kliknutí na „Podrobnosti“. Dátum udelenia súhlasu sa ukladá pri zákazníkovi."
 
-#: Settings/Tabs.php:387
+#: Settings/Tabs.php:404
 msgid "Cancellation"
 msgstr "Storno"
 
-#: Settings/Tabs.php:391
+#: Settings/Tabs.php:408
 msgid "Online cancellation"
 msgstr "Online zrušenie"
 
-#: Settings/Tabs.php:393
+#: Settings/Tabs.php:410
 msgid "Customer can cancel the booking via the link in the email"
 msgstr "Zákazník môže zrušiť rezerváciu cez odkaz v e-maile"
 
-#: Settings/Tabs.php:397
+#: Settings/Tabs.php:414
 msgid "Cancel at the latest"
 msgstr "Zrušenie najneskôr"
 
-#: Settings/Tabs.php:403
+#: Settings/Tabs.php:420
 msgid "Cancellation policy (text shown in the form)"
 msgstr "Storno podmienky (text vo formulári)"
 
-#: Settings/Tabs.php:414
+#: Settings/Tabs.php:431
 msgid "QR payments"
 msgstr "QR platby"
 
-#: Settings/Tabs.php:416
+#: Settings/Tabs.php:433
 msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
 msgstr "Zobrazovať QR kód (PAY by square) a údaje na prevod v potvrdení a e-mailoch"
 
-#: Settings/Tabs.php:423
+#: Settings/Tabs.php:440
 msgid "IBAN"
 msgstr "IBAN"
 
-#: Settings/Tabs.php:424
+#: Settings/Tabs.php:441
 msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
 msgstr "Peniaze idú priamo na váš účet. Pripísanie platby si overujete v banke a potvrdíte v zozname Platby."
 
-#: Settings/Tabs.php:432
+#: Settings/Tabs.php:449
 msgid "BIC/SWIFT (optional)"
 msgstr "BIC/SWIFT (nepovinné)"
 
-#: Settings/Tabs.php:437
+#: Settings/Tabs.php:454
 msgid "Beneficiary (name on account)"
 msgstr "Príjemca (meno na účte)"
 
-#: Settings/Tabs.php:441
+#: Settings/Tabs.php:458
 msgid "Due date"
 msgstr "Splatnosť"
 
-#: Settings/Tabs.php:443
+#: Settings/Tabs.php:460
 msgid "days from creation (0 = day of the appointment)"
 msgstr "dní od vytvorenia (0 = deň termínu)"
 
-#: Settings/Tabs.php:447
+#: Settings/Tabs.php:464
 msgid "Online card payments"
 msgstr "Online platby kartou"
 
-#: Settings/Tabs.php:449
+#: Settings/Tabs.php:466
 msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
 msgstr "Stripe Checkout (karta, Apple Pay, Google Pay)"
 
-#: Settings/Tabs.php:453
+#: Settings/Tabs.php:470
 msgid "Stripe Secret key"
 msgstr "Stripe Secret key"
 
-#: Settings/Tabs.php:455
+#: Settings/Tabs.php:472
 msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
 msgstr "sk_test_… na skúšanie, sk_live_… naostro. Stripe → Developers → API keys."
 
-#: Settings/Tabs.php:462
+#: Settings/Tabs.php:479
 msgid "Stripe Webhook secret"
 msgstr "Stripe Webhook secret"
 
 #. translators: %s: webhook URL
-#: Settings/Tabs.php:466
+#: Settings/Tabs.php:483
 #, php-format
 msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
 msgstr "whsec_… Webhook URL: <code>%s</code>, udalosti <code>checkout.session.completed</code> a <code>checkout.session.async_payment_succeeded</code>. Bez webhooku sa platba overí pri návrate zákazníka zo Stripe."
 
-#: Settings/Tabs.php:477
+#: Settings/Tabs.php:494
 msgid "When to pay online"
 msgstr "Kedy platiť online"
 
-#: Settings/Tabs.php:480
+#: Settings/Tabs.php:497
 msgid "Only services set to \"pay in advance\" (deposit)"
 msgstr "Len služby s nastavenou „platbou vopred“ (záloha)"
 
-#: Settings/Tabs.php:481
+#: Settings/Tabs.php:498
 msgid "Always the full amount at booking"
 msgstr "Vždy celú sumu pri rezervácii"
 
-#: Settings/Tabs.php:482
+#: Settings/Tabs.php:499
 msgid "Optional – deposits are required, the rest can be paid online"
 msgstr "Dobrovoľne – zálohy povinné, ostatné môže zaplatiť online"
 
-#: Settings/Tabs.php:490
+#: Settings/Tabs.php:507
 msgid "Time to pay"
 msgstr "Čas na zaplatenie"
 
-#: Settings/Tabs.php:492
+#: Settings/Tabs.php:509
 msgid "minutes (the slot is then released; Stripe minimum 30)"
 msgstr "minút (potom sa termín uvoľní; Stripe min. 30)"
 
-#: Settings/Tabs.php:496
+#: Settings/Tabs.php:513
 msgid "Payment text in email"
 msgstr "Text platby v e-maile"
 
-#: Settings/Tabs.php:499
+#: Settings/Tabs.php:516
 msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
 msgstr "Premenné: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Do šablón e-mailov sa vkladá ako {platba}."
 
-#: Settings/Tabs.php:515
+#: Settings/Tabs.php:532
 msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
 msgstr "Stránka so shortcode <code>[rezervacie_poukazky]</code>."
 
-#: Settings/Tabs.php:519
+#: Settings/Tabs.php:536
 msgid "Code prefix"
 msgstr "Predpona kódu"
 
-#: Settings/Tabs.php:521
+#: Settings/Tabs.php:538
 msgid "E.g. DAR → DAR-7KQ2-M9XA"
 msgstr "Napr. DAR → DAR-7KQ2-M9XA"
 
-#: Settings/Tabs.php:525
+#: Settings/Tabs.php:542
 msgid "Intro text on the sales page"
 msgstr "Úvodný text na predajnej stránke"
 
-#: Settings/Tabs.php:531
+#: Settings/Tabs.php:548
 msgid "Terms on the voucher"
 msgstr "Podmienky na poukážke"
 
-#: Settings/Tabs.php:537
+#: Settings/Tabs.php:554
 msgid "Cancel unpaid orders after"
 msgstr "Nezaplatené objednávky zrušiť po"
 
-#: Settings/Tabs.php:543
+#: Settings/Tabs.php:560
 msgid "Order – subject"
 msgstr "Objednávka – predmet"
 
-#: Settings/Tabs.php:547
+#: Settings/Tabs.php:564
 msgid "Order – body"
 msgstr "Objednávka – text"
 
-#: Settings/Tabs.php:550
+#: Settings/Tabs.php:567
 msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
 msgstr "Premenné: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
 
-#: Settings/Tabs.php:554
+#: Settings/Tabs.php:571
 msgid "Voucher – subject"
 msgstr "Poukážka – predmet"
 
-#: Settings/Tabs.php:558
+#: Settings/Tabs.php:575
 msgid "Voucher – body"
 msgstr "Poukážka – text"
 
-#: Settings/Tabs.php:561
+#: Settings/Tabs.php:578
 msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
 msgstr "Premenné: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
 
-#: Settings/Tabs.php:573
+#: Settings/Tabs.php:590
 msgid "Collect ratings"
 msgstr "Zber hodnotení"
 
-#: Settings/Tabs.php:575
+#: Settings/Tabs.php:592
 msgid "Send the customer an email requesting a rating after the visit"
 msgstr "Po návšteve poslať zákazníkovi e-mail so žiadosťou o hodnotenie"
 
-#: Settings/Tabs.php:582
+#: Settings/Tabs.php:599
 msgid "Where to rate"
 msgstr "Kde hodnotiť"
 
-#: Settings/Tabs.php:585
+#: Settings/Tabs.php:602
 msgid "On our site (stars + comment)"
 msgstr "U nás (hviezdičky + komentár)"
 
-#: Settings/Tabs.php:586
+#: Settings/Tabs.php:603
 msgid "On our site, and invite to a public portal for a good rating"
 msgstr "U nás a pri dobrom hodnotení pozvať aj na verejný portál"
 
-#: Settings/Tabs.php:590
+#: Settings/Tabs.php:607
 msgid "Directly on a public portal (e.g. Google)"
 msgstr "Priamo na verejnom portáli (napr. Google)"
 
-#: Settings/Tabs.php:595
+#: Settings/Tabs.php:612
 msgid "Link to public reviews"
 msgstr "Odkaz na verejné recenzie"
 
-#: Settings/Tabs.php:597
+#: Settings/Tabs.php:614
 msgid "E.g. the \"Write a review\" link from the Google Business Profile."
 msgstr "Napr. odkaz „Napísať recenziu“ z Google profilu firmy."
 
-#: Settings/Tabs.php:601
+#: Settings/Tabs.php:618
 msgid "Portal name"
 msgstr "Názov portálu"
 
-#: Settings/Tabs.php:606
+#: Settings/Tabs.php:623
 msgid "Positive from"
 msgstr "Pozitívne od"
 
-#: Settings/Tabs.php:608
+#: Settings/Tabs.php:625
 msgid "stars"
 msgstr "hviezdičiek"
 
-#: Settings/Tabs.php:612
+#: Settings/Tabs.php:629
 msgid "Publishing"
 msgstr "Zverejňovanie"
 
-#: Settings/Tabs.php:614
+#: Settings/Tabs.php:631
 msgid "Automatically publish positive ratings (others wait for approval)"
 msgstr "Pozitívne hodnotenia zverejniť automaticky (ostatné čakajú na schválenie)"
 
-#: Settings/Tabs.php:621
+#: Settings/Tabs.php:638
 msgid "Send after"
 msgstr "Poslať po"
 
-#: Settings/Tabs.php:624
+#: Settings/Tabs.php:641
 msgid "hours after the end of the visit"
 msgstr "hodinách od konca návštevy"
 
-#: Settings/Tabs.php:628
+#: Settings/Tabs.php:645
 msgid "Email – subject"
 msgstr "E-mail – predmet"
 
-#: Settings/Tabs.php:632
+#: Settings/Tabs.php:649
 msgid "Email – body"
 msgstr "E-mail – text"
 
-#: Settings/Tabs.php:635
+#: Settings/Tabs.php:652
 msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
 msgstr "Premenné ako pri rezerváciách + {hodnotenie} (odkaz na hodnotenie)."
 
-#: Settings/Tabs.php:643
-#: Settings/Tabs.php:647
+#: Settings/Tabs.php:660
+#: Settings/Tabs.php:664
 msgid "Loyalty program"
 msgstr "Vernostný program"
 
-#: Settings/Tabs.php:649
+#: Settings/Tabs.php:666
 msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
 msgstr "Zapnúť – zákazník dostane zľavu podľa úrovne automaticky (rozpozná sa podľa e-mailu)"
 
-#: Settings/Tabs.php:657
+#: Settings/Tabs.php:674
 msgid "Level based on"
 msgstr "Úroveň podľa"
 
-#: Settings/Tabs.php:660
+#: Settings/Tabs.php:677
 msgid "Number of visits"
 msgstr "Počtu návštev"
 
-#: Settings/Tabs.php:661
+#: Settings/Tabs.php:678
 msgid "Spending (€)"
 msgstr "Útraty (€)"
 
-#: Settings/Tabs.php:666
+#: Settings/Tabs.php:683
 msgid "Levels"
 msgstr "Úrovne"
 
-#: Settings/Tabs.php:668
+#: Settings/Tabs.php:685
 msgid "A visit = a completed booking. An empty name means the level is not used."
 msgstr "Návšteva = zrealizovaná rezervácia. Prázdny názov = úroveň sa nepoužije."
 
-#: Settings/Tabs.php:675
+#: Settings/Tabs.php:692
 msgid "With discount code"
 msgstr "So zľavovým kódom"
 
-#: Settings/Tabs.php:677
+#: Settings/Tabs.php:694
 msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
 msgstr "Vernostnú zľavu sčítať so zľavovým kódom (inak sa pri kóde nepoužije)"
 
-#: Settings/Tabs.php:686
+#: Settings/Tabs.php:703
 msgid "Form appearance"
 msgstr "Vzhľad formulára"
 
-#: Settings/Tabs.php:690
+#: Settings/Tabs.php:707
 msgid "Style"
 msgstr "Štýl"
 
-#: Settings/Tabs.php:693
+#: Settings/Tabs.php:710
 msgid "Match the site theme (colors and fonts are taken from the site)"
 msgstr "Podľa témy webu (farby a písma sa preberú zo stránky)"
 
-#: Settings/Tabs.php:697
+#: Settings/Tabs.php:714
 msgid "Light (white background, accent color from the theme)"
 msgstr "Svetlý (biele pozadie, farba zvýraznenia z témy)"
 
-#: Settings/Tabs.php:698
+#: Settings/Tabs.php:715
 msgid "Dark"
 msgstr "Tmavý"
 
-#: Settings/Tabs.php:699
+#: Settings/Tabs.php:716
 msgid "Custom colors (below)"
 msgstr "Vlastné farby (nižšie)"
 
-#: Settings/Tabs.php:701
+#: Settings/Tabs.php:718
 msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
 msgstr "Pre jednu stránku sa dá štýl zmeniť aj v shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"moja-trieda\"]</code>. Téma môže formulár doladiť premennými <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> alebo súborom <code>rezervacie/widget.css</code> v priečinku témy."
 
-#: Settings/Tabs.php:712
+#: Settings/Tabs.php:729
 msgid "Accent color"
 msgstr "Farba zvýraznenia"
 
-#: Settings/Tabs.php:714
+#: Settings/Tabs.php:731
 msgid "Use the \"Primary color\" below instead of the theme color"
 msgstr "Použiť „Hlavnú farbu“ nižšie namiesto farby z témy"
 
-#: Settings/Tabs.php:718
+#: Settings/Tabs.php:735
 msgid "Primary color"
 msgstr "Hlavná farba"
 
-#: Settings/Tabs.php:720
+#: Settings/Tabs.php:737
 msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
 msgstr "Použije sa pri štýle „Vlastné farby“, pri zaškrtnutej voľbe vyššie a ako náhrada, keď téma farbu neposkytuje. Používa sa aj v e-mailoch a na poukážkach."
 
-#: Settings/Tabs.php:728
+#: Settings/Tabs.php:745
 msgid "Background (custom colors)"
 msgstr "Pozadie (vlastné farby)"
 
-#: Settings/Tabs.php:733
+#: Settings/Tabs.php:750
 msgid "Text (custom colors)"
 msgstr "Text (vlastné farby)"
 
-#: Settings/Tabs.php:738
+#: Settings/Tabs.php:755
 msgid "Corner radius"
 msgstr "Zaoblenie rohov"
 
-#: Settings/Tabs.php:740
+#: Settings/Tabs.php:757
 msgid "px (0 = square)"
 msgstr "px (0 = hranaté)"
 
-#: Settings/Tabs.php:744
+#: Settings/Tabs.php:761
 msgid "Button shape"
 msgstr "Tvar tlačidiel"
 
-#: Settings/Tabs.php:747
+#: Settings/Tabs.php:764
 msgid "Fully rounded"
 msgstr "Úplné zaoblené"
 
-#: Settings/Tabs.php:748
+#: Settings/Tabs.php:765
 msgid "Slightly rounded"
 msgstr "Mierne zaoblené"
 
-#: Settings/Tabs.php:749
+#: Settings/Tabs.php:766
 msgid "Square"
 msgstr "Hranaté"
 
-#: Settings/Tabs.php:754
+#: Settings/Tabs.php:771
 msgid "Category selection"
 msgstr "Výber kategórie"
 
-#: Settings/Tabs.php:757
+#: Settings/Tabs.php:774
 msgid "Tiles with service count"
 msgstr "Dlaždice s počtom služieb"
 
-#: Settings/Tabs.php:758
+#: Settings/Tabs.php:775
 msgid "Simple tags in a row"
 msgstr "Jednoduché štítky v riadku"
 
-#: Settings/Tabs.php:763
+#: Settings/Tabs.php:780
 msgid "Step indicator"
 msgstr "Ukazovateľ krokov"
 
-#: Settings/Tabs.php:765
+#: Settings/Tabs.php:782
 msgid "Show progress (Service → Time → Your details)"
 msgstr "Zobraziť priebeh (Služba → Termín → Vaše údaje)"
 
-#: Settings/Tabs.php:769
+#: Settings/Tabs.php:786
 msgid "Maximum width"
 msgstr "Najväčšia šírka"
 
-#: Settings/Tabs.php:775
+#: Settings/Tabs.php:792
 msgid "Custom CSS"
 msgstr "Vlastné CSS"
 
-#: Settings/Tabs.php:778
+#: Settings/Tabs.php:795
 msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
 msgstr "Nepovinné. Napr. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
 
-#: Settings/Tabs.php:785
+#: Settings/Tabs.php:802
 msgid "Show prices"
 msgstr "Zobrazovať ceny"
 
-#: Settings/Tabs.php:790
+#: Settings/Tabs.php:807
 msgid "Show duration"
 msgstr "Zobrazovať trvanie"
 
@@ -5987,7 +6005,7 @@ msgstr "Službu sa nedá pridať do cenníka – jej kategória nie je prepojen�
 msgid "The price list did not accept the row."
 msgstr "Cenník riadok neprijal."
 
-#: includes/class-install.php:76
+#: includes/class-install.php:77
 msgid "Staff member (bookings)"
 msgstr "Pracovník (rezervácie)"
 
@@ -6192,38 +6210,38 @@ msgctxt "whole business block"
 msgid "business"
 msgstr "prevádzka"
 
-#: admin-ui/calendar.js:514
+#: admin-ui/calendar.js:515
 #, js-format
 msgid "Remove the blocked time %1$s–%2$s?"
 msgstr "Zrušiť blokáciu %1$s–%2$s?"
 
-#: admin-ui/calendar.js:546
-#: admin-ui/calendar.js:557
+#: admin-ui/calendar.js:547
+#: admin-ui/calendar.js:558
 msgid "Block time"
 msgstr "Blokovať čas"
 
-#: admin-ui/calendar.js:562
+#: admin-ui/calendar.js:563
 msgid "Reason (lunch, vacation…)"
 msgstr "Dôvod (obed, dovolenka…)"
 
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgctxt "block dialog label"
 msgid "For"
 msgstr "Pre"
 
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "From – to"
 msgstr "Od – do"
 
-#: admin-ui/calendar.js:567
+#: admin-ui/calendar.js:568
 msgid "Set up longer or repeating blocked times (vacation, every lunch) in "
 msgstr "Dlhšie alebo opakované blokácie (dovolenka, každý obed) nastavíte v "
 
-#: admin-ui/calendar.js:567
+#: admin-ui/calendar.js:568
 msgid "Blocked Times"
 msgstr "Blokovaných časoch"
 
-#: admin-ui/calendar.js:569
+#: admin-ui/calendar.js:570
 msgid "Block"
 msgstr "Blokovať"
 

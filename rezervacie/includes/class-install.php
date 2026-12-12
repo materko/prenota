@@ -56,6 +56,7 @@ class Install {
 			}
 			// DB v7: preklady. Nezmenené slovenské texty v nastaveniach sa odstránia a prekladajú.
 			// ensure_defaults() vyššie to už urobilo; stĺpce locale pridal create_tables().
+			// DB v8: rezerva pred a po blokovanom čase (blocked.buffer_before, buffer_after), pridal create_tables().
 			update_option( 'rzv_db_version', REZERVACIE_DB_VERSION );
 		}
 	}

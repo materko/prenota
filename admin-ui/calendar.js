@@ -510,7 +510,8 @@
           el.addEventListener('click', function (e) {
             e.stopPropagation();
             if (ME && (d.repeat || !d.worker_id)) return; // Opakované voľno a voľno prevádzky mení správca.
-            if (d.repeat) { location.href = 'admin.php?page=rzv-blocked&edit=' + d.id; return; }
+            // Opakované voľno a udalosť z kalendára (rezerva pred/po) sa upravujú v Blokovaných časoch.
+            if (d.repeat || (d.calendar && !ME)) { location.href = 'admin.php?page=rzv-blocked&edit=' + d.id; return; }
             if (confirm(sprintf(__('Remove the blocked time %1$s–%2$s?', 'rezervacie'), d.start.slice(11, 16), d.end.slice(11, 16)))) api('/admin/blocked/' + d.id, { method: 'DELETE' }).then(function () { self.load(); });
           });
         } else {

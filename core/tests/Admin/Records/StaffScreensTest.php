@@ -155,5 +155,32 @@ final class StaffScreensTest extends DomainTestCase
         self::assertSame(['2027-03-10 09:00:00', '2027-03-10 10:30:00', null, null], [
             $r['start_at'], $r['end_at'], $r['worker_id'], $r['resource_id'],
         ]);
+        self::assertSame([null, null], [$r['buffer_before'], $r['buffer_after']], 'bez rezervy = podľa nastavení');
+    }
+
+    /**
+     * @dataProvider databases
+     */
+    public function testBlockedBufferSavedEmptyAsNullAndClamped(string $driver): void
+    {
+        $t  = $this->kernel($driver);
+        $s  = $t->kernel->get(StaffScreens::class)->blocked();
+        $e  = $t->kernel->get(Engine::class);
+        $in = ['start_at' => '2027-03-10T09:00', 'end_at' => '2027-03-10T10:00'];
+
+        $id = $e->save($s, 0, $in + ['buffer_before' => '45', 'buffer_after' => '0']);
+        $r  = (array) $t->kernel->repo(Tables::class)->row('blocked', $id);
+        self::assertSame([45, 0], [(int) $r['buffer_before'], (int) $r['buffer_after']], '0 je vlastná hodnota');
+        self::assertNotNull($r['buffer_after']);
+
+        $e->save($s, $id, $in + ['buffer_before' => '', 'buffer_after' => '5000']);
+        $r = (array) $t->kernel->repo(Tables::class)->row('blocked', $id);
+        self::assertNull($r['buffer_before'], 'prázdne = podľa nastavení');
+        self::assertSame(720, (int) $r['buffer_after'], 'najviac 12 hodín');
+
+        $e->save($s, $id, $in + ['buffer_before' => '-10', 'buffer_after' => '']);
+        $r = (array) $t->kernel->repo(Tables::class)->row('blocked', $id);
+        self::assertSame(0, (int) $r['buffer_before'], 'záporná rezerva = 0');
+        self::assertNull($r['buffer_after']);
     }
 }

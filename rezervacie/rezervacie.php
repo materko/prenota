@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'REZERVACIE_VERSION', '0.6.0' );
-define( 'REZERVACIE_DB_VERSION', 7 );
+define( 'REZERVACIE_DB_VERSION', 8 );
 define( 'REZERVACIE_FILE', __FILE__ );
 define( 'REZERVACIE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REZERVACIE_URL', plugin_dir_url( __FILE__ ) );

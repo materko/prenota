@@ -4,6 +4,7 @@
  * - Plán voľných termínov jednej služby pre jej pracovníkov a zdroje, pripravený metódou `Slots::make()`.
  * - `load()` prednačíta blokácie a rezervácie pre rozsah dátumov; `day()` a `check()` bez neho vidia prázdny stav.
  * - Pri rovnakom miestnom čase vrátenom dvakrát posunom hodín (letný/zimný čas) sa pracovník v `day()` neduplikuje.
+ * - Blokácia má rezervu pred a po: vlastnú hodnotu bloku, inak nastavenie pre udalosť zo synchronizovaného kalendára.
  */
 
 declare(strict_types=1);
@@ -89,7 +90,12 @@ final class Schedule
         $repo = $this->k->repo(SlotRepository::class);
         $fmt  = $this->k->get(Format::class);
 
-        $this->blocked = $repo->blockedBetween($start, $end, $from);
+        // O deň širší rozsah: rezerva bloku (najviac 12 h) zasiahne aj cez polnoc.
+        $this->blocked = $repo->blockedBetween(
+            (new \DateTimeImmutable($from, $tz))->modify('-1 day')->format('Y-m-d') . ' 00:00:00',
+            (new \DateTimeImmutable($to, $tz))->modify('+2 days')->format('Y-m-d') . ' 00:00:00',
+            $from
+        );
 
         $this->bookings    = [];
         $this->resBookings = [];
@@ -272,6 +278,9 @@ final class Schedule
         $dayStart = $d->getTimestamp();
         $dayEnd   = $d->modify('+1 day')->getTimestamp();
         $fmt      = $this->k->get(Format::class);
+        $cfg      = $this->k->config();
+        $calPre   = self::minutes($cfg->get('calendar_buffer_before', 0));
+        $calPost  = self::minutes($cfg->get('calendar_buffer_after', 0));
         foreach ($this->blocked as $b) {
             $bs = $fmt->ts($b['start_at']);
             $be = $fmt->ts($b['end_at']);
@@ -287,6 +296,8 @@ final class Schedule
                 $bs  = self::timeOnDay($d, $first->format('H:i')) ?? $bs;
                 $be  = $bs + $len;
             }
+            $bs -= self::bufferOf($b, 'buffer_before', $calPre) * 60;
+            $be += self::bufferOf($b, 'buffer_after', $calPost) * 60;
             if ($bs < $dayEnd && $be > $dayStart) {
                 $b['_s'] = $bs;
                 $b['_e'] = $be;
@@ -294,6 +305,28 @@ final class Schedule
             }
         }
         return $out;
+    }
+
+    /**
+     * Rezerva bloku v minútach: vlastná hodnota bloku, inak nastavenie pre udalosť z kalendára, inak 0.
+     *
+     * @param array<string,mixed> $b Riadok blokácie.
+     * @param int $calendar Rezerva z nastavení pre blok zo synchronizovaného kalendára.
+     */
+    private static function bufferOf(array $b, string $key, int $calendar): int
+    {
+        if (isset($b[$key]) && '' !== $b[$key]) {
+            return self::minutes($b[$key]);
+        }
+        return empty($b['calendar_id']) ? 0 : $calendar;
+    }
+
+    /**
+     * Počet minút rezervy obmedzený na 0 až 720 (12 hodín).
+     */
+    private static function minutes(mixed $v): int
+    {
+        return max(0, min(720, is_numeric($v) ? (int) $v : 0));
     }
 
     /**

@@ -414,4 +414,50 @@ final class ManagerTest extends DomainTestCase
         self::assertSame(0, (int) $events[0]['dirty']);
         self::assertNotSame('', (string) $events[0]['remote_id']);
     }
+
+    /**
+     * Ručná rezerva pri bloku z kalendára ostane aj po presune udalosti v kalendári.
+     *
+     * @dataProvider databases
+     */
+    public function testPullKeepsManualBlockBufferWhenEventMoves(string $driver): void
+    {
+        $t      = $this->kernel($driver);
+        $db     = $t->kernel->db();
+        $worker = Fixtures::insert($db, 'workers', ['name' => 'Jana']);
+        $cid    = Fixtures::insert($db, 'calendars', [
+            'name'      => 'Súkromný',
+            'provider'  => 'caldav',
+            'worker_id' => $worker,
+            'do_pull'   => 1,
+            'config'    => json_encode(['url' => 'https://dav.example/cal/']),
+        ]);
+        $m    = $t->kernel->get(Manager::class);
+        $cal  = $m->get($cid);
+        $repo = $t->kernel->repo(CalendarRepository::class);
+        self::assertNotNull($cal);
+        $report = function (string $start, string $end): HttpResponse {
+            $ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:priv1\r\n"
+                . "DTSTART:{$start}\r\nDTEND:{$end}\r\nSUMMARY:Zubár\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+            return new HttpResponse(207, '<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" '
+                . 'xmlns:c="urn:ietf:params:xml:ns:caldav"><d:response><d:href>/cal/priv1.ics</d:href>'
+                . '<d:propstat><d:prop><d:getetag>"1"</d:getetag><c:calendar-data>' . $ics . '</c:calendar-data>'
+                . '</d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>');
+        };
+
+        $t->responses[] = $report('20270312T120000Z', '20270312T130000Z');
+        $m->pull($cal);
+        $blocks = $repo->blockedByCalendar($cid);
+        self::assertCount(1, $blocks);
+        self::assertNull($blocks[0]['buffer_before'], 'nový blok bez vlastnej rezervy');
+
+        $db->update('blocked', ['buffer_before' => 45, 'buffer_after' => 0], ['id' => (int) $blocks[0]['id']]);
+        $t->responses[] = $report('20270312T123000Z', '20270312T133000Z');
+        $m->pull($cal);
+        $blocks = $repo->blockedByCalendar($cid);
+        self::assertCount(1, $blocks);
+        self::assertSame('2027-03-12 13:30:00', $blocks[0]['start_at'], 'udalosť presunutá');
+        self::assertSame([45, 0], [(int) $blocks[0]['buffer_before'], (int) $blocks[0]['buffer_after']]);
+        self::assertNotNull($blocks[0]['buffer_after']);
+    }
 }

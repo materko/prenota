@@ -147,6 +147,8 @@ final class AdminApi
                     'end'       => $bl['end_at'],
                     'worker_id' => (int) $bl['worker_id'],
                     'note'      => (string) $bl['note'],
+                    // Blok zo synchronizovaného kalendára sa v kalendári otvorí na úpravu (rezerva), nie zmaže.
+                    'calendar'  => !empty($bl['calendar_id']),
                 ];
                 continue;
             }

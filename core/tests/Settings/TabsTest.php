@@ -36,6 +36,14 @@ final class TabsTest extends TestCase
             $tabs['booking'][1][0]
         );
         self::assertSame([5, 10, 15, 20, 30, 45, 60], array_keys($tabs['booking'][1][2]['options']));
+        self::assertSame(
+            [['calendar_buffer_before', 'number', 'min'], ['calendar_buffer_after', 'number', 'min']],
+            [
+                [$tabs['booking'][1][3]['key'], $tabs['booking'][1][3]['type'], $tabs['booking'][1][3]['suffix']],
+                [$tabs['booking'][1][4]['key'], $tabs['booking'][1][4]['type'], $tabs['booking'][1][4]['suffix']],
+            ],
+            'rezerva okolo udalosti z kalendára'
+        );
         self::assertSame(['hours', 'Business hours', 'hours'], [
             $tabs['hours'][1][0]['key'], $tabs['hours'][1][0]['label'], $tabs['hours'][1][0]['type'],
         ]);

@@ -172,6 +172,23 @@ final class Tabs
                         'help'    => __('The step at which times are offered to customers.', 'rezervacie'),
                     ],
                     [
+                        'key'    => 'calendar_buffer_before',
+                        'label'  => __('Buffer before a calendar event', 'rezervacie'),
+                        'type'   => 'number',
+                        'suffix' => 'min',
+                        'help'   => __(
+                            'Free time before a busy time from a synced calendar, e.g. travel. '
+                            . 'A blocked time can set its own value.',
+                            'rezervacie'
+                        ),
+                    ],
+                    [
+                        'key'    => 'calendar_buffer_after',
+                        'label'  => __('Buffer after a calendar event', 'rezervacie'),
+                        'type'   => 'number',
+                        'suffix' => 'min',
+                    ],
+                    [
                         'key'      => 'allow_worker_choice',
                         'label'    => __('Staff member selection', 'rezervacie'),
                         'type'     => 'checkbox',

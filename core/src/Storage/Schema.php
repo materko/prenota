@@ -176,6 +176,8 @@ final class Schema
             end_at DATETIME NOT NULL,
             repeat_weekly TINYINT(1) NOT NULL DEFAULT 0,
             repeat_until DATE NULL,
+            buffer_before INT NULL,
+            buffer_after INT NULL,
             note VARCHAR(255) NULL,
             calendar_id BIGINT UNSIGNED NULL,
             remote_id VARCHAR(64) NULL,

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T00:41:39+00:00\n"
+"POT-Creation-Date: 2026-12-12T01:27:22+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -163,7 +163,7 @@ msgid "What you are selling. Sales page: shortcode %s."
 msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:195
-#: Settings/Tabs.php:512
+#: Settings/Tabs.php:529
 msgid "Sales page"
 msgstr ""
 
@@ -499,7 +499,7 @@ msgstr[1] ""
 
 #: Admin/Commerce/CommerceScreens.php:728
 #: Page/AdminShell.php:126
-#: Settings/Tabs.php:410
+#: Settings/Tabs.php:427
 #: includes/admin/class-commerce.php:72
 #: admin-ui/calendar.js:228
 #: admin-ui/payments.js:114
@@ -559,7 +559,7 @@ msgid "Add: %s"
 msgstr ""
 
 #: Admin/Crud/Engine.php:182
-#: Api/AdminApi.php:204
+#: Api/AdminApi.php:206
 #: Api/PublicApi.php:200
 #: Settings/Saver.php:41
 #: includes/class-restlocal.php:47
@@ -568,7 +568,7 @@ msgstr ""
 
 #: Admin/Crud/Engine.php:185
 #: Admin/Crud/Registry.php:65
-#: Api/AdminApi.php:223
+#: Api/AdminApi.php:225
 #: Api/PaymentApi.php:322
 #: Api/PaymentApi.php:336
 msgid "Does not exist."
@@ -920,9 +920,9 @@ msgstr ""
 #: Admin/Records/CustomerScreens.php:189
 #: Admin/Records/CustomerScreens.php:218
 #: Admin/Records/StaffScreens.php:223
-#: Admin/Records/StaffScreens.php:266
+#: Admin/Records/StaffScreens.php:289
 #: Page/Widget.php:184
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "Note"
 msgstr ""
 
@@ -966,7 +966,7 @@ msgstr ""
 #: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
 #: admin-ui/calendar.js:92
-#: admin-ui/calendar.js:542
+#: admin-ui/calendar.js:543
 msgid "New booking"
 msgstr ""
 
@@ -1191,7 +1191,7 @@ msgid "anyone"
 msgstr ""
 
 #: Admin/Lists/WaitlistPage.php:76
-#: Settings/Tabs.php:187
+#: Settings/Tabs.php:204
 msgid "Waitlist (substitutes)"
 msgstr ""
 
@@ -1268,6 +1268,7 @@ msgid "Auto-confirm"
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:130
+#: Admin/Records/StaffScreens.php:266
 msgid "Buffer before"
 msgstr ""
 
@@ -1276,6 +1277,7 @@ msgid "Preparation time – the staff member cannot have another booking during 
 msgstr ""
 
 #: Admin/Records/CatalogScreens.php:141
+#: Admin/Records/StaffScreens.php:280
 msgid "Buffer after"
 msgstr ""
 
@@ -1625,7 +1627,7 @@ msgid "Bookings → Customer tags"
 msgstr ""
 
 #: Admin/Records/CustomerScreens.php:133
-#: Settings/Tabs.php:365
+#: Settings/Tabs.php:382
 msgid "Marketing consent"
 msgstr ""
 
@@ -1750,7 +1752,7 @@ msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the
 msgstr ""
 
 #: Admin/Records/StaffScreens.php:197
-#: admin-ui/calendar.js:558
+#: admin-ui/calendar.js:559
 msgid "Whole business"
 msgstr ""
 
@@ -1792,7 +1794,11 @@ msgstr ""
 msgid "Repeat until"
 msgstr ""
 
-#: Admin/Records/StaffScreens.php:285
+#: Admin/Records/StaffScreens.php:272
+msgid "Free time before the block, e.g. travel. Empty = calendar events use the value from Settings, other blocks 0."
+msgstr ""
+
+#: Admin/Records/StaffScreens.php:308
 msgid "The end must be after the start."
 msgstr ""
 
@@ -1915,7 +1921,7 @@ msgid "%1$d new, %2$d returning"
 msgstr ""
 
 #: Admin/Stats/StatsPage.php:219
-#: Settings/Tabs.php:309
+#: Settings/Tabs.php:326
 msgid "Cancelled"
 msgstr ""
 
@@ -1942,7 +1948,7 @@ msgid "bookings via the web"
 msgstr ""
 
 #: Admin/Stats/StatsPage.php:232
-#: Settings/Tabs.php:508
+#: Settings/Tabs.php:525
 msgid "Vouchers"
 msgstr ""
 
@@ -2302,15 +2308,15 @@ msgstr ""
 msgid "Invalid range."
 msgstr ""
 
-#: Api/AdminApi.php:266
+#: Api/AdminApi.php:268
 msgid "This service is not assigned to you."
 msgstr ""
 
-#: Api/AdminApi.php:337
+#: Api/AdminApi.php:339
 msgid "Invalid time."
 msgstr ""
 
-#: Api/AdminApi.php:382
+#: Api/AdminApi.php:384
 #: includes/class-access.php:77
 msgid "You do not have permission for this action."
 msgstr ""
@@ -2724,7 +2730,7 @@ msgid "Awaiting confirmation"
 msgstr ""
 
 #: Domain/Booking.php:39
-#: Settings/Tabs.php:307
+#: Settings/Tabs.php:324
 msgid "Confirmed"
 msgstr ""
 
@@ -3035,7 +3041,7 @@ msgstr ""
 
 #: Domain/Fields.php:37
 #: Domain/Mailer.php:41
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "Date"
 msgstr ""
 
@@ -3205,7 +3211,7 @@ msgstr ""
 #: Page/VoucherPage.php:151
 #: PublicPage.php:55
 #: PublicPage.php:72
-#: includes/class-install.php:125
+#: includes/class-install.php:126
 msgid "Booking"
 msgstr ""
 
@@ -3554,7 +3560,7 @@ msgid "Waitlist"
 msgstr ""
 
 #: Page/AdminShell.php:127
-#: Settings/Tabs.php:569
+#: Settings/Tabs.php:586
 #: includes/admin/class-admin.php:95
 msgid "Ratings"
 msgstr ""
@@ -3908,7 +3914,7 @@ msgid "I agree to the terms and conditions"
 msgstr ""
 
 #: Page/Widget.php:186
-#: Settings/Tabs.php:348
+#: Settings/Tabs.php:365
 msgid "Privacy policy"
 msgstr ""
 
@@ -4173,7 +4179,7 @@ msgstr ""
 #: Page/Widget.php:259
 #: PublicPage.php:55
 #: PublicPage.php:73
-#: includes/class-install.php:102
+#: includes/class-install.php:103
 msgid "Gift vouchers"
 msgstr ""
 
@@ -4195,7 +4201,7 @@ msgstr ""
 
 #: Page/Widget.php:266
 #: Settings/Tabs.php:157
-#: Settings/Tabs.php:539
+#: Settings/Tabs.php:556
 msgid "days"
 msgstr ""
 
@@ -4234,12 +4240,12 @@ msgid "Recipient"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:117
+#: Settings/Defaults.php:119
 msgid "Booking received – awaiting confirmation"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:119
+#: Settings/Defaults.php:121
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4253,12 +4259,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:126
+#: Settings/Defaults.php:128
 msgid "Booking confirmed – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:128
+#: Settings/Defaults.php:130
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4272,12 +4278,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:134
+#: Settings/Defaults.php:136
 msgid "Booking cancelled – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:136
+#: Settings/Defaults.php:138
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4289,12 +4295,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:141
+#: Settings/Defaults.php:143
 msgid "Booking changed – {sluzba} {datum} {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:143
+#: Settings/Defaults.php:145
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4308,12 +4314,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:149
+#: Settings/Defaults.php:151
 msgid "Reminder: {sluzba} {datum} at {cas}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:151
+#: Settings/Defaults.php:153
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4327,12 +4333,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:157
+#: Settings/Defaults.php:159
 msgid "A time slot opened up – {sluzba} {datum}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:159
+#: Settings/Defaults.php:161
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4343,7 +4349,7 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:178
+#: Settings/Defaults.php:180
 msgid ""
 "Payment by bank transfer:\n"
 "IBAN: {iban}\n"
@@ -4352,21 +4358,21 @@ msgid ""
 "QR payment: {qr_odkaz}"
 msgstr ""
 
-#: Settings/Defaults.php:186
+#: Settings/Defaults.php:188
 msgid "Give the gift of an experience – we will e-mail the voucher as soon as it is paid."
 msgstr ""
 
-#: Settings/Defaults.php:191
+#: Settings/Defaults.php:193
 msgid "The voucher can be redeemed during online booking by entering the code, or in person at the business."
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:198
+#: Settings/Defaults.php:200
 msgid "Voucher order {kod}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:200
+#: Settings/Defaults.php:202
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4379,12 +4385,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:207
+#: Settings/Defaults.php:209
 msgid "Your gift voucher {kod}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:209
+#: Settings/Defaults.php:211
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4398,12 +4404,12 @@ msgid ""
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:226
+#: Settings/Defaults.php:228
 msgid "How satisfied were you? – {sluzba}"
 msgstr ""
 
 #. translators: Keep the {tokens} unchanged.
-#: Settings/Defaults.php:228
+#: Settings/Defaults.php:230
 msgid ""
 "Hello {meno},\n"
 "\n"
@@ -4459,8 +4465,8 @@ msgid "Create booking at the latest"
 msgstr ""
 
 #: Settings/Tabs.php:151
-#: Settings/Tabs.php:297
-#: Settings/Tabs.php:399
+#: Settings/Tabs.php:314
+#: Settings/Tabs.php:416
 msgid "hours before the appointment"
 msgstr ""
 
@@ -4477,582 +4483,594 @@ msgid "The step at which times are offered to customers."
 msgstr ""
 
 #: Settings/Tabs.php:176
-msgid "Staff member selection"
+msgid "Buffer before a calendar event"
 msgstr ""
 
-#: Settings/Tabs.php:178
-msgid "Customer can choose a staff member"
+#: Settings/Tabs.php:179
+msgid "Free time before a busy time from a synced calendar, e.g. travel. A blocked time can set its own value."
 msgstr ""
 
-#: Settings/Tabs.php:182
-msgid "Phone required"
-msgstr ""
-
-#: Settings/Tabs.php:189
-msgid "When a day is full, the customer can join the waitlist"
+#: Settings/Tabs.php:187
+msgid "Buffer after a calendar event"
 msgstr ""
 
 #: Settings/Tabs.php:193
-msgid "Automatically completed"
+msgid "Staff member selection"
 msgstr ""
 
 #: Settings/Tabs.php:195
-msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
+msgid "Customer can choose a staff member"
 msgstr ""
 
-#: Settings/Tabs.php:203
-msgid "Notify waitlist"
+#: Settings/Tabs.php:199
+msgid "Phone required"
 msgstr ""
 
-#: Settings/Tabs.php:205
-msgid "Automatically email the waitlist when a booking is cancelled"
+#: Settings/Tabs.php:206
+msgid "When a day is full, the customer can join the waitlist"
 msgstr ""
 
 #: Settings/Tabs.php:210
-#: Settings/Tabs.php:214
+msgid "Automatically completed"
+msgstr ""
+
+#: Settings/Tabs.php:212
+msgid "Mark confirmed bookings as completed one hour after the end time (mark no-shows manually)"
+msgstr ""
+
+#: Settings/Tabs.php:220
+msgid "Notify waitlist"
+msgstr ""
+
+#: Settings/Tabs.php:222
+msgid "Automatically email the waitlist when a booking is cancelled"
+msgstr ""
+
+#: Settings/Tabs.php:227
+#: Settings/Tabs.php:231
 msgid "Business hours"
 msgstr ""
 
-#: Settings/Tabs.php:216
+#: Settings/Tabs.php:233
 msgid "Sets the available times for online bookings. A staff member can have their own hours. Enter breaks and holidays in Blocked times."
 msgstr ""
 
-#: Settings/Tabs.php:225
+#: Settings/Tabs.php:242
 msgid "Emails"
 msgstr ""
 
-#: Settings/Tabs.php:230
+#: Settings/Tabs.php:247
 msgid "Sender name"
 msgstr ""
 
-#: Settings/Tabs.php:234
+#: Settings/Tabs.php:251
 msgid "Sender email"
 msgstr ""
 
-#: Settings/Tabs.php:239
+#: Settings/Tabs.php:256
 msgid "Notifications to business"
 msgstr ""
 
-#: Settings/Tabs.php:241
+#: Settings/Tabs.php:258
 msgid "Send an email about new / cancelled bookings"
 msgstr ""
 
-#: Settings/Tabs.php:245
+#: Settings/Tabs.php:262
 msgid "Copy to emails"
 msgstr ""
 
-#: Settings/Tabs.php:246
+#: Settings/Tabs.php:263
 msgid "Comma-separated. Leave empty to use the business email."
 msgstr ""
 
-#: Settings/Tabs.php:250
+#: Settings/Tabs.php:267
 msgid "Reminder to customer"
 msgstr ""
 
-#: Settings/Tabs.php:255
+#: Settings/Tabs.php:272
 msgid "When to remind"
 msgstr ""
 
-#: Settings/Tabs.php:258
+#: Settings/Tabs.php:275
 msgid "A set number of hours before the appointment"
 msgstr ""
 
-#: Settings/Tabs.php:259
+#: Settings/Tabs.php:276
 msgid "A set number of days in advance, at a fixed time"
 msgstr ""
 
-#: Settings/Tabs.php:264
+#: Settings/Tabs.php:281
 msgid "Hours before the appointment"
 msgstr ""
 
-#: Settings/Tabs.php:266
+#: Settings/Tabs.php:283
 msgid "hours (for the \"number of hours\" option)"
 msgstr ""
 
-#: Settings/Tabs.php:270
+#: Settings/Tabs.php:287
 msgid "Days in advance"
 msgstr ""
 
-#: Settings/Tabs.php:272
+#: Settings/Tabs.php:289
 msgid "days (for the \"number of days\" option; 0 = on the day of the appointment)"
 msgstr ""
 
-#: Settings/Tabs.php:279
+#: Settings/Tabs.php:296
 msgid "At what time"
 msgstr ""
 
-#: Settings/Tabs.php:281
+#: Settings/Tabs.php:298
 msgid "Send time for the \"number of days\" option, e.g. 08:00. Sent within 15 minutes of this time."
 msgstr ""
 
-#: Settings/Tabs.php:289
+#: Settings/Tabs.php:306
 msgid "Repeat reminder"
 msgstr ""
 
-#: Settings/Tabs.php:291
+#: Settings/Tabs.php:308
 msgid "Send another reminder shortly before the appointment"
 msgstr ""
 
-#: Settings/Tabs.php:295
+#: Settings/Tabs.php:312
 msgid "Second reminder"
 msgstr ""
 
-#: Settings/Tabs.php:301
+#: Settings/Tabs.php:318
 msgid "Email footer"
 msgstr ""
 
-#: Settings/Tabs.php:306
+#: Settings/Tabs.php:323
 msgid "Pending (awaiting)"
 msgstr ""
 
-#: Settings/Tabs.php:308
+#: Settings/Tabs.php:325
 msgid "Changed"
 msgstr ""
 
-#: Settings/Tabs.php:310
+#: Settings/Tabs.php:327
 msgid "Reminder"
 msgstr ""
 
-#: Settings/Tabs.php:311
+#: Settings/Tabs.php:328
 msgid "Waitlist – slot available"
 msgstr ""
 
-#: Settings/Tabs.php:315
+#: Settings/Tabs.php:332
 msgid "Consents"
 msgstr ""
 
-#: Settings/Tabs.php:319
+#: Settings/Tabs.php:336
 msgid "Select all"
 msgstr ""
 
-#: Settings/Tabs.php:321
+#: Settings/Tabs.php:338
 msgid "Show a \"Select all\" option above the consents"
 msgstr ""
 
-#: Settings/Tabs.php:325
+#: Settings/Tabs.php:342
 msgid "Terms and conditions"
 msgstr ""
 
-#: Settings/Tabs.php:328
+#: Settings/Tabs.php:345
 msgid "The customer must agree to this. It opens in a popup in the form. Separate paragraphs with a blank line, start a heading with \"## \". Tokens: {prevadzka}, {adresa}, {email}, {telefon}, {storno_hodin}, {storno} (text from the Cancellation tab). Insert it on its own page with the shortcode [rezervacie_dokument typ=\"vop\"]."
 msgstr ""
 
-#: Settings/Tabs.php:338
+#: Settings/Tabs.php:355
 msgid "Terms and conditions – link"
 msgstr ""
 
-#: Settings/Tabs.php:340
+#: Settings/Tabs.php:357
 msgid "Optional. If filled in, the form links to this address (page or PDF) instead of the text above."
 msgstr ""
 
-#: Settings/Tabs.php:351
+#: Settings/Tabs.php:368
 msgid "Same format and tokens as the terms and conditions. Shortcode: [rezervacie_dokument typ=\"ochrana\"]."
 msgstr ""
 
-#: Settings/Tabs.php:359
+#: Settings/Tabs.php:376
 msgid "Privacy policy – link"
 msgstr ""
 
-#: Settings/Tabs.php:361
+#: Settings/Tabs.php:378
 msgid "Optional. If filled in, it is used instead of the text above."
 msgstr ""
 
-#: Settings/Tabs.php:367
+#: Settings/Tabs.php:384
 msgid "Ask for optional marketing consent in the form"
 msgstr ""
 
-#: Settings/Tabs.php:371
+#: Settings/Tabs.php:388
 msgid "Marketing consent – wording"
 msgstr ""
 
-#: Settings/Tabs.php:376
+#: Settings/Tabs.php:393
 msgid "Marketing consent – details"
 msgstr ""
 
-#: Settings/Tabs.php:379
+#: Settings/Tabs.php:396
 msgid "Expands when \"Details\" is clicked. The consent date is stored with the customer."
 msgstr ""
 
-#: Settings/Tabs.php:387
+#: Settings/Tabs.php:404
 msgid "Cancellation"
 msgstr ""
 
-#: Settings/Tabs.php:391
+#: Settings/Tabs.php:408
 msgid "Online cancellation"
 msgstr ""
 
-#: Settings/Tabs.php:393
+#: Settings/Tabs.php:410
 msgid "Customer can cancel the booking via the link in the email"
 msgstr ""
 
-#: Settings/Tabs.php:397
+#: Settings/Tabs.php:414
 msgid "Cancel at the latest"
 msgstr ""
 
-#: Settings/Tabs.php:403
+#: Settings/Tabs.php:420
 msgid "Cancellation policy (text shown in the form)"
 msgstr ""
 
-#: Settings/Tabs.php:414
+#: Settings/Tabs.php:431
 msgid "QR payments"
 msgstr ""
 
-#: Settings/Tabs.php:416
+#: Settings/Tabs.php:433
 msgid "Show the QR code (PAY by square) and transfer details in the confirmation and emails"
 msgstr ""
 
-#: Settings/Tabs.php:423
+#: Settings/Tabs.php:440
 msgid "IBAN"
 msgstr ""
 
-#: Settings/Tabs.php:424
+#: Settings/Tabs.php:441
 msgid "Money goes directly to your account. Check your bank for the payment and confirm it in the Payments list."
 msgstr ""
 
-#: Settings/Tabs.php:432
+#: Settings/Tabs.php:449
 msgid "BIC/SWIFT (optional)"
 msgstr ""
 
-#: Settings/Tabs.php:437
+#: Settings/Tabs.php:454
 msgid "Beneficiary (name on account)"
 msgstr ""
 
-#: Settings/Tabs.php:441
+#: Settings/Tabs.php:458
 msgid "Due date"
 msgstr ""
 
-#: Settings/Tabs.php:443
+#: Settings/Tabs.php:460
 msgid "days from creation (0 = day of the appointment)"
 msgstr ""
 
-#: Settings/Tabs.php:447
+#: Settings/Tabs.php:464
 msgid "Online card payments"
 msgstr ""
 
-#: Settings/Tabs.php:449
+#: Settings/Tabs.php:466
 msgid "Stripe Checkout (card, Apple Pay, Google Pay)"
 msgstr ""
 
-#: Settings/Tabs.php:453
+#: Settings/Tabs.php:470
 msgid "Stripe Secret key"
 msgstr ""
 
-#: Settings/Tabs.php:455
+#: Settings/Tabs.php:472
 msgid "sk_test_… for testing, sk_live_… for production. Stripe → Developers → API keys."
 msgstr ""
 
-#: Settings/Tabs.php:462
+#: Settings/Tabs.php:479
 msgid "Stripe Webhook secret"
 msgstr ""
 
 #. translators: %s: webhook URL
-#: Settings/Tabs.php:466
+#: Settings/Tabs.php:483
 #, php-format
 msgid "whsec_… Webhook URL: <code>%s</code>, events <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>. Without a webhook, the payment is verified when the customer returns from Stripe."
 msgstr ""
 
-#: Settings/Tabs.php:477
+#: Settings/Tabs.php:494
 msgid "When to pay online"
 msgstr ""
 
-#: Settings/Tabs.php:480
+#: Settings/Tabs.php:497
 msgid "Only services set to \"pay in advance\" (deposit)"
 msgstr ""
 
-#: Settings/Tabs.php:481
+#: Settings/Tabs.php:498
 msgid "Always the full amount at booking"
 msgstr ""
 
-#: Settings/Tabs.php:482
+#: Settings/Tabs.php:499
 msgid "Optional – deposits are required, the rest can be paid online"
 msgstr ""
 
-#: Settings/Tabs.php:490
+#: Settings/Tabs.php:507
 msgid "Time to pay"
 msgstr ""
 
-#: Settings/Tabs.php:492
+#: Settings/Tabs.php:509
 msgid "minutes (the slot is then released; Stripe minimum 30)"
 msgstr ""
 
-#: Settings/Tabs.php:496
+#: Settings/Tabs.php:513
 msgid "Payment text in email"
 msgstr ""
 
-#: Settings/Tabs.php:499
+#: Settings/Tabs.php:516
 msgid "Variables: {iban} {suma} {vs} {qr_odkaz} {prijemca}. Inserted into email templates as {platba}."
 msgstr ""
 
-#: Settings/Tabs.php:515
+#: Settings/Tabs.php:532
 msgid "Page with the shortcode <code>[rezervacie_poukazky]</code>."
 msgstr ""
 
-#: Settings/Tabs.php:519
+#: Settings/Tabs.php:536
 msgid "Code prefix"
 msgstr ""
 
-#: Settings/Tabs.php:521
+#: Settings/Tabs.php:538
 msgid "E.g. DAR → DAR-7KQ2-M9XA"
 msgstr ""
 
-#: Settings/Tabs.php:525
+#: Settings/Tabs.php:542
 msgid "Intro text on the sales page"
 msgstr ""
 
-#: Settings/Tabs.php:531
+#: Settings/Tabs.php:548
 msgid "Terms on the voucher"
 msgstr ""
 
-#: Settings/Tabs.php:537
+#: Settings/Tabs.php:554
 msgid "Cancel unpaid orders after"
 msgstr ""
 
-#: Settings/Tabs.php:543
+#: Settings/Tabs.php:560
 msgid "Order – subject"
 msgstr ""
 
-#: Settings/Tabs.php:547
+#: Settings/Tabs.php:564
 msgid "Order – body"
 msgstr ""
 
-#: Settings/Tabs.php:550
+#: Settings/Tabs.php:567
 msgid "Variables: {meno} {poukazka} {cena} {kod} {platba} {prevadzka}"
 msgstr ""
 
-#: Settings/Tabs.php:554
+#: Settings/Tabs.php:571
 msgid "Voucher – subject"
 msgstr ""
 
-#: Settings/Tabs.php:558
+#: Settings/Tabs.php:575
 msgid "Voucher – body"
 msgstr ""
 
-#: Settings/Tabs.php:561
+#: Settings/Tabs.php:578
 msgid "Variables: {meno} {poukazka} {kod} {platnost} {odkaz} {prevadzka}"
 msgstr ""
 
-#: Settings/Tabs.php:573
+#: Settings/Tabs.php:590
 msgid "Collect ratings"
 msgstr ""
 
-#: Settings/Tabs.php:575
+#: Settings/Tabs.php:592
 msgid "Send the customer an email requesting a rating after the visit"
 msgstr ""
 
-#: Settings/Tabs.php:582
+#: Settings/Tabs.php:599
 msgid "Where to rate"
 msgstr ""
 
-#: Settings/Tabs.php:585
+#: Settings/Tabs.php:602
 msgid "On our site (stars + comment)"
 msgstr ""
 
-#: Settings/Tabs.php:586
+#: Settings/Tabs.php:603
 msgid "On our site, and invite to a public portal for a good rating"
 msgstr ""
 
-#: Settings/Tabs.php:590
+#: Settings/Tabs.php:607
 msgid "Directly on a public portal (e.g. Google)"
 msgstr ""
 
-#: Settings/Tabs.php:595
+#: Settings/Tabs.php:612
 msgid "Link to public reviews"
 msgstr ""
 
-#: Settings/Tabs.php:597
+#: Settings/Tabs.php:614
 msgid "E.g. the \"Write a review\" link from the Google Business Profile."
 msgstr ""
 
-#: Settings/Tabs.php:601
+#: Settings/Tabs.php:618
 msgid "Portal name"
 msgstr ""
 
-#: Settings/Tabs.php:606
+#: Settings/Tabs.php:623
 msgid "Positive from"
 msgstr ""
 
-#: Settings/Tabs.php:608
+#: Settings/Tabs.php:625
 msgid "stars"
 msgstr ""
 
-#: Settings/Tabs.php:612
+#: Settings/Tabs.php:629
 msgid "Publishing"
 msgstr ""
 
-#: Settings/Tabs.php:614
+#: Settings/Tabs.php:631
 msgid "Automatically publish positive ratings (others wait for approval)"
 msgstr ""
 
-#: Settings/Tabs.php:621
+#: Settings/Tabs.php:638
 msgid "Send after"
 msgstr ""
 
-#: Settings/Tabs.php:624
+#: Settings/Tabs.php:641
 msgid "hours after the end of the visit"
 msgstr ""
 
-#: Settings/Tabs.php:628
+#: Settings/Tabs.php:645
 msgid "Email – subject"
 msgstr ""
 
-#: Settings/Tabs.php:632
+#: Settings/Tabs.php:649
 msgid "Email – body"
 msgstr ""
 
-#: Settings/Tabs.php:635
+#: Settings/Tabs.php:652
 msgid "Same variables as for bookings, plus {hodnotenie} (link to the rating)."
 msgstr ""
 
-#: Settings/Tabs.php:643
-#: Settings/Tabs.php:647
+#: Settings/Tabs.php:660
+#: Settings/Tabs.php:664
 msgid "Loyalty program"
 msgstr ""
 
-#: Settings/Tabs.php:649
+#: Settings/Tabs.php:666
 msgid "Enable – the customer automatically gets a discount based on their level (recognized by email)"
 msgstr ""
 
-#: Settings/Tabs.php:657
+#: Settings/Tabs.php:674
 msgid "Level based on"
 msgstr ""
 
-#: Settings/Tabs.php:660
+#: Settings/Tabs.php:677
 msgid "Number of visits"
 msgstr ""
 
-#: Settings/Tabs.php:661
+#: Settings/Tabs.php:678
 msgid "Spending (€)"
 msgstr ""
 
-#: Settings/Tabs.php:666
+#: Settings/Tabs.php:683
 msgid "Levels"
 msgstr ""
 
-#: Settings/Tabs.php:668
+#: Settings/Tabs.php:685
 msgid "A visit = a completed booking. An empty name means the level is not used."
 msgstr ""
 
-#: Settings/Tabs.php:675
+#: Settings/Tabs.php:692
 msgid "With discount code"
 msgstr ""
 
-#: Settings/Tabs.php:677
+#: Settings/Tabs.php:694
 msgid "Add the loyalty discount to the discount code (otherwise it is not used together with a code)"
 msgstr ""
 
-#: Settings/Tabs.php:686
+#: Settings/Tabs.php:703
 msgid "Form appearance"
 msgstr ""
 
-#: Settings/Tabs.php:690
+#: Settings/Tabs.php:707
 msgid "Style"
 msgstr ""
 
-#: Settings/Tabs.php:693
+#: Settings/Tabs.php:710
 msgid "Match the site theme (colors and fonts are taken from the site)"
 msgstr ""
 
-#: Settings/Tabs.php:697
+#: Settings/Tabs.php:714
 msgid "Light (white background, accent color from the theme)"
 msgstr ""
 
-#: Settings/Tabs.php:698
+#: Settings/Tabs.php:715
 msgid "Dark"
 msgstr ""
 
-#: Settings/Tabs.php:699
+#: Settings/Tabs.php:716
 msgid "Custom colors (below)"
 msgstr ""
 
-#: Settings/Tabs.php:701
+#: Settings/Tabs.php:718
 msgid "For a single page, the style can also be changed in the shortcode: <code>[rezervacie preset=\"dark\" accent=\"#0a7a55\" radius=\"6\" buttons=\"square\" class=\"my-class\"]</code>. The theme can fine-tune the form with the variables <code>.rzv-widget { --rzv-accent: …; --rzv-radius: …; }</code> or the file <code>rezervacie/widget.css</code> in the theme folder."
 msgstr ""
 
-#: Settings/Tabs.php:712
+#: Settings/Tabs.php:729
 msgid "Accent color"
 msgstr ""
 
-#: Settings/Tabs.php:714
+#: Settings/Tabs.php:731
 msgid "Use the \"Primary color\" below instead of the theme color"
 msgstr ""
 
-#: Settings/Tabs.php:718
+#: Settings/Tabs.php:735
 msgid "Primary color"
 msgstr ""
 
-#: Settings/Tabs.php:720
+#: Settings/Tabs.php:737
 msgid "Used with the \"Custom colors\" style, when the option above is checked, and as a fallback when the theme does not provide a color. Also used in emails and on vouchers."
 msgstr ""
 
-#: Settings/Tabs.php:728
+#: Settings/Tabs.php:745
 msgid "Background (custom colors)"
 msgstr ""
 
-#: Settings/Tabs.php:733
+#: Settings/Tabs.php:750
 msgid "Text (custom colors)"
 msgstr ""
 
-#: Settings/Tabs.php:738
+#: Settings/Tabs.php:755
 msgid "Corner radius"
 msgstr ""
 
-#: Settings/Tabs.php:740
+#: Settings/Tabs.php:757
 msgid "px (0 = square)"
 msgstr ""
 
-#: Settings/Tabs.php:744
+#: Settings/Tabs.php:761
 msgid "Button shape"
 msgstr ""
 
-#: Settings/Tabs.php:747
+#: Settings/Tabs.php:764
 msgid "Fully rounded"
 msgstr ""
 
-#: Settings/Tabs.php:748
+#: Settings/Tabs.php:765
 msgid "Slightly rounded"
 msgstr ""
 
-#: Settings/Tabs.php:749
+#: Settings/Tabs.php:766
 msgid "Square"
 msgstr ""
 
-#: Settings/Tabs.php:754
+#: Settings/Tabs.php:771
 msgid "Category selection"
 msgstr ""
 
-#: Settings/Tabs.php:757
+#: Settings/Tabs.php:774
 msgid "Tiles with service count"
 msgstr ""
 
-#: Settings/Tabs.php:758
+#: Settings/Tabs.php:775
 msgid "Simple tags in a row"
 msgstr ""
 
-#: Settings/Tabs.php:763
+#: Settings/Tabs.php:780
 msgid "Step indicator"
 msgstr ""
 
-#: Settings/Tabs.php:765
+#: Settings/Tabs.php:782
 msgid "Show progress (Service → Time → Your details)"
 msgstr ""
 
-#: Settings/Tabs.php:769
+#: Settings/Tabs.php:786
 msgid "Maximum width"
 msgstr ""
 
-#: Settings/Tabs.php:775
+#: Settings/Tabs.php:792
 msgid "Custom CSS"
 msgstr ""
 
-#: Settings/Tabs.php:778
+#: Settings/Tabs.php:795
 msgid "Optional. E.g. <code>.rzv-widget { --rzv-heading-font: Georgia, serif; }</code>"
 msgstr ""
 
-#: Settings/Tabs.php:785
+#: Settings/Tabs.php:802
 msgid "Show prices"
 msgstr ""
 
-#: Settings/Tabs.php:790
+#: Settings/Tabs.php:807
 msgid "Show duration"
 msgstr ""
 
@@ -5894,7 +5912,7 @@ msgstr ""
 msgid "The price list did not accept the row."
 msgstr ""
 
-#: includes/class-install.php:76
+#: includes/class-install.php:77
 msgid "Staff member (bookings)"
 msgstr ""
 
@@ -6099,38 +6117,38 @@ msgctxt "whole business block"
 msgid "business"
 msgstr ""
 
-#: admin-ui/calendar.js:514
+#: admin-ui/calendar.js:515
 #, js-format
 msgid "Remove the blocked time %1$s–%2$s?"
 msgstr ""
 
-#: admin-ui/calendar.js:546
-#: admin-ui/calendar.js:557
+#: admin-ui/calendar.js:547
+#: admin-ui/calendar.js:558
 msgid "Block time"
 msgstr ""
 
-#: admin-ui/calendar.js:562
+#: admin-ui/calendar.js:563
 msgid "Reason (lunch, vacation…)"
 msgstr ""
 
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgctxt "block dialog label"
 msgid "For"
 msgstr ""
 
-#: admin-ui/calendar.js:564
+#: admin-ui/calendar.js:565
 msgid "From – to"
 msgstr ""
 
-#: admin-ui/calendar.js:567
+#: admin-ui/calendar.js:568
 msgid "Set up longer or repeating blocked times (vacation, every lunch) in "
 msgstr ""
 
-#: admin-ui/calendar.js:567
+#: admin-ui/calendar.js:568
 msgid "Blocked Times"
 msgstr ""
 
-#: admin-ui/calendar.js:569
+#: admin-ui/calendar.js:570
 msgid "Block"
 msgstr ""
 

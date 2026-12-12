@@ -1,0 +1,6 @@
+[
+ {"msgid": "Buffer before a calendar event", "t": "Rezerva před událostí z kalendáře"},
+ {"msgid": "Buffer after a calendar event", "t": "Rezerva po události z kalendáře"},
+ {"msgid": "Free time before a busy time from a synced calendar, e.g. travel. A blocked time can set its own value.", "t": "Volný čas před obsazeným časem ze synchronizovaného kalendáře, např. na cestu. Blokovaný čas může mít vlastní hodnotu."},
+ {"msgid": "Free time before the block, e.g. travel. Empty = calendar events use the value from Settings, other blocks 0.", "t": "Volný čas před blokem, např. na cestu. Prázdné = událost z kalendáře bere hodnotu z Nastavení, ostatní bloky 0."}
+]

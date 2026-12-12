@@ -70,6 +70,14 @@ final class AdminApiTest extends DomainTestCase
         self::assertSame((int) $w1, $data['bookings'][0]['worker_id']);
         self::assertSame('VIP', $data['bookings'][0]['tags'][0]['name']);
         self::assertCount(1, $data['blocked']);
+        self::assertFalse($data['blocked'][0]['calendar'], 'ručný blok');
+
+        Fixtures::insert($db, 'blocked', [
+            'worker_id'   => $w1, 'start_at' => '2027-03-16 08:00:00', 'end_at' => '2027-03-16 09:00:00',
+            'calendar_id' => 3, 'remote_id' => 'ev1',
+        ]);
+        $data = $this->call($t, 'GET', '/admin/calendar', ['from' => '2027-03-16', 'to' => '2027-03-16'])->data();
+        self::assertTrue($data['blocked'][0]['calendar'], 'udalosť zo synchronizovaného kalendára');
     }
 
     /**
