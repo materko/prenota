@@ -72,7 +72,7 @@ final class AdminShellTest extends DomainTestCase
         ], static fn (string $rel): string => '/nonexistent/' . $rel);
         self::assertStringContainsString('<title>Services ‹ Salón &lt;A&gt;</title>', $html);
         self::assertStringContainsString('admin-ui/shell.css?ver=0', $html);
-        self::assertStringContainsString('<li class="current"><a href="', $html);
+        self::assertStringContainsString('<li class="current" data-slug="rzv-services"><a href="', $html);
         self::assertStringContainsString('owner@example.test · <a href="/logout?_wpnonce=x">Log out</a>', $html);
         self::assertStringContainsString('<script>window.rzvCrudHost = ', $html);
         self::assertStringContainsString('admin-ui/i18n.js', $html);
@@ -132,18 +132,20 @@ final class AdminShellTest extends DomainTestCase
         self::assertStringContainsString('<span class="rzv-grav-menu__head">Bookings</span>', $html);
         self::assertStringContainsString('<span class="rzv-grav-menu__head">Staff and resources</span>', $html);
         self::assertSame(7, substr_count($html, 'class="rzv-grav-menu__group"'));
-        $off = '#<li class="off" aria-disabled="true"><span title="Turned off in Settings">Waitlist</span>'
+        $off = '#<li class="off" data-slug="rzv-waitlist" aria-disabled="true">'
+            . '<span title="Turned off in Settings">Waitlist</span>'
             . '<a class="rzv-grav-menu__on" href="[^"]*rzv-settings[^"]*tab=booking">Turn on</a></li>#';
         self::assertMatchesRegularExpression($off, $html);
         self::assertDoesNotMatchRegularExpression('#<li[^>]*><a href="[^"]*rzv-waitlist"#', $html);
-        self::assertMatchesRegularExpression('#<li><a href="[^"]*rzv-ratings">Ratings</a></li>#', $html);
+        $ratings = '#<li data-slug="rzv-ratings"><a href="[^"]*rzv-ratings">Ratings</a></li>#';
+        self::assertMatchesRegularExpression($ratings, $html);
         // Bez roly nastavení: položka je sivá, ale bez odkazu na zapnutie.
         $html = $doc(Actor::manager(1)->withSettings(false), 'rzv-services');
         self::assertStringContainsString('<span title="Turned off in Settings">Waitlist</span></li>', $html);
         self::assertStringNotContainsString('rzv-grav-menu__on', $html);
         // Otvorená stránka vypnutej funkcie ostane bežnou položkou.
         $html = $doc(Actor::manager(1), 'rzv-waitlist');
-        $cur = '#<li class="current"><a href="[^"]*rzv-waitlist">Waitlist</a></li>#';
+        $cur = '#<li class="current" data-slug="rzv-waitlist"><a href="[^"]*rzv-waitlist">Waitlist</a></li>#';
         self::assertMatchesRegularExpression($cur, $html);
         // Pracovník: jedna položka bez skupín.
         $html = $doc(Actor::worker(3, 5), AdminShell::CALENDAR);

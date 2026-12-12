@@ -20,6 +20,7 @@ final class Assets
     private const FILES = [
         '/assets/widget.js'         => 'assets/widget.js',
         '/assets/widget.css'        => 'assets/widget.css',
+        '/assets/page.css'          => 'assets/page.css',
         '/assets/embed.js'          => 'assets/embed.js',
         '/assets/admin.css'         => 'assets/admin.css',
         '/assets/vendor/qrcode.js'  => 'assets/vendor/qrcode.js',

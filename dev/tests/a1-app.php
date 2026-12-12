@@ -688,7 +688,7 @@ $menu = a1_menu($html);
 a1_check('admin.owner_menu', array_merge($expected, ['rzv-sync', 'rzv-settings', 'rzv-users']) === $menu, implode(',', $menu));
 a1_check('admin.sk_labels', str_contains($html, '>Zoznam rezervácií</a>') && str_contains($html, '>Nastavenia</a>'));
 a1_check('admin.menu_groups', 7 === substr_count($html, 'class="rzv-grav-menu__group"')
-    && str_contains($html, '<li class="off" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
+    && str_contains($html, '<li class="off" data-slug="rzv-waitlist" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
 a1_check('admin.logout_link', str_contains($html, a1_base(A1_ACME) . '/logout?_wpnonce=' . $tok));
 a1_check('admin.calendar_script', str_contains($html, '/admin-ui/calendar.js'));
 a1_check('admin.account', str_contains($html, 'owner@acme.test'));

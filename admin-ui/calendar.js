@@ -389,6 +389,10 @@
       ])
     ]));
 
+    // Súhrn zobrazeného obdobia: vyplní ho stats() po načítaní údajov.
+    this.statsEl = h('div', { class: 'rzv-cal-stats', 'aria-live': 'polite' });
+    this.root.appendChild(this.statsEl);
+
     var cols = this.columns();
     this.cols = cols;
     var height = (this.endM - this.startM) * this.ppm;
@@ -435,8 +439,30 @@
     }).catch(function (e) { self.root.appendChild(h('div', { class: 'notice notice-error', text: e.message })); });
   };
 
+  // Súhrn: rezervácie dnes (ak je dnešok v zobrazení), v zobrazení, čakajúce na potvrdenie a rezervovaný čas.
+  Calendar.prototype.stats = function () {
+    if (!this.statsEl) return;
+    var today = ymd(new Date()), r = this.range(), inView = ymd(r[0]) <= today && today <= ymd(r[1]);
+    var live = this.data.bookings.filter(function (b) { return b.status !== 'cancelled'; });
+    var todayN = live.filter(function (b) { return b.start.slice(0, 10) === today; }).length;
+    var pending = live.filter(function (b) { return b.status === 'pending'; }).length;
+    var minutes = live.reduce(function (sum, b) { return sum + Math.max(0, (parse(b.end) - parse(b.start)) / 60000); }, 0);
+    var hours = Math.floor(minutes / 60), rest = Math.round(minutes % 60);
+    var tile = function (label, value, cls) {
+      return h('div', { class: 'rzv-cal-stat' + (cls ? ' ' + cls : '') }, [h('small', { text: label }), h('strong', { text: String(value) })]);
+    };
+    this.statsEl.innerHTML = '';
+    [
+      tile(__('Today', 'rezervacie'), inView ? todayN : '–'),
+      tile(__('Bookings in this view', 'rezervacie'), live.length),
+      tile(__('Awaiting confirmation', 'rezervacie'), pending, pending ? 'is-warn' : ''),
+      tile(__('Booked time', 'rezervacie'), hours + ' h' + (rest ? ' ' + rest + ' min' : ''))
+    ].forEach(function (el) { this.statsEl.appendChild(el); }, this);
+  };
+
   Calendar.prototype.paint = function () {
     var self = this;
+    this.stats();
     this.colEls.forEach(function (col) { Array.prototype.forEach.call(col.querySelectorAll('.rzv-ev, .rzv-now'), function (x) { x.remove(); }); });
     var items = [];
     this.data.blocked.forEach(function (b) { items.push({ kind: 'block', start: b.start, end: b.end, worker: b.worker_id, data: b }); });

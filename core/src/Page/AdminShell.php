@@ -5,6 +5,7 @@
  * - Adresa stránky obsahuje slug stránky z WordPressu (rzv-bookings, rzv-services…); kalendár je rzv-calendar.
  * - Menu má texty menu WordPressu a skupiny GROUPS; pracovník vidí len Môj kalendár.
  * - Položka vypnutej funkcie (čakacia listina, hodnotenia, platby) je sivá a má odkaz na kartu nastavení.
+ * - Nad menu je meno webu s iniciálami; položky majú data-slug, podľa ktorého shell.css kreslí ikony.
  * - Nastavenia a synchronizáciu kalendárov vidí len rola nastavení.
  * - Stránky Prepojenie s cenníkom a Import a export sú len vo WordPresse (plugin Listino, súbory katalógu).
  * - Texty skriptov dodá admin-ui/i18n.js so súbormi JED JSON z languages/ pre jazyk jadra.
@@ -31,6 +32,7 @@ use Prenota\Core\Calendar\Sync\Manager;
 use Prenota\Core\Catalog\Tree;
 use Prenota\Core\Kernel;
 use Prenota\Core\Text\Html;
+use Prenota\Core\Text\Initials;
 
 use function Prenota\Core\__;
 
@@ -413,9 +415,13 @@ final class AdminShell
     {
         $urls = $this->k->urls();
         $head = $this->k->actor()->isWorker() ? __('My calendar', 'rezervacie') : __('Bookings', 'rezervacie');
-        $out  = '<nav class="rzv-grav-menu"><p class="rzv-grav-menu__title">' . Html::esc($head) . '</p><ul>';
+        $site = '' !== $shell['site'] ? $shell['site'] : $head;
+        $out  = '<nav class="rzv-grav-menu"><p class="rzv-grav-menu__title"><span class="rzv-grav-menu__logo"'
+            . ' aria-hidden="true">' . Html::esc(Initials::of($site)) . '</span><span>' . Html::esc($site)
+            . '<small>' . Html::esc($head) . '</small></span></p><ul>';
         $item = static fn (string $slug, string $label): string => '<li' . ($slug === $page ? ' class="current"' : '')
-            . '><a href="' . Html::attr($urls->admin($slug)) . '">' . $label . '</a></li>';
+            . ' data-slug="' . Html::attr($slug) . '"><a href="' . Html::attr($urls->admin($slug)) . '">' . $label
+            . '</a></li>';
         if (count($menu) < 2) {
             foreach ($menu as $slug => [$label]) {
                 $out .= $item($slug, $label);
@@ -433,7 +439,7 @@ final class AdminShell
                         continue;
                     }
                     // Vypnutá funkcia: bez odkazu na stránku, rola nastavení má odkaz na kartu, kde ju zapne.
-                    $out .= '<li class="off" aria-disabled="true"><span title="'
+                    $out .= '<li class="off" data-slug="' . Html::attr($slug) . '" aria-disabled="true"><span title="'
                         . Html::attr(__('Turned off in Settings', 'rezervacie')) . '">' . $label . '</span>';
                     if ($set) {
                         $out .= '<a class="rzv-grav-menu__on" href="'

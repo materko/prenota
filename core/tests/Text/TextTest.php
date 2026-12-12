@@ -11,6 +11,7 @@ namespace Prenota\Core\Tests\Text;
 use PHPUnit\Framework\TestCase;
 use Prenota\Core\Security\Token;
 use Prenota\Core\Text\Html;
+use Prenota\Core\Text\Initials;
 use Prenota\Core\Text\Sanitize;
 use Prenota\Core\Text\Url;
 
@@ -120,5 +121,13 @@ final class TextTest extends TestCase
         self::assertSame(24, strlen($t));
         self::assertMatchesRegularExpression('/^[A-Za-z0-9]+$/', $t);
         self::assertNotSame($t, Token::random(24));
+    }
+
+    public function testInitials(): void
+    {
+        self::assertSame('PD', Initials::of('Prenota demo'));
+        self::assertSame('ŠB', Initials::of('  štúdio – Barber & co'));
+        self::assertSame('S', Initials::of('Salón'));
+        self::assertSame('', Initials::of(''));
     }
 }

@@ -4,5 +4,7 @@
  {"msgid": "Sales", "t": "Prodej"},
  {"msgid": "Reports", "t": "Přehledy"},
  {"msgid": "Turned off in Settings", "t": "Vypnuto v nastavení"},
- {"msgid": "Turn on", "t": "Zapnout"}
+ {"msgid": "Turn on", "t": "Zapnout"},
+ {"msgid": "Bookings in this view", "t": "Rezervace v zobrazení"},
+ {"msgid": "Booked time", "t": "Rezervovaný čas"}
 ]

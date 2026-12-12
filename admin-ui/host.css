@@ -1,19 +1,33 @@
 /*
- * - Hostitelia admin-ui bez WordPressu (Grav, vývojový hostiteľ): základné písmo, tlačidlá a polia, ktoré vo WordPresse dodá administrácia.
- * - WordPress tento súbor nenačíta.
+ * - Hostitelia admin-ui bez WordPressu (Grav, app, vývojový hostiteľ): písmo, tlačidlá, polia, tabuľky a hlášky.
+ * - Vo WordPresse to dodá administrácia WordPressu; WordPress tento súbor nenačíta.
+ * - Farby sú premenné --rzv-a-* (dizajn 0.6, 12. 12. 2026); shell.css a calendar.css ich používajú tiež.
  */
-body { margin: 0; padding: 16px 24px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2327; background: #f0f0f1; }
-h1 { font-size: 23px; font-weight: 400; display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
-.rzv-dev-note { color: #646970; margin: 0 0 8px; }
-.button { display: inline-block; padding: 0 10px; min-height: 30px; line-height: 28px; border: 1px solid #2271b1; border-radius: 3px; background: #f6f7f7; color: #2271b1; font-size: 13px; text-decoration: none; cursor: pointer; box-sizing: border-box; }
-.button:hover { background: #f0f0f1; }
-.button-primary { background: #2271b1; color: #fff; }
-.button-primary:hover { background: #135e96; }
-.button-link-delete { color: #b32d2e; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+:root {
+  --rzv-a-bg: #f6f7f9; --rzv-a-panel: #fbfbfc; --rzv-a-card: #fff; --rzv-a-border: #e3e6ea; --rzv-a-border-2: #c9ced5;
+  --rzv-a-text: #1f2328; --rzv-a-text-2: #3d434b; --rzv-a-muted: #646b75; --rzv-a-disabled: #9aa0a8;
+  --rzv-a-hover: #eff1f4; --rzv-a-selected: #e6e9ee; --rzv-a-link: #2563eb;
+  --rzv-a-accent: #2563eb; --rzv-a-accent-soft: #e8efff; --rzv-a-primary: #1f2328; --rzv-a-on-primary: #fff;
+  --rzv-a-warn: #8a5a00; --rzv-a-warn-bg: #fdf1d6; --rzv-a-ok: #17663a; --rzv-a-ok-bg: #ddf3e5;
+  --rzv-a-danger: #b42318; --rzv-a-danger-bg: #fde7e5; --rzv-a-radius: 8px;
+}
+body { margin: 0; padding: 16px 24px; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--rzv-a-text); background: var(--rzv-a-bg); }
+a { color: var(--rzv-a-link); }
+h1 { font-size: 22px; font-weight: 600; display: flex; gap: 10px; align-items: center; margin: 0 0 12px; letter-spacing: -.01em; }
+h2 { font-size: 17px; font-weight: 600; }
+.rzv-dev-note { color: var(--rzv-a-muted); margin: 0 0 8px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; min-height: 34px; line-height: 1; border: 1px solid var(--rzv-a-border-2); border-radius: var(--rzv-a-radius); background: var(--rzv-a-card); color: var(--rzv-a-text); font: inherit; font-size: 13.5px; font-weight: 500; text-decoration: none; cursor: pointer; box-sizing: border-box; transition: background .12s, border-color .12s; }
+.button:hover { background: var(--rzv-a-hover); border-color: var(--rzv-a-border-2); }
+.button:focus-visible, .page-title-action:focus-visible { outline: 2px solid var(--rzv-a-accent); outline-offset: 2px; }
+.button-primary { background: var(--rzv-a-primary); border-color: var(--rzv-a-primary); color: var(--rzv-a-on-primary); }
+.button-primary:hover { background: #3a4049; border-color: #3a4049; }
+.button-link-delete { color: var(--rzv-a-danger); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .button:disabled { opacity: .5; cursor: default; }
-input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], input[type=number], select, textarea { font: inherit; padding: 2px 6px; min-height: 30px; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; }
-.description { color: #646970; }
-.wrap { max-width: 1100px; }
+input[type=text], input[type=email], input[type=tel], input[type=date], input[type=time], input[type=number], input[type=password], select, textarea { font: inherit; font-size: 14px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--rzv-a-border-2); border-radius: var(--rzv-a-radius); background: var(--rzv-a-card); color: var(--rzv-a-text); box-sizing: border-box; }
+:is(input, select, textarea):focus { outline: 0; border-color: var(--rzv-a-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rzv-a-accent) 20%, transparent); }
+input[type=checkbox], input[type=radio] { accent-color: var(--rzv-a-primary); }
+.description { color: var(--rzv-a-muted); }
+.wrap { max-width: 1180px; }
 /* Ikony dashicons sú vo WordPresse písmo; tu ich nahradia znaky. */
 .dashicons { display: inline-block; width: 20px; height: 20px; font-size: 16px; line-height: 20px; text-align: center; vertical-align: middle; font-style: normal; }
 .dashicons-menu::before { content: "\2630"; }
@@ -27,35 +41,41 @@ input[type=text], input[type=email], input[type=tel], input[type=date], input[ty
 .dashicons-trash::before { content: "\2715"; }
 .dashicons-warning::before { content: "\26A0"; }
 /* Nastavenia: záložky, tabuľka formulára, hlášky a šírky polí ako v administrácii WordPressu. */
-.nav-tab-wrapper { border-bottom: 1px solid #c3c4c7; margin: 0 0 12px; padding-top: 9px; }
-.nav-tab { display: inline-block; margin-left: .5em; padding: 5px 10px; font-size: 14px; line-height: 1.7; font-weight: 600; background: #dcdcde; color: #50575e; border: 1px solid #c3c4c7; border-bottom: 0; text-decoration: none; margin-bottom: -1px; }
-.nav-tab-active { background: #f0f0f1; color: #000; border-bottom: 1px solid #f0f0f1; }
-.form-table { border-collapse: collapse; width: 100%; margin-top: .5em; }
-.form-table th { width: 200px; padding: 20px 10px 20px 0; text-align: left; vertical-align: top; font-weight: 600; }
-.form-table td { padding: 15px 10px; vertical-align: middle; }
-.notice { background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #72aee6; margin: 5px 0 15px; padding: 1px 12px; }
-.notice-success { border-left-color: #00a32a; }
-.notice-error { border-left-color: #d63638; }
+.nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--rzv-a-border); margin: 0 0 16px; padding-top: 4px; }
+.nav-tab { display: inline-block; padding: 8px 12px; font-size: 13.5px; font-weight: 500; color: var(--rzv-a-muted); border-bottom: 2px solid transparent; text-decoration: none; margin-bottom: -1px; }
+.nav-tab:hover { color: var(--rzv-a-text); }
+.nav-tab-active { color: var(--rzv-a-text); border-bottom-color: var(--rzv-a-primary); }
+.form-table { border-collapse: separate; border-spacing: 0; width: 100%; margin-top: .5em; background: var(--rzv-a-card); border: 1px solid var(--rzv-a-border); border-radius: 12px; }
+.form-table th { width: 220px; padding: 16px 12px 16px 18px; text-align: left; vertical-align: top; font-weight: 500; }
+.form-table td { padding: 12px 18px 12px 10px; vertical-align: middle; }
+.form-table tr + tr > * { border-top: 1px solid var(--rzv-a-border); }
+.notice { background: var(--rzv-a-card); border: 1px solid var(--rzv-a-border); border-radius: var(--rzv-a-radius); margin: 6px 0 16px; padding: 4px 14px; }
+.notice-success { background: var(--rzv-a-ok-bg); border-color: transparent; color: var(--rzv-a-ok); }
+.notice-error { background: var(--rzv-a-danger-bg); border-color: transparent; color: var(--rzv-a-danger); }
+.notice-warning { background: var(--rzv-a-warn-bg); border-color: transparent; color: var(--rzv-a-warn); }
 .regular-text { width: 25em; }
 .small-text { width: 65px; }
 .large-text { width: 99%; }
 /* CRUD a platby: nadpis s tlačidlom, tabuľka zoznamu, filter stavu a stránkovanie ako v administrácii WordPressu. */
 h1.wp-heading-inline { display: inline-block; margin-right: 5px; }
-.page-title-action { display: inline-block; margin-left: 4px; padding: 4px 8px; border: 1px solid #2271b1; border-radius: 3px; background: #f6f7f7; color: #2271b1; font-size: 13px; text-decoration: none; vertical-align: top; }
+.page-title-action { display: inline-flex; align-items: center; margin-left: 6px; padding: 0 12px; min-height: 32px; border-radius: var(--rzv-a-radius); background: var(--rzv-a-primary); color: var(--rzv-a-on-primary); font-size: 13.5px; font-weight: 500; text-decoration: none; vertical-align: middle; }
+.page-title-action:hover { background: #3a4049; }
 .wp-header-end { visibility: hidden; margin: -2px 0 0; clear: both; }
-.button-small { min-height: 26px; line-height: 2.2; padding: 0 8px; font-size: 11px; }
+.button-small { min-height: 28px; padding: 0 9px; font-size: 12px; }
 .button.disabled { opacity: .5; pointer-events: none; }
-.widefat { width: 100%; border-spacing: 0; border: 1px solid #c3c4c7; background: #fff; clear: both; }
-.widefat th, .widefat td { padding: 8px 10px; text-align: left; vertical-align: top; }
-.widefat thead th { border-bottom: 1px solid #c3c4c7; font-weight: 400; }
-.striped > tbody > :nth-child(odd) { background: #f6f7f7; }
-.subsubsub { list-style: none; margin: 8px 0 0; padding: 0; float: left; color: #646970; }
+.widefat { width: 100%; border-spacing: 0; border: 1px solid var(--rzv-a-border); border-radius: 12px; background: var(--rzv-a-card); clear: both; overflow: hidden; }
+.widefat th, .widefat td { padding: 10px 12px; text-align: left; vertical-align: top; }
+.widefat thead th, .widefat thead td { border-bottom: 1px solid var(--rzv-a-border); background: var(--rzv-a-panel); color: var(--rzv-a-muted); font-size: 12.5px; font-weight: 500; }
+.widefat tbody tr + tr > * { border-top: 1px solid var(--rzv-a-border); }
+.widefat tbody tr:hover > * { background: var(--rzv-a-hover); }
+.striped > tbody > :nth-child(odd) { background: transparent; }
+.subsubsub { list-style: none; margin: 8px 0 0; padding: 0; float: left; color: var(--rzv-a-disabled); }
 .subsubsub li { display: inline-block; margin: 0; padding: 0; }
-.subsubsub a { text-decoration: none; color: #2271b1; }
-.subsubsub a.current { font-weight: 600; color: #000; }
+.subsubsub a { text-decoration: none; color: var(--rzv-a-muted); padding: 4px 8px; border-radius: 999px; }
+.subsubsub a.current { font-weight: 500; color: var(--rzv-a-text); background: var(--rzv-a-selected); }
 .subsubsub + table { margin-top: 8px; }
 .tablenav { margin: 6px 0; height: 30px; }
 .tablenav-pages { float: right; }
-.page-numbers { display: inline-block; padding: 0 6px; text-decoration: none; }
-.page-numbers.current { font-weight: 600; }
-input[type=search], input[type=url], input[type=datetime-local] { font: inherit; padding: 2px 6px; min-height: 30px; border: 1px solid #8c8f94; border-radius: 4px; box-sizing: border-box; }
+.page-numbers { display: inline-block; min-width: 28px; padding: 3px 6px; border-radius: 6px; text-align: center; text-decoration: none; }
+.page-numbers.current { font-weight: 600; background: var(--rzv-a-selected); }
+input[type=search], input[type=url], input[type=datetime-local] { font: inherit; font-size: 14px; padding: 6px 10px; min-height: 36px; border: 1px solid var(--rzv-a-border-2); border-radius: var(--rzv-a-radius); background: var(--rzv-a-card); color: var(--rzv-a-text); box-sizing: border-box; }

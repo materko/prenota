@@ -7,7 +7,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T00:41:40+00:00\n"
+"POT-Creation-Date: 2026-12-12T00:41:39+00:00\n"
 "Project-Id-Version: Prenota 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rezervacie\n"
 "X-Domain: rezervacie\n"
@@ -17,7 +17,7 @@ msgstr ""
 
 #: Admin/Commerce/CommerceScreens.php:61
 #: Admin/Stats/StatsPage.php:238
-#: Page/AdminShell.php:245
+#: Page/AdminShell.php:247
 #: includes/admin/class-commerce.php:37
 msgid "Discount codes"
 msgstr "Slevové kódy"
@@ -321,7 +321,7 @@ msgid "Sell online"
 msgstr "Prodávat online"
 
 #: Admin/Commerce/CommerceScreens.php:324
-#: Page/AdminShell.php:247
+#: Page/AdminShell.php:249
 #: includes/admin/class-commerce.php:39
 msgid "Sold vouchers"
 msgstr "Prodané poukazy"
@@ -502,7 +502,7 @@ msgstr[1] "%d vstupy"
 msgstr[2] "%d vstupů"
 
 #: Admin/Commerce/CommerceScreens.php:728
-#: Page/AdminShell.php:124
+#: Page/AdminShell.php:126
 #: Settings/Tabs.php:410
 #: includes/admin/class-commerce.php:72
 #: admin-ui/calendar.js:228
@@ -719,7 +719,7 @@ msgstr "Není zadán žádný aktivní pracovník."
 #: Admin/Records/CatalogScreens.php:179
 #: Admin/Records/StaffScreens.php:41
 #: Admin/Stats/StatsPage.php:318
-#: Page/AdminShell.php:240
+#: Page/AdminShell.php:242
 #: UsersPage.php:223
 #: includes/admin/class-commerce.php:32
 msgid "Staff"
@@ -793,7 +793,7 @@ msgid "Open"
 msgstr "Otevřít"
 
 #: Admin/Health/HealthPage.php:80
-#: Page/AdminShell.php:129
+#: Page/AdminShell.php:131
 #: includes/admin/class-catalog.php:54
 #: includes/admin/class-catalog.php:204
 msgid "Check – what is missing"
@@ -905,7 +905,7 @@ msgstr "Konec"
 #: Admin/Records/CatalogScreens.php:188
 #: Admin/Records/CatalogScreens.php:357
 #: Admin/Records/CatalogScreens.php:524
-#: Page/AdminShell.php:239
+#: Page/AdminShell.php:241
 #: Page/Widget.php:174
 #: includes/admin/class-catalog.php:436
 #: includes/admin/class-commerce.php:31
@@ -926,7 +926,7 @@ msgstr "Zákazník"
 #: Admin/Records/StaffScreens.php:223
 #: Admin/Records/StaffScreens.php:266
 #: Page/Widget.php:184
-#: admin-ui/calendar.js:538
+#: admin-ui/calendar.js:564
 msgid "Note"
 msgstr "Poznámka"
 
@@ -953,9 +953,9 @@ msgstr "Zákazník: %s"
 #: Admin/Records/CustomerScreens.php:72
 #: Admin/Stats/StatsPage.php:192
 #: Admin/Stats/StatsPage.php:321
-#: Page/AdminShell.php:112
-#: Page/AdminShell.php:201
-#: Page/AdminShell.php:415
+#: Page/AdminShell.php:114
+#: Page/AdminShell.php:203
+#: Page/AdminShell.php:417
 #: Settings/Tabs.php:144
 #: includes/admin/class-admin.php:80
 #: includes/admin/class-admin.php:82
@@ -965,12 +965,12 @@ msgstr "Rezervace"
 #: Admin/Lists/BookingsPage.php:93
 #: Domain/Mailer.php:116
 #: Domain/Mailer.php:225
-#: Page/AdminShell.php:285
+#: Page/AdminShell.php:287
 #: Page/RatingPage.php:118
 #: Page/Widget.php:209
 #: includes/admin/class-calendar.php:22
 #: admin-ui/calendar.js:92
-#: admin-ui/calendar.js:516
+#: admin-ui/calendar.js:542
 msgid "New booking"
 msgstr "Nová rezervace"
 
@@ -1329,7 +1329,7 @@ msgstr "Služba obsadí jednu jednotku každého zvoleného zdroje."
 #: Admin/Records/CatalogScreens.php:205
 #: Admin/Records/CatalogScreens.php:366
 #: Admin/Records/CatalogScreens.php:697
-#: Page/AdminShell.php:243
+#: Page/AdminShell.php:245
 #: includes/admin/class-commerce.php:35
 msgid "Form questions"
 msgstr "Otázky ve formuláři"
@@ -1367,7 +1367,7 @@ msgid "Show in online form"
 msgstr "Zobrazit v online formuláři"
 
 #: Admin/Records/CatalogScreens.php:260
-#: Page/AdminShell.php:244
+#: Page/AdminShell.php:246
 #: includes/admin/class-commerce.php:36
 #: includes/class-cennik.php:34
 #: admin-ui/calendar.js:357
@@ -1596,8 +1596,8 @@ msgstr "žádný – nelze rezervovat"
 #: Admin/Records/CustomerScreens.php:45
 #: Admin/Records/CustomerScreens.php:192
 #: Admin/Stats/StatsPage.php:209
-#: Page/AdminShell.php:204
-#: Page/AdminShell.php:235
+#: Page/AdminShell.php:206
+#: Page/AdminShell.php:237
 #: includes/admin/class-commerce.php:27
 msgid "Customers"
 msgstr "Zákazníci"
@@ -1640,7 +1640,7 @@ msgid "Block online bookings"
 msgstr "Blokovat online rezervace"
 
 #: Admin/Records/CustomerScreens.php:166
-#: Page/AdminShell.php:236
+#: Page/AdminShell.php:238
 #: includes/admin/class-commerce.php:28
 msgid "Customer tags"
 msgstr "Štítky zákazníků"
@@ -1742,7 +1742,7 @@ msgid "When \"anyone\" is selected, the booking goes to the staff member with hi
 msgstr "Při volbě \"kdokoli\" dostane rezervaci pracovník s vyšší prioritou."
 
 #: Admin/Records/StaffScreens.php:178
-#: Page/AdminShell.php:241
+#: Page/AdminShell.php:243
 #: includes/admin/class-commerce.php:33
 msgid "Blocked times"
 msgstr "Blokované časy"
@@ -1756,7 +1756,7 @@ msgid "Vacations, holidays, lunch breaks, training. No staff member = blocks the
 msgstr "Dovolené, svátky, obědy, školení. Bez pracovníka = blokuje celou provozovnu. Týdenní opakování zopakuje časový úsek každý týden ve stejný den."
 
 #: Admin/Records/StaffScreens.php:197
-#: admin-ui/calendar.js:532
+#: admin-ui/calendar.js:558
 msgid "Whole business"
 msgstr "Celá provozovna"
 
@@ -1880,7 +1880,7 @@ msgid "This year"
 msgstr "Tento rok"
 
 #: Admin/Stats/StatsPage.php:120
-#: Page/AdminShell.php:126
+#: Page/AdminShell.php:128
 #: includes/admin/class-admin.php:97
 #: admin-ui/stats.js:91
 msgid "Statistics"
@@ -2112,7 +2112,7 @@ msgid "No calendar was found on the account."
 msgstr "Na účtu se nenašel žádný kalendář."
 
 #: Admin/Sync/SyncPage.php:49
-#: Page/AdminShell.php:133
+#: Page/AdminShell.php:135
 #: includes/admin/class-calendars.php:40
 msgid "Calendar sync"
 msgstr "Synchronizace kalendářů"
@@ -2148,7 +2148,7 @@ msgid "Delete this connection?"
 msgstr "Opravdu smazat připojení?"
 
 #: Admin/Sync/SyncPage.php:125
-#: Page/AdminShell.php:112
+#: Page/AdminShell.php:114
 #: includes/admin/class-admin.php:82
 msgid "All bookings"
 msgstr "Seznam rezervací"
@@ -2298,9 +2298,9 @@ msgstr "← Zpět na seznam"
 
 #: Admin/Sync/SyncPage.php:380
 #: Admin/Sync/SyncPage.php:386
-#: Page/AdminShell.php:104
-#: Page/AdminShell.php:111
-#: Page/AdminShell.php:283
+#: Page/AdminShell.php:106
+#: Page/AdminShell.php:113
+#: Page/AdminShell.php:285
 #: includes/admin/class-admin.php:81
 #: includes/admin/class-calendar.php:22
 msgid "Calendar"
@@ -2727,6 +2727,7 @@ msgid "Awaiting payment"
 msgstr "Čeká na platbu"
 
 #: Domain/Booking.php:38
+#: admin-ui/calendar.js:458
 msgid "Awaiting confirmation"
 msgstr "Čeká na potvrzení"
 
@@ -3042,7 +3043,7 @@ msgstr "Číslo"
 
 #: Domain/Fields.php:37
 #: Domain/Mailer.php:41
-#: admin-ui/calendar.js:538
+#: admin-ui/calendar.js:564
 msgid "Date"
 msgstr "Datum"
 
@@ -3211,8 +3212,8 @@ msgstr "Zrušená rezervace"
 
 #: Domain/Mailer.php:237
 #: Page/VoucherPage.php:151
-#: PublicPage.php:53
-#: PublicPage.php:66
+#: PublicPage.php:55
+#: PublicPage.php:72
 #: includes/class-install.php:125
 msgid "Booking"
 msgstr "Rezervace"
@@ -3543,107 +3544,107 @@ msgstr "Neplatná služba nebo datum."
 msgid "New waitlist entry - %1$s %2$s"
 msgstr "Nový náhradník – %1$s %2$s"
 
-#: Page/AdminShell.php:104
-#: Page/AdminShell.php:415
+#: Page/AdminShell.php:106
+#: Page/AdminShell.php:417
 #: includes/admin/class-admin.php:75
 msgid "My calendar"
 msgstr "Můj kalendář"
 
-#: Page/AdminShell.php:113
+#: Page/AdminShell.php:115
 #: includes/admin/class-catalog.php:48
 #: includes/admin/class-catalog.php:121
 #: admin-ui/catalog.js:451
 msgid "Services and categories"
 msgstr "Služby a kategorie"
 
-#: Page/AdminShell.php:123
+#: Page/AdminShell.php:125
 #: includes/admin/class-admin.php:92
 msgid "Waitlist"
 msgstr "Čekací listina"
 
-#: Page/AdminShell.php:125
+#: Page/AdminShell.php:127
 #: Settings/Tabs.php:569
 #: includes/admin/class-admin.php:95
 msgid "Ratings"
 msgstr "Hodnocení"
 
-#: Page/AdminShell.php:128
+#: Page/AdminShell.php:130
 #: includes/admin/class-catalog.php:54
 #: includes/admin/class-catalog.php:131
 msgid "Check"
 msgstr "Kontrola"
 
-#: Page/AdminShell.php:134
-#: Page/AdminShell.php:207
+#: Page/AdminShell.php:136
+#: Page/AdminShell.php:209
 #: includes/admin/class-admin.php:101
 msgid "Settings"
 msgstr "Nastavení"
 
-#: Page/AdminShell.php:202
+#: Page/AdminShell.php:204
 msgid "Offer"
 msgstr "Nabídka"
 
-#: Page/AdminShell.php:203
+#: Page/AdminShell.php:205
 msgid "Staff and resources"
 msgstr "Tým a zdroje"
 
-#: Page/AdminShell.php:205
+#: Page/AdminShell.php:207
 msgid "Sales"
 msgstr "Prodej"
 
-#: Page/AdminShell.php:206
+#: Page/AdminShell.php:208
 msgid "Reports"
 msgstr "Přehledy"
 
-#: Page/AdminShell.php:237
+#: Page/AdminShell.php:239
 #: includes/admin/class-commerce.php:29
 msgid "Services – details"
 msgstr "Služby – podrobnosti"
 
-#: Page/AdminShell.php:238
+#: Page/AdminShell.php:240
 #: includes/admin/class-commerce.php:30
 msgid "Categories – details"
 msgstr "Kategorie – podrobnosti"
 
-#: Page/AdminShell.php:242
+#: Page/AdminShell.php:244
 #: includes/admin/class-commerce.php:34
 msgid "Rooms, equipment, items"
 msgstr "Místnosti, přístroje, předměty"
 
-#: Page/AdminShell.php:246
+#: Page/AdminShell.php:248
 #: includes/admin/class-commerce.php:38
 msgid "Vouchers – offering"
 msgstr "Poukazy – nabídka"
 
-#: Page/AdminShell.php:259
-#: Page/AdminShell.php:260
+#: Page/AdminShell.php:261
+#: Page/AdminShell.php:262
 #: AdminPages.php:128
 #: includes/admin/class-calendars.php:60
 msgid "You do not have permission."
 msgstr "Nemáte oprávnění."
 
-#: Page/AdminShell.php:287
+#: Page/AdminShell.php:289
 #: includes/admin/class-calendar.php:25
 msgid "Click an empty slot to create a booking or blocked time; click a booking to edit it."
 msgstr "Kliknutím na volné místo vytvoříte rezervaci nebo blokaci, kliknutím na rezervaci ji upravíte."
 
-#: Page/AdminShell.php:314
+#: Page/AdminShell.php:316
 #: includes/admin/class-catalog.php:94
 msgid "Loading services…"
 msgstr "Načítám služby…"
 
-#: Page/AdminShell.php:315
+#: Page/AdminShell.php:317
 #: includes/admin/class-catalog.php:94
 msgid "Editing services needs JavaScript."
 msgstr "K úpravě služeb je potřeba JavaScript."
 
-#: Page/AdminShell.php:326
+#: Page/AdminShell.php:328
 #: includes/admin/class-settingspage.php:41
 #: admin-ui/settings.js:206
 msgid "Booking settings"
 msgstr "Nastavení rezervací"
 
-#: Page/AdminShell.php:327
+#: Page/AdminShell.php:329
 #: Page/Widget.php:135
 #: Page/Widget.php:146
 #: includes/admin/class-settingspage.php:41
@@ -3653,36 +3654,36 @@ msgstr "Nastavení rezervací"
 msgid "Loading…"
 msgstr "Načítám…"
 
-#: Page/AdminShell.php:437
+#: Page/AdminShell.php:443
 msgid "Turned off in Settings"
 msgstr "Vypnuto v nastavení"
 
-#: Page/AdminShell.php:441
+#: Page/AdminShell.php:447
 msgid "Turn on"
 msgstr "Zapnout"
 
-#: Page/AdminShell.php:494
+#: Page/AdminShell.php:500
 #: includes/admin/class-calendars.php:71
 msgid "The Google sign-in expired or is invalid – try again."
 msgstr "Přihlášení přes Google vypršelo nebo je neplatné – zkuste to znovu."
 
-#: Page/AdminShell.php:499
+#: Page/AdminShell.php:505
 #: includes/admin/class-calendars.php:78
 #, php-format
 msgid "Google did not grant access (%s)."
 msgstr "Google přístup neudělil (%s)."
 
-#: Page/AdminShell.php:500
+#: Page/AdminShell.php:506
 #: includes/admin/class-calendars.php:79
 msgid "Google did not grant access."
 msgstr "Google přístup neudělil."
 
-#: Page/AdminShell.php:508
+#: Page/AdminShell.php:514
 #: includes/admin/class-calendars.php:90
 msgid "Google Calendar"
 msgstr "Kalendář Google"
 
-#: Page/AdminShell.php:518
+#: Page/AdminShell.php:524
 #: includes/admin/class-calendars.php:101
 msgid "The Google account is connected. Choose a calendar, set the sync direction, and enable the connection."
 msgstr "Účet Google je připojený. Vyberte kalendář, nastavte směr synchronizace a připojení zapněte."
@@ -4182,8 +4183,8 @@ msgid "Redirecting to the payment gateway…"
 msgstr "Přesměrovávám na platební bránu…"
 
 #: Page/Widget.php:259
-#: PublicPage.php:53
-#: PublicPage.php:67
+#: PublicPage.php:55
+#: PublicPage.php:73
 #: includes/class-install.php:102
 msgid "Gift vouchers"
 msgstr "Dárkové poukazy"
@@ -6161,6 +6162,7 @@ msgid "Everyone"
 msgstr "Všichni"
 
 #: admin-ui/calendar.js:379
+#: admin-ui/calendar.js:456
 msgid "Today"
 msgstr "Dnes"
 
@@ -6172,48 +6174,56 @@ msgstr "zrušené"
 msgid "Week"
 msgstr "Týden"
 
-#: admin-ui/calendar.js:481
-#: admin-ui/calendar.js:482
+#: admin-ui/calendar.js:457
+msgid "Bookings in this view"
+msgstr "Rezervace v zobrazení"
+
+#: admin-ui/calendar.js:459
+msgid "Booked time"
+msgstr "Rezervovaný čas"
+
+#: admin-ui/calendar.js:507
+#: admin-ui/calendar.js:508
 msgid "Blocked"
 msgstr "Blokované"
 
-#: admin-ui/calendar.js:482
+#: admin-ui/calendar.js:508
 msgctxt "whole business block"
 msgid "business"
 msgstr "provozovna"
 
-#: admin-ui/calendar.js:488
+#: admin-ui/calendar.js:514
 #, js-format
 msgid "Remove the blocked time %1$s–%2$s?"
 msgstr "Zrušit blokaci %1$s–%2$s?"
 
-#: admin-ui/calendar.js:520
-#: admin-ui/calendar.js:531
+#: admin-ui/calendar.js:546
+#: admin-ui/calendar.js:557
 msgid "Block time"
 msgstr "Blokovat čas"
 
-#: admin-ui/calendar.js:536
+#: admin-ui/calendar.js:562
 msgid "Reason (lunch, vacation…)"
 msgstr "Důvod (oběd, dovolená…)"
 
-#: admin-ui/calendar.js:538
+#: admin-ui/calendar.js:564
 msgctxt "block dialog label"
 msgid "For"
 msgstr "Pro"
 
-#: admin-ui/calendar.js:538
+#: admin-ui/calendar.js:564
 msgid "From – to"
 msgstr "Od – do"
 
-#: admin-ui/calendar.js:541
+#: admin-ui/calendar.js:567
 msgid "Set up longer or repeating blocked times (vacation, every lunch) in "
 msgstr "Delší nebo opakované blokace (dovolená, každý oběd) nastavíte v "
 
-#: admin-ui/calendar.js:541
+#: admin-ui/calendar.js:567
 msgid "Blocked Times"
 msgstr "Blokovaných časech"
 
-#: admin-ui/calendar.js:543
+#: admin-ui/calendar.js:569
 msgid "Block"
 msgstr "Blokovat"
 

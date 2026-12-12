@@ -227,7 +227,7 @@ g2_check('menu.sk_labels', str_contains($html, '<html lang="sk-SK"') && str_cont
     && str_contains($html, '>Nastavenia</a>') && str_contains($html, '>Služby a kategórie</a>')
     && !str_contains($html, '>All bookings<'));
 g2_check('menu.groups', 7 === substr_count($html, 'class="rzv-grav-menu__group"')
-    && str_contains($html, '<li class="off" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
+    && str_contains($html, '<li class="off" data-slug="rzv-waitlist" aria-disabled="true"><span title="Vypnuté v nastaveniach">Čakacia listina</span>'));
 g2_check('menu.logout', str_contains($html, '/login/task:login.logout/logout-nonce:'));
 $i18n = strpos($html, 'admin-ui/i18n.js');
 $data = strpos($html, 'wp.i18n.setLocaleData');
@@ -257,7 +257,7 @@ foreach ($screens as $slug => [$box, $var, $js]) {
     [$st, $page] = g2_http('GET', G2_ADMIN . ('rzv-calendar' === $slug ? '' : '/' . $slug), 'g2-manager');
     $host = g2_host($page, $var);
     $good = 200 === $st && str_contains($page, $box) && is_array($host) && ($host['nonce'] ?? '') === $tokens['g2-manager']
-        && 'http://localhost:8793' . G2_API === ($host['api'] ?? '') && str_contains($page, '<li class="current"><a href="');
+        && 'http://localhost:8793' . G2_API === ($host['api'] ?? '') && str_contains($page, '<li class="current" data-slug="');
     foreach ($js as $s) {
         $good = $good && str_contains($page, 'admin-ui/' . $s . '.js?ver=')
             && str_contains($page, '"source":"admin-ui/' . $s . '.js"');

@@ -22,5 +22,13 @@
  {
   "msgid": "Turn on",
   "sk": "Zapnúť"
+ },
+ {
+  "msgid": "Bookings in this view",
+  "sk": "Rezervácie v zobrazení"
+ },
+ {
+  "msgid": "Booked time",
+  "sk": "Rezervovaný čas"
  }
 ]

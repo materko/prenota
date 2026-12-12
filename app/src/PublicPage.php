@@ -4,7 +4,7 @@
  * - Verejné stránky firmy: / je formulár rezervácie, /vouchers predaj poukážok (ako stránky WordPressu).
  * - Formulár zostaví jadro (Page\Widget) s rovnakým data-config ako shortcode; skripty sú widget.js a qrcode.js.
  * - Parametre rzv_manage, rzv_paid a rzv_pay z adresy idú do formulára (správa rezervácie, návrat z platby).
- * - Vlastné CSS z nastavení (look_css) sa pridá za widget.css.
+ * - Vlastné CSS z nastavení (look_css) sa pridá za widget.css; obal stránky (hlavička, záložky, karta) je page.css.
  * - Prihlásený účet dostane v data-config token relácie (nonce), ako formulár vo WordPresse.
  * - Firma v skúšobnej dobe a firma bez prevádzky majú noindex (TenantPolicy::noindex).
  * - Firma bez práva zápisu ukáže namiesto formulára text o nedostupnej rezervácii; správa rezervácie funguje.
@@ -16,7 +16,9 @@ namespace Prenota\App;
 
 use Prenota\Core\Api\Reply;
 use Prenota\Core\Page\Widget;
+use Prenota\Core\Settings\Sanitizer;
 use Prenota\Core\Text\Html;
+use Prenota\Core\Text\Initials;
 use Prenota\Core\Text\Sanitize;
 
 use function Prenota\Core\__;
@@ -54,18 +56,22 @@ final class PublicPage
         $ver    = static fn (string $rel): string => $urls->asset($rel) . '?ver='
             . (@filemtime(App::file($rel)) ?: '0');
         $css    = Sanitize::stripTags((string) $k->config()->get('look_css'));
+        $accent = $k->get(Sanitizer::class)->hexColor((string) $k->config()->get('color_primary'));
+        $tab    = static fn (string $url, string $text, string $tab): string => '<a href="' . Html::attr($url) . '"'
+            . ($tab === $mode ? ' aria-current="page"' : '') . '>' . Html::esc($text) . '</a>';
         $html   = '<!doctype html><html lang="' . Html::attr(str_replace('_', '-', $k->translator()->locale()))
             . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             . ($noindex ? '<meta name="robots" content="noindex">' : '')
             . '<title>' . Html::esc($title . ' – ' . $site) . '</title>'
             . '<link rel="stylesheet" id="rzv-widget-css" href="' . Html::attr($ver('assets/widget.css')) . '">'
+            . '<link rel="stylesheet" id="rzv-page-css" href="' . Html::attr($ver('assets/page.css')) . '">'
             . ('' !== $css ? '<style id="rzv-widget-inline-css">' . $css . '</style>' : '')
-            . '<style>body{margin:0;font-family:system-ui,sans-serif}.rzv-page{max-width:960px;margin:0 auto;'
-            . 'padding:16px}.rzv-page__nav a{margin-right:16px}</style></head><body><div class="rzv-page">'
-            . '<header><h1>' . Html::esc($site) . '</h1><p class="rzv-page__nav"><a href="'
-            . Html::attr($urls->booking()) . '">' . Html::esc(__('Booking', 'rezervacie')) . '</a><a href="'
-            . Html::attr($urls->home(self::VOUCHERS)) . '">' . Html::esc(__('Gift vouchers', 'rezervacie'))
-            . '</a></p></header><main>' . $form . '</main></div>'
+            . '</head><body' . ('' !== $accent ? ' style="--rzv-page-accent:' . Html::attr($accent) . '"' : '')
+            . '><div class="rzv-page"><header class="rzv-page__head"><span class="rzv-page__logo" aria-hidden="true">'
+            . Html::esc(Initials::of($site)) . '</span><h1 class="rzv-page__title">' . Html::esc($site) . '</h1>'
+            . '</header><nav class="rzv-page__nav">' . $tab($urls->booking(), __('Booking', 'rezervacie'), 'booking')
+            . $tab($urls->home(self::VOUCHERS), __('Gift vouchers', 'rezervacie'), 'vouchers')
+            . '</nav><main class="rzv-page__card">' . $form . '</main></div>'
             . '<script src="' . Html::attr($urls->asset('assets/vendor/qrcode.js') . '?ver=1.4.4') . '"></script>'
             . '<script src="' . Html::attr($ver('assets/widget.js')) . '"></script></body></html>';
         return new Reply(200, [
